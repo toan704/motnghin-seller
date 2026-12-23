@@ -1,0 +1,18 @@
+{
+  "model": "sonnet",
+  "permissions": {
+    "deny": [
+      "Task(a11y-architect)",
+      "Task(architect)",
+      "Task(planner)",
+      "Task(performance-optimizer)",
+      "Task(e2e-runner)",
+      "Task(typescript-reviewer)",
+      "Task(fastapi-reviewer)",
+      "Task(silent-failure-hunter)",
+      "Task(code-simplifier)",
+      "Task(refactor-cleaner)",
+      "Task(doc-updater)"
+    ]
+  }
+}

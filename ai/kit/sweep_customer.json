@@ -1,0 +1,162 @@
+{
+ "base_url": "http://localhost:8096",
+ "viewports": {
+  "pc": [
+   1280,
+   800
+  ],
+  "tablet-p": [
+   768,
+   1024
+  ],
+  "tablet-l": [
+   1024,
+   768
+  ],
+  "mobile": [
+   390,
+   844
+  ],
+  "mobile-s": [
+   340,
+   740
+  ],
+  "bp-600": [
+   600,
+   900
+  ],
+  "bp-901": [
+   901,
+   800
+  ]
+ },
+ "tap_min": 32,
+ "boot_wait": 2500,
+ "guest_pages": [],
+ "pages": [
+  {
+   "name": "c-shop",
+   "steps": [
+    {
+     "eval": "go('shop')"
+    },
+    {
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "name": "c-history",
+   "steps": [
+    {
+     "eval": "go('history')"
+    },
+    {
+     "wait": 1000
+    }
+   ]
+  },
+  {
+   "name": "c-history-wallet",
+   "steps": [
+    {
+     "eval": "go('history');histTab('topups',document.querySelector(\"[onclick*=\\\"histTab('topups'\\\"]\"))"
+    },
+    {
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "name": "c-topup",
+   "steps": [
+    {
+     "eval": "go('topup')"
+    },
+    {
+     "wait": 1000
+    }
+   ]
+  },
+  {
+   "name": "c-support",
+   "steps": [
+    {
+     "eval": "go('support')"
+    },
+    {
+     "wait": 1400
+    }
+   ]
+  },
+  {
+   "name": "c-support-thread",
+   "steps": [
+    {
+     "eval": "go('support');setTimeout(()=>{const r=document.querySelector('.sp-row,.sp-li');r&&r.click()},900)"
+    },
+    {
+     "wait": 1800
+    }
+   ]
+  },
+  {
+   "name": "c-account",
+   "steps": [
+    {
+     "eval": "go('account')"
+    },
+    {
+     "wait": 1000
+    }
+   ]
+  },
+  {
+   "name": "api-dai-ly",
+   "steps": [
+    {
+     "eval": "go('api')"
+    },
+    {
+     "wait": 1800
+    }
+   ]
+  }
+ ],
+ "modals": [
+  {
+   "name": "c-mua-hang",
+   "open": "(async()=>{go('shop');await new Promise(r=>setTimeout(r,700));openBuy(shopList()[0].id)})()",
+   "selector": "#modalBuy .modal"
+  },
+  {
+   "name": "c-don-hang",
+   "open": "(async()=>{go('history');await new Promise(r=>setTimeout(r,1200));document.querySelector('#hBody tr.clickable').click()})()",
+   "selector": "#drawer"
+  },
+  {
+   "name": "c-ho-so",
+   "open": "openProfile()",
+   "selector": "#modalProfile .modal"
+  }
+ ],
+ "timing": [
+  {
+   "name": "c-tab-ho-tro",
+   "click": "#rail .rl:nth-child(3)",
+   "budget_ms": 150,
+   "before": [
+    {
+     "eval": "go('shop')"
+    },
+    {
+     "wait": 600
+    }
+   ]
+  }
+ ],
+ "login": {
+  "username": "mau_thuhang",
+  "password": "test1234"
+ }
+}

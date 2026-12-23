@@ -1,0 +1,397 @@
+{
+ "base_url": "http://localhost:8096",
+ "setup": [
+  {
+   "eval": "openAuth('login')"
+  },
+  {
+   "wait": 400
+  },
+  {
+   "fill": [
+    "#auUser",
+    "admin"
+   ]
+  },
+  {
+   "fill": [
+    "#auPass",
+    "admin123"
+   ]
+  },
+  {
+   "click": "#auOk"
+  },
+  {
+   "wait": 2500
+  }
+ ],
+ "pages": [
+  {
+   "name": "shop",
+   "steps": [
+    {
+     "eval": "go('shop')"
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "history",
+   "steps": [
+    {
+     "eval": "go('history')"
+    },
+    {
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "name": "topup",
+   "steps": [
+    {
+     "eval": "go('topup')"
+    },
+    {
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "name": "admin-dash",
+   "steps": [
+    {
+     "eval": "go('admin','dash')"
+    },
+    {
+     "wait": 1000
+    }
+   ]
+  },
+  {
+   "name": "admin-orders",
+   "steps": [
+    {
+     "eval": "go('admin','orders')"
+    },
+    {
+     "wait": 1000
+    }
+   ]
+  },
+  {
+   "name": "admin-products",
+   "steps": [
+    {
+     "eval": "go('admin','products')"
+    },
+    {
+     "wait": 1000
+    }
+   ]
+  },
+  {
+   "name": "admin-products-cmp",
+   "steps": [
+    {
+     "eval": "go('admin','products');pTab('cmp')"
+    },
+    {
+     "wait": 1500
+    }
+   ]
+  },
+  {
+   "name": "admin-products-led",
+   "steps": [
+    {
+     "eval": "go('admin','products');pTab('led')"
+    },
+    {
+     "wait": 1500
+    }
+   ]
+  },
+  {
+   "name": "admin-cfg",
+   "steps": [
+    {
+     "eval": "go('admin','cfg')"
+    },
+    {
+     "wait": 1000
+    }
+   ]
+  },
+  {
+   "name": "admin-notify",
+   "steps": [
+    {
+     "eval": "go('admin','cfg');cfgGo('tg')"
+    },
+    {
+     "wait": 1000
+    }
+   ]
+  },
+  {
+   "name": "admin-ops",
+   "steps": [
+    {
+     "eval": "go('admin','cfg');cfgGo('ops')"
+    },
+    {
+     "wait": 1500
+    }
+   ]
+  },
+  {
+   "name": "admin-biz",
+   "steps": [
+    {
+     "eval": "go('admin','biz')"
+    },
+    {
+     "wait": 2200
+    }
+   ]
+  },
+  {
+   "name": "admin-biz-sup",
+   "steps": [
+    {
+     "eval": "go('admin','biz');setTimeout(()=>bizView('sup'),900)"
+    },
+    {
+     "wait": 2400
+    }
+   ]
+  },
+  {
+   "name": "admin-biz-user",
+   "steps": [
+    {
+     "eval": "go('admin','biz');setTimeout(()=>bizView('user'),900)"
+    },
+    {
+     "wait": 2400
+    }
+   ]
+  },
+  {
+   "name": "admin-biz-cash",
+   "steps": [
+    {
+     "eval": "go('admin','biz');setTimeout(()=>bizView('cash'),900)"
+    },
+    {
+     "wait": 2400
+    }
+   ]
+  },
+  {
+   "name": "admin-users",
+   "steps": [
+    {
+     "eval": "go('admin','users')"
+    },
+    {
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "name": "admin-tx",
+   "steps": [
+    {
+     "eval": "go('admin','tx')"
+    },
+    {
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "name": "history-wallet",
+   "steps": [
+    {
+     "eval": "go('history');histTab('topups',document.querySelector(\"[onclick*=\\\"histTab('topups'\\\"]\"))"
+    },
+    {
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "name": "admin-biz-prod",
+   "steps": [
+    {
+     "eval": "go('admin','biz');setTimeout(()=>bizView('prod'),1200)"
+    },
+    {
+     "wait": 2600
+    }
+   ]
+  },
+  {
+   "name": "ho-tro-admin",
+   "steps": [
+    {
+     "eval": "go('admin','sup')"
+    },
+    {
+     "wait": 1200
+    }
+   ]
+  },
+  {
+   "name": "ho-tro-admin-tao-phieu",
+   "steps": [
+    {
+     "eval": "go('admin','sup')"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "eval": "supANew()"
+    },
+    {
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "name": "ho-tro-khach",
+   "steps": [
+    {
+     "eval": "go('support')"
+    },
+    {
+     "wait": 1200
+    }
+   ]
+  },
+  {
+   "name": "cfg-lien-he",
+   "steps": [
+    {
+     "eval": "go('admin','cfg');cfgGo('shop','contact')"
+    },
+    {
+     "wait": 1800
+    }
+   ]
+  },
+  {
+   "name": "cfg-api",
+   "steps": [
+    {
+     "eval": "go('admin','cfg');cfgGo('ops','api')"
+    },
+    {
+     "wait": 1800
+    }
+   ]
+  },
+  {
+   "name": "api-dai-ly",
+   "steps": [
+    {
+     "eval": "go('api')"
+    },
+    {
+     "wait": 1800
+    }
+   ]
+  }
+ ],
+ "modals": [
+  {
+   "name": "khach-chi-tiet",
+   "open": "(async()=>{go('admin','users');await loadUsers();await userInfo(USERS[0].id)})()",
+   "selector": "#modalUinfo .modal"
+  },
+  {
+   "name": "biz-rules",
+   "open": "(async()=>{go('admin','biz');await new Promise(r=>setTimeout(r,1800));bizRules()})()",
+   "selector": "#modalBizRule .modal"
+  }
+ ],
+ "timing": [
+  {
+   "name": "tab-lich-su",
+   "click": "#rail .rl:nth-child(2)",
+   "budget_ms": 150,
+   "before": [
+    {
+     "eval": "go('shop')"
+    },
+    {
+     "wait": 600
+    }
+   ]
+  },
+  {
+   "name": "tab-nap-tien",
+   "click": "#rail .rl:nth-child(3)",
+   "budget_ms": 150,
+   "before": [
+    {
+     "eval": "go('shop')"
+    },
+    {
+     "wait": 600
+    }
+   ]
+  },
+  {
+   "name": "tab-cua-hang",
+   "click": "#rail .rl:nth-child(1)",
+   "budget_ms": 150,
+   "before": [
+    {
+     "eval": "go('history')"
+    },
+    {
+     "wait": 600
+    }
+   ]
+  }
+ ],
+ "popovers": [],
+ "viewports": {
+  "pc": [
+   1280,
+   800
+  ],
+  "tablet-p": [
+   768,
+   1024
+  ],
+  "tablet-l": [
+   1024,
+   768
+  ],
+  "mobile": [
+   390,
+   844
+  ],
+  "mobile-s": [
+   340,
+   740
+  ],
+  "bp-600": [
+   600,
+   900
+  ],
+  "bp-901": [
+   901,
+   800
+  ]
+ },
+ "tap_min": 32
+}

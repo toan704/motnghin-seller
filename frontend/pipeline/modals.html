@@ -1,0 +1,36 @@
+<!-- Modal: auth -->
+<div class="modal-bg" id="modalAuth" onclick="if(event.target===this)closeModal('modalAuth')">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-hdr"><span id="auTitle">Đăng nhập</span><button class="icon-btn" onclick="closeModal('modalAuth')" aria-label="Đóng"><span data-ic="x" data-s="16"></span></button></div>
+    <div class="modal-body auth-box">
+      <div class="auth-logo-wrap"><img class="auth-logo-anim" src="/static/logo.png?v=48" alt=""></div>
+      <div class="inline-err" id="auErr"></div>
+      <div class="fg"><label>Tài khoản</label><input id="auUser" class="inp no-ico" type="text" autocomplete="username" autocapitalize="off"></div>
+      <div class="fg" id="auPhoneRow" style="display:none"><label>Số điện thoại</label><input id="auPhone" class="inp no-ico" type="tel" inputmode="numeric" autocomplete="tel"></div>
+      <div class="fg"><label>Mật khẩu</label><input id="auPass" class="inp no-ico" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')authSubmit()"></div>
+      <button class="btn btn-primary" id="auOk" onclick="authSubmit()"><span data-ic="login" data-s="14"></span><span id="auOkTxt">Đăng nhập</span></button>
+      <div class="auth-sw" id="auSw"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: supplier -->
+<div id="cpModals"></div>
+<div class="modal-bg" id="modalSup" onclick="if(event.target===this)closeModal('modalSup')">
+  <div class="modal" style="max-width:640px">
+    <div class="modal-hdr"><span id="spTitle">Thêm nhà cung cấp</span><button class="icon-btn" onclick="closeModal('modalSup')" aria-label="Đóng"><span data-ic="x" data-s="16"></span></button></div>
+    <div class="modal-body">
+      <div class="inline-err" id="spErr"></div>
+      <div class="row2"><div class="fg"><label>Tên</label><input id="spName" class="inp no-ico" type="text" autocomplete="off"></div><div class="fg"><label>Loại</label><div class="c-dd full left" id="spKind"></div></div></div>
+      <div class="fg" id="spUrlRow"><label>Địa chỉ API</label><input id="spUrl" class="inp no-ico" type="text" autocomplete="off"></div>
+      <div class="fg" id="spKeyRow"><label>API key</label><input id="spKey" class="inp no-ico" type="password" autocomplete="new-password"></div>
+      <div class="row2"><div class="fg"><label>Ưu tiên</label><input id="spPri" class="inp no-ico tnum" type="number" min="1" value="10"></div><div class="fg"><label>Cảnh báo ví dưới</label><div class="sfx"><input id="spWarn" class="inp no-ico tnum" type="text" inputmode="numeric" value="2.000.000"><span>đ</span></div></div></div>
+      <div class="fg"><label>Liên hệ nhà cung cấp</label><input id="spContact" class="inp no-ico" type="text" autocomplete="off" placeholder="Link Telegram, Zalo, số điện thoại hoặc tên người hỗ trợ"></div>
+      <button class="btn btn-primary" onclick="supSave()"><span data-ic="check" data-s="14"></span>Lưu</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBuy" onclick="if(event.target===this)closeModal('modalBuy')">
+  <div class="modal" style="max-width:760px"><div id="buyBody2"></div></div>
+</div>

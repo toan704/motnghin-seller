@@ -1,0 +1,126 @@
+# Ban do chuyen ES modules
+
+- 34 file JS, 504 khai bao cap cao, 100 ham bi file khac gan de (monkey-patch), 11 ten khai bao o 2+ file, 357 chuoi onclick/oninput trong JS.
+
+## Ham bi gan de (file goc -> file de)
+- `CFG_TABS`: app.js -> admin/settings.js
+- `DLV`: app.js -> shop/shop.js
+- `PANES`: app.js -> admin/settings.js
+- `admShow`: app.js -> admin/admin.js
+- `afterBuy`: app.js -> shop/shop.js
+- `applyMe`: shop/shop.js -> shell/ui.js
+- `applyShop`: app.js -> shop/shop.js
+- `approve`: app.js -> admin/admin.js
+- `bonusOf`: app.js -> shop/shop.js
+- `bulkApply`: app.js -> admin/admin.js
+- `bulkBar`: app.js -> admin/admin.js
+- `bulkOpen`: admin/settings.js -> admin/admin.js
+- `bulkShow`: app.js -> admin/admin.js
+- `buy`: app.js -> shop/shop.js
+- `buyView`: shop/shop.js -> shell/ui.js
+- `calcPrice`: app.js -> admin/admin.js
+- `calcSteps`: app.js -> admin/admin.js
+- `cfgChanged`: app.js -> admin/settings.js
+- `cfgDirty`: app.js -> admin/settings.js
+- `cfgGo`: app.js -> admin/settings.js
+- `cfgReset`: app.js -> admin/settings.js
+- `cfgSave`: app.js -> admin/settings.js
+- `clearAll`: app.js -> admin/admin.js
+- `closeModal`: app.js -> shell/pages.js, shop/shop.js
+- `countsRev`: app.js -> shop/shop.js
+- `crPrev`: app.js -> admin/admin.js
+- `crSubmit`: app.js -> admin/admin.js
+- `ddInit`: app.js -> shell/ui.js
+- `diffs`: app.js -> admin/settings.js
+- `dlvHtml`: app.js -> shop/shop.js
+- `exportCsv`: app.js -> admin/admin.js
+- `getProducts`: app.js -> admin/admin.js
+- `go`: app.js -> shell/pages.js, shop/shop.js
+- `histTab`: app.js -> shop/shop.js
+- `initDD`: app.js -> shell/boot.js
+- `matchTx`: app.js -> admin/admin.js
+- `oGo`: app.js -> admin/admin.js
+- `openCredit`: app.js -> admin/admin.js
+- `openOrder`: app.js -> shop/shop.js
+- `openProduct`: app.js -> admin/admin.js, shell/ui.js
+- `openProfile`: shell/ui.js -> shell/pages.js
+- `openTopup`: app.js -> shell/pages.js, shop/shop.js
+- `openUserModal`: app.js -> admin/admin.js
+- `orderMenu`: app.js -> admin/admin.js
+- `pGo`: app.js -> admin/admin.js
+- `pOf`: app.js -> shop/shop.js
+- `pePipe`: app.js -> admin/admin.js
+- `peRender`: app.js -> admin/admin.js
+- `peSave`: app.js -> admin/admin.js, shell/ui.js
+- `phHtml`: shop/shop.js -> shell/ui.js
+- `pickProd`: app.js -> shop/shop.js
+- `pickRange`: app.js -> admin/admin.js
+- `pmark`: app.js -> shop/shop.js
+- `productMenu`: app.js -> admin/admin.js
+- `profitOf`: app.js -> shop/shop.js
+- `redrawRow`: shop/shop.js -> shop/shop.js
+- `refreshBank`: app.js -> admin/admin.js
+- `renderAdmTabs`: app.js -> admin/admin.js
+- `renderBuy`: app.js -> shop/shop.js
+- `renderCfg`: app.js -> admin/settings.js
+- `renderChart`: app.js -> admin/admin.js
+- `renderDash`: app.js -> admin/admin.js
+- `renderHist`: app.js -> shop/shop.js
+- `renderOrders`: app.js -> admin/admin.js
+- `renderProducts`: app.js -> admin/admin.js
+- `renderRecent`: app.js -> admin/admin.js
+- `renderShop`: app.js -> shop/shop.js
+- `renderSide`: app.js -> admin/admin.js
+- `renderTx`: app.js -> admin/admin.js
+- `renderUsers`: app.js -> admin/admin.js
+- `retry`: app.js -> shop/shop.js
+- `rnd`: app.js -> admin/admin.js
+- `rowHtml`: shop/shop.js -> shell/ui.js, shop/shop.js
+- `ruleOf`: app.js -> admin/admin.js
+- `savePw`: shell/ui.js -> shell/pages.js
+- `saveUser`: app.js -> admin/admin.js
+- `selRow`: app.js -> admin/admin.js
+- `setQty`: app.js -> shop/shop.js
+- `shopList`: app.js -> shop/shop.js
+- `showDiff`: app.js -> admin/settings.js
+- `showDone`: app.js -> shop/shop.js
+- `stockCls`: app.js -> shop/shop.js
+- `stockLbl`: app.js -> shop/shop.js
+- `supDays`: app.js -> shop/shop.js
+- `syncNow`: app.js -> admin/admin.js
+- `testBank`: app.js -> admin/settings.js
+- `tierPrev`: app.js -> admin/settings.js
+- `toggleDrp`: app.js -> admin/admin.js
+- `toggleShow`: app.js -> admin/admin.js
+- `tpBack`: app.js -> shell/pages.js, shop/shop.js
+- `tpCreate`: app.js -> shop/shop.js
+- `tpDone`: shop/shop.js -> shell/pages.js
+- `tpPrev`: app.js -> shop/shop.js
+- `tpSet`: app.js -> shell/pages.js
+- `updateImpact`: app.js -> admin/settings.js
+- `updateSupChips`: app.js -> shop/shop.js
+- `updateTry`: app.js -> admin/settings.js
+- `userGo`: app.js -> admin/admin.js
+- `userMenu`: app.js -> admin/admin.js
+- `visible`: app.js -> shop/shop.js
+
+## Ten khai bao 2+ file
+- `PE`: admin/admin.js, app.js
+- `bulkOpen`: admin/settings.js, app.js
+- `buy`: app.js, shop/shop.js
+- `histK`: app.js, shop/shop.js
+- `paneBank`: admin/settings.js, app.js
+- `panePrice`: admin/settings.js, app.js
+- `paneShop`: admin/settings.js, app.js
+- `paneSup`: admin/settings.js, app.js
+- `paneTg`: admin/settings.js, app.js
+- `paneWallet`: admin/settings.js, app.js
+- `tpT`: app.js, shop/shop.js
+
+## Ly do chua chuyen
+Chuyen sang `type=module` lam moi ten cap cao het global, vo `onclick="..."` va vo cac ham bi gan de (file sau gan de ham file truoc, file truoc van goi ban cu). Can: (1) dua moi handler sang addEventListener hoac `window.X = X` co kiem soat, (2) gop cac ham bi gan de thanh mot dinh nghia. Lam theo tung lop trong danh sach tren, moi lop kem test.
+
+## Ket luan 2026-12-18 (do bang so)
+- Chuyen that sang `type=module` can viet lai 100 ham bi gan de thanh mot dinh nghia duy nhat, vi trong module moi file co pham vi rieng: `go = function...` o file khac se khong doi duoc ham ma file kia dang goi. Khong the lam an toan bang tay trong mot lan.
+- Buoc chuan bi da xong va co kiem tra tu dong: `ai/kit/strict_check.py` nap tat ca 34 file voi 'use strict' o vai tro khach, khach hang, quan tri: 0 loi trang (xanh).
+- Thu tu de nghi khi lam: (1) moi ham bi gan de gop thanh mot dinh nghia trong file cuoi cung; (2) doi `onclick` sang `data-act` + bo xu ly su kien chung; (3) tung nhom file sang module, kiem sau moi nhom bang run_all.sh.

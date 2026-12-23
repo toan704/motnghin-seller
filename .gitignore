@@ -1,0 +1,19 @@
+# Bí mật và dữ liệu khách: không bao giờ đưa lên
+.env
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.pem
+*.key
+
+# Tệp máy tự sinh
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+ai/ecc/
+Claude outputs/
+_to_delete/

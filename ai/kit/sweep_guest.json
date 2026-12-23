@@ -1,0 +1,84 @@
+{
+ "base_url": "http://localhost:8096",
+ "viewports": {
+  "pc": [
+   1280,
+   800
+  ],
+  "tablet-p": [
+   768,
+   1024
+  ],
+  "tablet-l": [
+   1024,
+   768
+  ],
+  "mobile": [
+   390,
+   844
+  ],
+  "mobile-s": [
+   340,
+   740
+  ],
+  "bp-600": [
+   600,
+   900
+  ],
+  "bp-901": [
+   901,
+   800
+  ]
+ },
+ "tap_min": 32,
+ "boot_wait": 2500,
+ "guest_pages": [],
+ "pages": [
+  {
+   "name": "guest-home",
+   "steps": [
+    {
+     "eval": "go('shop')"
+    },
+    {
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "name": "guest-faq",
+   "steps": [
+    {
+     "eval": "(document.querySelector('.faq,#faq,[id*=faq]')||document.body).scrollIntoView()"
+    },
+    {
+     "wait": 300
+    }
+   ]
+  },
+  {
+   "name": "api-dai-ly",
+   "steps": [
+    {
+     "eval": "go('api')"
+    },
+    {
+     "wait": 1800
+    }
+   ]
+  }
+ ],
+ "modals": [
+  {
+   "name": "g-dang-nhap",
+   "open": "openAuth('login')",
+   "selector": ".modal"
+  },
+  {
+   "name": "g-dang-ky",
+   "open": "openAuth('register')",
+   "selector": ".modal"
+  }
+ ],
+ "timing": []
+}

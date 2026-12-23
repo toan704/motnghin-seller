@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn>=0.27
+httpx>=0.27
+qrcode>=7.4
+# Auto Bank Vietcombank (đọc giao dịch, giải captcha cục bộ). start_web.bat cài tự động:
+cryptography>=42
+pillow>=10
+ddddocr>=1.5

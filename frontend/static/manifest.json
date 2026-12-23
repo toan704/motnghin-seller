@@ -1,0 +1,9 @@
+{
+  "name": "motnghin",
+  "short_name": "motnghin",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f5f4",
+  "theme_color": "#e04e08",
+  "icons": [{ "src": "/static/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }, { "src": "/static/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+}

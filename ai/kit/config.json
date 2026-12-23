@@ -1,0 +1,17 @@
+{
+ "include": [
+  "frontend/static"
+ ],
+ "ignore": [
+  "node_modules",
+  ".git",
+  "__pycache__",
+  "mockup",
+  "ai",
+  "*.min.js"
+ ],
+ "rules": {
+  "no-hardcoded-control-height": "warn",
+  "no-bounce-easing": "warn"
+ }
+}

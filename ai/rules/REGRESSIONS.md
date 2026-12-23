@@ -1,0 +1,161 @@
+# REGRESSIONS: so loi da gap
+
+Moi loi da sua phai co mot dong: LOP LOI (khong chi cho vua sua), cach quet toan du an, va test giu no khong quay lai.
+
+| Ngay | Loi chu du an gap | Lop loi | Lenh quet toan du an | Test giu |
+|---|---|---|---|---|
+| 2026-12-07 | Popup chi tiết khách trên mobile bị cắt nhãn bên trái | Lưới 2 cột bị cột giá trị dài đẩy tràn | `sweep.py` bước clip, mọi `.kv` | sweep: clip(tran/cat chu) |
+| 2026-12-07 | Popup hoàn tiền: ô nhập lệch trái, nút Hoàn đỏ đậm khác nút chính | confirmBox đổi màu bằng style inline | grep `style.background` | sweep: states; D-025 |
+| 2026-12-07 | Nội dung chuyển khoản thiếu tên khách | Mã nạp chỉ ngẫu nhiên | grep `"NAP" +` | D-023 |
+| 2026-12-07 | Lưu cấu hình giá ghi đè min_profit/mode về mặc định | Cầu nối cứng giá trị khi gửi | grep `min_profit: 0` | D-027 |
+| 2026-12-07 | /api/products chậm (đọc settings từng sản phẩm) | Mở kết nối SQLite cho mỗi lần đọc | đo API | cache settings, 26ms |
+| 2026-12-07 | Tablet dọc (721–900px): popup đăng nhập, chi tiết khách, hoàn tiền nằm dưới đáy | Luật căn giữa popup gắn ở ≤720 còn layout sheet của mockup gắn ở ≤900: khoảng trống 721–900; sweep trước đó chỉ đo pc + mobile | grep `max-width: 900px` quanh `.modal-bg` | D-031, D-032 |
+
+## R-polish-1 Cụm công cụ rớt nút lẻ xuống dòng / đè chèn / lệch trục
+Lớp lỗi: một control (Xuất, Đồng bộ, bộ chọn ngày) xuống dòng riêng, hai con trong thanh công cụ đè nhau, hoặc lệch trục dọc. Nguyên nhân gốc: `.adm-tools { flex-wrap: wrap }` ở hai nơi, ô tìm cố định 170px. Sửa: máy tính một hàng nowrap, ô tìm co giãn, không đủ thì cả cụm xuống hàng riêng; máy tính bảng/điện thoại dùng flex-grow nên hàng cuối luôn tràn đủ. Kiểm tra tự động: sweep `toolbar-layout` (JS_LAYOUT) ở mọi trang và mọi cỡ màn hình.
+## R-polish-2 Bảng lịch sử dạng thẻ chỉ áp dụng dưới 760px
+Ở 761–900px (tablet dọc) thead còn hiện, hàng thẻ chỉ rộng nửa bảng. Sửa: khối bảng/thead ẩn áp dụng đủ ≤900px.
+## R-polish-3 Chỉ báo gạch chân trượt trên chip danh mục
+`.cat-rail` nằm trong GROUPS của slide.js nên chip nhận gạch chân. Sửa: ẩn `.kit-ind` trong `.shop-top .cat-rail`.
+
+## Lớp lỗi: thanh công cụ rớt dòng / chip lệch
+Triệu chứng: nút lẻ xuống hàng thứ hai (Xuất), tab chèn nhau. Chặn: sweep kiểm tra mồ côi sau rớt dòng và đè phần tử anh em (sweep.py dòng 38-46), CSS POLISH ở extra.css.
+
+## R-audit-1 Bảng admin cuộn ngang trên mobile/tablet dọc
+Lớp lỗi: bảng admin (Tổng quan, Đơn hàng, Sản phẩm, Khách hàng, Giao dịch, Nhật ký) chỉ hiện 3 cột đầu, phải cuộn ngang mới thấy Số dư/Lãi; mỗi bảng một luật CSS theo id nên bảng mới quên luật. Sửa gốc: một cơ chế, `kit.js` gắn `data-l` (nhãn cột), `data-t` (tiêu đề), `data-a`/`data-k` (thao tác), `data-f` (hàng phụ) cho mọi `#view-admin .tbl-wrap`; CSS "AUDIT-ADMIN" trong extra.css biến hàng thành thẻ ở ≤900px. Bảng Kinh doanh dùng chung (gỡ luật riêng `#adm-biz`). Chặn: sweep `admin-bang-thanh-the` (bảng admin phải là thẻ, không cuộn ngang).
+
+## R-audit-2 Vùng chạm công tắc/hộp chọn nhỏ (14-18px)
+Công tắc 34x18 và hộp chọn 14x14 khó chạm. Sửa: ô/hàng bao ([data-tap-ok]) là vùng chạm, bộ chuyển tiếp trong kit.js bật tắt khi chạm ngoài chính nó; không đổi kích thước nhìn thấy. Nút trả lời trong chat >=32px khi cảm ứng. Ngưỡng `tap_min` 32 trong sweep.json.
+
+## R-audit-3 deadjs.js xóa hàm mà file strict còn gán trần / app.js còn dùng lúc nạp
+Triệu chứng: trang trắng, `pmark is not defined`, `panePrice is not defined`, `bulkOpen is not defined`, `baseRender is not a function`. Nguyên nhân: bước `deadjs.js` cắt khai báo hàm trong app.js khi file viết tay "ghi đè" bằng phép gán trần (`x = function`, lỗi ReferenceError trong file 'use strict' vì không còn khai báo), khi app.js dùng tên đó như giá trị lúc nạp (`PANES = { price: panePrice }`), hoặc khi `window.X` bị đọc làm giá trị gốc (`baseRender = window.ddRender`). Sửa: không cắt các tên đó (asg, valRef, cap có window.X). Phát hiện bằng lỗi trang khi nạp (pageerror), không phải bằng sweep tĩnh: luôn chạy `python3 /tmp/dbg2.py`-kiểu kiểm tra pageerror sau khi build.
+
+## R-audit-4 Cấu hình lưu thẳng không chuẩn hóa
+PUT /api/admin/settings chỉ chuẩn hóa shop/risk/ops/mail/telegram; ví (bậc thưởng âm, thưởng 9999%), giá (chế độ lạ, bước 0), đại lý, khuyến mãi, ngân hàng lưu nguyên. Sửa: `_clean_section` (khoảng giá trị, enum, độ dài, kiểu) trong server.py. Kiểm tra: `ai/kit/support_security.py`.
+
+## R-kh-1 Quy tắc chung đè `display` của phần tử đang ẩn
+Triệu chứng: sau khi thêm `min-height/display:inline-flex` cho `.g-brand` (cảm ứng), nút logo của khách đang đăng nhập hiện khổng lồ 571x516 trên mobile. Nguyên nhân: `.g-brand{display:none}` là cách ẩn; luật chung ghi `display` làm nó hiện. Sửa: luật vùng chạm chỉ đặt `min-height`, không đặt `display` cho phần tử ẩn theo breakpoint. Chặn lặp lại: sweep `no-giant-button-or-image` (nút/ảnh cao >50% màn hình hoặc rộng >105%; trừ popup, trình xem ảnh, ảnh hướng dẫn #gFaq).
+
+## R-kh-2 Vùng chạm dưới 32px trên máy tính bảng ngang
+Triệu chứng: ở 1024px cảm ứng, nút `.btn`, `.icon-btn`, liên kết chân trang chỉ cao 28px. Nguyên nhân: token cao hơn chỉ bật khi `max-width: 900px`. Sửa: `@media (pointer: coarse) and (min-width: 901px)` dùng cùng token với mobile; liên kết chân trang `min-height:36px`. Chặn lặp lại: sweep `tap>=32px` cho viewport cảm ứng (bỏ qua phần tử ngoài màn hình, ô nhập tính theo khung bao).
+
+## R-kh-3 Cùng một đơn, mỗi nơi một con số
+Triệu chứng: đơn đã hoàn một phần: bảng lịch sử khách ghi 11.500đ (đã trừ hoàn), chi tiết đơn ghi Tổng 13.000đ, dòng Bảo hành và Hỗ trợ cùng hiện "Hoàn một phần". Sửa: tiêu đề cột đổi thành "Thực trả"; chi tiết đơn thêm dòng Thực trả; `war_info` trả thêm `term` (còn n ngày / hết hạn / không bảo hành) để dòng Bảo hành luôn là thời hạn, dòng Hỗ trợ là kết quả phiếu.
+
+## R-kh-4 Chuỗi mới không có bản English
+Triệu chứng: bật English, trang Hỗ trợ, bảng ví, FAQ và chính sách vẫn tiếng Việt. Sửa: bổ sung từ điển + mẫu trong i18n.js. Chặn lặp lại: kịch bản quét chuỗi (đặt lang=en, duyệt trang khách, liệt kê chữ có dấu còn sót) ghi trong D-049.
+
+## R-kh-5 Ảnh hướng dẫn lệch giao diện
+Triệu chứng: FAQ "Gửi yêu cầu hỗ trợ" dùng ảnh nút Bảo hành và popup cũ. Sửa: `ai/kit/guide_shots.py` chụp lại g-history, g-warbtn, g-warform từ giao diện hiện tại. Chạy lại mỗi khi đổi giao diện Hỗ trợ.
+
+## R-kh-6 Danh sách chọn đơn cắt giữa hàng
+Triệu chứng: `.sp-os` cao 220px làm hàng thứ 4 bị cắt, phía dưới trống. Sửa: `max-height:min(340px,42vh)`.
+
+## 2026-12-12 Chuyển máy
+| Ngày | Triệu chứng | Nguyên nhân | Cách quét | Cách chặn |
+|---|---|---|---|---|
+| 2026-12-12 | Sau build: "toast is not a function", không gửi được phiếu hỗ trợ | deadjs.js tính cả core.js (không được index.html nạp) là bản ghi đè nên xóa toast, confirmBox khỏi app.js | chỉ xét file index.html nạp | pytest test_build_keeps_shared_js_functions |
+| 2026-12-12 | Tạo mã nạp lỗi 500 khi đã cấu hình tài khoản ngân hàng | services.py gọi payment_client.build_qr_data_uri không tồn tại | quét mọi tham chiếu module.hàm | pytest test_payment_client_calls_exist |
+| 2026-12-16 | Mã QR phụ thuộc img.vietqr.io, trái D-040 | build_vietqr_url gọi dịch vụ ngoài | dựng EMV payload + SVG cục bộ | pytest test_qr_payload_is_valid_vietqr |
+
+| 2026-12-18 | Chữ "Chờ shop", "xác minh với nhà cung cấp", "gửi lại sau ít phút" với khách | Câu chữ lộ nguồn hàng, sai chính sách một đơn một yêu cầu | grep toàn root + lint wording-customer | D-082 |
+| 2026-12-18 | Chọn hàng làm nội dung dịch 2px (padding .on khác) | Hai rule padding khác độ ưu tiên | ui_matrix state-shift | padding cố định mọi trạng thái |
+
+| 2026-12-18 | Nhãn thống kê Kinh doanh bị cắt ở 340px; bảng Giao dịch tràn 6px ở 600px | Chỉ đo 390/768/1280, thiếu khung biên | sweep thêm 340/600/901 | D-084 |
+| 2026-12-18 | Menu mobile không tô mục đang xem | Luật `.has-ind` đặt nền trong suốt đè luật mobile | đo màu tính toán của `#rail .rl.on` | D-084 |
+| 2026-12-18 | Hover nền/viền đỏ ở 8 chỗ, còn `.title=` ở admin.js | Luật hover chỉ kiểm màu đen | lint no-red-hover, no-title-attr-js | D-085 |
+| 2026-12-18 | Nút ngày 40px, nút khác 36px trên mobile; biểu đồ tổng quan lệch 24h, đường lãi xuống dưới trục | `#drpTrigger` dùng `--h-ctrl-lg`; trục y bỏ qua giá trị âm | ui_matrix ctrl-height | D-089 |
+| 2026-12-18 | Popup khách nhảy vị trí khi dữ liệu về; thông tin xuống dòng | Popup co theo nội dung, rộng 760px | min-height khung xương, rộng tối đa 1000px | D-090 |
+| 2026-12-18 | Nút icon thiếu nhãn, ô nhập thiếu nhãn | Chưa có kiểm tra a11y | uipro_audit --strict | D-091 |
+
+| 2026-12-18 | Tab Cần xử lý/Bán chạy bị cắt, bảng Kinh doanh tràn 53px, ô soạn tin cao, nhập nạp dính nhau | Font nút không kế thừa, padding bảng, hint hiện trực tiếp | sweep clip + uipro_audit | D-092 |
+| 2026-12-18 | Popup nhảy cỡ khi dữ liệu tải muộn; cuộn mobile bị kẹt; email ba chấm; thông báo đè popup (hai nút X) | Dựng hàng sau await; thẻ chiều cao cố định lồng nhau; ellipsis; z-index toast 1300 | popup_stable + crawl | D-093..D-096 |
+| 2026-12-18 | Bản phẳng hóa bị chê, ui_matrix báo chồng nút do nội dung bị cắt | Bỏ khung hàng loạt; kiểm tra không loại phần tử ẩn | ui_matrix (vis), sweep | D-098 |
+| 2026-12-18 | Báo cáo Kinh doanh 23s, Rủi ro 1,9s, trang quản trị 27.000 node khi có 5.000 khách | Vòng lặp lồng O(khách x đơn), combobox khách dựng 5.000 mục, nạp toàn bộ phần tử | stress.py | D-102 |
+| 2026-12-19 | Email/mật khẩu giao khách ngắt giữa chữ, mật khẩu thành cột dọc 28px; email dài đè cột "Đợi 10h"; popup Tạo yêu cầu ép tên đơn 1 ký tự; QR cấu hình thanh toán cắt mép; nhật ký admin đầy lỗi ResizeObserver giả | Luật `word-break:break-all` và cột 50% không layer; `overflow-wrap:anywhere` đặt cho cả cột; lưới 2 cột có style inline; bộ quét dò sai tên 5 trang Cấu hình | `ai/kit/shoot.py --strict` + sửa tên trang trong crawl.py | D-103, D-104 |
+| 2026-12-19 | Nút lọc chữ đen thô, header Đơn hàng lệch chip, tab sản phẩm trong suốt khi cuộn, popup bán hàng sản phẩm rối và phải bấm thêm nút, popup nạp xong chỉ có toast | CSS lẻ dùng chữ gần đen; chip nằm trong khối công cụ; mask làm mờ cả nền tab; thiếu popup thành công | đo màu tính toán, shoot.py | D-105 đến D-108 |
+| 2026-12-19 | Danh sách đơn nhảy loạn khi cuộn tải thêm (video) | Mỗi lần tải thêm chỉ lấy một trang rồi thay cả bảng | quan sát số yêu cầu `page=` và số dòng sau tải | D-109 |
+
+| Logo cũ vẫn hiện do cache cùng URL | thêm ?v=47 vào mọi tham chiếu logo |
+| Tab nhún/rung khi đổi tab | không đổi font-weight/transform khi chọn tab |
+| Popup không rộng dù đã có CSS | style nội tuyến max-width thắng; sửa tại nguồn |
+| 2026-12-21 | Nút Xóa sản phẩm hiện trống (icon thùng rác không có trong bộ icon) | ic('trash') dùng nhưng bộ icon không có tên đó, ic() trả svg rỗng | lint luật icon-exists: mọi tên icon (kể cả trong biểu thức ?:) phải có trong app.js P hoặc core/icons.js | D-121 |
+| 2026-12-21 | Các luật lint thêm sau dòng gọi main() không bao giờ chạy (popup-breakpoint-gap nằm im) | `if __name__` đặt giữa file | luật mới phải đứng trước dòng gọi main; luật cũ đã sửa chữ ký; icon-exists được thử bằng file giả có icon sai | D-121 |
+| 2026-12-21 | Ô trống bảng nằm lệch góc trên trái trên PC | luật mobile `td:has(>.empty){display:block}` áp cả PC | JS đặt colspan = số cột; CSS khối chỉ ở max-width 720; kho_flow đo độ lệch tâm < 10px | D-121 |
+| 2026-12-21 | Số liệu Kho hàng bị đè, rớt hai dòng (tên nguồn, 65ms bị icon chồng) | hàng thông tin dùng nhiều icon + khung hẹp | tab nguồn ở trên, hàng thông tin chữ ngắn flex-wrap; kho_flow + quét tràn ngang | D-121 |
+| 21/12 | Thêm tab Kho hàng ngoài Nhà cung cấp; icon chung thay logo; tên lặp 2 lần trong bảng giá; tên khách bị cắt giữa từ | kho_flow.py + đo cột; D-122 |
+| 21/12 | Admin dày, bo lớn, chữ đậm, bảng sản phẩm cao nhiều dòng, phân trang | token mảnh D-123; ảnh chụp; không phân trang |
+| 21/12 | Tab dạng viên và gạch chân bị chê; tab 3 tầng chồng chéo | D-125/D-127: TabControl phẳng, Cấu hình thành cây thanh trái; sweep đo chiều cao tab |
+| 21/12 | `th` dính trong suốt khi cuộn | nền đặc `var(--surface)` cho mọi th sticky |
+| 21/12 | Tự lưu cấu hình tải lại toàn bộ, MutationObserver toàn trang gây giật | cfgSave cập nhật cục bộ; slide.js chỉ quan sát class tab |
+| 21/12 | Đường kẻ ngang dày, đếm "N mã" gây rối | D-126 mẫu bảng chung |
+| 21/12 | Lỗi nặng sau v60-v61: chồng hàng Kho khi dữ liệu thật, đường kẻ đứt ở cột biểu đồ, nút Xóa rớt dòng, màu xanh lệch tông | D-136: gỡ 900 dòng CSS ghi đè, một tông cam, header Kho dựng bằng DOM thường |
+| 21/12 | Cuộn bảng Kho bị về đầu và giật | `bridge.js` tải lại cả trang admin mỗi lần máy chủ báo, `refresh()` vẽ lại cả khi không đổi, cuộn thêm dựng lại cả bảng | Cuộn thêm chỉ nối dòng; vẽ lại chỉ khi chữ ký dữ liệu đổi; sự kiện admin ở tab Nguồn chỉ gọi `khLive` | kho_flow.py: giữ vị trí cuộn |
+| 22/12 | Sản phẩm đặt "rẻ nhất" nhưng đơn thật vẫn mua theo thiết lập chung | `_fulfill` chỉ đọc `pricing.routing` | D-141, pytest test_mua_that_theo_uu_tien_cua_san_pham |
+| 22/12 | Popup sửa ở màn ≤900px: hai cột đè nhau | lưới một cột co hàng vì `min-height: 0` | đổi sang `display: block`; catalog_flow đo hai cột đè nhau ở 340/390/768 |
+| 22/12 | Tab Sản phẩm nháy, hụt bấm khi có dữ liệu mới | `vl.set` dựng lại mọi hàng rồi còn thay hàng đổi và chớp nền | `CP.vlist` theo khóa; catalog_flow kiểm hàng khác và menu đang mở còn nguyên |
+| 22/12 | Popover Lọc nháy sau mỗi lần chọn | đóng rồi mở lại popover | `CP.filterPop` chỉ đổi lớp `on`; catalog_flow kiểm cùng một phần tử |
+| 22/12 | Nút đặc mất chữ khi menu của nó đang mở | luật `[aria-expanded]` ghi đè nền nút chính | luật chỉ áp cho `.btn-ghost` |
+| 22/12 | Kiểu cũ cứ đè ngược lên kiểu mới; chữ, bảng, ô chọn mỗi nơi một kiểu | 400 KB CSS cũ, một nửa nằm ngoài `@layer`, thắng nhau bằng độ ưu tiên | D-145: gói CSS cũ vào `@layer old`; core_check đo trên mọi trang |
+| 22/12 | CSS cũ thừa một dấu `}` làm hở lớp | trình duyệt bỏ qua nên không thấy | build_css.py tự bỏ và báo |
+| 22/12 | Menu của hàng nguồn tự bật khi mở popup sửa, treo sang trang khác | `automore.js` tự bấm mọi phần tử có `data-more` | chỉ nhắm `.am-s[data-more]`; đổi trang thì đóng menu; catalog_flow "khong menu nao tu bat" |
+| 22/12 | Vừa lưu cấu hình mà có lúc máy chủ vẫn dùng bản cũ tới 30 giây (test webhook 401 lúc có lúc không) | đệm bị xóa trước khi ghi, luồng đọc xen giữa nạp lại bản cũ | ghi xong mới xóa đệm, thêm số thế hệ; pytest chạy 6 lượt liền đều đạt |
+| 22/12 | Checkbox nằm đè lên logo ở điện thoại | hàng mới rơi vào luật lưới chung của `.ed-tbl` | loại `.prt, .rlp` khỏi luật chung; catalog_flow đo 4 khung |
+| 22/12 | Lỗi `innerHTML` khi rời Nhật ký lúc đang tải | ghi vào phần tử đã bị gỡ | kiểm tra còn phần tử; core_check bắt lỗi js |
+| 22/12 | Hai lựa chọn "Chờ duyệt", "Giữ giá cũ" khi giá nhập đổi không có tác dụng | máy chủ chưa từng xử lý hai giá trị này | bỏ khỏi màn hình, chỉ còn Vẫn bán và Tự ẩn |
+| 22/12 | Trang Cấu hình nháy, mất chữ đang gõ khi có dữ liệu mới | mỗi tin từ máy chủ gọi `admShow('cfg')`, vẽ lại 3 lần | Cấu hình không vẽ lại theo tin máy chủ, chỉ vẽ khi thiết lập thật sự đổi; core_check "du lieu moi khong ve lai Cau hinh" |
+| 22/12 | Ví nguồn ghi ~19 ngày ở Tổng quan, ~21 ngày ở Kinh doanh | hai công thức riêng | một hàm `analytics.wallet_days`; pytest test_wallet_days_dash_equals_biz |
+| 22/12 | Nguồn Canboso kéo về rất ít hàng | bộ đọc bỏ mọi hàng không phải loại "account" và hàng cần email mà không báo | D-154; pytest test_canboso_slot_order_waits_then_completes (5 mặt hàng vào đủ 5) |
+| 22/12 | Hàng tồn vô hạn hiện thành hết hàng | API trả null, đổi thành 0 | null hoặc số âm ở hàng slot tính là 999 |
+| 22/12 | Bị nguồn giới hạn 429 vẫn gọi tiếp, hình phạt tăng cấp | coi 429 như lỗi mạng rồi thử lại | nghỉ đúng Retry-After; pytest test_supplier_rate_limit_backoff |
+| 22/12 | Điện thoại không vuốt được trang Cấu hình, Nhật ký | khung không tự cuộn nhưng có `overscroll-behavior: contain` nên chặn cuộn trang | bỏ ở màn hẹp; core_check "chan cuon trang" quét mọi trang |
+| 22/12 | Nhật ký hiện dãy mã số tràn khung, dòng Đổi hạn lưu lặp lại | ghi mã thay vì tên; lưu lại cùng giá trị vẫn ghi | audit_view.py; bỏ qua khi không đổi |
+| 22/12 | Nút trong thư mở về localhost | địa chỉ cố định trong thiết lập máy chủ | core/site.py tự nhận tên miền khi chủ shop mở quản trị; pytest test_site_address_and_audit_view |
+| 22/12 | Lỗi textContent khi rời mục Sao lưu lúc đang tải | ghi vào phần tử đã gỡ | kiểm tra còn phần tử; core_check bắt lỗi js |
+| 22/12 | Kiểu xem danh sách của khách: giá và nút Mua dính sát tên, các hàng lệch nhau | lớp `.g-row` dùng cho hai thành phần, `flex` của ô Google đè `grid` của hàng | lớp riêng `.sl-row`; lint `class-collision`; core_check "lech cot"; state_check |
+| 22/12 | Nút hỗ trợ nổi đè lên nút Mua | nút cố định góc phải, hàng chạy sát mép | D-156; core_check "nut noi de len noi dung" |
+| 22/12 | Chữ và ô chỉ số khó đọc ở nền tối, chữ trắng trên cam chỉ đạt 3,1 đến 4,0 | màu gõ cứng cho nền sáng | dùng token; state_check đo tương phản cả nền tối |
+| 22/12 | Quản trị để yên vẫn gọi máy chủ mỗi 3 đến 9 giây | mỗi lần đồng bộ nguồn đều báo dù không đổi | chỉ báo khi hàng, ví hoặc trạng thái đổi; `API.req` gộp yêu cầu trùng |
+| 22/12 | Popup gửi yêu cầu liệt kê cả dãy đơn không hỗ trợ được, danh sách hẹp hơn popup | không lọc; `max-width:640px` cũ | lọc đơn; bỏ giới hạn rộng |
+| 22/12 | Nhật ký lặp nhiều dòng giống hệt | ghi từng lần | gộp các dòng liền kề kèm số lần |
+| 22/12 | Chữ phụ trong quản trị mờ, khó đọc (tương phản 3,1) | support.css đặt lại `--muted` riêng cho quản trị | bỏ, dùng chung #667085 (tương phản 5,0) |
+| 22/12 | Không đủ tiền vẫn hiện Mua ngay, bấm thì popup đóng | không so ví với tổng tiền | nút đổi thành "Nạp thêm X", mở Nạp tiền điền sẵn số; mua lỗi giữ popup |
+| 22/12 | Đối soát: cột đơn hàng và cột ví bị đảo, dấu chênh lệch ngược | API trả a là ví, b là đơn | đổi lại đúng thứ tự cột |
+| 22/12 | Đơn "Mới nhất" không theo giờ | xếp theo mã số nội bộ | xếp theo thời gian tạo |
+| 22/12 | Dòng đang chọn, đang rê ở điện thoại và máy tính bảng vỡ thành mảng màu rời | tô nền từng ô | tô nền cả hàng, ô trong suốt |
+| 22/12 | Máy tính bảng: mỗi đơn cao 144px | lưới 3 cột của điện thoại | lưới 6 cột từ 600px, còn 74px |
+| 22/12 | Dải số ở Kinh doanh đè ô bên cạnh | cột cố định 150px | tự giãn theo chữ |
+| 22/12 | Sản phẩm đang lãi vẫn gắn nhãn Bán lỗ | tính lỗ khi bất kỳ nguồn phụ nào đắt hơn giá bán | chỉ báo khi không còn nguồn nào mua được vì lỗ; nguồn phụ lỗ ghi "1 nguồn lỗ" màu vàng; pytest test_l04_loss_source_skipped |
+| 22/12 | Điện thoại: hàng sát mép 12px, mỗi trang một lề | lề gõ riêng từng màn | `--px`; state_check |
+
+| 22/12 | Chữ trong danh sách chọn bị đẩy ra giữa | cả icon và chữ cùng `flex: 1 1 auto` | icon `flex: none`; align_check |
+| 22/12 | Nút Gửi yêu cầu thấp hơn ô tìm 8px | luật cao 40px nằm trong lớp cũ bị bộ lõi đè | cùng `--h-ctrl`; align_check "cao khac nhau" |
+| 22/12 | Chữ thẻ đầu lệch 11px ở máy tính bảng | mỗi thanh thẻ một lề | align_check "the dau lech mep" |
+| 22/12 | Thông báo và nút liên hệ đè nhau | cùng góc phải dưới | kênh liên hệ thu vào khi có thông báo |
+| 22/12 | Đơn đang xử lý, đơn hoàn tiền hiện "Không hỗ trợ" | cột chỉ xét bảo hành | cột Tình trạng xét trạng thái đơn trước |
+| 22/12 | Xóa dữ liệu mẫu có thể xóa khách thật tên mau...@gmail.com | `LIKE 'mau_%'`, dấu _ là ký tự bất kỳ | ESCAPE và loại tên có @; pytest test_trial |
+| 22/12 | Lớp CSS trùng tên làm chữ hướng dẫn xếp dọc | tiền tố `gd-` đã dùng | tiền tố `gv-`; lint class-collision |
+| 22/12 | Lãi ròng so với lãi gộp kỳ trước | API thiếu số kỳ trước | `trend.prev.after` |
+| 23/12 | Tự ý căn giữa mọi trang | đổi bố cục không được yêu cầu | GU.md điều 1; align_check |
+| 23/12 | Icon mục đang chọn cam mà chữ không cam | hai file dùng chung tên lớp `rl-t` | đổi `rul-t`; align_check |
+| 23/12 | Trang API không cuộn lên được | vùng xem `overflow: hidden` chỉ cuộn bằng lệnh | align_check SCROLL |
+| 23/12 | Bấm yêu cầu hỗ trợ không thấy đang chọn | nhiều luật nền cũ đè nhau, lệch màu 0 | user_view SEL |
+| 23/12 | Chữ chạm đáy dòng trong danh sách chọn đơn | chiều cao cố định 52px | user_view CLIP |
+| 23/12 | Lọc xong trang nhảy lên đầu | danh sách ngắn lại làm trình duyệt kéo thanh cuộn | `shell/keep.js`; user_view JUMP |
+| 23/12 | Doanh thu trang chi tiết lớn hơn bảng | chi tiết không trừ tiền đã hoàn | tính theo tiền thực thu; pytest test_biz_lines |
+| 23/12 | Dữ liệu thử có đơn giao một phần, câu lỗi "nhận được 0/1" | nguồn thật không làm vậy | trial_data.tidy(); pytest test_trial |
+| 23/12 | Dấu phẩy trong câu thành dấu chấm ("qua API. trừ ví") | đổi dấu ngăn nghìn cho cả câu | chỉ đổi trong số tiền |
+| 23/12 | Bấm tab bị khựng | chờ hết mạng mới vẽ, đo bố cục đồng bộ, `body:has` tính lại kiểu cả trang | D-170; đo bằng khung hình đầu |
+| 23/12 | Ảnh khách nằm sau phản hồi tự động | ảnh gửi bằng tin riêng sau khi tạo yêu cầu | pytest test_supwallet; user_view CHAT |
+| 23/12 | Hướng dẫn từng bước chỉ vào danh sách rỗng, khung đè bộ lọc | lấy cả danh sách làm đích khi chưa có dòng nào | chỉ lấy đích có thật; user_view TOUR |
+| 23/12 | Ảnh ở Câu hỏi thường gặp là giao diện cũ | ảnh chụp tay, không ai chụp lại | guide_shots.py |
+| 23/12 | Thêm cột làm vỡ thẻ trên điện thoại | CSS chọn cột theo thứ tự nth-child | `xlFit` gỡ cột phụ khỏi bảng |
+| 23/12 | Ô nhập số tiền còn 40px khi nút dài | hàng không xuống dòng | `.tp-row` xuống dòng; user_view |
+| 23/12 | Nút Mua lại ở Lịch sử bấm không ăn khi cột liên hệ hiện | nhãn kênh liên hệ trong suốt vẫn nhận bấm | nhãn tách khỏi khung icon; user_view CHE |
+| 23/12 | Thẻ gợi ý nguồn dính vào bảng | lề âm -18px của bố cục cũ còn sót | bỏ lề âm; scroll_check DINH |
+| 23/12 | Đơn hàng tự tải mãi dù không cuộn | nút tải thêm nằm ngoài vùng cuộn nên luôn trong tầm nhìn | automore xem vùng cuộn của bảng |
+| 23/12 | Doanh thu, khách mua ở Đơn hàng lệch Tổng quan | tính cả đơn đang xử lý | loại đơn đang xử lý, đơn lỗi |
+| 23/12 | 299 tin giá nhập trong một ngày | thời gian nghỉ chỉ nhớ trong bộ nhớ, khởi động lại là mất | so với tin đã lưu trong 6 giờ |
+| 23/12 | Thông báo nổi che nút Từ chối, Đóng yêu cầu | đặt ở góc dưới phải | góc trên phải; eye_check DOCK |
+| 23/12 | Tab Kinh doanh có viền bo góc, các tab khác thì không | thẻ mới không nằm trong danh sách làm phẳng | `#adm-biz > .card.bz` |
+| 23/12 | Chữ "1 sản phẩm" dính vào tên danh mục | hai chữ nằm chung hàng không khoảng cách | bỏ vì lặp |
