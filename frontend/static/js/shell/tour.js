@@ -28,7 +28,7 @@
   const guide = () => TOUR([
     { el: ['#spNewBtnU'], t: 'Gửi yêu cầu', d: 'Chọn đơn đang gặp vấn đề, mô tả ngắn, kèm ảnh nếu có.' },
     { el: ['#spListU .sp-i'], t: 'Theo dõi xử lý', d: 'Mỗi yêu cầu có trạng thái riêng. Bấm vào để xem và gửi thêm phản hồi.' },
-    { el: ['#rail .rl[aria-label="Hỗ trợ"]', '.rl-burger'], t: 'Xem lại bất cứ lúc nào', d: 'Có phản hồi mới, số lượng sẽ hiện ở đây.' }
+    { el: ['#rail .rl[onclick*="support"]', '.rl-burger'], t: 'Xem lại bất cứ lúc nào', d: 'Có phản hồi mới, số lượng sẽ hiện ở đây.' }
   ], { go: 'Gửi yêu cầu', done: () => supNew(), end: () => { try { localStorage.setItem('rs_suptour', 1); } catch (e) { } } });
   let want = false;
   window.goSupport = force => {

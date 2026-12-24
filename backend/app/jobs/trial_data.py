@@ -18,19 +18,19 @@ WHO = "username LIKE 'thu\\_%' ESCAPE '\\' AND username NOT LIKE '%@%'"
 H, D = 3600, 86400
 # mã, tên, giá bán, bảo hành, bật bán, mô tả, [(nguồn, tình huống, giá nhập, tồn, cần email)]
 GOODS = [
-    ("01", "ChatGPT Plus 1 tháng", 110000, 30, 1, "Giao đủ ngay. Hai nguồn, nguồn A hết thì tự lấy nguồn B.", [("A", "OK", 85000, 60, 0), ("B", "OK", 84000, 20, 0)]),
-    ("02", "CapCut Pro 30 ngày", 10000, 15, 1, "Giao đủ ngay, có đủ năm loại hướng dẫn: bài viết, ảnh, video, tệp và liên kết.", [("A", "OK", 6500, 140, 0)]),
+    ("01", "ChatGPT Plus 1 tháng", 110000, 30, 1, "Tài khoản giao ngay sau khi thanh toán.", [("A", "OK", 85000, 60, 0), ("B", "OK", 84000, 20, 0)]),
+    ("02", "CapCut Pro 30 ngày", 10000, 15, 1, "Giao ngay, có kèm hướng dẫn sử dụng.", [("A", "OK", 6500, 140, 0)]),
     ("03", "Netflix Premium 1 tháng", 54000, 30, 1, "Giao đủ ngay.", [("A", "OK", 38000, 40, 0)]),
-    ("04", "Spotify Premium 1 tháng", 33000, 30, 1, "Nguồn từ chối đơn, tiền tự hoàn về ví ngay.", [("A", "FAIL", 22000, 50, 0)]),
-    ("05", "YouTube Premium 1 tháng", 26000, 30, 1, "Kích hoạt trên email của khách. Đơn ở trạng thái đang xử lý khoảng 2 phút rồi hoàn tất.", [("A", "SLOW", 18000, 35, 1)]),
-    ("06", "Canva Pro 1 năm", 99000, 30, 1, "Nguồn không phản hồi lần đầu, hệ thống tự thử lại và giao sau khoảng 30 giây.", [("A", "NET", 60000, 30, 0)]),
+    ("04", "Spotify Premium 1 tháng", 33000, 30, 1, "Nghe nhạc không quảng cáo.", [("A", "FAIL", 22000, 50, 0)]),
+    ("05", "YouTube Premium 1 tháng", 26000, 30, 1, "Kích hoạt trên email của bạn, thường xong trong vài phút.", [("A", "SLOW", 18000, 35, 1)]),
+    ("06", "Canva Pro 1 năm", 99000, 30, 1, "Dùng đủ tính năng Pro trong 1 năm.", [("A", "NET", 60000, 30, 0)]),
     ("07", "Claude Pro 1 tháng", 110000, 30, 1, "Sắp hết hàng, chỉ còn 2.", [("A", "OK", 78000, 2, 0)]),
     ("08", "Gemini Advanced 1 tháng", 85000, 30, 1, "Đang hết hàng, khách bấm Báo khi có hàng.", [("A", "OK", 62000, 0, 0)]),
-    ("09", "Microsoft 365 1 năm", 124000, 90, 1, "Lãi mỏng, màn Kinh doanh sẽ nhắc nâng giá.", [("A", "OK", 119500, 25, 0)]),
-    ("10", "Adobe CC All Apps 1 tháng", 52000, 14, 1, "Giá nhập cao hơn giá bán nên hệ thống tự ẩn với khách.", [("A", "OK", 55000, 18, 0)]),
+    ("09", "Microsoft 365 1 năm", 124000, 90, 1, "Dùng trên máy tính và điện thoại.", [("A", "OK", 119500, 25, 0)]),
+    ("10", "Adobe CC All Apps 1 tháng", 52000, 14, 1, "Trọn bộ ứng dụng Adobe.", [("A", "OK", 55000, 18, 0)]),
     ("11", "Duolingo Super 1 năm", 140000, 30, 0, "Đang tắt bán.", [("A", "OK", 70000, 15, 0)]),
     ("12", "Grammarly Premium 1 tháng", 21000, 0, 1, "Dùng cho một thiết bị, kiểm tra chính tả và ngữ pháp tiếng Anh, gợi ý viết lại câu, kiểm tra trùng lặp.\n\nLưu ý trước khi mua:\n- Không đổi mật khẩu và email khôi phục\n- Không đăng nhập quá một thiết bị cùng lúc\n- Kiểm tra tài khoản ngay sau khi nhận", [("A", "OK", 14000, 44, 0)]),
-    ("13", "Quizlet Plus 1 năm", 60000, 14, 1, "Nguồn đang mất kết nối.", [("C", "OK", 40000, 12, 0)]),
+    ("13", "Quizlet Plus 1 năm", 60000, 14, 1, "Học thẻ ghi nhớ không giới hạn.", [("C", "OK", 40000, 12, 0)]),
     ("14", "Perplexity Pro 1 tháng", 75000, 30, 1, "Còn hàng nhưng chưa bán được đơn nào.", [("A", "OK", 50000, 22, 0)]),
 ]
 # tên, tên hiện, số ngày trước khi đăng ký, số đơn nền, mức nạp
@@ -369,6 +369,33 @@ def remove() -> Dict[str, Any]:
     return {"removed": len(ids), "info": info}
 
 
+WAIT_SKU = "THU-CHOVI"
+
+
+def wait_demo() -> None:
+    """Hàng thử cho đơn chờ nạp ví (D-191): nguồn D còn tiền mua đúng một cái, khách mua từ hai cái thì chờ nạp ví."""
+    if not exists() or db.one("SELECT 1 FROM products WHERE sku=?", (WAIT_SKU,)):
+        return
+    now = db.now()
+    with db.tx() as c:
+        top = c.execute("SELECT COALESCE(MAX(priority),0) m FROM suppliers").fetchone()["m"]
+        sid = c.execute("INSERT INTO suppliers(name, kind, base_url, enabled, priority, poll_sec, warn_balance, balance, status, last_sync, latency_ms, created_at) VALUES('Nguồn thử D ví còn ít','trial','',1,?,60,0,120000,'ok',?,140,?)", (top + 1, now, now - 20 * D)).lastrowid
+        name = "Midjourney 1 tháng"
+        pid = c.execute("INSERT INTO products(sku, name, category, description, status, enabled, retail_mode, retail_fixed, agent_mode, warranty_days, max_qty, created_at) VALUES(?,?,?,?,'active',1,'fixed',130000,'rule',30,20,?)", (WAIT_SKU, name, guess_category(name), "Tạo ảnh bằng AI, giao sau khi thanh toán.", now - 20 * D)).lastrowid
+        iid = c.execute("INSERT INTO supplier_items(supplier_id, code, ext_id, title, cost, prev_cost, stock, present, first_seen, last_seen, need, use) VALUES(?,'OK-CHOVI','OK-CHOVI',?,95000,95000,40,1,?,?,'',1)", (sid, name, now, now)).lastrowid
+        c.execute("INSERT INTO product_sources(product_id, item_id, priority) VALUES(?,?,1)", (pid, iid))
+
+
+def wait_topup() -> int:
+    """Nạp thử ví nguồn D để xem hệ thống tự giao nốt đơn đang chờ."""
+    r = db.one("SELECT s.id FROM suppliers s JOIN supplier_items i ON i.supplier_id=s.id WHERE i.code='OK-CHOVI' AND s.kind='trial'")
+    if not r:
+        return 0
+    db.ex("UPDATE suppliers SET balance=balance+1000000 WHERE id=?", (r["id"],))
+    supwallet.seen(r["id"], int(db.one("SELECT balance FROM suppliers WHERE id=?", (r["id"],))["balance"]), int(db.one("SELECT balance FROM suppliers WHERE id=?", (r["id"],))["balance"]) - 1000000, db.now())
+    return 1000000
+
+
 def wallets() -> None:
     """Sổ ví nguồn của bộ thử: chia khoản nạp ban đầu thành nhiều lần nạp như thật, để xem đủ màn Nguồn hàng (D-174)."""
     for s in db.q("SELECT id FROM suppliers WHERE kind='trial'"):
@@ -394,10 +421,16 @@ def wallets() -> None:
             supwallet._rerun(c, s["id"])
 
 
+OLD_TEXT = [('Mua từ 2 để thử: ví nguồn chỉ đủ một, phần còn lại chờ nạp ví.', 'Tạo ảnh bằng AI, giao sau khi thanh toán.'), ('Giao đủ ngay. Hai nguồn, nguồn A hết thì tự lấy nguồn B.', 'Tài khoản giao ngay sau khi thanh toán.'), ('Giao đủ ngay, có đủ năm loại hướng dẫn: bài viết, ảnh, video, tệp và liên kết.', 'Giao ngay, có kèm hướng dẫn sử dụng.'), ('Nguồn từ chối đơn, tiền tự hoàn về ví ngay.', 'Nghe nhạc không quảng cáo.'), ('Kích hoạt trên email của khách. Đơn ở trạng thái đang xử lý khoảng 2 phút rồi hoàn tất.', 'Kích hoạt trên email của bạn, thường xong trong vài phút.'), ('Nguồn không phản hồi lần đầu, hệ thống tự thử lại và giao sau khoảng 30 giây.', 'Dùng đủ tính năng Pro trong 1 năm.'), ('Lãi mỏng, màn Kinh doanh sẽ nhắc nâng giá.', 'Dùng trên máy tính và điện thoại.'), ('Giá nhập cao hơn giá bán nên hệ thống tự ẩn với khách.', 'Trọn bộ ứng dụng Adobe.'), ('Nguồn đang mất kết nối.', 'Học thẻ ghi nhớ không giới hạn.'), ('Mua từ 2 để thử đơn chờ nạp ví nguồn.', 'Tạo ảnh bằng AI, giao sau khi thanh toán.')]
+
+
 def tidy() -> int:
     """Sửa bộ thử đã tạo trước đây: nguồn thật chỉ giao đủ hoặc thất bại, nên đơn thử kiểu "giao một phần" thành thất bại và hoàn đủ tiền."""
+    wait_demo()
     wallets()
     n = 0
+    for a, b in OLD_TEXT:  # mô tả hàng thử hiện với khách nên không nói chuyện nguồn hàng
+        db.ex("UPDATE products SET description=REPLACE(description, ?, ?) WHERE sku LIKE 'THU-%'", (a, b))
     with db.tx() as c:
         c.execute("UPDATE supplier_items SET code=REPLACE(code,'HALF','OK') WHERE code LIKE '%HALF%' AND supplier_id IN (SELECT id FROM suppliers WHERE kind='trial') AND NOT EXISTS (SELECT 1 FROM supplier_items x WHERE x.supplier_id=supplier_items.supplier_id AND x.code=REPLACE(supplier_items.code,'HALF','OK'))")
         c.execute("UPDATE products SET description='Giao đủ ngay.' WHERE sku='THU-03' AND description LIKE '%giao một nửa%'")

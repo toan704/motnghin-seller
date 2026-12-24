@@ -86,6 +86,8 @@ async def public_config():
                 "view",
                 "group",
                 "help_steps",
+                "glass_on",
+                "glass",
                 "hero_on",
                 "hero_title",
                 "hero_sub",
@@ -137,7 +139,7 @@ async def products(r: Request):
         gm = guide_marks()
         _PROD_CACHE.update(t=now, v=bus.version, items=[{**public_product(p), "guides": gm.get(p["id"], [])} for p in catalog() if sellable(p)])
     u = me(r)
-    return {"ok": True, "products": [p for p in _PROD_CACHE["items"] if can_see(p, u)], "v": bus.version}
+    return {"ok": True, "products": [p for p in _PROD_CACHE["items"] if can_see(p, None if u and u.get("role") == "admin" else u)], "v": bus.version}
 
 
 @router.get("/api/stream")

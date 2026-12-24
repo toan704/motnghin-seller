@@ -65,3 +65,9 @@ Máy = `user_view.py` hoặc script ghi trong ngoặc tự đo. Mắt = người
 | Trang Tài khoản | một cột, không khung bo | Mắt |
 | Đơn hàng và Tổng quan cùng kỳ | doanh thu, lãi, khách mua bằng nhau | Mắt, pytest |
 | Máy chủ thật khởi động | không có dữ liệu thử | Máy (main.py chỉ nạp khi DEV_RELOAD=1) |
+| Đại lý bấm Tạo khóa | khóa hiện ngay, không form, sao chép được | Máy (owner_check) |
+| Xem sản phẩm hết hàng | ảnh tối đi, nhãn Hết hàng đọc rõ | Máy (owner_check) |
+| Mở một yêu cầu hỗ trợ có email dài | thấy đủ email ở thẻ đơn | Máy (owner_check) |
+| Mở Nguồn hàng rồi bấm một nguồn | bảng 7 cột một dòng; popup có vòng tròn ví, 4 ô số, biểu đồ | Máy (owner_check) |
+| Kê khoản chi, thêm người rồi bấm Tất toán | hộp xác nhận ghi số tiền từng người; đợt mới từ 0, đợt cũ còn nguyên | Máy (test_share, owner_check) |
+| Hoàn tiền một đơn thuộc đợt đã tất toán | đợt cũ giữ nguyên số, đợt đang chạy bị trừ đúng phần lệch | Máy (test_share) |

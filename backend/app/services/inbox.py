@@ -15,6 +15,7 @@ ADMIN_GROUP = {
     "topup": "wallet",
     "bank": "wallet",
     "expired": "wallet",
+    "short": "order",
     "warranty": "support",
     "newuser": "customer",
     "cost": "cost",

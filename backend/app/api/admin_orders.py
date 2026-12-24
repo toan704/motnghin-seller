@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Request
 
-from app.api.deps import day_range, need_admin, to_int
+from app.api.deps import body, day_range, need_admin, to_int
 from app.core import database as db
 from app.core.errors import BizError
-from app.services.orders import fulfill, order_view, reconcile_pending
+from app.services.orders import fulfill, order_view, reconcile_pending, release_hold, deliver_by_hand
 
 router = APIRouter()
 
@@ -95,6 +95,23 @@ async def adm_order(code: str, r: Request):
     )
     ev = db.q("SELECT at, level, msg FROM order_events WHERE order_id=? ORDER BY id", (o["id"],))
     return {"ok": True, "order": order_view(o, True), "parts": parts, "events": ev}
+
+
+@router.post("/api/admin/orders/{code}/release")
+async def adm_release(code: str, r: Request):
+    a = need_admin(r)
+    db.audit(a["username"], "order.release", code)
+    return {"ok": True, "order": order_view(await release_hold(code, a["username"]), True)}
+
+
+@router.post("/api/admin/orders/{code}/deliver")
+async def adm_deliver(code: str, r: Request):
+    a = need_admin(r)
+    d = await body(r)
+    lines = [x.strip()[:500] for x in str(d.get("lines") or "").splitlines() if x.strip()]
+    o = await deliver_by_hand(code, lines, max(0, to_int(d.get("cost"), 0)), a["username"])
+    db.audit(a["username"], "order.deliver", code, str(len(lines)))
+    return {"ok": True, "order": order_view(o, True)}
 
 
 @router.post("/api/admin/orders/{code}/retry")

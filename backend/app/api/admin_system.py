@@ -6,7 +6,7 @@ from app.api.deps import body, need_admin
 from app.core import database as db
 from app.core.errors import BizError
 from app.core.events import bus
-from app.jobs import sample_data, trial_data
+from app.jobs import sample_data, trial_big, trial_data
 from app.services import audit_view, commercial
 
 router = APIRouter()
@@ -15,15 +15,41 @@ router = APIRouter()
 @router.get("/api/admin/sample")
 async def adm_sample_state(r: Request):
     need_admin(r)
-    return {"ok": True, "exists": trial_data.exists(), "old": sample_data.exists(), **trial_data.summary(), "password": trial_data.PASSWORD}
+    return {"ok": True, "exists": trial_data.exists(), "big": trial_big.exists(), "old": sample_data.exists(), **trial_data.summary(), "password": trial_data.PASSWORD}
 
 
 @router.post("/api/admin/sample")
 async def adm_sample_create(r: Request):
     need_admin(r)
     res = await asyncio.to_thread(trial_data.create)
+    await asyncio.to_thread(trial_data.wait_demo)
     bus.publish("catalog")
     return {"ok": True, **res}
+
+
+@router.post("/api/admin/sample/topup")
+async def adm_sample_topup(r: Request):
+    need_admin(r)
+    n = trial_data.wait_topup()
+    if not n:
+        raise BizError(400, "Chưa có nguồn thử để nạp")
+    from app.services.orders import resume_holds
+
+    await resume_holds()
+    bus.publish("admin", {"what": "supplier"}, admin_only=True)
+    return {"ok": True, "amount": n}
+
+
+@router.post("/api/admin/sample/big")
+async def adm_sample_big(r: Request):
+    need_admin(r)
+    if trial_big.exists():
+        raise BizError(400, "Đã có dữ liệu lớn")
+    await asyncio.to_thread(db.backup_now)
+    await asyncio.to_thread(trial_big.create)
+    db.ex("INSERT OR IGNORE INTO settings(k, v) VALUES('trial_big', '1')")
+    bus.publish("catalog")
+    return {"ok": True}
 
 
 @router.delete("/api/admin/sample")
@@ -57,7 +83,7 @@ async def adm_audit(r: Request):
     db.audit_purge()
     return {
         "ok": True,
-        "items": audit_view.rows(db.q("SELECT * FROM audit ORDER BY id DESC LIMIT 500")),
+        "items": audit_view.rows(db.q("SELECT * FROM audit ORDER BY created_at DESC, id DESC LIMIT 500")),
         "keep_days": int(db.get_section("audit").get("keep_days") or 0),
         "total": (db.one("SELECT COUNT(*) n FROM audit") or {"n": 0})["n"],
     }

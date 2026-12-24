@@ -22,7 +22,7 @@ window.TSORT = { hooks: [], st: new Map() };
   document.addEventListener('click', e => {
     const th = e.target.closest && e.target.closest('thead th'); if (!sortable(th)) return; const t = th.closest('table'); if (!t || !t.matches(SEL)) return;
     const idx = th.cellIndex, s = sig(t), p = TSORT.st.get(s), dir = p && p.idx === idx ? (p.dir === 1 ? -1 : p.dir === -1 ? 0 : 1) : 1;
-    const hk = TSORT.hooks.find(h => h.match(t)); if (hk) { const done = hk.run(th.textContent.trim(), dir || 1, t); if (done) { TSORT.st.set(s, { idx, dir: dir || 1 }); return; } }
+    const hk = TSORT.hooks.find(h => h.match(t)); if (hk) { const done = hk.run(viText(th).trim(), dir || 1, t); if (done) { TSORT.st.set(s, { idx, dir: dir || 1 }); return; } }
     if (dir) TSORT.st.set(s, { idx, dir }); else TSORT.st.delete(s);
     if (dir) apply(t, idx, dir); else { mark(t, idx, 0); if (window.renderCfgKeep && false) renderCfgKeep(); }
   });

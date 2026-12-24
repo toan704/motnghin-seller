@@ -1,7 +1,7 @@
 (function () {
   let st = [];
   const bg = () => document.getElementById('drawerBg'), adm = () => window.S && S.tab === 'admin';
-  const label = el => el.querySelectorAll('table:not(.acct)').forEach(tb => { const h = [...tb.querySelectorAll('thead th')].map(x => x.textContent.trim()); tb.classList.add('pg-t'); tb.classList.toggle('nohead', !h.length); if (h.length) tb.querySelectorAll('tbody tr').forEach(r => [...r.children].forEach((c, i) => { if (h[i] && c.colSpan === 1) c.dataset.l = h[i]; })); });
+  const label = el => el.querySelectorAll('table:not(.acct)').forEach(tb => { const h = [...tb.querySelectorAll('thead th')].map(x => viText(x).trim()); tb.classList.add('pg-t'); tb.classList.toggle('nohead', !h.length); if (h.length) tb.querySelectorAll('tbody tr').forEach(r => [...r.children].forEach((c, i) => { if (h[i] && c.colSpan === 1) c.dataset.l = h[i]; })); });
   const open0 = window.openDrawer, close0 = window.closeDrawer;
   window.openDrawer = function (html) {
     open0(html); const B = bg(), a = adm(); B.classList.toggle('pp', a); if (!a) return; const d = document.getElementById('drawer'); d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');

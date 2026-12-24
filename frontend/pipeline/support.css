@@ -1833,7 +1833,7 @@ html[data-theme="dark"] .sp-i.on{background:rgba(255,255,255,.08)}
 @layer imp{
 #uBody>tr,#xBody>tr,#oBody>tr,#pBody>tr{content-visibility:auto;contain-intrinsic-size:auto 56px}
 @media (max-width:900px){#uBody>tr,#oBody>tr{contain-intrinsic-size:auto 150px}}
-.sp-list>.sp-i{content-visibility:auto;contain-intrinsic-size:auto 76px}
+.sp-list>.sp-i{content-visibility:auto;contain-intrinsic-size:auto 70px}
 }
 @layer imp{.sp-lh .sp-sr .btn.btn{height:var(--h-ctrl-xl);min-height:var(--h-ctrl-xl)}}
 
@@ -1920,7 +1920,7 @@ td[data-t] .u-nm{max-width:calc(100vw - 120px)}
 .acct td{display:block;height:auto;min-height:0;padding:0;border:0}
 .acct td.acct-c{grid-column:1;width:auto;max-width:none;min-width:0}
 .acct td.acct-c code{display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:normal}
-.acct td.acct-c[data-l]::before{content:attr(data-l);display:block;font-size:11px;line-height:1.3;color:var(--muted);margin-bottom:1px}
+.acct td.acct-c[data-l]::before{content: var(--lt, attr(data-l));display:block;font-size:11px;line-height:1.3;color:var(--muted);margin-bottom:1px}
 .acct td.acct-a{grid-column:2;grid-row:1 / span 2;align-self:center;width:auto;display:flex;gap:2px}
 }
 @media (max-width:900px){
@@ -1938,7 +1938,7 @@ td[data-t] .u-nm{max-width:calc(100vw - 120px)}
 .acct.acct-st td{display:block;height:auto;min-height:0;padding:0;border:0}
 .acct.acct-st td.acct-c{grid-column:1;width:auto;max-width:none;min-width:0}
 .acct.acct-st td.acct-c code{display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
-.acct.acct-st td.acct-c[data-l]::before{content:attr(data-l);display:block;font-size:11px;line-height:1.3;color:var(--muted);margin-bottom:1px}
+.acct.acct-st td.acct-c[data-l]::before{content: var(--lt, attr(data-l));display:block;font-size:11px;line-height:1.3;color:var(--muted);margin-bottom:1px}
 .acct.acct-st td.acct-a{grid-column:2;grid-row:1 / span 2;align-self:center;width:auto;display:flex;gap:2px}
 }
 @layer imp{
@@ -1954,7 +1954,7 @@ td[data-t] .u-nm{max-width:calc(100vw - 120px)}
 .acct.acct-st td,.acct.acct-st td.acct-c:first-child{display:block;height:auto;min-height:0;padding:0;border:0;width:auto;max-width:none;min-width:0}
 .acct.acct-st td.acct-c{grid-column:1}
 .acct.acct-st td.acct-c code{display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:normal}
-.acct.acct-st td.acct-c[data-l]::before{content:attr(data-l);display:block;font-size:11px;line-height:1.3;color:var(--muted);margin-bottom:1px}
+.acct.acct-st td.acct-c[data-l]::before{content: var(--lt, attr(data-l));display:block;font-size:11px;line-height:1.3;color:var(--muted);margin-bottom:1px}
 .acct.acct-st td.acct-a{grid-column:2;grid-row:1 / span 2;align-self:center;display:flex;gap:2px;padding:0}
 @media (max-width:640px){
 .acct:not(.acct-st),.acct:not(.acct-st) tbody{display:block;width:100%}
@@ -1964,7 +1964,7 @@ td[data-t] .u-nm{max-width:calc(100vw - 120px)}
 .acct:not(.acct-st) td,.acct:not(.acct-st) td.acct-c:first-child{display:block;height:auto;min-height:0;padding:0;border:0;width:auto;max-width:none;min-width:0}
 .acct:not(.acct-st) td.acct-c{grid-column:1}
 .acct:not(.acct-st) td.acct-c code{display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:normal}
-.acct:not(.acct-st) td.acct-c[data-l]::before{content:attr(data-l);display:block;font-size:11px;line-height:1.3;color:var(--muted);margin-bottom:1px}
+.acct:not(.acct-st) td.acct-c[data-l]::before{content: var(--lt, attr(data-l));display:block;font-size:11px;line-height:1.3;color:var(--muted);margin-bottom:1px}
 .acct:not(.acct-st) td.acct-a{grid-column:2;grid-row:1 / span 2;align-self:center;display:flex;gap:2px;padding:0}
 }
 @layer imp{#pane-audit td.ellip{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}}
@@ -2614,7 +2614,7 @@ button:focus-visible,a:focus-visible,[role=tab]:focus-visible,.rl:focus-visible{
 #pKho .kh-tc tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px;border-bottom:1px solid var(--border)}
 #pKho .kh-tc td{display:block;padding:0;white-space:normal;overflow:visible;border:0;min-width:0}
 #pKho .kh-tc td[data-t]{grid-column:1/-1}
-#pKho .kh-tc td[data-l]::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--muted)}
+#pKho .kh-tc td[data-l]::before{content: var(--lt, attr(data-l));display:block;font-size:11.5px;color:var(--muted)}
 #pKho .kh-tc td.num{text-align:left}
 #pKho .kh-tc td.num small{text-align:left}
 #pKho .kh-tc td.act{grid-column:1/-1;text-align:left}

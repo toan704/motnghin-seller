@@ -91,7 +91,7 @@ def _ctx(c: Dict[str, Any]) -> Dict[str, Any]:
         "qty": c.get("o_qty") or 0,
         "refund": c.get("o_refund") or 0,
         "channel": c.get("o_ch") or "",
-        "acc": first[:48],
+        "acc": first[:160],
         "acc_n": len(accs),
     }
 
@@ -341,7 +341,7 @@ def _root_order(o: Dict[str, Any]) -> Dict[str, Any]:
         ref = str(o.get("client_ref") or "")
         if o["channel"] != "warranty" or not ref.startswith("WAR"):
             break
-        w = db.one("SELECT order_id FROM warranty_claims WHERE id=?", (int(ref[3:] or 0),))
+        w = db.one("SELECT order_id FROM warranty_claims WHERE id=?", (int(ref[3:].split("-")[0] or 0),))
         root = db.one("SELECT * FROM orders WHERE id=?", (w["order_id"],)) if w else None
         if not root:
             break
@@ -591,6 +591,8 @@ async def resolve_claim(cid: int, action: str, note: str, actor: str, amount: Op
                 )
             else:
                 new_code = await _replacement_order(o, int(w["qty"]), cid, actor)
+                if db.one("SELECT status FROM orders WHERE code=?", (new_code,))["status"] == "failed":
+                    raise BizError(400, "Chưa lấy được hàng để đổi. Thử lại sau, nhập tài khoản vào Kho riêng, hoặc chọn hoàn tiền")
                 db.ex(
                     "UPDATE warranty_claims SET status='done', resolution='replace', new_code=?, admin_note=?, resolved_at=? WHERE id=?",
                     (new_code, note, t, cid),
@@ -637,7 +639,7 @@ async def _replacement_order(o: Dict[str, Any], qty: int, cid: int, actor: str) 
                 o["product_name"],
                 qty,
                 o["grp"],
-                f"WAR{cid}",
+                f"WAR{cid}-{db.one('SELECT COUNT(*) n FROM orders WHERE client_ref LIKE ?', (f'WAR{cid}-%',))['n'] + 1}",
                 o["warranty_until"],
                 o.get("buyer") or "",
                 t,

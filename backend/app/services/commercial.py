@@ -99,6 +99,30 @@ def ensure_presets() -> int:
             )
             made += 1
         db.ex("INSERT INTO settings(k, v) VALUES(?, '1')", (mark,))
+    made += _canboso_shops()
+    return made
+
+
+# Mỗi bot trên canboso là một người bán, một khóa, một danh sách hàng. Tạo sẵn để chủ shop chỉ còn dán khóa.
+CANBOSO_SHOPS = (("mita98", "MITA SHOP 98", "https://t.me/mitashop98_bot"), ("bigdata", "Tài khoản Số", "https://t.me/Bigdata_scan_bot"))
+
+
+def _canboso_shops() -> int:
+    from app.integrations import suppliers
+
+    made = 0
+    for k, name, contact in CANBOSO_SHOPS:
+        mark = "preset_cb_" + k
+        if db.one("SELECT 1 FROM settings WHERE k=?", (mark,)):
+            continue
+        if not db.one("SELECT 1 FROM suppliers WHERE kind='canboso' AND name=?", (name,)):
+            pr = (db.one("SELECT COALESCE(MAX(priority),0) m FROM suppliers") or {"m": 0})["m"] + 1
+            db.ex(
+                "INSERT INTO suppliers(name, kind, base_url, enabled, priority, poll_sec, warn_balance, created_at, contact) VALUES(?,?,?,?,?,?,?,?,?)",
+                (name, "canboso", suppliers.KINDS["canboso"].default_url, 0, pr, 30, 200000, db.now(), contact),
+            )
+            made += 1
+        db.ex("INSERT INTO settings(k, v) VALUES(?, '1')", (mark,))
     return made
 
 

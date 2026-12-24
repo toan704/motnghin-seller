@@ -22,3 +22,18 @@ def test_big(client):  # noqa: F811
             assert t["nap"] + t["back"] - t["dung"] - t["khac"] == s["balance"] and t["n"] >= 1 and t["open"] == 0
     trial_data.remove()
     assert _count() == n0, "xóa dữ liệu thử phải sạch cả bộ lớn"
+
+
+def test_dev_box(monkeypatch):
+    """Dữ liệu thử chỉ tự nạp trên máy cá nhân, không bao giờ trên máy chủ thật (D-190)."""
+    from app import main
+    from app.core import config
+
+    monkeypatch.setattr(config, "DEMO_MODE", False)
+    monkeypatch.delenv("DEV_RELOAD", raising=False)
+    monkeypatch.setattr(config, "PUBLIC_URL", "http://localhost:8090")
+    assert not main._is_dev_box()
+    monkeypatch.setenv("DEV_RELOAD", "1")
+    assert main._is_dev_box()
+    monkeypatch.setattr(config, "DEMO_MODE", True)
+    assert not main._is_dev_box()

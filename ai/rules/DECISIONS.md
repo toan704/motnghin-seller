@@ -727,3 +727,74 @@ Một mặt hàng một loại tin trong 6 giờ, chỉ vào chuông. Thông bá
 
 ## D-184 (23/12) Danh sách dài tải theo cuộn
 Chỉ tải khi bảng cuộn gần đáy, mỗi lần đúng một trang mới, không tải lại từ đầu (`shell/automore.js`, `loadOrders`).
+
+## D-185 (23/12) Tạo khóa API một chạm, tài liệu kiểu GitBook
+Bấm Tạo khóa là ra khóa ngay tại chỗ, không hỏi tên, quyền hay địa chỉ IP; khóa vừa tạo tự điền vào mã mẫu. Danh mục và tiêu đề có icon, hai cột chữ và mã, hộp gợi ý, thẻ trang trước sau. Kiểm: `owner_check.py`, test_key_one_tap.
+
+## D-186 (23/12) Hết hàng phủ đen mờ
+Lớp đen trong suốt phủ kín ảnh sản phẩm, nhãn Hết hàng nằm trên. Kiểm: `owner_check.py`.
+
+## D-187 (23/12) Thẻ đơn trong Hỗ trợ hiện đủ tài khoản
+Rộng tới 820px, chữ dài thì xuống dòng, không dấu ba chấm. Kiểm: `owner_check.py` với email 69 ký tự.
+
+## D-188 (23/12) Bảng nguồn tối đa bảy cột
+Một dòng mỗi nguồn, không dòng chữ phụ. Chữ tình trạng chỉ hiện khi có vấn đề; số ngày đủ mua đổi màu khi sắp cạn. Đã nạp, đã mua, lỗi giao, bảo hành xem trong popup. Kiểm: `owner_check.py`.
+
+## D-189 (23/12) Popup nguồn: hình trước, chữ sau
+Thay phần nguồn của D-178. Trái là vòng tròn ví (còn, đã mua, đã nạp), phải là bốn ô số và biểu đồ, dưới là tab và bảng ít cột. Phần trên dưới 40 chữ, mỗi con số một lần, không câu giải thích. Lớp CSS `.ngp-*`. Kiểm: `owner_check.py`.
+
+## D-190 (23/12) Dữ liệu lớn chắc chắn vào được máy cá nhân
+Tự nạp khi mở bằng start_web.bat, hoặc khi chạy trên Windows với `PUBLIC_URL` là localhost. Có thêm nút Nạp dữ liệu lớn ở Cấu hình, Dữ liệu thử. Máy chủ thật vẫn không tự nạp. Kiểm: test_dev_box.
+
+## D-191 (23/12) Giao đủ một lần hoặc hoàn đủ tiền, không giao lẻ
+Lập kế hoạch đủ số lượng rồi mới mua. Một nguồn lo được cả đơn thì dùng một nguồn, không thì gộp nhiều nguồn. Ví nguồn thiếu: chưa mua gì, khách thấy Đang chuẩn bị hàng kèm giờ hẹn, quản trị nhận chuông, email, Telegram ghi rõ nạp bao nhiêu vào nguồn nào và nơi thay thế. Nạp xong hoặc nhập tay tài khoản là giao đủ. Quá giờ (mặc định 120 phút) hoặc khách hủy thì hoàn đủ. Nguồn từ chối số lượng nào thì bỏ nguồn đó, không thử giảm số; hết nguồn thì hoàn ngay. Tài khoản lỡ mua cất vào Kho riêng bán lại. Khách không thấy chữ nguồn, API, ví nhập. Kiểm: `test_hold.py`.
+
+## D-192 (23/12) Mỗi bot canboso là một nguồn riêng
+Cùng tên miền nhưng khóa quyết định người bán, nên danh sách hàng khác nhau. Có sẵn nguồn MITA SHOP 98, chỉ cần dán khóa. Dán trùng khóa thì báo tên nguồn đang dùng. Giới hạn theo IP dùng chung cho mọi khóa: chia đều lượt gọi, bị phạt theo IP thì tất cả cùng nghỉ. Kiểm: `test_canboso_two_shops_two_keys`, `test_canboso_ip_penalty_and_errors`.
+
+## D-193 (23/12) Hỗ trợ không thiệt cho hai bên
+Thẻ đơn có số đơn, số lần yêu cầu của khách và lãi của đơn. Hoàn một phần tự tính theo ngày đã dùng, tự viết câu nhắn, báo đơn còn lãi hay lỗ. Mẫu Thiếu ngày, Chờ hàng, Cần kiểm tra kỹ; nhóm Nhắn nguồn chỉ sao chép, không chèn vào chat của khách.
+
+## D-194 (23/12) Phân chia lợi nhuận trong Kinh doanh (không dùng chữ "ăn chia")
+Một kỳ đang chạy, bấm Tất toán là chụp lại toàn bộ số liệu rồi sang kỳ mới từ 0, không xóa gì; kỳ cũ xem được mãi, lọc theo năm. Tiền chia = doanh thu đã trừ hoàn, trừ tiền nhập (gồm hàng đổi bảo hành), trừ thưởng nạp, trừ chi phí tự kê. Chia theo số phần, khớp từng đồng. Đơn cũ hoàn sau khi chốt thì bù trừ vào kỳ đang chạy. Kỳ lỗ chuyển sang kỳ sau. Bấm nhầm thì mở lại được kỳ vừa chốt. Kiểm: `test_share.py`, `owner_check.py`.
+
+## D-195 (23/12) Tạm dừng bảo hành từng khách
+Khách trục lợi thì tạm dừng quyền gửi yêu cầu, vẫn mua bình thường. Bấm ở menu khách hoặc popup thông tin khách, mở lại cũng ở đó. Máy tự khóa theo ngưỡng thì quản trị luôn có chỗ mở lại. Kiểm: test_war_off_toggle.
+
+## D-196 (23/12) Ba ngôn ngữ: Việt, Anh, Thái
+Chữ gốc là tiếng Việt, bản dịch ở `frontend/pipeline/lang.tsv`, dựng bằng `lang.py`, trình duyệt chỉ tải gói khi chọn tiếng đó. Thêm chữ mới thì thêm dòng vào lang.tsv. Thư, Telegram và chữ khách tự gõ giữ nguyên tiếng gốc. Kiểm: `lang_check.py`.
+
+## D-197 (23/12) Chủ cửa hàng thấy đúng như khách
+Trang Cửa hàng khi quản trị đăng nhập giống hệt khi chưa đăng nhập, không lẫn hàng thử. Hàng thử chỉ hiện với tài khoản thu_. Kiểm: test_admin_storefront_same_as_guest.
+
+## D-198 (23/12) Công cụ chung nằm một chỗ
+Khách đã đăng nhập trên PC: sáng tối, chuông, ngôn ngữ, tài khoản nằm cuối thanh bên như trang quản trị, trang nào cũng có; Cửa hàng không còn hàng nút riêng phía trên. Mép phải các trang thẳng nhau, chừa chỗ cho nút liên hệ nên không che thẻ hàng. Kiểm: `owner_check.py`.
+
+## D-199 Tài liệu API gọn, tiêu đề bảng dính không hở (thay phần thẻ và hộp màu của D-185)
+- Trang API chỉ còn: khóa của bạn, gọi thử, bốn lệnh gọi. Không thẻ lặp lại danh mục, không hộp cảnh báo màu, không nút trang trước/sau, không vòng số bước, không khung viền quanh mã. Điều cần nhớ là một dòng chữ xám. Điện thoại: năm tab vừa một hàng, không cuộn ngang.
+- Tiêu đề bảng dính không được để lọt chữ phía trên ở mọi mức phóng: bảng có tiêu đề dính dùng border-collapse separate. Kiểm: `ai/kit/gap_check.py`.
+
+## D-200 Hỗ trợ trên điện thoại chỉ cuộn danh sách
+- Ô tìm, bộ lọc và đầu trang đứng yên; chỉ các dòng yêu cầu cuộn. Không kẻ dọc mép phải. Nút xuống tin mới nhất luôn nằm trên tin nhắn. Kiểm: `ai/kit/sup_scroll.py`.
+
+## D-201 Gương mờ bật tắt được
+- Cấu hình, Cửa hàng, Giao diện: một công tắc, một thanh kéo Trong đến Mờ, có khung xem trước. Mặc định tắt. Lưu ở `shop.glass_on`, `shop.glass` (0 đến 100), áp cho cả khách và quản trị.
+- Chỉ đổi nền của lớp nổi (popup, menu, thông báo, thanh chọn hàng loạt, đầu trang điện thoại). Không đổi bố cục, bo góc, màu, chữ. Nền đặc tối thiểu 54% để chữ luôn đọc được. Máy bật giảm trong suốt thì dùng nền đặc.
+- Lớp nổi mới phải thêm vào danh sách ở khối 63 của `polish.css`. Kiểm: `ai/kit/glass_check.py`.
+
+## D-202 Khách không hủy được đơn đang chuẩn bị (thay phần khách tự hủy của D-191)
+- Đơn chờ nạp ví nguồn: không có nút Hủy ở popup, Lịch sử; đường API khách tự hủy đã gỡ. Quản trị vẫn Hoàn tiền được. Quá giờ hẹn vẫn tự hoàn đủ.
+- Kiểm: test_hold.py (khách gọi trả 404), core_check không thấy chữ Hủy đơn ở trang khách.
+
+
+## D-203 Bấm tiêu đề màn quản trị là mở video hướng dẫn
+- Kinh doanh, Đơn hàng, Giao dịch, Khách hàng, Sản phẩm, Nguồn, Cấu hình: bấm tiêu đề. Tổng quan và Hỗ trợ không có tiêu đề riêng: bấm lại mục đang chọn ở thanh bên. Đang ở tab con nào thì video mở đúng đoạn đó.
+- Tiêu đề giữ nguyên hình dáng: không con trỏ khác, không gạch chân, không icon, không chú thích. Chủ dự án tự nhớ.
+- Popup có nút toàn màn hình và danh sách đoạn để nhảy; đóng là dừng. Video ở `backend/app/help`, chỉ quản trị xem được. Đổi màn nào thì quay lại video màn đó.
+- Giọng nam vui, câu ngắn, khoanh vùng nhỏ kèm thẻ ghi con số nên đặt.
+- Kiểm: `ai/kit/help_check.py`, `backend/tests/test_help.py`.
+
+## D-204 Tài liệu API là cho mọi người, không câu dặn dò thừa
+- Tên hiển thị là "Tài liệu API" (khách) và "API" (quản trị, cột Mua qua). Không gọi là "API đại lý": ai cũng có thể nối.
+- Giao diện không viết câu răn dạy kiểu "Giữ khóa ở máy chủ, đừng đặt trong trang web". Chỉ ghi điều người dùng cần để làm xong việc.
+- Kiểm: lint `noi-dung-thua`.

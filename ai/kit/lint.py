@@ -38,7 +38,7 @@ def r_weight(f, text, cfg):
 @rule('support-words')
 def r_sup_words(f, text, cfg):
     """D-155: mot bo tu cho ho tro: yeu cau ho tro, gui yeu cau, phan hoi, dong yeu cau."""
-    if not f.endswith('.js') or f.endswith(('icons.js', 'app.js', 'i18n.js')): return
+    if not f.endswith('.js') or f.endswith(('icons.js', 'app.js', 'i18n.js')) or '/lang/' in f: return
     for m in re.finditer(r"[Tt]ạo phiếu|[Mm]ở phiếu|phiếu hỗ trợ|đóng phiên|[Cc]uộc trò chuyện|[Tt]rao đổi|khiếu nại|[Tt]rả lời|[Nn]hắn (?:tin|lại|thêm|cho)", text):
         if 'không trả lời' in text[max(0, m.start() - 8):m.end()].lower(): continue
         yield line_of(text, m.start()), f'"{m.group(0)}": dung yeu cau ho tro / phan hoi (D-155).'
@@ -282,6 +282,14 @@ def main():
         print(f"\n{len(out)} vi pham ({err} loi): " + (', '.join(f'{k}={v}' for k, v in sorted(by.items())) or 'sach'))
     sys.exit(1 if err else 0)
 
+
+
+@rule('noi-dung-thua')
+def r_noi_dung(f, text, cfg):
+    """D-204: khong goi la API dai ly, khong cau dan do thua trong giao dien."""
+    if not f.endswith(('.js', '.html')): return
+    for m in re.finditer(r'API đại lý|Giữ khóa ở máy chủ|đừng đặt trong trang', text):
+        yield line_of(text, m.start()), 'chu bi cam theo D-204: ' + m.group(0)
 
 
 @rule('popup-breakpoint-gap')

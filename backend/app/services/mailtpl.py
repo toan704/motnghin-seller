@@ -23,7 +23,7 @@ KINDS: Dict[str, Dict[str, Any]] = {
     "order": {"ev": "order", "name": "Đơn đã giao", "ic": "i-ok", "img": "ok", "go": "history", "vars": ["ten", "shop", "ma", "sanpham", "soluong", "tien"],
               "d": {"subject": "[Đơn hàng] {ma} đã giao", "title": "Đơn hàng đã giao", "body": "Thông tin đăng nhập nằm trong đơn hàng.", "btn": "Xem đơn hàng", "note": "Để an toàn, thư này không kèm mật khẩu."}},
     "order_fail": {"ev": "order", "name": "Đơn không giao được", "ic": "i-back", "img": "sry", "go": "shop", "vars": ["ten", "shop", "ma", "sanpham", "soluong", "tien"],
-                   "d": {"subject": "[Hoàn tiền] {tien} vào ví, đơn {ma}", "title": "Đã hoàn tiền vào ví", "body": "{sanpham} vừa hết hàng nên đơn chưa giao được. Tiền đã hoàn đủ vào ví.", "btn": "Chọn sản phẩm khác", "note": ""}},
+                   "d": {"subject": "[Hoàn tiền] {tien} vào ví, đơn {ma}", "title": "Đã hoàn tiền vào ví", "body": "Đơn {sanpham} chưa giao được. Tiền đã hoàn đủ vào ví của bạn.", "btn": "Chọn sản phẩm khác", "note": ""}},
     "topup": {"ev": "topup", "name": "Nạp tiền", "ic": "i-wallet", "img": "thx", "go": "shop", "vars": ["ten", "shop", "tien", "thuong", "sodu", "ma"],
               "d": {"subject": "[Nạp tiền] +{tien} vào ví", "title": "Nạp tiền thành công", "body": "", "btn": "Mua hàng", "note": "Không phải bạn nạp? Hãy gửi yêu cầu hỗ trợ."}},
     "restock": {"ev": "restock", "name": "Có hàng lại", "ic": "i-box", "img": "wow", "go": "shop", "vars": ["ten", "shop", "sanpham", "soluong"],

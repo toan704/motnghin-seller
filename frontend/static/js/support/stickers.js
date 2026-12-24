@@ -61,8 +61,8 @@
   }
   function cfg(kind) { const s = (window.PUB && PUB.stk) || {}, c = s[kind] || {}, d = KINDS[kind] || KINDS.open; return { text: c.text || d.text, img: c.img || '/static/img/stk/' + kind + '.webp' }; }
   window.stkHtml = function (kind, sub) {
-    const c = cfg(kind), k = KINDS[kind] || KINDS.open, own = !!(((window.PUB && PUB.stk) || {})[kind] || {}).img;
-    return `<div class="sp-stk2" data-k="${kind}" style="--stk:${k.c[1]}"><span class="sp-stk2-i">${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.text)}">` : svg(kind)}</span>${own ? `<b>${esc(c.text)}</b>` : ''}${sub ? `<small class="tnum">${esc(sub)}</small>` : ''}</div>`;
+    const c = cfg(kind), k = KINDS[kind] || KINDS.open, lg = window.LANG && LANG() !== 'vi', own = lg || !!(((window.PUB && PUB.stk) || {})[kind] || {}).img;
+    return `<div class="sp-stk2${lg ? ' lg' : ''}" data-k="${kind}" style="--stk:${k.c[1]}"><span class="sp-stk2-i">${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.text)}">` : svg(kind)}</span>${own ? `<b>${esc(c.text)}</b>` : ''}${sub ? `<small class="tnum">${esc(sub)}</small>` : ''}</div>`;
   };
   window.stkKinds = KINDS; window.stkSvg = svg; window.stkCfg = cfg;
 })();

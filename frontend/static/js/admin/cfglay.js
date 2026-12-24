@@ -1,10 +1,10 @@
 'use strict';
 (function () {
   const TREE = [
-    ['shop', 'Cửa hàng', 'bag', 'shop', [['home', 'Trang khách', ['Banner đầu trang', 'Thông báo trang chủ']], ['contact', 'Liên hệ', []], ['plat', 'Nền tảng', ['Nền tảng']], ['stk', 'Sticker', ['Sticker bảo hành']], ['open', 'Đăng nhập, bảo trì', ['Bảo trì', 'Đăng nhập bằng Google']]]],
+    ['shop', 'Cửa hàng', 'bag', 'shop', [['home', 'Trang khách', ['Banner đầu trang', 'Thông báo trang chủ']], ['look', 'Giao diện', ['Gương mờ']], ['contact', 'Liên hệ', []], ['plat', 'Nền tảng', ['Nền tảng']], ['stk', 'Sticker', ['Sticker bảo hành']], ['open', 'Đăng nhập, bảo trì', ['Bảo trì', 'Đăng nhập bằng Google']]]],
     ['bank', 'Thanh toán', 'bank', 'bank', []],
     ['wallet', 'Ví và thưởng', 'gift', 'wallet', []],
-    ['ops', 'Bán hàng', 'shopping-cart', 'ops', [['qty', 'Số lượng', ['Số lượng hiển thị', 'Khi khách mua quá khả năng của ví nhập hàng', 'Khách hết hàng']], ['give', 'Giao tài khoản', ['Hiển thị tài khoản giao cho khách']], ['api', 'API đại lý', []]]],
+    ['ops', 'Bán hàng', 'shopping-cart', 'ops', [['qty', 'Số lượng', ['Số lượng hiển thị', 'Khi khách mua quá khả năng của ví nhập hàng', 'Khách hết hàng']], ['give', 'Giao tài khoản', ['Hiển thị tài khoản giao cho khách']], ['api', 'API', []]]],
     ['buy', 'Giá và nguồn', 'truck', '', [['sell', 'Giá bán', null], ['guard', 'Mua hàng', null]]],
     ['tg', 'Thông báo', 'bell', 'tg', [['ch', 'Kênh gửi', ['Kênh gửi']], ['ev', 'Sự kiện', ['Sự kiện và nơi nhận']], ['mail', 'Mẫu thư', []], ['cost', 'Giá nhập', ['Cảnh báo giá nhập']]]],
     ['audit', 'Nhật ký', 'history', '', [['log', 'Thao tác', ['Nhật ký thao tác']], ['bak', 'Sao lưu', ['Sao lưu dữ liệu']], ['trial', 'Dữ liệu thử', []]]]
@@ -28,7 +28,7 @@
   }
   function pick() {
     const pn = document.getElementById('pane-' + S.cfgTab); if (!pn) return; const s = cur(S.cfgTab), t = pn.querySelector('.cfg-top b'); if (t) t.textContent = s ? s[1] : (TREE.find(x => x[0] === S.cfgTab) || [])[1];
-    pn.dataset.sub = s ? s[0] : ''; if (s && s[2]) pn.querySelectorAll('.sec').forEach(x => { const h = x.querySelector('.sec-h > span'); x.hidden = !(h && s[2].includes(h.textContent.trim())); });
+    pn.dataset.sub = s ? s[0] : ''; if (s && s[2]) pn.querySelectorAll('.sec').forEach(x => { const h = x.querySelector('.sec-h > span'); x.hidden = !(h && s[2].includes(viText(h).trim())); });
     const ml = S.cfgTab === 'tg' && s[0] === 'mail', h = document.getElementById('mlLive'); if (ml && !h) { pn.insertAdjacentHTML('beforeend', '<div class="cfg-live gd-b" id="mlLive"></div>'); CP.mailPanel(document.getElementById('mlLive')); } else if (h) h.hidden = !ml;
     const cn = S.cfgTab === 'shop' && s[0] === 'contact', ch = document.getElementById('ctLive'); if (cn && !ch) { pn.insertAdjacentHTML('beforeend', '<div class="cfg-live gd-b" id="ctLive"></div>'); CP.contactPanel(document.getElementById('ctLive')); } else if (ch) ch.hidden = !cn;
     const tr = S.cfgTab === 'audit' && s[0] === 'trial', th = document.getElementById('trLive'); if (tr && !th) { pn.insertAdjacentHTML('beforeend', '<div class="cfg-live gd-b" id="trLive"></div>'); CP.trialPanel(document.getElementById('trLive')); } else if (th) th.hidden = !tr;
@@ -47,7 +47,7 @@
     TREE.forEach(([k, l, , , ch]) => {
       if (k === 'tg') ['Mẫu thư gửi khách', 'Lời chào trong thư', 'Dòng cuối thư', 'Icon Zalo trong thư', 'Địa chỉ web trong thư', 'Mẫu thư nạp tiền', 'Mẫu thư đơn hàng'].forEach(t => IDX.push({ k, s: 'mail', t, g: 'Mẫu thư' }));
       if (k === 'audit') ['Dữ liệu thử', 'Dữ liệu mẫu', 'Xóa dữ liệu thử'].forEach(t => IDX.push({ k, s: 'trial', t, g: 'Dữ liệu thử' }));
-      if (k === 'ops') ['API đại lý', 'Khóa API', 'Giới hạn lượt gọi API'].forEach(t => IDX.push({ k, s: 'api', t, g: 'API đại lý' }));
+      if (k === 'ops') ['API', 'Khóa API', 'Giới hạn lượt gọi API'].forEach(t => IDX.push({ k, s: 'api', t, g: 'API' }));
       if (k === 'shop') ['Kênh liên hệ', 'Zalo', 'Nhóm Zalo', 'Telegram', 'Facebook', 'Messenger', 'Nút liên hệ góc phải'].forEach(t => IDX.push({ k, s: 'contact', t, g: 'Liên hệ' }));
       if (k === 'buy') { [['Quy tắc giá bán', 'sell'], ['Làm tròn giá bán', 'sell'], ['Lãi tối thiểu', 'sell'], ['Mua từ nguồn nào trước', 'guard'], ['Khi nguồn vượt giới hạn', 'guard'], ['Giá nhập tăng quá', 'guard']].forEach(([t, s]) => IDX.push({ k, s, t, g: l })); return; }
       try { box.innerHTML = PANES[k](); } catch (e) { return; }
@@ -58,7 +58,7 @@
   function find(v) {
     const ws = CP.words(v), n = document.getElementById('cfgRes'); n.hidden = !ws.length; if (!ws.length) return; const seen = new Set(), l = index().filter(x => CP.hit(CP.norm(x.t + ' ' + x.g), ws) && !seen.has(x.k + x.t) && seen.add(x.k + x.t)).slice(0, 10);
     n.innerHTML = l.length ? l.map((x, i) => `<button type="button" class="ct-h" data-hit="${i}"><span>${CP.hl(x.t, ws)}</span><small>${esc(x.g)}</small></button>`).join('') : '<div class="cb0">Không có kết quả</div>';
-    n.querySelectorAll('[data-hit]').forEach(b => b.onclick = () => { const x = l[+b.dataset.hit]; document.getElementById('cfgQ').value = ''; n.hidden = true; cfgGo(x.k, x.s); setTimeout(() => { const e = [...document.querySelectorAll('#pane-' + x.k + ' label, #pane-' + x.k + ' .ol, #pane-' + x.k + ' h3, #pane-' + x.k + ' .sec-h > span, #pane-' + x.k + ' .ev-r > span')].find(z => z.textContent.trim() === x.t); if (e) { e.scrollIntoView({ block: 'center' }); e.classList.add('cfg-hit'); setTimeout(() => e.classList.remove('cfg-hit'), 1600); } }, 260); });
+    n.querySelectorAll('[data-hit]').forEach(b => b.onclick = () => { const x = l[+b.dataset.hit]; document.getElementById('cfgQ').value = ''; n.hidden = true; cfgGo(x.k, x.s); setTimeout(() => { const e = [...document.querySelectorAll('#pane-' + x.k + ' label, #pane-' + x.k + ' .ol, #pane-' + x.k + ' h3, #pane-' + x.k + ' .sec-h > span, #pane-' + x.k + ' .ev-r > span')].find(z => viText(z).trim() === x.t); if (e) { e.scrollIntoView({ block: 'center' }); e.classList.add('cfg-hit'); setTimeout(() => e.classList.remove('cfg-hit'), 1600); } }, 260); });
   }
   const _r = renderCfg; renderCfg = window.renderCfg = function () { if (!TREE.some(t => t[0] === S.cfgTab)) S.cfgTab = 'shop'; head(); _r.apply(this, arguments); nav(); pick(); IDX = null; };
   const _g = cfgGo;

@@ -1,11 +1,12 @@
 async function bzDrill(kind, id) {
   const tk = window.__drTk = (window.__drTk || 0) + 1, P = PP;
   pgNote('drill:' + kind + ':' + id, () => bzDrill(kind, id));
-  drawerLoading(`${ic(kind === 'sup' ? 'store' : kind === 'user' ? 'user' : 'box', 16)}<span>Chi tiết</span>`, 'pp-w');
+  drawerLoading(`${ic(kind === 'sup' ? 'store' : kind === 'user' ? 'user' : 'box', 16)}<span>Chi tiết</span>`, kind === 'sup' ? 'pp-w ngp-d' : 'pp-w');
+  if (kind === 'sup') srcPre(id);
   let d; try { d = await API.get('/api/admin/biz/drill?kind=' + kind + '&id=' + id + '&' + (window.bizQs ? window.bizQs() : '')); } catch (e) { pgBack(); toast(e.message, 1); return; }
   if (tk !== window.__drTk) return;
   const show = (hdr, aside, main, after) => { openDrawer(dwHdr(hdr) + P.body(aside, main)); document.getElementById('drawer').classList.add('pp-w'); after && after(); };
-  if (kind === 'sup') { const s = srcPage(d); show(s.hdr, s.aside, s.main, s.after); return; }
+  if (kind === 'sup') { const s = srcPage(d); openDrawer(dwHdr(s.hdr) + s.body); document.getElementById('drawer').classList.add('pp-w', 'ngp-d'); s.after(); return; }
   const sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v)), pct = (a, b) => b ? String(Math.round(1000 * a / b) / 10).replace('.', ',') + '%' : '—', pro = v => `<td class="num tnum ${v < 0 ? 'biz-bad' : 'biz-ok'}">${sg(v)}</td>`;
   const T = d.trend, on = T && T.rows.some(x => x.qty || x.rev), sum = (l, k) => l.reduce((a, x) => a + (x[k] || 0), 0);
   if (kind === 'prod') {

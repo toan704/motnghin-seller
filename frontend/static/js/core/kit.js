@@ -115,7 +115,7 @@
         if (tr.querySelector('td[colspan], td.empty')) return;
         tr.dataset.c = '1'; const kids = [...tr.children], code = kids.findIndex((x, i) => /^Mã /.test(ths[i] ? ths[i].textContent.trim() : '')); let title = false;
         [...tr.children].forEach((td, i) => {
-          const th = ths[i], l = td.dataset.l != null ? td.dataset.l : (th ? th.textContent.trim() : '');
+          const th = ths[i], l = td.dataset.l != null ? td.dataset.l : (th ? viText(th).trim() : '');
           if (td.dataset.l == null) td.dataset.l = l;
           if (td.classList.contains('chk') || td.querySelector('.switch, .cb')) td.dataset.tapOk = '1';
           if (td.classList.contains('chk')) return;

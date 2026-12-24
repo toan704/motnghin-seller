@@ -45,6 +45,21 @@ async def adm_risk(r: Request):
     return {"ok": True, **risk_report(a, b)}
 
 
+def _claim_facts(rows: list, views: list) -> None:
+    """Số liệu để quyết hoàn hay đổi mà không thiệt: khách mua mấy đơn, đã đòi mấy lần, đơn còn lãi bao nhiêu, mã đơn ở nguồn. Chỉ gửi cho quản trị."""
+    if not rows:
+        return
+    cf = db.get_section("risk")
+    n = {x["u"]: x["n"] for x in db.q("SELECT user_id u, COUNT(*) n FROM orders WHERE channel<>'warranty' AND delivered>0 GROUP BY user_id")}
+    k = {x["u"]: x["n"] for x in db.q("SELECT user_id u, COUNT(*) n FROM warranty_claims WHERE status<>'cancelled' GROUP BY user_id")}
+    ids = ",".join(str(int(x["order_id"])) for x in rows)
+    od = {x["id"]: x for x in db.q(f"SELECT id, total-refund-cost_total p FROM orders WHERE id IN ({ids})")}
+    src = {x["order_id"]: x for x in db.q(f"SELECT p.order_id, p.ext_code, s.name, s.contact FROM order_parts p JOIN suppliers s ON s.id=p.supplier_id WHERE p.status='ok' AND p.order_id IN ({ids}) GROUP BY p.order_id")}
+    for w, v in zip(rows, views, strict=True):
+        a, b, s = n.get(w["user_id"], 0), k.get(w["user_id"], 0), src.get(w["order_id"]) or {}
+        v["adm"] = {"orders": a, "claims": b, "risk": bool(b >= cf["user_claims"] and a and 100 * b / a >= cf["user_rate"]), "profit": (od.get(w["order_id"]) or {"p": 0})["p"], "sup": s.get("name") or "", "ext": s.get("ext_code") or "", "contact": s.get("contact") or ""}
+
+
 @router.get("/api/admin/warranty")
 async def adm_warranty(r: Request):
     need_admin(r)
@@ -58,6 +73,7 @@ async def adm_warranty(r: Request):
         args,
     )
     cl = claims_views(rows)
+    _claim_facts(rows, cl)
     unread = db.q(
         "SELECT w.id FROM warranty_claims w WHERE w.status='pending' AND EXISTS (SELECT 1 FROM claim_msgs m WHERE m.claim_id=w.id AND m.sender='user' AND m.created_at>w.admin_seen)"
     )
@@ -215,6 +231,7 @@ async def adm_overview(r: Request):
             "SELECT COUNT(*) n FROM orders WHERE status IN ('failed','partial') AND created_at>?", (db.now() - 86400,)
         )["n"],
         "processing": db.one("SELECT COUNT(*) n FROM orders WHERE status='processing'")["n"],
+        **db.one("SELECT COUNT(*) hold, COALESCE(SUM(hold_need),0) hold_need, MIN(code) hold_code FROM orders WHERE status='processing' AND hold_until>0"),
         "review": sum(1 for p in cat if p["status"] == "review"),
         "low_stock": sum(1 for p in cat if sellable(p) and p["stock"] < 10),
         "cost_up": sum(1 for p in cat if p["cost_delta"] > 0 and p["status"] == "active"),

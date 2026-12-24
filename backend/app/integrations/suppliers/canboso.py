@@ -16,6 +16,7 @@ class Canboso(HttpSupplier):
     default_contact = ""
     auth_header = "x-buyer-key"
     ok_key = "success"
+    host_rpm = 120
 
     def _q(self) -> Dict[str, str]:
         return {"key": self.api_key}
@@ -96,6 +97,8 @@ class Canboso(HttpSupplier):
         st = str(pick(o, "status", default="completed")).lower()
         pay = pick(d, "payment", default={}) or {}
         base = {"ext_code": str(pick(o, "orderCode", default=ref)), "total": as_int(pick(pay, "amount", default=0)), "balance_after": pick(pay, "balance"), "duplicated": False}
+        if st in ("failed", "cancelled", "canceled", "refunded", "rejected", "expired"):
+            raise SupplierError("other", f"Nguồn báo đơn {st}")
         if st != "completed" and not need:
             raise SupplierError("network", f"Đơn chưa hoàn tất ở nguồn hàng: {st}")
         if st != "completed":  # nguồn đã trừ tiền, còn thêm slot hoặc nâng cấp bằng tay
@@ -104,7 +107,8 @@ class Canboso(HttpSupplier):
         acc = []
         for a in raw:
             if isinstance(a, dict):
-                acc.append("|".join(str(a[k]) for k in ("user", "password", "verifyEmail") if a.get(k)))
+                main = [str(a[k]) for k in ("user", "password", "verifyEmail") if a.get(k)]
+                acc.append("|".join(main or [str(v) for v in a.values() if isinstance(v, (str, int)) and str(v).strip()]))
             elif a:
                 acc.append(str(a))
         if not acc and need:
@@ -114,6 +118,6 @@ class Canboso(HttpSupplier):
         return {**base, "accounts": acc}
 
     async def get_order(self, ext_code: str) -> Dict[str, Any]:
-        d = await self.req("GET", "/orders", params={**self._q(), "orderCode": ext_code})
-        rows = items_of(d, "orders")
+        d = await self.req("GET", "/orders", params={"orderCode": ext_code})
+        rows = [x for x in items_of(d, "orders") if str(pick(x, "orderCode", default="")).upper() == ext_code.upper()]
         return rows[0] if rows else {}

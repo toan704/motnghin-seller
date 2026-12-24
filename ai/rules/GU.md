@@ -13,7 +13,8 @@ Cập nhật 23/12/2026. Trái với luật cũ ở DECISIONS.md thì theo file 
 - Quản trị lấp đầy bề ngang: năm ô chỉ số, màn từ 1500px thêm cột phụ (lớp `xl`). Không để khoảng trống lớn bên phải.
 - Bảng dài: chỉ các dòng trong bảng cuộn, tiêu đề cột đứng yên, không hiện thanh cuộn.
 - Điện thoại: nút, ô tìm, chữ và cả đường kẻ dòng dùng chung một lề. Không kẻ sát mép màn hình.
-- Chi tiết đơn, khách, sản phẩm, nguồn, ví các nguồn mở bằng popup gọn giữa màn hình: trái là số tóm tắt, phải là biểu đồ, tab và bảng cuộn bên trong. Không cuộn cả trang. Mũi tên quay lại chỉ có khi mở chồng lớp hai. Tablet vẫn hai cột, điện thoại mới một cột.
+- Chi tiết đơn, khách, sản phẩm, nguồn, ví các nguồn mở bằng popup gọn giữa màn hình: trái là số tóm tắt, phải là biểu đồ, tab và bảng cuộn bên trong. Không cuộn cả trang. Mũi tên quay lại chỉ có khi mở chồng lớp hai. Tablet vẫn hai cột, điện thoại mới một cột. Riêng popup nguồn: hình trước chữ sau, vòng tròn ví, bốn ô số, biểu đồ rồi mới tới bảng; không câu giải thích.
+- Bảng tối đa bảy cột, một dòng mỗi hàng. Chữ tình trạng chỉ hiện khi có vấn đề. Email, tài khoản luôn hiện đủ. Hết hàng thì phủ đen mờ lên ảnh.
 - Popup nhập ngắn rộng 560px, Hủy (chữ đỏ) và nút chính ở góc phải dưới.
 - Bớt khung bo: nhóm trong một trang chia bằng đường kẻ mảnh hoặc khoảng trắng, chỉ đóng khung ô chỉ số và biểu đồ. Không khung trong khung, một cỡ bo 12px. Tab nào của quản trị cũng phẳng sát mép như nhau.
 - Trang Tài khoản một cột, trang Thông báo sát mép trái. Nạp tiền rộng 1040px, lịch sử nạp kéo tới đáy màn hình và cuộn bên trong.
@@ -28,7 +29,8 @@ Cập nhật 23/12/2026. Trái với luật cũ ở DECISIONS.md thì theo file 
 - Mỗi nguồn hàng một logo riêng (`kit.src`): khung bo nhỏ nền rất nhạt, hình cùng tông màu trầm, dùng giống nhau ở mọi màn. Không nền đặc, không màu rực, không icon trần nhiều màu.
 
 ## Tài liệu API
-- Năm mục: Kết nối, Số dư, Sản phẩm, Mua hàng, Xem đơn. Mỗi mục một câu, địa chỉ, bảng tham số ngắn, ô Gửi và ô Nhận. Danh mục trái đứng yên, chỉ nội dung cuộn.
+- Năm mục: Kết nối, Số dư, Sản phẩm, Mua hàng, Xem đơn. Mỗi mục một câu, địa chỉ, bảng tham số ngắn, ô Gửi và ô Nhận. Danh mục trái đứng yên, chỉ nội dung cuộn. Trông như GitBook: icon ở danh mục và tiêu đề, chữ bên trái mã bên phải, hộp gợi ý có icon, thẻ trang trước sau.
+- Thao tác tạo (khóa API) chỉ một nút, bấm là xong. Không hỏi tên, quyền, địa chỉ IP hay thứ gì đoán được.
 
 ## Chữ và số
 - Mảnh, nhỏ, đều: thân 13 đến 14px, tiêu đề mục 13 đến 14px độ đậm 500, số lớn 20 đến 22px. Không khối nào to đậm hơn hẳn phần còn lại.

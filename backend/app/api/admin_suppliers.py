@@ -55,6 +55,15 @@ def _sup_view(s: Dict[str, Any], ps: Any = None) -> Dict[str, Any]:
     return s
 
 
+def _key_free(kind: str, key: str, sid: int = 0) -> None:
+    """Một khóa chỉ thuộc một nguồn: dán nhầm khóa của bot khác thì hai nguồn ra y hệt hàng nhau."""
+    if not key:
+        return
+    for s in db.q("SELECT * FROM suppliers WHERE kind=? AND id<>? AND api_key<>''", (kind, sid)):
+        if suppliers.make(s).api_key == key:
+            raise BizError(400, f"Khóa này đang dùng cho nguồn {s['name']}. Mỗi bot có một khóa riêng, lấy khóa ở đúng bot cần thêm.")
+
+
 @router.get("/api/admin/suppliers")
 async def adm_suppliers(r: Request):
     need_admin(r)
@@ -72,6 +81,7 @@ async def adm_supplier_create(r: Request):
     d = await body(r)
     if d.get("kind") not in suppliers.KINDS:
         raise BizError(400, "Chọn loại nguồn hàng")
+    _key_free(d["kind"], str(d.get("api_key") or "").strip())
     sid = db.ex(
         "INSERT INTO suppliers(name, kind, base_url, api_key, enabled, priority, poll_sec, warn_balance, key_set_at, created_at, contact) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
         (
@@ -114,6 +124,7 @@ async def adm_supplier_put(sid: int, r: Request):
             sets.append(f"{k}=?")
             args.append(fn(d[k]) if k != "poll_sec" else max(10, int(d[k])))
     if d.get("api_key"):
+        _key_free((db.one("SELECT kind FROM suppliers WHERE id=?", (sid,)) or {}).get("kind") or "", str(d["api_key"]).strip(), sid)
         if not (db.one("SELECT api_key FROM suppliers WHERE id=?", (sid,)) or {}).get("api_key") and "enabled" not in d:
             sets.append("enabled=1")
         sets += ["api_key=?", "key_set_at=?", "status='new'", "last_error=''", "fail_count=0"]

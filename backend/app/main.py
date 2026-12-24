@@ -12,11 +12,13 @@ from app.api import (
     admin_bank,
     admin_catalog,
     admin_content,
+    admin_help,
     admin_mail,
     admin_orders,
     admin_products,
     admin_reports,
     admin_settings,
+    admin_share,
     admin_suppliers,
     admin_system,
     admin_users,
@@ -95,6 +97,13 @@ async def _trial() -> None:
                 await asyncio.sleep(3)
 
 
+def _is_dev_box() -> bool:
+    """Máy cá nhân: mở bằng start_web.bat, hoặc chạy trên Windows với địa chỉ web còn để localhost. Máy chủ thật không bao giờ tự có dữ liệu thử."""
+    if config.DEMO_MODE:
+        return False
+    return os.environ.get("DEV_RELOAD") == "1" or (os.name == "nt" and "//localhost" in config.PUBLIC_URL)
+
+
 async def _startup() -> None:
     db.init()
     seed.seed_admin()
@@ -104,11 +113,15 @@ async def _startup() -> None:
 
     commercial.ensure_local()
     commercial.ensure_presets()
+    from app.services.orders import adopt_wait
+
+    adopt_wait()
+    db.ex("UPDATE order_parts SET status='unknown' WHERE status='pending'")  # tắt máy giữa lúc mua: hỏi lại cùng mã, không mua mới
     from app.services.catalog import tidy_products
 
     tidy_products()
-    if not config.DEMO_MODE and os.environ.get("DEV_RELOAD") == "1":  # chỉ máy chạy thử bằng start_web.bat; máy chủ thật không bao giờ tự có dữ liệu thử
-        asyncio.create_task(_trial())
+    if _is_dev_box():
+        app.state.trial = asyncio.create_task(_trial())  # giữ tham chiếu để tác vụ không bị thu gom giữa chừng
     from app.services import supwallet
 
     supwallet.backfill()
@@ -125,12 +138,14 @@ for module in (
     webhooks,
     warranty,
     admin_reports,
+    admin_share,
     admin_system,
     admin_mail,
     admin_orders,
     admin_products,
     admin_catalog,
     admin_content,
+    admin_help,
     admin_suppliers,
     admin_users,
     admin_bank,

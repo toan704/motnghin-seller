@@ -174,6 +174,26 @@ D:719 D-181 (23/12) Máy soi lỗi hiển thị
 D:722 D-182 (23/12) Bớt khung bo, bớt trùng
 D:725 D-183 (23/12) Thông báo giá nhập không làm phiền
 D:728 D-184 (23/12) Danh sách dài tải theo cuộn
+D:731 D-185 (23/12) Tạo khóa API một chạm, tài liệu kiểu GitBook
+D:734 D-186 (23/12) Hết hàng phủ đen mờ
+D:737 D-187 (23/12) Thẻ đơn trong Hỗ trợ hiện đủ tài khoản
+D:740 D-188 (23/12) Bảng nguồn tối đa bảy cột
+D:743 D-189 (23/12) Popup nguồn: hình trước, chữ sau
+D:746 D-190 (23/12) Dữ liệu lớn chắc chắn vào được máy cá nhân
+D:749 D-191 (23/12) Giao đủ một lần hoặc hoàn đủ tiền, không giao lẻ
+D:752 D-192 (23/12) Mỗi bot canboso là một nguồn riêng
+D:755 D-193 (23/12) Hỗ trợ không thiệt cho hai bên
+D:758 D-194 (23/12) Phân chia lợi nhuận trong Kinh doanh (không dùng chữ …
+D:761 D-195 (23/12) Tạm dừng bảo hành từng khách
+D:764 D-196 (23/12) Ba ngôn ngữ: Việt, Anh, Thái
+D:767 D-197 (23/12) Chủ cửa hàng thấy đúng như khách
+D:770 D-198 (23/12) Công cụ chung nằm một chỗ
+D:773 D-199 Tài liệu API gọn, tiêu đề bảng dính không hở (thay phần thẻ v…
+D:777 D-200 Hỗ trợ trên điện thoại chỉ cuộn danh sách
+D:780 D-201 Gương mờ bật tắt được
+D:785 D-202 Khách không hủy được đơn đang chuẩn bị (thay phần khách tự hủ…
+D:790 D-203 Bấm tiêu đề màn quản trị là mở video hướng dẫn
+D:797 D-204 Tài liệu API là cho mọi người, không câu dặn dò thừa
 R:7 2026-12-07  Popup chi tiết khách trên mobile bị cắt nhãn bên trái
 R:8 2026-12-07  Popup hoàn tiền: ô nhập lệch trái, nút Hoàn đỏ đậm khác nút c…
 R:9 2026-12-07  Nội dung chuyển khoản thiếu tên khách

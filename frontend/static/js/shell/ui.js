@@ -98,7 +98,7 @@ function peBd() { const e = $('#peBdBox'); if (e) { e.innerHTML = badgeEditor() 
 const _openProduct = openProduct;
 openProduct = function (id) {
   _openProduct(id); FEAT_EDIT = false; const p = pOf(id); if (!p) return; PE.sold = { mode: p.soldMode || 'real', base: p.soldBase || 0, min: p.soldMin || 0, max: p.soldMax || 0, rhythm: p.soldRhythm || 'even' }; PE.badges = parseBadges(p.badges).map(b => ({ t: b.t, i: b.i || '', c: b.c || '' }));
-  const sec = [...$$('.dw-sec')].find(x => x.querySelector('h4') && x.querySelector('h4').textContent === 'Thông tin'); if (sec) sec.insertAdjacentHTML('afterend', '<div id="peBdBox"></div>'); peBd();
+  const sec = [...$$('.dw-sec')].find(x => x.querySelector('h4') && viText(x.querySelector('h4')) === 'Thông tin'); if (sec) sec.insertAdjacentHTML('afterend', '<div id="peBdBox"></div>'); peBd();
 };
 const _peSave = peSave;
 peSave = async function () {

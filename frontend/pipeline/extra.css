@@ -1262,7 +1262,7 @@ html[data-theme="dark"] { --wk-topup: #34d399; --wk-bonus: #22d3ee; --wk-order: 
   #view-admin .tbl-wrap thead { display: none; }
   #view-admin .tbl-wrap tbody tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 3px 16px; padding: 10px 14px; border-bottom: 1px solid var(--border); position: relative; }
   #view-admin .tbl-wrap tbody td { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-width: 0; text-align: left; font-size: 13px; }
-  #view-admin .tbl-wrap tbody td[data-l]::before { content: attr(data-l); color: var(--muted); font-weight: 400; white-space: nowrap; flex: none; }
+  #view-admin .tbl-wrap tbody td[data-l]::before { content: var(--lt, attr(data-l)); color: var(--muted); font-weight: 400; white-space: nowrap; flex: none; }
   #view-admin .tbl-wrap tbody td[data-t] { order: -1; grid-column: 1 / -1; justify-content: flex-start; font-weight: 600; }
   #view-admin .tbl-wrap tbody td[data-t]::before, #view-admin .tbl-wrap tbody td[data-l=""]::before { content: none; }
   #view-admin .tbl-wrap tbody td[data-a] { grid-column: 1 / -1; justify-content: flex-end; gap: 6px; }

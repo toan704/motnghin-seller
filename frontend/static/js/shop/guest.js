@@ -44,7 +44,7 @@
     return l.filter(p => p.stock > 0).concat(l.filter(p => p.stock <= 0));
   };
   imgOf = function (p) { if (!p.icon && !pfOf(p).d && !imgBy[pfOf(p).k] && p.img) imgBy[pfOf(p).k] = p.img; return `<span class="g-lg">${prodLogo(p, 30)}</span>`; };
-  const edge = () => { const h = document.getElementById('gHead'), g = document.getElementById('shopGrid'); if (!h || !g || !g.children.length) return; const k = [...g.children].filter(e => e.offsetWidth), t = k.length && k[0].getBoundingClientRect().top; const r = Math.max(0, ...k.filter(e => Math.abs(e.getBoundingClientRect().top - t) < 4).map(e => e.getBoundingClientRect().right)); if (r) h.style.width = Math.max(280, Math.round(r - h.getBoundingClientRect().left)) + 'px'; };
+  const edge = () => { const h = document.getElementById('gHead'), g = document.getElementById('shopGrid'); if (!h || !g || !g.children.length) return; const k = [...g.children].filter(e => e.offsetWidth), t = k.length && k[0].getBoundingClientRect().top; const r = Math.max(0, ...k.filter(e => Math.abs(e.getBoundingClientRect().top - t) < 4).map(e => e.getBoundingClientRect().right)); h.style.paddingRight = r && !h.classList.contains('is-plat') ? Math.max(0, Math.min(h.offsetWidth - 280, Math.round(h.getBoundingClientRect().right - r))) + 'px' : ''; };
   { const g = document.getElementById('shopGrid'); if (g) { new MutationObserver(() => requestAnimationFrame(edge)).observe(g, { childList: true }); new ResizeObserver(edge).observe(g); } }
   const _row = rowHtml;
   rowHtml = function (p) {
@@ -71,7 +71,7 @@
     const art = items.slice(0, 6).map((e, i) => `<span style="--i:${i}">${logoHtml(e.pf, 38)}</span>`).join('');
     const h = (window.PUB && PUB.shop) || {}; if (h.hero_on === false) return '';
     const T = (v, d) => (v == null || v === '') ? d : v;
-    const perks = (Array.isArray(h.hero_perks) ? h.hero_perks : []).map(x => String(x).replace('{gia}', min ? fmt(min) : '')).filter(x => x.trim() && !/\{gia\}/.test(x));
+    const perks = (Array.isArray(h.hero_perks) ? h.hero_perks : []).filter(x => min || !String(x).includes('{gia}')).map(x => String(x).replace('{gia}', min ? fmt(min) : '')).filter(x => x.trim() && !/\{gia\}/.test(x));
     const ico = ['zap', 'shield-check', 'tag', 'check', 'headset'];
     const help = T(h.hero_help, ''), btn = T(h.hero_btn, '');
     return `<section class="g-hero" aria-label="Giới thiệu"><div class="g-hero-tx"><h1>${esc(T(h.hero_title, ''))}</h1><p>${esc(T(h.hero_sub, ''))}</p>
@@ -134,16 +134,10 @@
     x.innerHTML = `<ol class="hp-steps">${st.map((t, i) => `<li><span class="hp-n tnum">${i + 1}</span><span>${esc(t)}</span></li>`).join('')}</ol>`;
     confirmBox({ title: 'Gửi yêu cầu hỗ trợ', body: '', ok: 'Gửi yêu cầu', keepExtra: true, onOk: () => gSupport() });
   };
-  function cntAlign() {
-    const c = document.querySelector('.g-head .g-cnt'), g = document.getElementById('shopGrid'); if (!c || !g) return;
-    const cs = [...g.children].filter(x => x.getBoundingClientRect().width > 0); if (!cs.length) { c.style.marginRight = ''; return; }
-    const edge = Math.max(...cs.map(x => x.getBoundingClientRect().right)), head = c.parentElement.getBoundingClientRect().right;
-    c.style.marginRight = Math.max(0, Math.round(head - edge)) + 'px';
-  }
-  window.addEventListener('resize', cntAlign);
+  window.addEventListener('resize', () => edge());
   const _rs = renderShop;
   renderShop = function () {
-    _rs(); chrome(); fold(); cntAlign(); requestAnimationFrame(cntAlign);
+    _rs(); chrome(); fold(); edge(); requestAnimationFrame(edge);
   };
   const _am = applyMe; applyMe = function () { _am(); chrome(); };
 })();

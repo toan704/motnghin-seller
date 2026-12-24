@@ -60,10 +60,10 @@ renderDash = function () {
   $('#kpiRow').innerHTML =
     k('banknote', 'Doanh thu', fmt(c.revenue), deltaHtml(c.revenue, p.revenue), was, "go('admin','biz')", 'blue', Sr.map(x => x.rev)) +
     k('trending-up', 'Lãi gộp', fmt(c.profit), deltaHtml(c.profit, p.profit), c.revenue ? 'giữ lại ' + fmtPct(c.profit / c.revenue * 100) : 'Chưa có lãi trong kỳ', "go('admin','biz');setTimeout(()=>bizView('prod'),400)", c.profit < 0 ? 'red' : 'green', Sr.map(x => x.pro)) +
-    k('file', 'Đơn', fmtN(c.orders), deltaHtml(c.orders, p.orders), c.fail ? c.fail + ' lỗi' : c.orders ? 'mỗi đơn ' + short(Math.round(c.revenue / c.orders)) : 'Chưa có đơn trong kỳ', "go('admin','orders')", 'violet', Sr.map(x => x.n)) +
+    k('file', 'Đơn đã giao', fmtN(c.orders), deltaHtml(c.orders, p.orders), c.fail ? c.fail + ' lỗi' : c.orders ? 'mỗi đơn ' + short(Math.round(c.revenue / c.orders)) : 'Chưa có đơn trong kỳ', "go('admin','orders')", 'violet', Sr.map(x => x.n)) +
     k('users', 'Khách mua', fmtN(c.buyers || 0), deltaHtml(c.buyers || 0, p.buyers || 0), c.newu ? c.newu + ' khách mới' : 'Không có khách mới', "go('admin','users')", 'teal') +
     k('wallet', 'Ví nguồn', fmt(OV.supplier_total), '', `${days < 99 ? 'Đủ mua khoảng ' + Math.floor(days) + ' ngày' : 'Xem từng nguồn'}`, 'srcWallets()', days < 3 ? 'red' : 'amber');
-  renderChart(); renderSide(); renderRecent(true);
+  renderChart(); renderSide(); renderRecent(true); holdBar();
 };
 renderChart = function () {
   const hourly = OV.hourly; let B = OV.series.map(x => { const t = x.t * 1000; return { t, l: hourly ? pad(new Date(t).getHours()) + 'h' : dmy(t), full: hourly ? hm(t) + ' - ' + hm(t + HOUR) + ' ' + dmy(t) : dmy(t), rev: x.rev, pro: x.pro }; });
@@ -94,6 +94,13 @@ renderChart = function () {
   if (!wrap._ro && window.ResizeObserver) { wrap._ro = new ResizeObserver(() => { const w = Math.round(wrap.clientWidth); if (w && Math.abs(w - (wrap._w || 0)) > 8) { wrap._w = w; if (typeof OV !== 'undefined' && OV) renderChart(); } }); wrap._ro.observe(wrap); }
   wrap._w = Math.round(wrap.clientWidth);
 };
+function holdBar() {
+  const k = $('#kpiRow'); if (!k) return; let b = $('#holdBar'); const t = OV && OV.todo;
+  if (!t || !t.hold) { if (b) b.remove(); return; }
+  if (!b) { k.insertAdjacentHTML('beforebegin', '<button type="button" class="hd-bar" id="holdBar"></button>'); b = $('#holdBar'); }
+  b.innerHTML = `${ic('wallet', 17)}<span><b>${t.hold} đơn đang chờ nạp ví nguồn</b><small class="tnum">Cần thêm ${fmt(t.hold_need)}</small></span><em>Xem${ic('chevron-right', 14)}</em>`;
+  b.onclick = () => t.hold === 1 && t.hold_code ? openOrder(t.hold_code, true) : oGo('processing', 'month');
+}
 renderSide = function () {
   $$('#sideSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === S.side));
   if (!OV) return;
@@ -101,6 +108,7 @@ renderSide = function () {
     const t = OV.todo;
     const items = [
       t.warranty && [t.warranty_unread ? 'err' : 'warn', 'headset', 'Yêu cầu hỗ trợ', 'Chờ xử lý' + (t.warranty_unread ? ', ' + t.warranty_unread + ' chưa đọc' : ''), t.warranty, "go('admin','sup')"],
+      t.hold && ['err', 'wallet', 'Đơn chờ nạp ví nguồn', 'Nạp thêm ' + fmt(t.hold_need), t.hold, "oGo('processing','month')"],
       t.failed && ['err', 'alert', 'Đơn lỗi', '24 giờ', t.failed, "oGo('failed','month')"],
       t.sup_err && ['err', 'alert', 'Nguồn hàng lỗi', 'Kiểm tra kết nối', t.sup_err, "go('admin','products');pTab('cmp')"],
       (t.sup_low || (OV.days_left != null && OV.days_left < 3)) && ['err', 'wallet', 'Ví nguồn thấp', OV.days_left != null && OV.days_left < 99 ? '~' + Math.floor(OV.days_left) + ' ngày' : 'Dưới ngưỡng', t.sup_low || '', "go('admin','cfg');cfgGo('sup')"],
@@ -366,11 +374,12 @@ renderUsers = function () {
 };
 var uGo = function (st) { go('admin', 'users'); ddSet('uSt', st || ''); $('#uQ').value = ''; renderUsers(); };
 async function userPut(id, body, msg) { try { await API.put('/api/admin/users/' + id, body); await loadUsers(); renderUsers(); await loadOverviewQuiet(); renderAdmTabs(); toast(msg); } catch (e) { toast(e.message, 1); } }
+function userWar(id, off) { const go = () => userPut(id, { war_off: off }, off ? 'Đã tạm dừng bảo hành' : 'Đã mở lại bảo hành'); if (off) confirmBox({ title: 'Tạm dừng bảo hành?', body: 'Khách vẫn mua hàng bình thường nhưng không gửi được yêu cầu hỗ trợ mới.', ok: 'Tạm dừng', onOk: go }); else go(); }
 userMenu = function (e, id) {
   const u = USERS.find(x => x.id === id);
   rowMenu(e, [{ i: 'user', l: 'Thông tin tài khoản', f: () => userInfo(id) }, { i: 'file', l: 'Xem đơn', f: () => userGo(u.name) }, { i: 'trend', l: 'Xem kinh doanh', f: () => bizFor('user', u.name) }, { i: 'wallet', l: 'Cộng / trừ ví', f: () => openCredit(id) },
     { i: 'key', l: 'Đặt mật khẩu', f: () => userPw(id) }, { i: 'login', l: 'Đăng nhập tài khoản này', f: () => userImp(id) },
-    'hr', { i: 'ban', l: u.blocked ? 'Mở khóa' : 'Khóa', d: !u.blocked, f: () => userPut(id, { blocked: !u.blocked }, u.blocked ? 'Đã mở khóa' : 'Đã khóa') }]);
+    'hr', { i: 'shield', l: u.warOff ? 'Mở lại bảo hành' : 'Tạm dừng bảo hành', f: () => userWar(id, !u.warOff) }, { i: 'ban', l: u.blocked ? 'Mở khóa' : 'Khóa', d: !u.blocked, f: () => userPut(id, { blocked: !u.blocked }, u.blocked ? 'Đã mở khóa' : 'Đã khóa') }]);
 };
 function userPw(id) {
   const u = USERS.find(x => x.id === id);
@@ -398,7 +407,7 @@ async function userInfo(id) {
   const l0 = lg[0], where = x => esc([x.city, x.region, x.country].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(', ') || 'Chưa rõ');
   m.firstElementChild.innerHTML = `<div class="modal-hdr"><span>${ic('user', 15)}Thông tin khách</span>${kit.close("closeModal('modalUinfo')")}</div>
     <div class="modal-body ui-body">
-      <div class="ui-id">${typeof gav === 'function' ? gav(u.picture, 48) : ''}<div class="ui-nm"><b>${esc(nm)}</b><span class="muted">${wbrMail(gg ? u.email : '@' + u.username)}${u.phone ? ', ' + esc(u.phone) : ''}</span></div>${stTxt(tier[1], tier[0])}${u.blocked ? stTxt('st-err', 'Đã khóa') : ''}<button type="button" class="bz-q" data-help="Phân hạng theo tổng tiền đã mua. Mức khá và mức lớn chỉnh ở Cấu hình, Ví và thưởng." aria-label="Giải thích">${ic('circle-question-mark', 12)}</button></div>
+      <div class="ui-id">${typeof gav === 'function' ? gav(u.picture, 48) : ''}<div class="ui-nm"><b>${esc(nm)}</b><span class="muted">${wbrMail(gg ? u.email : '@' + u.username)}${u.phone ? ', ' + esc(u.phone) : ''}</span></div>${stTxt(tier[1], tier[0])}${u.blocked ? stTxt('st-err', 'Đã khóa') : ''}${u.war_off ? stTxt('st-wait', 'Tạm dừng bảo hành') : ''}<button type="button" class="bz-q" data-help="Phân hạng theo tổng tiền đã mua. Mức khá và mức lớn chỉnh ở Cấu hình, Ví và thưởng." aria-label="Giải thích">${ic('circle-question-mark', 12)}</button></div>
       <div class="pg-k sm">${k('Số dư ví', fmt(u.balance), '', 't-amber')}${k('Đã mua', fmt(sp), (u.orders || 0) + ' đơn', 't-blue')}${k('Đã nạp', fmt(u.topup_total || 0), (u.topup_count || 0) + ' lần', 't-green')}${k('Mua gần nhất', u.last_order ? dt(ms(u.last_order)) : '—')}</div>
       <div class="ui-cols"><div class="dw-sec"><h4>Tài khoản</h4><div class="kv">${kv('Ngày tạo', T(u.created_at))}${kv('Đăng nhập', (u.login_count || 0) + ' lần, gần nhất ' + T(u.last_login || u.last_seen))}${l0 ? kv('Thiết bị', esc(l0.device + ', ' + l0.os)) + kv('Trình duyệt', brTag(l0.browser)) + kv('Vị trí', where(l0)) + kv('Địa chỉ IP', `<span class="tnum">${esc(l0.ip)}</span>`) : kv('Thiết bị', '—')}${pwx ? kv('Mật khẩu', `<span class="pw-row"><code class="tnum">${esc(u.password)}</code><button class="icon-btn" onclick="copyTxt('${esc(u.password).replace(/'/g, '')}')" aria-label="Sao chép" data-tip="Sao chép">${ic('copy', 14)}</button></span>`) : ''}${(d.keys || []).length ? kv('Khóa API', d.keys.length + ' khóa') : ''}</div></div>
       <div class="dw-sec"><h4>Biến động ví</h4><div class="ui-sc">${d.ledger.length ? `<table class="tbl-mini wk-mini"><tbody>${d.ledger.slice(0, 60).map(l => `<tr><td class="muted nowrap tnum">${T(l.created_at)}</td><td>${walKind(l.kind)}</td><td class="num nowrap">${walAmt(l.amount)}</td></tr>`).join('')}</tbody></table>` : '<div class="muted">Chưa có giao dịch</div>'}</div></div></div>

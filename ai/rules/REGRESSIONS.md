@@ -159,3 +159,30 @@ Triệu chứng: `.sp-os` cao 220px làm hàng thứ 4 bị cắt, phía dưới
 | 23/12 | Thông báo nổi che nút Từ chối, Đóng yêu cầu | đặt ở góc dưới phải | góc trên phải; eye_check DOCK |
 | 23/12 | Tab Kinh doanh có viền bo góc, các tab khác thì không | thẻ mới không nằm trong danh sách làm phẳng | `#adm-biz > .card.bz` |
 | 23/12 | Chữ "1 sản phẩm" dính vào tên danh mục | hai chữ nằm chung hàng không khoảng cách | bỏ vì lặp |
+| 23/12 | Dữ liệu lớn không vào máy chủ dự án | chỉ nạp khi có DEV_RELOAD=1, web được mở bằng cách khác thì bỏ qua trong im lặng | nhận biết máy cá nhân, thêm nút nạp tay; test_dev_box |
+| 23/12 | Tài khoản khách ở thẻ đơn bị cắt "thu52066@mail...." | cột hẹp và ép một dòng | thẻ rộng hơn, cho xuống dòng; owner_check |
+| 23/12 | Biểu đồ popup nguồn hẹp 280px | tên lớp CSS trùng lớp cũ `.pv-m` | đổi sang `.ngp-*`; owner_check đo bề rộng biểu đồ |
+| 23/12 | Ví nguồn đủ 1 cái nhưng gửi mua cả 10 nên bị từ chối hết | không so số cần mua với ví trước khi gửi | gửi đúng số ví mua được; test_hold |
+| 23/12 | Lỗi có chữ "tài khoản" bị hiểu là hết kho | dò chữ "kho" nằm trong "khoản" | dò theo từ; test_canboso_ip_penalty_and_errors |
+| 23/12 | Tài khoản nguồn tặng thêm bị bỏ mất | cắt danh sách theo số đặt mua | ghi vào tiến trình đơn |
+| 23/12 | Đổi bảo hành hết hàng vẫn báo khách đã đổi | không xem kết quả đơn đổi | đơn đổi hỏng thì giữ yêu cầu mở; đổi lại được nhiều lần |
+| 23/12 | Đơn nguồn không trả lời không đóng được | chỉ hoàn được đơn đã xong | quản trị đóng và hoàn, có nhắc hỏi nguồn trước; test_hold |
+| 23/12 | Tắt máy giữa lúc mua thì mua lần hai | dấu vết 'pending' không được coi là đang mua | hỏi lại cùng mã; test_restart_while_buying_never_buys_twice |
+| 23/12 | Hai lượt cùng mua một đơn | gỡ khóa đơn khi còn lượt đang chờ, vòng hỏi lại không khóa | giữ khóa, một lượt hỏi lại; test_parallel_runs_buy_once |
+| 23/12 | Nguồn chớp lỗi một nhịp là hoàn tiền đơn đang chờ | thấy hết nguồn là đóng đơn | còn giờ hẹn thì chờ tiếp; test_source_blip_keeps_waiting |
+| 23/12 | Đơn mới giành tiền vừa nạp cho đơn cũ | không để dành tiền ví | test_topup_reserved_for_waiting_order |
+| 23/12 | Giao tài khoản rỗng cho khách | nguồn trả dòng trống vẫn tính là hàng | test_blank_accounts_not_delivered |
+| 23/12 | Khách tự hủy lại nhận thư "vừa hết hàng" | dùng chung kết quả đơn hỏng | test_cancel_reads_as_cancel |
+| 23/12 | Chưa đăng nhập, ít hàng: tiêu đề "Tất cả" trôi vào giữa | JS đặt cứng bề rộng rồi CSS căn giữa | JS chỉ đặt padding; owner_check "thẳng mép trái" với 1 danh mục, ít hàng, không có hàng |
+| 23/12 | Chủ cửa hàng thấy 16 món, khách thấy 4 | hàng thử lẫn vào Cửa hàng của quản trị | test_admin_storefront_same_as_guest |
+| 23/12 | Nút ghi "Hủy" nhưng bấm là xóa thành viên | confirmBox đổi nhãn nút đầu tiên, trúng nút phụ | owner_check "giữ đúng nhãn" |
+| 23/12 | Khung Kênh liên hệ lọt sang tab khác | display:flex đè thuộc tính hidden | owner_check "không lọt sang tab khác" |
+| 23/12 | Đơn đến lúc đang mở popup không hiện ra | bỏ qua cập nhật khi mở popup mà không tải bù | bridge.js tải bù khi đóng popup |
+| 23/12 | Kinh doanh và Tổng quan lệch doanh thu từng giờ | chia mốc theo phút hiện tại | test_biz_hours_match_overview |
+| 23/12 | Ngoài Cửa hàng mất chuông, ngôn ngữ, tài khoản | thanh công cụ chỉ nằm trong một trang | owner_check "đủ chuông, ngôn ngữ, tài khoản" |
+| 23/12 | Nhật ký tắt bán vẫn ghi Bật bán | chỉ lưu tên trường, không lưu giá trị | test_audit_on_off |
+| 24/12 | Chữ lọt qua khe trên tiêu đề bảng khi cuộn | viền bảng gộp hở 1px với tiêu đề dính; mức phóng Windows lẻ điểm ảnh | gap_check.py ở 100, 110, 125, 150% |
+| 24/12 | Nhật ký hai dòng chữ đè nhau | cột flex ép dòng về chiều cao tối thiểu | eye_check, .au-r flex none |
+| 24/12 | Tab Cửa hàng, Thông báo trong Cấu hình trống khi xem tiếng Anh, Thái | so chữ đang hiện với nhãn tiếng Việt; phải so bằng viText() | lang_check.py báo TAB TRONG |
+| 24/12 | Banner khách lạ hiện "Chỉ từ" không có giá khi chưa có hàng | bỏ dòng có {gia} khi không có giá | guest.js |
+| 24/12 | Nút mũi tên xuống bị tin nhắn đè, Hỗ trợ cuộn cả trang trên điện thoại | .sp-bub có z-index 1 còn nút không có; khung danh sách không có chiều cao | sup_scroll.py |

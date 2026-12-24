@@ -1,0 +1,2828 @@
+vi	en	th
+% (¤ yêu cầu trong ¤ ngày). Xem tab Rủi ro.	% (¤ requests in ¤ days). See the Risk tab.	% (¤ คำขอใน ¤ วัน) ดูแท็บความเสี่ยง
+% riêng	Custom %	% เฉพาะ
+% đơn thất bại trong kỳ	% of orders failed in this period	% คำสั่งซื้อไม่สำเร็จในช่วงนี้
+(lỗi)	(error)	(ผิดพลาด)
+(tắt)	(off)	(ปิด)
++ Nạp	+ Top up	+ เติม
++¤ dự phòng	+¤ backup	+¤ สำรอง
+- Không đăng nhập quá một thiết bị cùng lúc	- Do not sign in on more than one device at a time	- อย่าเข้าสู่ระบบเกินหนึ่งอุปกรณ์พร้อมกัน
+- Không đổi mật khẩu và email khôi phục	- Do not change the password or recovery email	- อย่าเปลี่ยนรหัสผ่านและอีเมลกู้คืน
+- Kiểm tra tài khoản ngay sau khi nhận	- Check the account right after you receive it	- ตรวจสอบบัญชีทันทีหลังได้รับ
+. Chưa bật gửi thư, hãy lưu cấu hình Gmail trước	. Email is off, save the Gmail settings first	. ยังไม่เปิดส่งอีเมล บันทึกการตั้งค่า Gmail ก่อน
+/đơn	/order	/คำสั่งซื้อ
+0 dòng	0 lines	0 บรรทัด
+1 năm	1 year	1 ปี
+1 phút	1 minute	1 นาที
+1 tài khoản	1 account	1 บัญชี
+1. Mở CapCut, chọn Đăng nhập bằng email	1. Open CapCut, choose Sign in with email	1. เปิด CapCut เลือกเข้าสู่ระบบด้วยอีเมล
+10 ngày	10 days	10 วัน
+15 ngày	15 days	15 วัน
+180 ngày	180 days	180 วัน
+2. Dán tài khoản và mật khẩu trong đơn	2. Paste the account and password from your order	2. วางบัญชีและรหัสผ่านจากคำสั่งซื้อ
+24 giờ	24 hours	24 ชั่วโมง
+3 ngày	3 days	3 วัน
+3. Không đổi mật khẩu	3. Do not change the password	3. อย่าเปลี่ยนรหัสผ่าน
+30 ngày	30 days	30 วัน
+30 ngày qua	Last 30 days	30 วันที่ผ่านมา
+30 ngày ¤	30 days ¤	30 วัน ¤
+5 phút	5 minutes	5 นาที
+6 tháng	6 months	6 เดือน
+60 ngày	60 days	60 วัน
+7 ngày	7 days	7 วัน
+90 ngày	90 days	90 วัน
+API báo	API says	API แจ้ง
+API báo tổng	API total	API แจ้งรวม
+API đang tạm đóng	The API is closed for now	API ปิดชั่วคราว
+Admin đăng nhập	Admin signed in	แอดมินเข้าสู่ระบบ
+Adobe CC All Apps 1 tháng	Adobe CC All Apps 1 month	Adobe CC All Apps 1 เดือน
+Ai cũng 1 phần là chia đều. Người 2 phần nhận gấp đôi.	Give everyone 1 share to split evenly. Someone with 2 shares gets double.	ทุกคน 1 ส่วนคือแบ่งเท่ากัน คนที่มี 2 ส่วนได้สองเท่า
+Ai nuôi cửa hàng	Who keeps the store going	ใครช่วยให้ร้านอยู่ได้
+An toàn	Safe	ปลอดภัย
+An toàn mua hàng	Buying safety	ความปลอดภัยการซื้อ
+Banner đầu trang	Top banner	แบนเนอร์หน้าแรก
+Bao lâu nhận được hàng?	How long until I get my order?	นานแค่ไหนกว่าจะได้สินค้า?
+Biên cao	High margin	กำไรสูง
+Biên lãi	Margin	อัตรากำไร
+Biên lợi nhuận	Profit margin	อัตรากำไร
+Biên lợi nhuận cao nhất	Highest profit margin	อัตรากำไรสูงสุด
+Biên độ	Range	ช่วงแกว่ง
+Biên độ giá	Price range	ช่วงราคา
+Biến động mạnh	Big swings	แกว่งแรง
+Biến động ví	Wallet activity	ความเคลื่อนไหวกระเป๋าเงิน
+Biểu tượng thẻ	Card icon	ไอคอนการ์ด
+Biểu đồ giá nhập	Cost chart	กราฟต้นทุน
+Bo tròn	Rounded	มุมมน
+Bot Đức Thắng	Bot Đức Thắng	Bot Đức Thắng
+Bài viết	Article	บทความ
+Bán	Sell	ขาย
+Bán cho	Sold to	ขายให้
+Bán chạy	Best selling	ขายดี
+Bán chạy nhất	Best selling	ขายดีสุด
+Bán hàng	Selling	การขาย
+Bán hàng tự động trên web hoặc bot của bạn.	Sell automatically on your own site or bot.	ขายอัตโนมัติบนเว็บหรือบอทของคุณ
+Bán lỗ	Selling at a loss	ขายขาดทุน
+Bán qua API	Sold via API	ขายผ่าน API
+Bán sản phẩm này	Sell this product	ขายสินค้านี้
+Bán sẽ lỗ	Would sell at a loss	ขายแล้วขาดทุน
+Bán ¤, biên ¤	Sold ¤, margin ¤	ขาย ¤ อัตรากำไร ¤
+Bán ¤, thu ¤, lãi	Sold ¤, revenue ¤, profit	ขาย ¤ รายรับ ¤ กำไร
+Báo cho tôi	Notify me	แจ้งฉัน
+Báo khi có hàng	Notify me	แจ้งเมื่อมีสินค้า
+Báo khi giá nhập tăng hoặc giảm từ mức này.	Alert when cost rises or falls by this much.	แจ้งเมื่อต้นทุนเพิ่มหรือลดตั้งแต่ระดับนี้
+Báo khi giá nhập đổi bất thường	Alert on unusual cost changes	แจ้งเมื่อต้นทุนเปลี่ยนผิดปกติ
+Báo kèm gợi ý đẩy hàng: hạ giá bán, đưa lên khuyến mãi.	Includes tips to push the item: lower the price, put it on promotion.	แจ้งพร้อมคำแนะนำ: ลดราคาขาย จัดโปรโมชัน
+Báo qua email và mục Lịch sử	By email and in History	แจ้งทางอีเมลและในประวัติ
+Bây giờ	Now	ตอนนี้
+Bù bảo hành	Warranty cover	ชดเชยประกัน
+Bù lỗi, nạp tay	Compensation, manual top-up	ชดเชย เติมเอง
+Bù trừ kỳ trước	Previous period adjustment	ปรับจากงวดก่อน
+Bù đơn giao chậm	Compensation for a late order	ชดเชยคำสั่งซื้อล่าช้า
+Bùng nổ	Burst	พุ่งแรง
+Bước làm tròn	Rounding step	ขั้นการปัดเศษ
+Bước ¤ trên ¤	Step ¤ of ¤	ขั้นตอน ¤ จาก ¤
+Bạn	You	คุณ
+Bạn cho biết tài khoản nào bị lỗi.	Please tell us which account has the problem.	แจ้งด้วยว่าบัญชีใดมีปัญหา
+Bạn chưa có yêu cầu hỗ trợ	You have no support requests	คุณยังไม่มีคำขอช่วยเหลือ
+Bạn có thay đổi chưa lưu.	You have unsaved changes.	มีการแก้ไขที่ยังไม่บันทึก
+Bạn có ¤ phản hồi mới	You have ¤ new replies	คุณมีคำตอบใหม่ ¤ รายการ
+Bạn gửi giúp ảnh màn hình lỗi.	Please send a screenshot of the error.	ช่วยส่งภาพหน้าจอข้อผิดพลาด
+Bạn gửi từ mục Kênh gửi	Sent by you from Sending channels	คุณส่งจากช่องทางส่ง
+Bạn mở phần Hướng dẫn trong đơn, làm theo ba bước là được.	Open Guide in your order and follow the three steps.	เปิดคู่มือในคำสั่งซื้อ ทำตามสามขั้นตอน
+Bạn phản hồi yêu cầu hỗ trợ	You reply to a support request	คุณตอบคำขอช่วยเหลือ
+Bạn thử đăng nhập lại trên một thiết bị duy nhất rồi báo kết quả giúp chúng tôi.	Please sign in again on one device only and tell us the result.	ลองเข้าสู่ระบบอีกครั้งในอุปกรณ์เดียว แล้วแจ้งผลให้เรา
+Bạn đã hủy đơn	You canceled the order	คุณยกเลิกคำสั่งซื้อแล้ว
+Bạn đã đăng ký tối đa 20 sản phẩm chờ hàng	You are already waiting for 20 products, the maximum	คุณลงชื่อรอสินค้าครบ 20 รายการแล้ว
+Bạn đã đăng nhập bằng Google: ¤	You signed in with Google: ¤	คุณเข้าสู่ระบบด้วย Google: ¤
+Bảo hành	Warranty	ประกัน
+Bảo hành #	Warranty #	ประกัน #
+Bảo hành cao	High warranty rate	เคลมสูง
+Bảo hành cao, rủi ro	High warranty rate, risky	เคลมสูง เสี่ยง
+Bảo hành còn ¤ ngày	Warranty: ¤ days left	ประกันเหลือ ¤ วัน
+Bảo hành nhiều	Many warranty claims	เคลมเยอะ
+Bảo hành theo từng gói	Warranty on every plan	ประกันตามแต่ละแพ็กเกจ
+Bảo hành thành công	Warranty done	ประกันสำเร็จ
+Bảo hành từ	Warranty from	ประกันตั้งแต่
+Bảo hành ¤ ngày	¤-day warranty	ประกัน ¤ วัน
+Bảo hành đổi tài khoản khi gặp lỗi, hỗ trợ nhanh mỗi ngày, hàng luôn sẵn.	Faulty accounts are replaced, quick support every day, always in stock.	บัญชีมีปัญหาเปลี่ยนให้ ช่วยเหลือรวดเร็วทุกวัน สินค้าพร้อมเสมอ
+Bảo hành đủ hạn	Full-term warranty	ประกันเต็มระยะ
+Bảo trì	Maintenance	ปิดปรับปรุง
+Bấm Thêm kênh để chọn Zalo, Telegram, Facebook...	Press Add channel to choose Zalo, Telegram, Facebook...	กดเพิ่มช่องทางเพื่อเลือก Zalo, Telegram, Facebook...
+Bấm Thêm để gắn hàng từ nguồn hàng hoặc kho riêng.	Press Add to attach items from a supplier or your own stock.	กดเพิ่มเพื่อผูกสินค้าจากแหล่งหรือสต็อกของคุณ
+Bấm vào đây, chúng tôi hướng dẫn bạn gửi yêu cầu.	Press here and we will show you how to send a request.	กดที่นี่ เราจะแนะนำวิธีส่งคำขอ
+Bấm Đăng nhập ở góc trên bên phải.	Press Sign in at the top right.	กดเข้าสู่ระบบที่มุมขวาบน
+Bấm để sao chép	Press to copy	กดเพื่อคัดลอก
+Bấm để xem phản hồi cho yêu cầu của bạn.	Press to read the reply to your request.	กดเพื่อดูคำตอบของคำขอ
+Bấm để xem từng lần đổi	Press to see each price change	กดเพื่อดูการเปลี่ยนราคาแต่ละครั้ง
+Bấm để xem đơn	Press to view the order	กดเพื่อดูคำสั่งซื้อ
+Bậc thưởng	Bonus tiers	ระดับโบนัส
+Bật	On	เปิด
+Bật bot	Turn on bot	เปิดบอท
+Bật bán	Start selling	เปิดขาย
+Bật bán nhiều	Turn on many	เปิดขายหลายรายการ
+Bật lại	Turn back on	เปิดอีกครั้ง
+Bật nguồn	Turn on supplier	เปิดแหล่ง
+Bật xác minh 2 bước cho Gmail rồi tạo mật khẩu ứng dụng 16 ký tự	Turn on 2-step verification for Gmail, then create a 16-character app password	เปิดยืนยัน 2 ขั้นตอนใน Gmail แล้วสร้างรหัสผ่านแอป 16 ตัว
+Bật âm thanh	Turn sound on	เปิดเสียง
+Bật: mã hàng được đưa vào tab Sản phẩm để bán. Tắt: không lấy về. Nút Hiện trong tab Sản phẩm là việc riêng, quyết định khách có thấy hay không.	On: the item goes to the Products tab for sale. Off: not imported. The Show button in Products is separate and decides whether customers see it.	เปิด: รายการเข้าแท็บสินค้าเพื่อขาย ปิด: ไม่ดึงเข้า ปุ่มแสดงในแท็บสินค้าเป็นอีกส่วน ใช้กำหนดว่าลูกค้าเห็นหรือไม่
+Bật: đưa mã vào tab Sản phẩm. Khác với nút Hiện ở tab Sản phẩm.	On: brings the item into the Products tab. This is separate from the Show button there.	เปิด: นำรายการเข้าแท็บสินค้า แยกจากปุ่มแสดงในแท็บสินค้า
+Bắt đầu	Get started	เริ่มต้น
+Bị khóa, không đăng nhập được	Locked, cannot sign in	ถูกล็อก เข้าสู่ระบบไม่ได้
+Bị từ chối	Declined	ถูกปฏิเสธ
+Bị đăng xuất liên tục	Keeps getting signed out	ถูกออกจากระบบบ่อย
+Bỏ	Remove	เอาออก
+Bỏ biểu tượng	Remove icon	ลบไอคอน
+Bỏ chọn	Deselect	ยกเลิกการเลือก
+Bỏ các mục đang lọc	Remove the filtered items	เอารายการที่กรองออก
+Bỏ hết	Remove all	เอาออกทั้งหมด
+Bỏ lọc	Clear filter	ล้างตัวกรอง
+Bỏ phản hồi	Remove reply	ลบคำตอบ
+Bỏ phần ¤: ¤	Dropped part ¤: ¤	ตัดส่วน ¤: ¤
+Bỏ qua	Skip	ข้าม
+Bỏ qua giao dịch	Ignore transaction	ข้ามธุรกรรม
+Bỏ qua nhé	Never mind	ข้ามไปนะ
+Bỏ qua ¤: ¤	Skipped ¤: ¤	ข้าม ¤: ¤
+Bỏ thay đổi	Discard changes	ทิ้งการแก้ไข
+Bỏ thay đổi?	Discard changes?	ทิ้งการแก้ไข?
+Bỏ trống	Leave empty	เว้นว่าง
+Bỏ tệp	Remove file	ลบไฟล์
+Bỏ ¤ mã hàng	Remove ¤ items	เอาออก ¤ รายการ
+Bỏ ảnh	Remove image	ลบรูป
+Bội số làm tròn	Round to multiples of	ปัดเป็นจำนวนเท่าของ
+Bội số ¤	Multiple of ¤	จำนวนเท่าของ ¤
+Cam đỏ	Orange red	ส้มแดง
+Canva Pro 1 năm	Canva Pro 1 year	Canva Pro 1 ปี
+Canva Pro 1 tháng	Canva Pro 1 month	Canva Pro 1 เดือน
+Canva báo hết lượt dùng, nhờ kiểm tra giúp.	Canva says the limit is reached, please check.	Canva แจ้งว่าใช้ครบโควตา ช่วยตรวจให้หน่อย
+Cao	High	สูง
+Cao nhất	Highest	สูงสุด
+CapCut Pro 30 ngày	CapCut Pro 30 days	CapCut Pro 30 วัน
+CapCut Pro 7 ngày	CapCut Pro 7 days	CapCut Pro 7 วัน
+ChatGPT Plus 1 tháng	ChatGPT Plus 1 month	ChatGPT Plus 1 เดือน
+Chi phí	Expenses	ค่าใช้จ่าย
+Chi phí vận hành	Operating expenses	ค่าใช้จ่ายดำเนินงาน
+Chi tiêu cao	High spend	ใช้จ่ายสูง
+Chi tiết	Details	รายละเอียด
+Chia ¤. Kỳ này được lưu lại, kỳ ¤ bắt đầu từ 0.	Distribute ¤. This period is kept; period ¤ starts from 0.	แบ่ง ¤ งวดนี้จะถูกเก็บไว้ งวด ¤ เริ่มจาก 0
+Cho khách kết nối bằng API	Let customers connect by API	ให้ลูกค้าเชื่อมต่อผ่าน API
+Cho mọi người xem	Visible to everyone	ทุกคนดูได้
+Chu kỳ	Interval	รอบเวลา
+Chuyển	Transfer	โอน
+Chuyển khoản	Bank transfer	โอนเงิน
+Chuyển khoản ngân hàng	Bank transfer	โอนผ่านธนาคาร
+Chuông	Bell	กระดิ่ง
+Chào bạn, đơn {ext} mua {sp} bị hết hạn sớm, thiếu ngày so với gói. Nhờ bạn kiểm tra và bù ngày hoặc hoàn phần thiếu giúp.	Hello, order {ext} for {sp} expired early and is short of days. Please check and add the days or refund the missing part.	สวัสดีค่ะ คำสั่งซื้อ {ext} สินค้า {sp} หมดอายุก่อนกำหนด วันขาดจากแพ็กเกจ รบกวนตรวจสอบและชดเชยวันหรือคืนส่วนที่ขาดค่ะ
+Chào bạn, đơn {ext} mua {sp} không đăng nhập được ({tk}). Nhờ bạn đổi tài khoản khác giúp.	Hello, order {ext} for {sp} cannot sign in ({tk}). Please replace the account.	สวัสดีค่ะ คำสั่งซื้อ {ext} สินค้า {sp} เข้าสู่ระบบไม่ได้ ({tk}) รบกวนเปลี่ยนบัญชีให้ด้วยค่ะ
+Chào bạn, đơn {ext} mua {sp} lỗi và không còn hàng đổi. Nhờ bạn hoàn tiền vào ví giúp.	Hello, order {ext} for {sp} is faulty and there is no stock to replace it. Please refund the wallet.	สวัสดีค่ะ คำสั่งซื้อ {ext} สินค้า {sp} มีปัญหาและไม่มีสินค้าให้เปลี่ยน รบกวนคืนเงินเข้ากระเป๋าด้วยค่ะ
+Chèn thông tin tự điền	Insert auto-filled field	แทรกข้อมูลอัตโนมัติ
+Chép từ kỳ trước	Copy from previous period	คัดลอกจากงวดก่อน
+Chênh	Gap	ต่าง
+Chênh lệch	Difference	ส่วนต่าง
+Chính chủ	Owner account	บัญชีเจ้าของ
+Chính sách	Policies	นโยบาย
+Chính sách bảo hành và đổi trả	Warranty and returns policy	นโยบายประกันและการเปลี่ยนคืน
+Chính sách bảo mật	Privacy policy	นโยบายความเป็นส่วนตัว
+Chính sách hoàn tiền	Refund policy	นโยบายคืนเงิน
+Chúc mừng	Congratulations	ยินดีด้วย
+Chúng tôi chỉ lưu thông tin cần thiết để vận hành tài khoản: tên đăng nhập, số điện thoại, lịch sử đơn và giao dịch ví. Thông tin không bán và không chia sẻ cho bên thứ ba ngoài việc xử lý đơn hàng. Bạn có thể yêu cầu xoá tài khoản bằng cách liên hệ cửa hàng.	We keep only what is needed to run your account: username, phone number, order history and wallet transactions. We never sell it, and share it only to process orders. You can ask us to delete your account by contacting the store.	เราเก็บเฉพาะข้อมูลที่จำเป็น: ชื่อผู้ใช้ เบอร์โทร ประวัติคำสั่งซื้อและธุรกรรมกระเป๋า ไม่ขายและไม่เปิดเผยแก่บุคคลที่สามนอกจากเพื่อดำเนินการคำสั่งซื้อ คุณขอลบบัญชีได้โดยติดต่อร้าน
+Chúng tôi hoàn lại phần ngày còn thiếu.	We refund the missing days.	เราคืนเงินส่วนวันที่ขาด
+Chúng tôi mở phiếu hỗ trợ cho đơn này	We opened a support ticket for this order	เราเปิดคำขอช่วยเหลือให้คำสั่งซื้อนี้
+Chúng tôi sẽ đổi tài khoản mới nếu hôm nay chưa xong.	We will replace the account if it is not fixed today.	ถ้าวันนี้ยังไม่เสร็จ เราจะเปลี่ยนบัญชีใหม่
+Chúng tôi tiếp nhận: phản hồi trong ngày, có thể xin thêm hình ảnh hoặc thông tin.	We receive it: reply within the day, we may ask for more images or details.	เรารับเรื่อง: ตอบภายในวัน อาจขอรูปหรือข้อมูลเพิ่ม
+Chúng tôi đang kiểm tra thời hạn gói của đơn {ma}. Nếu thiếu ngày sẽ hoàn đúng phần thiếu, có kết quả trong hôm nay.	We are checking the plan length of order {ma}. If days are missing we refund exactly that part, with a result today.	เรากำลังตรวจอายุแพ็กเกจของคำสั่งซื้อ {ma} ถ้าขาดวันจะคืนส่วนที่ขาด ทราบผลภายในวันนี้
+Chúng tôi đang kiểm tra đơn {ma}, có kết quả sẽ báo ngay tại đây.	We are checking order {ma} and will post the result here.	เรากำลังตรวจคำสั่งซื้อ {ma} มีผลจะแจ้งที่นี่ทันที
+Chúng tôi đã nhận, đang kiểm tra.	We received it and are checking.	เราได้รับแล้ว กำลังตรวจสอบ
+Chúng tôi đã phản hồi yêu cầu hỗ trợ	We replied to your support request	เราตอบคำขอช่วยเหลือแล้ว
+Chúng tôi đã tiếp nhận yêu cầu ¤. Thường có kết quả trong vài giờ đến 1 ngày làm việc, bạn theo dõi ngay tại đây.	We received request ¤. Results usually take a few hours to 1 working day; follow it here.	เราได้รับคำขอ ¤ แล้ว ปกติทราบผลในไม่กี่ชั่วโมงถึง 1 วันทำการ ติดตามได้ที่นี่
+Chúng tôi đã tiếp nhận yêu cầu ¤. Yêu cầu đang được hệ thống xử lý, thường có phản hồi từ vài giờ đến 1 ngày làm việc. Kết quả sẽ được thông báo ngay tại đây.	We received request ¤. It is being processed, usually with a reply within a few hours to 1 working day. The result will appear here.	เราได้รับคำขอ ¤ แล้ว กำลังดำเนินการ ปกติจะตอบในไม่กี่ชั่วโมงถึง 1 วันทำการ ผลจะแจ้งที่นี่
+Chưa bán trong kỳ này	Not sold in this period	ช่วงนี้ยังไม่ขาย
+Chưa bán trong kỳ này.	Not sold in this period.	ช่วงนี้ยังไม่ขาย
+Chưa bán trong kỳ.	Not sold in this period.	ช่วงนี้ยังไม่ขาย
+Chưa bán được	Not sold yet	ยังขายไม่ได้
+Chưa bán được món nào trong kỳ.	Nothing sold in this period.	ช่วงนี้ยังขายไม่ได้เลย
+Chưa bật Gmail ở Kênh gửi	Gmail is not set up in Sending channels	ยังไม่เปิด Gmail ในช่องทางส่ง
+Chưa bật gửi thư. Nhập Gmail và mật khẩu ứng dụng trước	Email is off. Enter Gmail and the app password first	ยังไม่เปิดส่งอีเมล ใส่ Gmail และรหัสผ่านแอปก่อน
+Chưa bật nguồn hàng nào	No supplier is on	ยังไม่ได้เปิดแหล่งสินค้า
+Chưa bật tự động, giao dịch ghép tay hoặc qua webhook	Automatic mode is off, match by hand or by webhook	ยังไม่เปิดอัตโนมัติ จับคู่เองหรือผ่าน webhook
+Chưa bật đăng nhập Google	Google sign-in is off	ยังไม่เปิดเข้าสู่ระบบ Google
+Chưa chọn hàng nguồn	No supplier item chosen	ยังไม่เลือกรายการของแหล่ง
+Chưa chọn sản phẩm	No product chosen	ยังไม่เลือกสินค้า
+Chưa chốt	Not final	ยังไม่สรุป
+Chưa cài	Not set up	ยังไม่ตั้งค่า
+Chưa có	None yet	ยังไม่มี
+Chưa có STK	No bank account yet	ยังไม่มีเลขบัญชี
+Chưa có biến động ví	No wallet activity yet	ยังไม่มีความเคลื่อนไหว
+Chưa có bước xử lý nào	No steps yet	ยังไม่มีขั้นตอน
+Chưa có bản sao lưu	No backups yet	ยังไม่มีไฟล์สำรอง
+Chưa có chi phí nào.	No expenses yet.	ยังไม่มีค่าใช้จ่าย
+Chưa có doanh thu	No revenue yet	ยังไม่มีรายได้
+Chưa có doanh thu trong kỳ này.	No revenue in this period.	ช่วงนี้ยังไม่มีรายได้
+Chưa có dữ liệu	No data yet	ยังไม่มีข้อมูล
+Chưa có giao dịch	No transactions yet	ยังไม่มีธุรกรรม
+Chưa có giao dịch.	No transactions yet.	ยังไม่มีธุรกรรม
+Chưa có hàng	No stock yet	ยังไม่มีสินค้า
+Chưa có khách mua	No buyers yet	ยังไม่มีผู้ซื้อ
+Chưa có khách mua trong kỳ này.	No buyers in this period.	ช่วงนี้ยังไม่มีผู้ซื้อ
+Chưa có khách mua trong kỳ.	No buyers in this period.	ช่วงนี้ยังไม่มีผู้ซื้อ
+Chưa có khách nạp	No top-ups yet	ยังไม่มีผู้เติมเงิน
+Chưa có kênh nào	No channels yet	ยังไม่มีช่องทาง
+Chưa có lãi	No profit yet	ยังไม่มีกำไร
+Chưa có lãi trong kỳ	No profit in this period	ยังไม่มีกำไรในช่วงนี้
+Chưa có lần nạp nào.	No top-ups yet.	ยังไม่เคยเติมเงิน
+Chưa có lần đổi giá nào	No price changes yet	ยังไม่เคยเปลี่ยนราคา
+Chưa có mặt hàng	No items yet	ยังไม่มีรายการ
+Chưa có nguồn	No supplier yet	ยังไม่มีแหล่งสินค้า
+Chưa có nguồn hàng	No supplier yet	ยังไม่มีแหล่งสินค้า
+Chưa có nguồn nào phát sinh giao dịch.	No supplier has any transactions yet.	ยังไม่มีแหล่งใดมีธุรกรรม
+Chưa có nguồn thử để nạp	No trial supplier to top up	ยังไม่มีแหล่งทดลองให้เติม
+Chưa có sản phẩm	No products yet	ยังไม่มีสินค้า
+Chưa có số liệu trong kỳ này. Chọn khoảng ngày dài hơn để xem.	No figures for this period. Pick a longer date range.	ไม่มีข้อมูลในช่วงนี้ เลือกช่วงวันที่ให้ยาวขึ้น
+Chưa có thao tác nào	No activity yet	ยังไม่มีการทำงาน
+Chưa có thông báo	No notifications yet	ยังไม่มีการแจ้งเตือน
+Chưa có thưởng	No bonus yet	ยังไม่มีโบนัส
+Chưa có tiền vào trong kỳ	No money in during this period	ไม่มีเงินเข้าในช่วงนี้
+Chưa có tài khoản	No accounts yet	ยังไม่มีบัญชี
+Chưa có yêu cầu hỗ trợ	No support requests yet	ยังไม่มีคำขอช่วยเหลือ
+Chưa có đơn	No orders yet	ยังไม่มีคำสั่งซื้อ
+Chưa có đơn nào	No orders yet	ยังไม่มีคำสั่งซื้อ
+Chưa có đơn trong kỳ	No orders in this period	ไม่มีคำสั่งซื้อในช่วงนี้
+Chưa có đơn trong kỳ.	No orders in this period.	ช่วงนี้ยังไม่มีคำสั่งซื้อ
+Chưa có đơn để hỗ trợ	No orders to support yet	ยังไม่มีคำสั่งซื้อให้ช่วยเหลือ
+Chưa có kết nối nào	No connections yet	ยังไม่มีการเชื่อมต่อ
+Chưa có địa chỉ thật, khách bấm nút sẽ không mở được	No real address yet, the button will not open for customers	ยังไม่มีที่อยู่จริง ลูกค้ากดปุ่มแล้วจะเปิดไม่ได้
+Chưa có ưu đãi.	No offers yet.	ยังไม่มีข้อเสนอ
+Chưa dùng	Not used	ยังไม่ใช้
+Chưa ghi nhận lần đăng nhập nào	No sign-ins recorded	ยังไม่มีประวัติการเข้าสู่ระบบ
+Chưa giao được	Not delivered	ส่งไม่ได้
+Chưa gắn	Not attached	ยังไม่ผูก
+Chưa gắn nguồn nào	No supplier attached	ยังไม่ผูกแหล่ง
+Chưa khớp	Unmatched	ยังไม่จับคู่
+Chưa lưu	Not saved	ยังไม่บันทึก
+Chưa lấy	Not imported	ยังไม่ดึง
+Chưa lấy hàng	Not imported	ยังไม่ดึงสินค้า
+Chưa lấy được hàng để đổi. Thử lại sau, nhập tài khoản vào Kho riêng, hoặc chọn hoàn tiền	Could not get a replacement. Try later, add an account to Own stock, or refund	ยังหาสินค้าเปลี่ยนไม่ได้ ลองใหม่ภายหลัง เพิ่มบัญชีในสต็อกส่วนตัว หรือเลือกคืนเงิน
+Chưa mua	No purchases	ยังไม่เคยซื้อ
+Chưa mua lần nào	Never bought from	ยังไม่เคยซื้อ
+Chưa mua trong kỳ.	No purchases in this period.	ช่วงนี้ยังไม่ซื้อ
+Chưa mua được	Cannot buy yet	ยังซื้อไม่ได้
+Chưa mở tính năng này	This feature is not open yet	ยังไม่เปิดฟีเจอร์นี้
+Chưa nhập API key	No API key yet	ยังไม่ใส่คีย์ API
+Chưa rõ	Unknown	ไม่ทราบ
+Chưa áp dụng	Not in use	ยังไม่ใช้
+Chưa đúng định dạng Client ID	Client ID format is not correct	รูปแบบ Client ID ไม่ถูกต้อง
+Chưa đăng nhập	Not signed in	ยังไม่เข้าสู่ระบบ
+Chưa đồng bộ	Not synced	ยังไม่ซิงค์
+Chưa đổi lần nào	Never changed	ยังไม่เคยเปลี่ยน
+Chưa đủ điều kiện bảo hành	Not covered by warranty	ยังไม่เข้าเงื่อนไขประกัน
+Chưa đủ đơn để xếp hạng	Not enough orders to rank	คำสั่งซื้อยังไม่พอจัดอันดับ
+Chạm vào tài khoản hoặc mật khẩu để sao chép.	Tap the account or password to copy it.	แตะบัญชีหรือรหัสผ่านเพื่อคัดลอก
+Chấm điểm khi đủ	Score once there are	ให้คะแนนเมื่อครบ
+Chậm nhất ¤	By ¤	ภายใน ¤
+Chặn trước khi trừ ví khách và báo số tối đa. Khách mua lại số nhỏ hơn, không có đơn lỗi.	Stops before charging the customer and shows the maximum. The customer buys a smaller number, with no failed order.	หยุดก่อนหักเงินลูกค้าและแจ้งจำนวนสูงสุด ลูกค้าซื้อจำนวนน้อยลง ไม่มีคำสั่งซื้อผิดพลาด
+Chặn và báo số tối đa	Stop and show the maximum	หยุดและแจ้งจำนวนสูงสุด
+Chỉ còn ¤	Only ¤ left	เหลือเพียง ¤
+Chỉ còn ¤ chưa rõ ngày nạp. Lần nạp mới được ghi tự động khi số dư ở nguồn tăng.	Only ¤ has no top-up date. New top-ups are recorded when the supplier balance rises.	เหลือเพียง ¤ ที่ไม่ทราบวันที่เติม การเติมใหม่จะบันทึกเองเมื่อยอดที่แหล่งเพิ่ม
+Chỉ dùng cho nguồn hàng loại Kho tự nhập	Only for the own-stock supplier type	ใช้กับแหล่งแบบสต็อกเองเท่านั้น
+Chỉ hiện một lần.	Shown only once.	แสดงเพียงครั้งเดียว
+Chỉ hiện số lượng mua được ngay, khách không bao giờ đặt quá số hệ thống xử lý được. Tính theo ví từng nguồn hàng, tồn kho, nguồn đang lỗi và vốn không có lãi.	Shows only what can be bought right now, so customers never order more than the system can handle. Based on each supplier wallet, stock, failing suppliers and items with no profit.	แสดงเฉพาะจำนวนที่ซื้อได้ทันที ลูกค้าจะไม่สั่งเกินที่ระบบรับได้ คิดจากกระเป๋าแต่ละแหล่ง สต็อก แหล่งที่มีปัญหา และรายการที่ไม่มีกำไร
+Chỉ lưu ở máy chủ, không hiển thị lại	Stored on the server only, never shown again	เก็บที่เซิร์ฟเวอร์เท่านั้น ไม่แสดงอีก
+Chỉ mở lại được kỳ vừa tất toán	Only the last closed period can be reopened	เปิดได้เฉพาะงวดที่เพิ่งปิด
+Chỉ người đã mua	Buyers only	เฉพาะผู้ซื้อ
+Chỉ người đã mua xem được	Only buyers can see it	เฉพาะผู้ซื้อที่ดูได้
+Chỉ nhận ảnh PNG, JPG, WEBP	PNG, JPG or WEBP images only	รับเฉพาะรูป PNG, JPG, WEBP
+Chỉ nhận ảnh, video MP4, PDF, Word, Excel, PowerPoint, TXT, CSV, ZIP	Images, MP4 video, PDF, Word, Excel, PowerPoint, TXT, CSV and ZIP only	รับเฉพาะรูป วิดีโอ MP4, PDF, Word, Excel, PowerPoint, TXT, CSV, ZIP
+Chỉ thử lại đơn đang xử lý	Only orders in progress can be retried	ลองใหม่ได้เฉพาะคำสั่งซื้อที่กำลังดำเนินการ
+Chỉ tính nguồn đang bán	Active suppliers only	นับเฉพาะแหล่งที่ขายอยู่
+Chỉ từ {gia}	From {gia}	เริ่มต้น {gia}
+Chỉ từ ¤	From ¤	เริ่มต้น ¤
+Chỉ xóa tài khoản chưa bán. Hàng đã bán giữ nguyên trong lịch sử.	Only unsold accounts are deleted. Sold ones stay in history.	ลบเฉพาะบัญชีที่ยังไม่ขาย ที่ขายแล้วยังอยู่ในประวัติ
+Chỉ xóa được lần nạp ghi tay	Only top-ups recorded by hand can be deleted	ลบได้เฉพาะการเติมที่บันทึกเอง
+Chỉnh lãi	Edit markup	แก้ไขกำไร
+Chỉnh lãi, ¤ sản phẩm	Edit markup, ¤ products	แก้ไขกำไร ¤ สินค้า
+Chỉnh quy tắc tính giá bán tự động	Edit automatic pricing rules	แก้ไขกฎตั้งราคาอัตโนมัติ
+Chỉnh ví	Adjust wallet	ปรับกระเป๋า
+Chỉnh ảnh	Edit image	แก้ไขรูป
+Chọn	Select	เลือก
+Chọn biểu tượng	Choose icon	เลือกไอคอน
+Chọn danh mục	Choose category	เลือกหมวดหมู่
+Chọn hoàn tiền hoặc đổi mới	Choose refund or replacement	เลือกคืนเงินหรือเปลี่ยนใหม่
+Chọn hết ¤	Select all ¤	เลือกทั้งหมด ¤
+Chọn icon	Choose icon	เลือกไอคอน
+Chọn loại chi phí	Choose an expense type	เลือกประเภทค่าใช้จ่าย
+Chọn loại nguồn hàng	Choose a supplier type	เลือกประเภทแหล่งสินค้า
+Chọn mẫu	Choose template	เลือกเทมเพลต
+Chọn mặt hàng ở trang Nguồn rồi gắn vào sản phẩm.	Pick items on the Suppliers page, then attach them to a product.	เลือกรายการที่หน้าแหล่งสินค้า แล้วผูกกับสินค้า
+Chọn một yêu cầu hoặc gửi yêu cầu mới	Pick a request or send a new one	เลือกคำขอหรือส่งใหม่
+Chọn một yêu cầu để xử lý	Pick a request to handle	เลือกคำขอเพื่อจัดการ
+Chọn một đơn trong danh sách	Pick an order from the list	เลือกคำสั่งซื้อจากรายการ
+Chọn nguồn hàng	Choose supplier	เลือกแหล่งสินค้า
+Chọn ngày giờ	Pick a date	เลือกวันที่
+Chọn ngày đã nạp	Choose the top-up date	เลือกวันที่เติม
+Chọn sản phẩm	Choose product	เลือกสินค้า
+Chọn sản phẩm khác	Choose another product	เลือกสินค้าอื่น
+Chọn sản phẩm đích khác	Choose a different target product	เลือกสินค้าปลายทางอื่น
+Chọn sản phẩm ở Cửa hàng.	Pick a product in the Store.	เลือกสินค้าในร้าน
+Chọn số lượng rồi bấm Mua ngay. Tiền được trừ từ ví.	Choose a quantity and press Buy now. The money comes from your wallet.	เลือกจำนวนแล้วกดซื้อเลย เงินหักจากกระเป๋า
+Chọn số tiền	Choose an amount	เลือกจำนวนเงิน
+Chọn tất cả	Select all	เลือกทั้งหมด
+Chọn ¤	Select ¤	เลือก ¤
+Chọn Đăng ký, nhập Gmail và mật khẩu bạn muốn dùng. Hoặc bấm Tiếp tục với Google để vào ngay.	Choose Sign up, enter your Gmail and a password. Or press Continue with Google to go right in.	เลือกสมัครสมาชิก ใส่ Gmail และรหัสผ่านที่ต้องการ หรือกดดำเนินการต่อด้วย Google
+Chọn đơn	Select order	เลือกคำสั่งซื้อ
+Chọn đơn cần hỗ trợ	Pick the order you need help with	เลือกคำสั่งซื้อที่ต้องการช่วยเหลือ
+Chọn đơn hàng, mô tả vấn đề. Phản hồi hiện ngay trong mục Hỗ trợ.	Pick the order and describe the problem. Replies appear in Support.	เลือกคำสั่งซื้อ อธิบายปัญหา คำตอบแสดงในเมนูช่วยเหลือ
+Chọn đơn đang gặp vấn đề, mô tả ngắn, kèm ảnh nếu có.	Pick the order with the problem, describe it briefly, add an image if you have one.	เลือกคำสั่งซื้อที่มีปัญหา อธิบายสั้นๆ แนบรูปถ้ามี
+Chọn đơn đang lỗi, chọn đổi sản phẩm mới hoặc hoàn tiền, mô tả ngắn rồi bấm Gửi yêu cầu. Bạn có thể kèm ảnh.	Pick the faulty order, choose a replacement or a refund, describe it briefly, then press Send request. You can attach images.	เลือกคำสั่งซื้อที่มีปัญหา เลือกเปลี่ยนสินค้าหรือคืนเงิน อธิบายสั้นๆ แล้วกดส่งคำขอ แนบรูปได้
+Chờ 15 phút	Wait 15 minutes	รอ 15 นาที
+Chờ TT	Unpaid	รอชำระ
+Chờ chút	Wait a moment	รอสักครู่
+Chờ chút nhé	Please wait	รอสักครู่นะ
+Chờ duyệt	Awaiting review	รออนุมัติ
+Chờ hàng	Waiting for goods	รอสินค้า
+Chờ nguồn	Waiting for supplier	รอแหล่งสินค้า
+Chờ nạp	Waiting for top-up	รอเติม
+Chờ nạp ví	Waiting for top-up	รอเติมกระเป๋า
+Chờ nạp ¤, hạn ¤	Waiting for ¤ top-up, due ¤	รอเติม ¤ ภายใน ¤
+Chờ phản hồi	Waiting for reply	รอการตอบกลับ
+Chờ quá một ngày	Waited more than a day	รอเกินหนึ่งวัน
+Chờ thanh toán	Awaiting payment	รอชำระเงิน
+Chờ xem giá	Awaiting price review	รอดูราคา
+Chờ xử lý	Pending	รอดำเนินการ
+Chủ tài khoản	Account holder	ชื่อเจ้าของบัญชี
+Chữ cái đầu	Initials	ตัวอักษรแรก
+Chữ nút chính	Main button text	ข้อความปุ่มหลัก
+Chữ nút hỗ trợ	Support button text	ข้อความปุ่มช่วยเหลือ
+Chữ sticker	Sticker text	ข้อความสติกเกอร์
+Chữ trên nút	Button text	ข้อความปุ่ม
+Claude Pro 1 tháng	Claude Pro 1 month	Claude Pro 1 เดือน
+Cuối tuần cao	High on weekends	สูงช่วงสุดสัปดาห์
+Cài đặt	Settings	การตั้งค่า
+Cài đặt thông báo	Notification settings	ตั้งค่าการแจ้งเตือน
+Các kỳ	All periods	ทุกงวด
+Các mã hàng đang lọc sẽ bị bỏ khỏi tab Sản phẩm. Sản phẩm không còn nguồn nào và chưa có đơn sẽ bị xóa; đã có đơn thì được lưu trữ.	The filtered items leave the Products tab. Products with no supplier left and no orders are deleted; those with orders are archived.	รายการที่กรองจะออกจากแท็บสินค้า สินค้าที่ไม่มีแหล่งและไม่มีคำสั่งซื้อจะถูกลบ ถ้ามีคำสั่งซื้อจะถูกจัดเก็บ
+Các mã hàng đang lọc sẽ được đưa vào tab Sản phẩm.	The filtered items will be added to the Products tab.	รายการที่กรองจะถูกเพิ่มเข้าแท็บสินค้า
+Các mã đang lọc sẽ vào tab Sản phẩm.	The filtered items will be added to the Products tab.	รายการที่กรองจะเข้าแท็บสินค้า
+Các nguồn trong 30 ngày	Suppliers, last 30 days	แหล่งสินค้าใน 30 วัน
+Các quy tắc	Rules	กฎทั้งหมด
+Các tài khoản này đã có trong Kho riêng	These accounts are already in Own stock	บัญชีเหล่านี้มีในสต็อกส่วนตัวแล้ว
+Cách hiển thị	Display style	รูปแบบการแสดง
+Cách làm tròn	Rounding	วิธีปัดเศษ
+Cách tính	Method	วิธีคิด
+Cách tính giá	Pricing method	วิธีคิดราคา
+Cách đăng nhập	How to sign in	วิธีเข้าสู่ระบบ
+Câu hỏi thường gặp	Frequently asked questions	คำถามที่พบบ่อย
+Còn	In stock	มี
+Còn hàng	In stock	มีสินค้า
+Còn hàng nhưng chưa bán được đơn nào.	In stock but no order sold yet.	มีสินค้าแต่ยังขายไม่ได้
+Còn lại	Left	คงเหลือ
+Còn sản phẩm thuộc danh mục này	This category still has products	หมวดหมู่นี้ยังมีสินค้า
+Còn trong ví	Left in wallet	เหลือในกระเป๋า
+Còn ¤	¤ left	เหลือ ¤
+Còn ¤ mục, gõ để tìm	¤ more, type to search	เหลืออีก ¤ รายการ พิมพ์เพื่อค้นหา
+Còn ¤ ngày	¤ days left	เหลือ ¤ วัน
+Còn ¤ ngày, đến ¤	¤ days left, to ¤	เหลือ ¤ วัน ถึง ¤
+Còn ¤ đã nạp từ trước chưa rõ ngày. Lần nạp mới hệ thống tự ghi.	¤ was topped up earlier with no date. New top-ups are recorded automatically.	มี ¤ ที่เติมไว้ก่อนโดยไม่ทราบวันที่ การเติมใหม่ระบบบันทึกเอง
+Còn ¤, đủ ¤ ngày	¤ left, enough for ¤ days	เหลือ ¤ พอ ¤ วัน
+Có dư	Has balance	มียอดเหลือ
+Có hàng lại	Back in stock	มีสินค้าอีกครั้ง
+Có hàng nguồn không còn tồn tại	Some supplier items no longer exist	บางรายการของแหล่งไม่มีแล้ว
+Có hàng riêng thì mở đơn, bấm Nhập tài khoản. Quá ¤ tự hoàn đủ tiền cho khách.	If you have your own stock, open the order and press Enter accounts. After ¤ the customer is refunded in full.	ถ้ามีสินค้าเอง เปิดคำสั่งซื้อแล้วกดใส่บัญชี เกิน ¤ จะคืนเงินลูกค้าเต็มจำนวน
+Có lỗi thì	On an error	เมื่อผิดพลาด
+Có lỗi xảy ra	Something went wrong	เกิดข้อผิดพลาด
+Có phản hồi mới, số lượng sẽ hiện ở đây.	New replies show a number here.	เมื่อมีคำตอบใหม่ จำนวนจะแสดงที่นี่
+Có số liệu lệch	Some figures do not match	มีตัวเลขไม่ตรงกัน
+Có thể hạ giá bán để cạnh tranh.	You could lower the price to compete.	ลดราคาขายเพื่อแข่งขันได้
+Có thể hạ giá hút khách	You could lower the price to attract buyers	ลดราคาเพื่อดึงลูกค้าได้
+Có ¤ hướng dẫn	¤ guides	มี ¤ คู่มือ
+Có, thời hạn ghi ở từng sản phẩm. Trong Lịch sử, mỗi đơn hiện số ngày bảo hành còn lại. Trong thời hạn đó, nếu tài khoản lỗi bạn gửi yêu cầu ở mục Hỗ trợ để đổi sản phẩm mới hoặc hoàn tiền vào ví.	Yes, the term is shown on each product. In History every order shows the warranty days left. Within that time, if the account fails, send a request in Support for a replacement or a refund to your wallet.	มี ระยะเวลาแสดงในแต่ละสินค้า ในประวัติแต่ละคำสั่งซื้อแสดงวันประกันที่เหลือ ในช่วงนั้นถ้าบัญชีมีปัญหา ส่งคำขอที่เมนูช่วยเหลือเพื่อเปลี่ยนสินค้าหรือคืนเงินเข้ากระเป๋า
+Cùng mã đơn, không trừ tiền hai lần	Same order code, never charged twice	รหัสเดิม ไม่หักเงินซ้ำ
+Cũ nhất	Oldest	เก่าสุด
+Cười lớn	Big laugh	หัวเราะ
+Cả hàng hết	Include out of stock	รวมสินค้าหมด
+Cả hàng đã gắn	Include attached	รวมที่ผูกแล้ว
+Cảm ơn	Thanks	ขอบคุณ
+Cảm ơn bạn	Thank you	ขอบคุณค่ะ
+Cảm ơn bạn, chúng tôi đang kiểm tra lại, sẽ phản hồi trong hôm nay.	Thank you, we are checking again and will reply today.	ขอบคุณ เรากำลังตรวจอีกครั้ง จะตอบภายในวันนี้
+Cảnh báo giá nhập	Cost alerts	แจ้งเตือนต้นทุน
+Cảnh báo ví dưới	Warn when wallet is under	เตือนเมื่อกระเป๋าต่ำกว่า
+Cất khóa ngay, rời trang là không xem lại được.	Store the key now, it cannot be shown again after you leave.	เก็บคีย์ทันที ออกจากหน้านี้แล้วดูอีกไม่ได้
+Cất ¤ tài khoản đã mua vào Kho riêng để bán lại	Kept ¤ bought accounts in Own stock for resale	เก็บ ¤ บัญชีที่ซื้อแล้วไว้ในสต็อกส่วนตัวเพื่อขายต่อ
+Cấu hình	Settings	ตั้งค่า
+Cần chú ý	Needs attention	ควรดูแล
+Cần email khách	Needs customer email	ต้องใช้อีเมลลูกค้า
+Cần ghép tay	Needs manual match	ต้องจับคู่เอง
+Cần hỗ trợ?	Need help?	ต้องการความช่วยเหลือ?
+Cần kiểm tra kỹ	Check carefully	ต้องตรวจละเอียด
+Cần thêm thông tin	Need more details	ขอข้อมูลเพิ่ม
+Cần thêm ¤	¤ more needed	ต้องเพิ่มอีก ¤
+Cần xác nhận	Confirmation needed	ต้องยืนยัน
+Cần xử lý	To do	ต้องจัดการ
+Cập nhật	Update	อัปเดต
+Cập nhật ¤	Updated ¤	อัปเดต ¤
+Cắt biểu tượng	Crop icon	ครอปไอคอน
+Cắt ảnh	Crop image	ครอปรูป
+Cố định	Fixed	คงที่
+Cổng xác nhận	Confirmation gate	ช่องทางยืนยัน
+Cộng	Add	บวก
+Cộng / trừ ví	Add / deduct balance	เพิ่ม / หักยอดกระเป๋า
+Cộng thêm	Plus	บวกเพิ่ม
+Cộng thưởng theo bậc	Add tier bonus	บวกโบนัสตามระดับ
+Cộng tiền	Add an amount	บวกเงิน
+Cộng trừ ví	Adjust balance	ปรับยอดกระเป๋า
+Cộng vào ví của	Credit the wallet of	เพิ่มเข้ากระเป๋าของ
+Cộng ¤	Add ¤	บวก ¤
+Cộng ¤ vào ví	Add ¤ to the wallet	เพิ่ม ¤ เข้ากระเป๋า
+Cửa hàng	Store	ร้านค้า
+Danh mục	Category	หมวดหมู่
+Danh mục đã có	Category already exists	มีหมวดหมู่นี้แล้ว
+Danh sách	List	รายการ
+Danh sách sản phẩm đang bán, kèm giá và số lượng còn.	Products on sale, with price and quantity left.	รายการสินค้าที่ขาย พร้อมราคาและจำนวนคงเหลือ
+Danh sách tài khoản	Account list	รายการบัญชี
+Doanh thu	Revenue	รายได้
+Doanh thu trong kỳ	Revenue in period	รายได้ในช่วงนี้
+Doanh thu đi đâu	Where revenue goes	รายได้ไปไหน
+Dung lượng	Size	ขนาด
+Duolingo Super 1 năm	Duolingo Super 1 year	Duolingo Super 1 ปี
+Duyệt	Approve	อนุมัติ
+Duyệt sản phẩm	Approve product	อนุมัติสินค้า
+Dành cho hợp tác và việc ngoài đơn hàng. Bật kênh nào thì hiện kênh đó.	For partnerships and things outside orders. Only channels you turn on are shown.	สำหรับความร่วมมือและเรื่องนอกคำสั่งซื้อ เปิดช่องทางใดก็แสดงช่องทางนั้น
+Dán tài khoản bạn đã mua và kiểm tra vào ô bên trên.	Paste the accounts you bought and checked into the box above.	วางบัญชีที่คุณซื้อและตรวจแล้วในช่องด้านบน
+Dòng cuối thư	Email closing line	ข้อความท้ายอีเมล
+Dòng không còn hoặc đã bán	This line is gone or sold	บรรทัดนี้ไม่มีแล้วหรือขายแล้ว
+Dòng là liên kết thì hiện nút Mở	Lines that are links show an Open button	บรรทัดที่เป็นลิงก์จะมีปุ่มเปิด
+Dòng lưu ý	Note line	บรรทัดหมายเหตุ
+Dòng tiền	Cash flow	กระแสเงิน
+Dùng cho cột Email của bạn	Used for the Your email column	ใช้กับคอลัมน์อีเมลของคุณ
+Dùng cho một thiết bị, kiểm tra chính tả và ngữ pháp tiếng Anh, gợi ý viết lại câu, kiểm tra trùng lặp.	For one device: English spelling and grammar check, rewrite suggestions, plagiarism check.	ใช้หนึ่งอุปกรณ์ ตรวจสะกดและไวยากรณ์อังกฤษ แนะนำการเขียนใหม่ ตรวจการซ้ำ
+Dùng chung	Shared	ใช้ร่วมกัน
+Dùng khi bạn có sẵn hàng dư để bán. Chạy chung một kho với hàng từ nguồn hàng, ưu tiên theo cài đặt nguồn.	Use this when you have spare stock to sell. It shares stock with supplier items, in the order set for suppliers.	ใช้เมื่อคุณมีสินค้าเหลือไว้ขาย รวมสต็อกกับสินค้าจากแหล่ง ตามลำดับที่ตั้งไว้
+Dùng khi bấm nhầm. Kỳ đang chạy gộp lại vào kỳ này, chi phí vẫn giữ.	Use this if you pressed by mistake. The running period merges back into this one and expenses stay.	ใช้เมื่อกดผิด งวดที่กำลังทำงานจะรวมกลับเข้างวดนี้ ค่าใช้จ่ายยังอยู่
+Dùng khi đơn trả về processing. Gọi lại sau vài giây cho đến khi có kết quả.	Use when an order returns processing. Call again every few seconds until there is a result.	ใช้เมื่อคำสั่งซื้อตอบ processing เรียกซ้ำทุกไม่กี่วินาทีจนได้ผล
+Dùng một Gmail để gửi thư cho khách và cho bạn.	Uses one Gmail to email customers and you.	ใช้ Gmail เดียวส่งอีเมลให้ลูกค้าและคุณ
+Dùng sản phẩm đúng mục đích và theo điều khoản của dịch vụ gốc. Bạn tự bảo quản thông tin đăng nhập của mình. Chúng tôi có quyền khoá tài khoản khi phát hiện gian lận hoặc lạm dụng bảo hành. Giá và số lượng có thể thay đổi, giá hiển thị tại thời điểm mua là giá áp dụng.	Use products for their purpose and under the original service's terms. You keep your own sign-in details safe. We may lock accounts for fraud or warranty abuse. Prices and stock can change; the price shown when you buy applies.	ใช้สินค้าให้ถูกวัตถุประสงค์และตามเงื่อนไขของบริการต้นทาง คุณดูแลข้อมูลเข้าสู่ระบบเอง เรามีสิทธิ์ล็อกบัญชีเมื่อพบการทุจริตหรือใช้ประกันในทางที่ผิด ราคาและจำนวนอาจเปลี่ยน ใช้ราคาที่แสดงขณะซื้อ
+Dùng trên máy tính và điện thoại.	Works on computer and phone.	ใช้ได้ทั้งคอมพิวเตอร์และมือถือ
+Dùng ¤	Use ¤	ใช้ ¤
+Dùng được nhưng thiếu ngày	Works but days are missing	ใช้ได้แต่วันขาด
+Dùng đủ tính năng Pro trong 1 năm.	All Pro features for 1 year.	ใช้ฟีเจอร์ Pro ครบ 1 ปี
+Dùng ảnh	Use image	ใช้รูปนี้
+Dưới ngưỡng	Below threshold	ต่ำกว่าเกณฑ์
+Dạng danh sách	List view	แบบรายการ
+Dạng thẻ	Card view	แบบการ์ด
+Dấu gạch đứng |	Vertical bar |	เครื่องหมาย |
+Dấu hai chấm :	Colon :	เครื่องหมาย :
+Dừng bảo hành	Pause warranty	หยุดประกัน
+Dữ liệu gửi	Data sent	ข้อมูลที่ส่ง
+Dữ liệu mẫu	Sample data	ข้อมูลตัวอย่าง
+Dữ liệu thử	Trial data	ข้อมูลทดลอง
+Dự kiến ¤	Expected ¤	คาดว่า ¤
+Email	Email	อีเมล
+Email cần kích hoạt	Email to activate	อีเมลที่จะเปิดใช้งาน
+Email khách	Customer email	อีเมลลูกค้า
+Email nhận của bạn	Your email	อีเมลรับของคุณ
+Email tôi	My email	อีเมลฉัน
+English (bản mẫu)	English	English
+Gemini Advanced 1 tháng	Gemini Advanced 1 month	Gemini Advanced 1 เดือน
+Ghi chú	Note	หมายเหตุ
+Ghi chú cho khách, không bắt buộc	Note to the customer, optional	หมายเหตุถึงลูกค้า ไม่บังคับ
+Ghi chú gửi khách	Note to the customer	หมายเหตุถึงลูกค้า
+Ghi lại	Record	บันทึก
+Ghi lần nạp cũ	Record an earlier top-up	บันทึกการเติมเดิม
+Ghép	Match	จับคู่
+Ghép giao dịch	Match transaction	จับคู่ธุรกรรม
+Gia hạn được	Renewable	ต่ออายุได้
+Giao chậm nhất	Delivered by	ส่งภายใน
+Giao dịch	Transactions	ธุรกรรม
+Giao dịch chưa khớp	Unmatched transactions	ธุรกรรมที่ยังไม่จับคู่
+Giao dịch này không cộng vào ví nào.	This transaction will not credit any wallet.	ธุรกรรมนี้จะไม่เพิ่มเข้ากระเป๋าใด
+Giao dịch đã khớp hoặc không tồn tại	The transaction is matched already or does not exist	ธุรกรรมจับคู่แล้วหรือไม่มีอยู่
+Giao hang	Deliver	ส่งสินค้า
+Giao hàng	Deliver	ส่งสินค้า
+Giao khách	Deliver	ส่งให้ลูกค้า
+Giao lỗi nhiều	Many failed deliveries	ส่งพลาดเยอะ
+Giao lỗi từ	Failures from	ส่งพลาดตั้งแต่
+Giao ngay sau khi thanh toán	Delivered right after payment	ส่งทันทีหลังชำระเงิน
+Giao ngay, có kèm hướng dẫn sử dụng.	Delivered at once, with a guide.	ส่งทันที พร้อมคู่มือการใช้งาน
+Giao thiếu	Short delivery	ส่งไม่ครบ
+Giao tài khoản	Account delivery	การส่งบัญชี
+Giao tự động	Automatic delivery	ส่งอัตโนมัติ
+Giao tự động ngay sau khi mua.	Delivered automatically right after purchase.	ส่งอัตโนมัติทันทีหลังซื้อ
+Giao ¤/¤, hoàn ¤ về ví	Delivered ¤/¤, ¤ refunded	ส่ง ¤/¤ คืน ¤ เข้ากระเป๋า
+Giao ¤/¤, đã hoàn phần thiếu	Delivered ¤/¤, the rest refunded	ส่ง ¤/¤ คืนส่วนที่ขาดแล้ว
+Giao đơn	Deliver order	ส่งคำสั่งซื้อ
+Giao đơn bằng tay	Deliver by hand	ส่งคำสั่งซื้อเอง
+Giao đơn ¤	Deliver order ¤	ส่งคำสั่งซื้อ ¤
+Giao đủ	Delivered	ส่งครบ
+Giao đủ ngay	Delivered at once	ส่งครบทันที
+Giao đủ ngay, có đủ năm loại hướng dẫn: bài viết, ảnh, video, tệp và liên kết.	Delivered at once, with all five guide types: article, image, video, file and link.	ส่งครบทันที มีคู่มือครบห้าแบบ: บทความ รูป วิดีโอ ไฟล์ และลิงก์
+Giao đủ ngay.	Delivered in full at once.	ส่งครบทันที
+Giao đủ ngay. Hai nguồn, nguồn A hết thì tự lấy nguồn B.	Delivered in full. Two suppliers: when A runs out, B is used.	ส่งครบทันที มีสองแหล่ง แหล่ง A หมดจะใช้แหล่ง B
+Giao đủ, ít bảo hành	Delivers well, few claims	ส่งครบ เคลมน้อย
+Giá & lãi	Price & profit	ราคาและกำไร
+Giá 30 ngày ¤	30-day price ¤	ราคา 30 วัน ¤
+Giá bán	Price	ราคาขาย
+Giá bán cao nhất	Highest price	ราคาขายสูงสุด
+Giá bán dự kiến	Expected price	ราคาขายคาดการณ์
+Giá bán dự kiến tính theo quy tắc giá hiện hành. ¤	Expected price uses the current pricing rule. ¤	ราคาคาดการณ์คิดตามกฎราคาปัจจุบัน ¤
+Giá bán thấp nhất	Lowest price	ราคาขายต่ำสุด
+Giá cao	High price	ราคาสูง
+Giá chưa thay đổi lần nào	Price has never changed	ราคายังไม่เคยเปลี่ยน
+Giá chưa đổi lần nào	Price has never changed	ราคายังไม่เคยเปลี่ยน
+Giá cũ	Old price	ราคาเดิม
+Giá cố định	Fixed price	ราคาคงที่
+Giá mới	New price	ราคาใหม่
+Giá nhập	Cost	ต้นทุน
+Giá nhập 13.200đ bán ¤	Cost 13.200đ sells at ¤	ต้นทุน 13.200đ ขาย ¤
+Giá nhập 14 ngày	14-day cost	ต้นทุน 14 วัน
+Giá nhập 30 ngày từ ¤ đến ¤	30-day cost from ¤ to ¤	ต้นทุน 30 วัน ¤ ถึง ¤
+Giá nhập cao hơn giá bán nên hệ thống tự ẩn với khách.	Cost is above the price, so the system hides it from customers.	ต้นทุนสูงกว่าราคาขาย ระบบจึงซ่อนจากลูกค้า
+Giá nhập cao đến thấp	Cost high to low	ต้นทุนสูงไปต่ำ
+Giá nhập cộng một khoản	Cost plus a fixed amount	ต้นทุนบวกจำนวนคงที่
+Giá nhập giảm	Cost went down	ต้นทุนลดลง
+Giá nhập giảm sâu	Cost dropped a lot	ต้นทุนลดแรง
+Giá nhập không hợp lệ	Cost is not valid	ต้นทุนไม่ถูกต้อง
+Giá nhập mỗi tài khoản	Cost per account	ต้นทุนต่อบัญชี
+Giá nhập rẻ nhất	Lowest cost	ต้นทุนต่ำสุด
+Giá nhập thấp nhất	Lowest cost	ต้นทุนต่ำสุด
+Giá nhập thấp trước	Lowest cost first	ต้นทุนต่ำก่อน
+Giá nhập thấp đến cao	Cost low to high	ต้นทุนต่ำไปสูง
+Giá nhập tăng	Cost went up	ต้นทุนเพิ่ม
+Giá nhập tăng quá	Cost rises over	ต้นทุนเพิ่มเกิน
+Giá nhập từ	Cost from	ต้นทุนตั้งแต่
+Giá nhập vừa đổi	Cost just changed	ต้นทุนเพิ่งเปลี่ยน
+Giá nhập ¤	Cost ¤	ต้นทุน ¤
+Giá nhập ¤ mạnh	Cost ¤ sharply	ต้นทุน ¤ แรง
+Giá nhập đổi	Cost changed	ต้นทุนเปลี่ยน
+Giá nhập đổi dồn dập	Cost changing rapidly	ต้นทุนเปลี่ยนถี่
+Giá nhập đổi nhiều nhất	Biggest cost change	ต้นทุนเปลี่ยนมากสุด
+Giá nhập đổi so với trước	Cost changed from before	ต้นทุนเปลี่ยนจากเดิม
+Giá nhập đổi từ	Cost changes from	ต้นทุนเปลี่ยนตั้งแต่
+Giá riêng	Custom price	ราคาเฉพาะ
+Giá sau làm tròn luôn lãi ít nhất mức này	The rounded price always makes at least this profit	ราคาหลังปัดเศษกำไรอย่างน้อยเท่านี้
+Giá thấp	Low price	ราคาต่ำ
+Giá thất thường	Unstable price	ราคาไม่นิ่ง
+Giá trả về là giá theo hạng thành viên của bạn.	Prices are for your member tier.	ราคาที่ได้คือราคาตามระดับสมาชิกของคุณ
+Giá tăng vọt	Price jumped	ราคาพุ่ง
+Giá tốt	Good price	ราคาดี
+Giá và nguồn	Pricing and suppliers	ราคาและแหล่งสินค้า
+Giá đang bán	Current price	ราคาปัจจุบัน
+Giá đổi nhiều nhất	Biggest price change	ราคาเปลี่ยนมากสุด
+Giải thích	Explain	คำอธิบาย
+Giải thích thứ tự	Explain the order	อธิบายลำดับ
+Giải trí	Entertainment	ความบันเทิง
+Giảm	Down	ลด
+Giảm sâu từ	Big drop from	ลดแรงตั้งแต่
+Giới hạn lượt gọi API	API call limit	จำกัดการเรียก API
+Giới thiệu	About	แนะนำ
+Giờ bán	Sold at	เวลาขาย
+Giờ hỗ trợ	Support hours	เวลาช่วยเหลือ
+Giữ giá cũ	Keep old price	คงราคาเดิม
+Giữ lại sản phẩm	Keep product	เก็บสินค้าไว้
+Giữ lại ¤ doanh thu	Keeps ¤ of revenue	เหลือ ¤ ของรายได้
+Giữ lại ¤ tiền thu	Keeps ¤ of the payment	เหลือ ¤ ของเงินที่รับ
+Giữ nguyên	Keep as is	คงเดิม
+Giữ nguyên khi giá nhập đổi	Stays the same when cost changes	คงเดิมเมื่อต้นทุนเปลี่ยน
+Giữ nguyên nội dung chuyển khoản.	Keep the transfer note exactly as shown.	อย่าแก้ข้อความโอน
+Giữ nhật ký trong	Keep the log for	เก็บบันทึกไว้
+Giữ ¤	Keep ¤	เก็บ ¤
+Giữ đơn	Keep order	เก็บคำสั่งซื้อไว้
+Gmail gửi	Sending Gmail	Gmail ผู้ส่ง
+Gmail không hợp lệ	Gmail is not valid	Gmail ไม่ถูกต้อง
+Gmail đã dùng cho tài khoản khác	This Gmail belongs to another account	Gmail นี้ใช้กับบัญชีอื่นแล้ว
+Grammarly Premium 1 tháng	Grammarly Premium 1 month	Grammarly Premium 1 เดือน
+Gán quy tắc giá	Assign pricing rule	กำหนดกฎราคา
+Gói (ngày)	Plan (days)	แพ็กเกจ (วัน)
+Gói của {ten} còn thiếu nhiều ngày. {ten} chọn giúp: đổi tài khoản mới dùng nốt số ngày còn lại, hoặc hoàn tiền theo số ngày chưa dùng.	{ten}, your plan is many days short. Please choose: a new account for the remaining days, or a refund for the unused days.	แพ็กเกจของ {ten} ขาดหลายวัน เลือกได้เลยค่ะ: เปลี่ยนบัญชีใหม่ใช้วันที่เหลือ หรือคืนเงินตามวันที่ยังไม่ได้ใช้
+Gói hết hạn sau một ngày.	The plan expired after one day.	แพ็กเกจหมดอายุหลังหนึ่งวัน
+Gói không xem được 4K như mô tả, tôi muốn hoàn tiền.	The plan does not play 4K as described, I want a refund.	แพ็กเกจดู 4K ไม่ได้ตามที่ระบุ ต้องการคืนเงิน
+Gói thiếu 5 ngày so với mô tả.	The plan is 5 days short.	แพ็กเกจขาดไป 5 วันจากที่ระบุ
+Gói ¤ ngày, bạn dùng được ¤ ngày. Chúng tôi hoàn ¤ ngày còn lại là ¤ vào ví. Mong bạn thông cảm.	The plan is ¤ days and you used ¤. We refund the remaining ¤ days, ¤, to your wallet. Thank you for understanding.	แพ็กเกจ ¤ วัน คุณใช้ได้ ¤ วัน เราคืนเงิน ¤ วันที่เหลือเป็น ¤ เข้ากระเป๋า ขออภัยในความไม่สะดวก
+Gạch ngang -	Dash -	ขีด -
+Gần nhất	Latest	ล่าสุด
+Gắn	Attach	ผูก
+Gắn mã hàng	Attach item	ผูกรายการ
+Gắn nguồn	Attach supplier	ผูกแหล่ง
+Gắn sản phẩm	Attach product	ผูกสินค้า
+Gắn vào sản phẩm	Attach to product	ผูกกับสินค้า
+Gắn vào ¤	Attach to ¤	ผูกกับ ¤
+Gắn ¤ nguồn	Attach ¤ suppliers	ผูก ¤ แหล่ง
+Gắn ¤ vào sản phẩm	Attach ¤ to a product	ผูก ¤ กับสินค้า
+Gọi gần nhất	Last call	เรียกล่าสุด
+Gọi lại mỗi 5 giây là đủ.	Every 5 seconds is enough.	เรียกทุก 5 วินาทีก็พอ
+Gọi nguồn hàng	Contact supplier	เรียกแหล่งสินค้า
+Gọi quá nhanh, thử lại sau ít giây	Calling too fast, try again in a few seconds	เรียกเร็วเกินไป ลองใหม่อีกสักครู่
+Gọi thử	Try a call	ลองเรียก
+Gọi điện	Call	โทร
+Gồm thưởng ¤	Includes ¤ bonus	รวมโบนัส ¤
+Gộp	Merge	รวม
+Gộp sản phẩm	Merge products	รวมสินค้า
+Gộp vào	Merge into	รวมเข้ากับ
+Gộp vào sản phẩm khác	Merge into another product	รวมเข้ากับสินค้าอื่น
+Gộp ¤ sản phẩm	Merge ¤ products	รวม ¤ สินค้า
+Gỡ	Remove	นำออก
+Gỡ nguồn	Remove supplier	นำแหล่งออก
+Gửi	Send	ส่ง
+Gửi email cho bạn khi đủ ¤ sản phẩm này?	Email you when ¤ of this product are available?	ส่งอีเมลเมื่อสินค้านี้มีครบ ¤?
+Gửi hàng loạt	Send to all	ส่งทั้งหมด
+Gửi kèm khóa ở mỗi lượt gọi	Send the key with every call	แนบคีย์ทุกครั้งที่เรียก
+Gửi lại	Resend	ส่งอีกครั้ง
+Gửi nhầm	Sent by mistake	ส่งผิด
+Gửi thư	Send email	ส่งอีเมล
+Gửi thư hàng loạt	Bulk email	ส่งอีเมลจำนวนมาก
+Gửi thư lỗi	Email failed	ส่งอีเมลไม่สำเร็จ
+Gửi thư thử	Send test email	ส่งอีเมลทดสอบ
+Gửi thử	Send test	ส่งทดสอบ
+Gửi tới ¤ khách. Thư đã gửi không thu hồi được.	Send to ¤ customers. Sent emails cannot be recalled.	ส่งถึง ¤ ลูกค้า อีเมลที่ส่งแล้วเรียกคืนไม่ได้
+Gửi yêu cầu	Send request	ส่งคำขอ
+Gửi yêu cầu hỗ trợ	Send a support request	ส่งคำขอช่วยเหลือ
+Gửi yêu cầu hỗ trợ như thế nào?	How do I send a support request?	ส่งคำขอช่วยเหลืออย่างไร?
+Gửi yêu cầu: chọn đơn đang gặp vấn đề và mô tả ngắn gọn.	Send a request: pick the order with the problem and describe it briefly.	ส่งคำขอ: เลือกคำสั่งซื้อที่มีปัญหาและอธิบายสั้นๆ
+Gửi yêu cầu: vào mục Hỗ trợ, chọn đơn hàng gặp vấn đề và mô tả ngắn gọn.	To send a request: open Support, pick the order with the problem and describe it briefly.	ส่งคำขอ: เข้าเมนูช่วยเหลือ เลือกคำสั่งซื้อที่มีปัญหา แล้วอธิบายสั้นๆ
+Gửi ¤ ¤ x ¤	Sent ¤ ¤ x ¤	ส่ง ¤ ¤ x ¤
+Gửi ảnh lỗi	Send error image	ส่งรูปข้อผิดพลาด
+Gửi. Enter để gửi, Shift và Enter để xuống dòng	Send. Enter to send, Shift and Enter for a new line	ส่ง กด Enter เพื่อส่ง Shift และ Enter เพื่อขึ้นบรรทัดใหม่
+Hay lỗi giao	Often fails to deliver	ส่งพลาดบ่อย
+Hiển thị	Display	การแสดงผล
+Hiển thị tài khoản giao cho khách	How delivered accounts look to customers	การแสดงบัญชีที่ส่งให้ลูกค้า
+Hiển thị ¤ / ¤ nhóm sản phẩm	Showing ¤ / ¤ product groups	แสดง ¤ / ¤ กลุ่มสินค้า
+Hiện	Show	แสดง
+Hiện banner trên trang khách	Show banner on the customer site	แสดงแบนเนอร์ในหน้าลูกค้า
+Hiện hình con lười	Show the sloth	แสดงรูปสลอธ
+Hiện khi khách vào	Show when customers arrive	แสดงเมื่อลูกค้าเข้ามา
+Hiện mã	Show codes	แสดงรหัส
+Hiện nút hỗ trợ đơn hàng	Show the order support button	แสดงปุ่มช่วยเหลือคำสั่งซื้อ
+Hiện nút liên hệ	Show contact button	แสดงปุ่มติดต่อ
+Hiện sản phẩm	Show product	แสดงสินค้า
+Hiện theo ví nhập hàng	Show by supplier wallet	แสดงตามกระเป๋าแหล่งสินค้า
+Hiện trong yêu cầu hỗ trợ khi nhận và khi đóng yêu cầu.	Shown in the support request when it is received and when it is closed.	แสดงในคำขอช่วยเหลือเมื่อรับและเมื่อปิดคำขอ
+Hiện trên cửa hàng	Show in store	แสดงในร้าน
+Hiện tại	Now	ปัจจุบัน
+Hiện ¤	Show ¤	แสดง ¤
+Hiện ¤ / ¤ đơn mới nhất. Xem đủ trong tab Đơn hàng.	Showing ¤ / ¤ latest orders. See all in Orders.	แสดง ¤ / ¤ คำสั่งซื้อล่าสุด ดูทั้งหมดที่แท็บคำสั่งซื้อ
+Hiện đúng tồn kho	Show real stock	แสดงสต็อกจริง
+Hiện đúng tồn kho nguồn hàng. Khách có thể đặt vượt mức ví của bạn và bị từ chối khi mua.	Shows the supplier's real stock. Customers may order more than your wallet covers and be refused.	แสดงสต็อกจริงของแหล่ง ลูกค้าอาจสั่งเกินเงินกระเป๋าของคุณและถูกปฏิเสธ
+Hoàn	Refund	คืน
+Hoàn cho khách	Refunded to customers	คืนให้ลูกค้า
+Hoàn một phần	Partial refund	คืนเงินบางส่วน
+Hoàn một phần, hỗ trợ #	Partial refund, support #	คืนเงินบางส่วน ช่วยเหลือ #
+Hoàn phần ngày còn thiếu.	Refund for the missing days.	คืนเงินส่วนวันที่ขาด
+Hoàn tiền	Refund	คืนเงิน
+Hoàn tiền theo yêu cầu hỗ trợ	Refund from a support request	คืนเงินตามคำขอช่วยเหลือ
+Hoàn tiền vào ví	Refund to wallet	คืนเงินเข้ากระเป๋า
+Hoàn tiền đơn	Refund order	คืนเงินคำสั่งซื้อ
+Hoàn tiền được trả vào đâu?	Where do refunds go?	เงินคืนไปที่ไหน?
+Hoàn toàn bộ	Full refund	คืนเงินทั้งหมด
+Hoàn toàn bộ hoặc một phần	Refund in full or in part	คืนเงินทั้งหมดหรือบางส่วน
+Hoàn tác	Undo	เลิกทำ
+Hoàn tất	Completed	เสร็จสิ้น
+Hoàn tối đa ¤	Refund up to ¤	คืนได้สูงสุด ¤
+Hoàn vào ví	Refund to wallet	คืนเข้ากระเป๋า
+Hoàn ví	Refund	คืนกระเป๋า
+Hoàn ¤ sản phẩm còn thiếu	Refund for ¤ missing products	คืนเงินสินค้าที่ขาด ¤ รายการ
+Hoàn ¤ vào ví khách	Refunded ¤ to the customer's wallet	คืน ¤ เข้ากระเป๋าลูกค้า
+Hoàn ¤ vào ví.	Refund ¤ to the wallet.	คืน ¤ เข้ากระเป๋า
+Hoàn ¤ về ví	Refunded ¤ to the wallet	คืน ¤ เข้ากระเป๋า
+Hoàn đủ tiền cho khách?	Refund the customer in full?	คืนเงินลูกค้าเต็มจำนวน?
+Hoạt động	Active	ทำงานอยู่
+Hoặc nhập số khác	Or enter another amount	หรือใส่จำนวนอื่น
+Hoặc nạp một trong các nơi sau	Or top up one of these	หรือเติมที่ใดที่หนึ่งต่อไปนี้
+Hàng của nguồn này đang ẩn với khách	This supplier's items are hidden from customers	สินค้าของแหล่งนี้ซ่อนจากลูกค้าอยู่
+Hàng này không nằm trong sản phẩm	This item is not part of the product	รายการนี้ไม่อยู่ในสินค้า
+Hàng rẻ lãi cao, hàng đắt lãi thấp	Higher markup on cheap items, lower on expensive ones	ของถูกกำไรสูง ของแพงกำไรต่ำ
+Hàng về sau khi đóng đơn, cất ¤ tài khoản vào Kho riêng	Goods arrived after the order closed, kept ¤ accounts in Own stock	สินค้ามาหลังปิดคำสั่งซื้อ เก็บ ¤ บัญชีไว้ในสต็อกส่วนตัว
+Hàng đã gắn nơi khác	Attached elsewhere	ผูกกับสินค้าอื่นแล้ว
+Hàng đổi bảo hành	Warranty replacements	สินค้าเปลี่ยนตามประกัน
+Hành động	Action	การกระทำ
+Hành động không hợp lệ	Action is not valid	การกระทำไม่ถูกต้อง
+Hình	Shape	รูปทรง
+Hình con lười ở đầu thư	Sloth picture at the top of emails	รูปสลอธด้านบนอีเมล
+Hình thức	Solution	รูปแบบ
+Hình ¤	Shape ¤	รูปทรง ¤
+Hôm nay	Today	วันนี้
+Hôm qua	Yesterday	เมื่อวาน
+Hơi mờ	Slightly blurry	เบลอเล็กน้อย
+Hơn 30 ngày chưa quay lại	Not back for over 30 days	ไม่กลับมาเกิน 30 วัน
+Hơn ¤ sản phẩm	Over ¤ products	มากกว่า ¤ สินค้า
+Hướng dẫn	Guide	คู่มือ
+Hướng dẫn hỗ trợ, mỗi dòng một bước	Support guide, one step per line	คำแนะนำช่วยเหลือ บรรทัดละหนึ่งขั้นตอน
+Hướng dẫn nhanh từng bước cho khách mới	Quick step-by-step guide for new customers	คู่มือเริ่มต้นทีละขั้นสำหรับลูกค้าใหม่
+Hạn 1 năm	1-year term	อายุ 1 ปี
+Hạn 1 tháng	1-month term	อายุ 1 เดือน
+Hạn ¤	Due ¤	ภายใน ¤
+Hạng	Tier	ระดับ
+Hạng mục	Item	หัวข้อ
+Hạng mục đối soát	Reconciliation item	รายการกระทบยอด
+Hầu hết đơn giao trong vài giây. Một số sản phẩm cần kích hoạt trên email của bạn nên lâu hơn, trạng thái tự cập nhật trong Lịch sử.	Most orders arrive in seconds. Some products are activated on your email and take longer; the status updates in History.	คำสั่งซื้อส่วนใหญ่ส่งในไม่กี่วินาที บางสินค้าต้องเปิดใช้งานบนอีเมลจึงนานกว่า สถานะอัปเดตในประวัติ
+Hẹn trong ngày	Promise within today	นัดภายในวันนี้
+Hết	Out	หมด
+Hết bảo hành	Warranty over	หมดประกัน
+Hết hàng	Out of stock	สินค้าหมด
+Hết hàng để đổi	No stock to replace	ไม่มีสินค้าให้เปลี่ยน
+Hết hàng, báo khi có hàng	Out of stock, notify me	สินค้าหมด แจ้งเมื่อมี
+Hết hàng, đã hoàn tiền vào ví	Out of stock, refunded to wallet	สินค้าหมด คืนเงินเข้ากระเป๋าแล้ว
+Hết hạn	Expired	หมดอายุ
+Hết hạn QR	QR expired	QR หมดอายุ
+Hết hạn mã nạp	Top-up code expiry	หมดอายุรหัสเติมเงิน
+Hết nguồn	No supplier left	ไม่มีแหล่งสินค้าเหลือ
+Hết nguồn mua được	No supplier can be bought from	ไม่มีแหล่งที่ซื้อได้
+Hết thời gian chờ	Timed out	หมดเวลารอ
+Hết tiền thì nạp ngay trên web, số dư cập nhật tức thì.	When the wallet is empty, top up on the web; the balance updates at once.	เงินหมดให้เติมบนเว็บ ยอดอัปเดตทันที
+Hết tiền trong ví	Wallet is empty	กระเป๋าหมดเงิน
+Hệ thống	System	ระบบ
+Hệ thống chưa cấu hình tài khoản nhận tiền, bạn gửi yêu cầu hỗ trợ giúp chúng tôi	No receiving account is set up yet, please send us a support request	ยังไม่ตั้งค่าบัญชีรับเงิน กรุณาส่งคำขอช่วยเหลือ
+Hệ thống chỉ báo, vẫn mua từ nguồn này.	The system only warns and still buys from this supplier.	ระบบแจ้งเตือนเท่านั้น ยังซื้อจากแหล่งนี้
+Hệ thống đang bảo trì	The system is under maintenance	ระบบกำลังปรับปรุง
+Hệ thống đang quá tải, hiện chỉ mua được tối đa ¤.	The system is busy, you can buy up to ¤ right now.	ระบบมีผู้ใช้มาก ตอนนี้ซื้อได้สูงสุด ¤
+Hệ thống đang quá tải, nhận được ¤/¤, hoàn ¤ vào ví.	The system is busy, received ¤/¤, ¤ refunded to the wallet.	ระบบมีผู้ใช้มาก ได้รับ ¤/¤ คืน ¤ เข้ากระเป๋า
+Hệ thống đang quá tải, vui lòng thử lại sau ít phút.	The system is busy, please try again in a few minutes.	ระบบมีผู้ใช้มาก ลองใหม่ในอีกสักครู่
+Học thẻ ghi nhớ không giới hạn.	Unlimited flashcards.	เรียนแฟลชการ์ดไม่จำกัด
+Học tập	Learning	การเรียน
+Hỗ trợ	Support	ช่วยเหลือ
+Hỗ trợ khách	Customer support	ช่วยเหลือลูกค้า
+Hỗ trợ đơn hàng	Order support	ช่วยเหลือคำสั่งซื้อ
+Hỗ trợ:	Support:	ช่วยเหลือ:
+Hỗ trợ: chờ xử lý	Support: pending	ช่วยเหลือ: รอดำเนินการ
+Hỗ trợ: đã phản hồi	Support: replied	ช่วยเหลือ: ตอบแล้ว
+Hợp lệ ¤	Valid ¤	ใช้ได้ ¤
+Hủy	Cancel	ยกเลิก
+Hủy yêu cầu	Cancel request	ยกเลิกคำขอ
+Hủy yêu cầu?	Cancel request?	ยกเลิกคำขอ?
+Hủy đơn	Cancel order	ยกเลิกคำสั่งซื้อ
+Icon	Icon	ไอคอน
+Icon Zalo trong thư	Zalo icon in emails	ไอคอน Zalo ในอีเมล
+Icon không hợp lệ	Icon is not valid	ไอคอนไม่ถูกต้อง
+Key chưa được lưu, hãy thử lại	The key was not saved, try again	ยังไม่บันทึกคีย์ ลองใหม่
+Key cũ ngừng hoạt động ngay khi lưu.	The old key stops working once you save.	คีย์เดิมหยุดทำงานทันทีเมื่อบันทึก
+Key không hợp lệ	Key is not valid	คีย์ไม่ถูกต้อง
+Key mới	New key	คีย์ใหม่
+Khi giao xong	When delivered	เมื่อส่งเสร็จ
+Khi giá cố định không còn đủ lãi	When a fixed price no longer makes enough profit	เมื่อราคาคงที่กำไรไม่พอ
+Khi giá nhập đổi	When cost changes	เมื่อต้นทุนเปลี่ยน
+Khi khách mua quá khả năng của ví nhập hàng	When a customer buys more than the supplier wallet can cover	เมื่อลูกค้าซื้อเกินเงินในกระเป๋าแหล่งสินค้า
+Khi nguồn vượt giới hạn	When a supplier is over the limit	เมื่อแหล่งเกินเกณฑ์
+Khi sản phẩm có nhiều nguồn	When a product has several suppliers	เมื่อสินค้ามีหลายแหล่ง
+Khi sản phẩm có nhiều nguồn. Nguồn hết hàng hoặc lỗi luôn được bỏ qua.	When a product has several suppliers. Suppliers out of stock or failing are always skipped.	เมื่อสินค้ามีหลายแหล่ง แหล่งที่หมดหรือมีปัญหาจะถูกข้ามเสมอ
+Kho còn ¤	¤ in stock	คงเหลือ ¤
+Kho hàng	Stock	คลังสินค้า
+Kho riêng	Own stock	สต็อกส่วนตัว
+Kho riêng luôn bật, không cấu hình	Own stock is always on and needs no setup	สต็อกส่วนตัวเปิดเสมอ ไม่ต้องตั้งค่า
+Kho riêng luôn được lấy	Own stock is always included	สต็อกส่วนตัวถูกรวมเสมอ
+Kho thủ công	Manual stock	สต็อกเอง
+Kho thủ công và sổ tài khoản	Manual stock and account book	สต็อกเองและสมุดบัญชี
+Kho tự nhập	Own stock	สต็อกเพิ่มเอง
+Khoá bảo hành của khách vượt ngưỡng	Lock warranty for customers over the threshold	ล็อกประกันลูกค้าที่เกินเกณฑ์
+Khoảng trắng	Space	เว้นวรรค
+Khuyến mãi	Promotion	โปรโมชัน
+Khác	Other	อื่นๆ
+Khách	Customer	ลูกค้า
+Khách bảo hành nhiều: ¤	Customer with many claims: ¤	ลูกค้าเคลมเยอะ: ¤
+Khách bấm Báo khi có hàng	Customer presses Notify me	ลูกค้ากดแจ้งเมื่อมีสินค้า
+Khách bị chặn vì ví nguồn	Customer blocked because of supplier wallet	ลูกค้าถูกหยุดเพราะกระเป๋าแหล่งสินค้า
+Khách bị từ chối vì ví nguồn hàng	Customer refused because of supplier wallet	ลูกค้าถูกปฏิเสธเพราะกระเป๋าแหล่ง
+Khách chọn	Customer picks	ลูกค้าเลือก
+Khách cần	Customer wants	ลูกค้าต้องการ
+Khách dùng được (ngày)	Customer used (days)	ลูกค้าใช้ได้ (วัน)
+Khách hàng	Customers	ลูกค้า
+Khách hết hàng	Out-of-stock customers	ลูกค้ารอสินค้า
+Khách hủy yêu cầu hỗ trợ	Customer canceled a support request	ลูกค้ายกเลิกคำขอช่วยเหลือ
+Khách hủy yêu cầu hỗ trợ #	Customer canceled support request #	ลูกค้ายกเลิกคำขอช่วยเหลือ #
+Khách khá	Mid-size customer	ลูกค้าระดับกลาง
+Khách khá, đã mua từ	Mid-size customer, spent from	ลูกค้าระดับกลาง ซื้อตั้งแต่
+Khách không mua được, ví nguồn hàng thiếu	Customer could not buy, supplier wallet is short	ลูกค้าซื้อไม่ได้ กระเป๋าแหล่งไม่พอ
+Khách lẻ	Retail customer	ลูกค้าปลีก
+Khách lớn	Big customer	ลูกค้ารายใหญ่
+Khách lớn, nhiều đơn	Big customer, many orders	ลูกค้ารายใหญ่ คำสั่งซื้อเยอะ
+Khách lớn, đã mua từ	Big customer, spent from	ลูกค้ารายใหญ่ ซื้อตั้งแต่
+Khách mua	Buyers	ผู้ซื้อ
+Khách mua nhiều nhất	Top buyers	ลูกค้าซื้อมากสุด
+Khách mua qua nguồn nào	Which supplier customers bought through	ลูกค้าซื้อผ่านแหล่งใด
+Khách mua ¤	Buyers of ¤	ลูกค้าที่ซื้อ ¤
+Khách mới	New customers	ลูกค้าใหม่
+Khách mới (Google)	New customer (Google)	ลูกค้าใหม่ (Google)
+Khách nhìn thấy	What customers see	ที่ลูกค้าเห็น
+Khách nhận một email khi hàng đủ số họ chờ. Bật hoặc tắt email này ở tab Thông báo.	Customers get one email when stock covers what they are waiting for. Turn this email on or off in Notifications.	ลูกค้าได้รับอีเมลหนึ่งฉบับเมื่อสินค้าครบตามที่รอ เปิดหรือปิดได้ที่แท็บการแจ้งเตือน
+Khách nhỏ	Small customer	ลูกค้ารายเล็ก
+Khách nạp	Top-up customers	ลูกค้าเติมเงิน
+Khách nạp tiền	Customer topped up	ลูกค้าเติมเงิน
+Khách phản hồi yêu cầu hỗ trợ	Customer replied to a support request	ลูกค้าตอบคำขอช่วยเหลือ
+Khách sẽ thấy đoạn này ở trang sản phẩm	Customers see this on the product page	ลูกค้าจะเห็นข้อความนี้ในหน้าสินค้า
+Khách thấy	Customers see	ลูกค้าเห็น
+Khách thật không thấy hàng thử. Tài khoản thử chỉ mua được hàng thử nên không tốn tiền ví nguồn thật.	Real customers do not see trial products. Trial accounts can only buy trial products, so no real supplier money is spent.	ลูกค้าจริงไม่เห็นสินค้าทดลอง บัญชีทดลองซื้อได้เฉพาะสินค้าทดลอง จึงไม่เสียเงินกระเป๋าแหล่งจริง
+Khách trả	Customer paid	ลูกค้าจ่าย
+Khách trả thực	Customer paid, net	ลูกค้าจ่ายจริง
+Khách tạo khóa ở mục Tài liệu API trong menu của họ	Customers create keys under API docs in their menu	ลูกค้าสร้างคีย์ได้ที่เมนูเอกสาร API
+Khách tạo tài khoản hoặc đăng nhập Google lần đầu	Customer signs up or signs in with Google for the first time	ลูกค้าสมัครหรือเข้าสู่ระบบ Google ครั้งแรก
+Khách vẫn mua hàng bình thường nhưng không gửi được yêu cầu hỗ trợ mới.	The customer can still buy as usual but cannot send new support requests.	ลูกค้ายังซื้อได้ตามปกติ แต่ส่งคำขอช่วยเหลือใหม่ไม่ได้
+Khách yêu cầu bảo hành #¤: ¤ ¤ sản phẩm	Warranty claim #¤ from customer: ¤ ¤ products	ลูกค้าขอประกัน #¤: ¤ ¤ สินค้า
+Khách yêu cầu bảo hành nhiều	Customer files many warranty claims	ลูกค้าขอเคลมบ่อย
+Khách ¤, ¤	Customer ¤, ¤	ลูกค้า ¤, ¤
+Khách đang chờ nạp ví nguồn	Customers are waiting for a supplier wallet top-up	ลูกค้ากำลังรอเติมกระเป๋าแหล่ง
+Khách đang chờ, ví nguồn thiếu tiền	Customer is waiting, supplier wallet is short	ลูกค้ากำลังรอ กระเป๋าแหล่งไม่พอ
+Khách đang thấy	Customers see now	ลูกค้าเห็นอยู่
+Khách đã hủy	Customer canceled	ลูกค้ายกเลิก
+Khách đã mua	Customers who bought	ลูกค้าที่ซื้อแล้ว
+Khách đã xóa	Deleted customer	ลูกค้าที่ลบแล้ว
+Khách, bảo hành tối đa, %	Customer, max warranty, %	ลูกค้า เคลมสูงสุด %
+Khách, số yêu cầu từ	Customer, claims from	ลูกค้า จำนวนเคลมตั้งแต่
+Khóa	Lock	ล็อก
+Khóa API	API key	คีย์ API
+Khóa API bị từ chối	API key was refused	คีย์ API ถูกปฏิเสธ
+Khóa API không đúng hoặc đã bị xóa	The API key is wrong or deleted	คีย์ API ไม่ถูกต้องหรือถูกลบ
+Khóa cũ đã xóa	Old key deleted	ลบคีย์เดิมแล้ว
+Khóa này chỉ được xem, không được mua hoặc nạp tiền	This key can only view, not buy or top up	คีย์นี้ดูได้อย่างเดียว ซื้อหรือเติมเงินไม่ได้
+Khóa này đang dùng cho nguồn ¤. Mỗi bot có một khóa riêng, lấy khóa ở đúng bot cần thêm.	This key is used by supplier ¤. Each bot has its own key; get it from the bot you want to add.	คีย์นี้ใช้กับแหล่ง ¤ อยู่ แต่ละบอทมีคีย์ของตัวเอง ให้เอาคีย์จากบอทที่ต้องการเพิ่ม
+Khóc	Crying	ร้องไห้
+Không biết cách đăng nhập	Does not know how to sign in	ไม่รู้วิธีเข้าสู่ระบบ
+Không bắt buộc	Optional	ไม่บังคับ
+Không còn nguồn khả dụng	No supplier available	ไม่มีแหล่งสินค้าที่ใช้ได้
+Không còn nguồn nào giao đủ số lượng	No supplier can deliver the full quantity	ไม่มีแหล่งใดส่งครบจำนวน
+Không còn nguồn nào mua được.	No supplier left to buy from.	ไม่มีแหล่งที่ซื้อได้แล้ว
+Không có	None	ไม่มี
+Không có biến	No such field	ไม่มีตัวแปรนี้
+Không có giao dịch	No transactions	ไม่มีธุรกรรม
+Không có khách	No customers	ไม่มีลูกค้า
+Không có khách mới	No new customers	ไม่มีลูกค้าใหม่
+Không có khách phù hợp.	No matching customers.	ไม่พบลูกค้าที่ตรงกัน
+Không có kết quả	No results	ไม่พบผลลัพธ์
+Không có lỗi nào trong kỳ.	No errors in this period.	ไม่มีข้อผิดพลาดในช่วงนี้
+Không có mã hàng	No items	ไม่มีรายการ
+Không có mã hàng nào cần đổi	No items to change	ไม่มีรายการต้องเปลี่ยน
+Không có mã nào cần đổi	No items to change	ไม่มีรายการต้องเปลี่ยน
+Không có mẫu này	This template does not exist	ไม่มีเทมเพลตนี้
+Không có mẫu phù hợp	No matching template	ไม่พบเทมเพลต
+Không có mặt hàng nào vượt giới hạn	No items over the limit	ไม่มีรายการเกินเกณฑ์
+Không có mặt hàng phù hợp	No matching items	ไม่พบรายการที่ตรงกัน
+Không có phiên admin để quay lại	No admin session to return to	ไม่มีเซสชันแอดมินให้กลับ
+Không có quyền	Not allowed	ไม่มีสิทธิ์
+Không có sản phẩm	No products	ไม่มีสินค้า
+Không có sản phẩm phù hợp bộ lọc	No products match the filter	ไม่พบสินค้าตามตัวกรอง
+Không có sản phẩm phù hợp.	No matching products.	ไม่พบสินค้าที่ตรงกัน
+Không có thay đổi trong kỳ.	No changes in this period.	ไม่มีการเปลี่ยนแปลงในช่วงนี้
+Không có tài khoản	No accounts	ไม่มีบัญชี
+Không có việc cần xử lý	Nothing to handle	ไม่มีงานต้องจัดการ
+Không có việc nào cần xử lý.	Nothing to handle.	ไม่มีงานต้องจัดการ
+Không có đơn	No orders	ไม่มีคำสั่งซื้อ
+Không có đơn hoàn	No refunded orders	ไม่มีคำสั่งซื้อที่คืนเงิน
+Không có đơn nào còn hạn hỗ trợ	No order is still covered	ไม่มีคำสั่งซื้อที่ยังช่วยเหลือได้
+Không có đơn phù hợp	No matching orders	ไม่พบคำสั่งซื้อ
+Không dùng	Do not use	ไม่ใช้
+Không dùng được tính năng Pro	Pro features do not work	ใช้ฟีเจอร์ Pro ไม่ได้
+Không giao được, tiền đã hoàn vào ví	Could not deliver, money returned to the wallet	ส่งไม่ได้ คืนเงินเข้ากระเป๋าแล้ว
+Không giao được, đã hoàn đủ tiền	Could not deliver, refunded in full	ส่งไม่ได้ คืนเงินเต็มจำนวนแล้ว
+Không giới hạn	Unlimited	ไม่จำกัด
+Không hỗ trợ	Not supported	ไม่รองรับ
+Không icon	No icon	ไม่มีไอคอน
+Không kết nối được	Could not connect	เชื่อมต่อไม่ได้
+Không kết nối được Google	Could not reach Google	เชื่อมต่อ Google ไม่ได้
+Không kết nối được Google, thử lại	Could not reach Google, try again	เชื่อมต่อ Google ไม่ได้ ลองใหม่
+Không kết nối được máy chủ nguồn	Could not reach the supplier server	เชื่อมต่อเซิร์ฟเวอร์แหล่งไม่ได้
+Không mua khi giá nhập trên	Do not buy above this cost	ไม่ซื้อเมื่อต้นทุนเกิน
+Không muốn chờ	Does not want to wait	ไม่อยากรอ
+Không mở được ảnh	Could not open the image	เปิดรูปไม่ได้
+Không phản hồi	No answer	ไม่ตอบ
+Không sản phẩm nào đổi giá	No product changes price	ไม่มีสินค้าเปลี่ยนราคา
+Không theo danh mục	Not by category	ไม่แยกหมวดหมู่
+Không thấy khách	Customer not found	ไม่พบลูกค้า
+Không thấy khách ¤	Customer ¤ not found	ไม่พบลูกค้า ¤
+Không thấy nguồn hàng	Supplier not found	ไม่พบแหล่งสินค้า
+Không thấy sản phẩm	Product not found	ไม่พบสินค้า
+Không thể hỗ trợ	Cannot support	ช่วยเหลือไม่ได้
+Không tìm thấy	Not found	ไม่พบ
+Không tìm thấy hàng nguồn	Supplier item not found	ไม่พบรายการของแหล่ง
+Không tìm thấy hướng dẫn	Guide not found	ไม่พบคู่มือ
+Không tìm thấy khách	Customer not found	ไม่พบลูกค้า
+Không tìm thấy khóa	Key not found	ไม่พบคีย์
+Không tìm thấy kỳ này	Period not found	ไม่พบงวดนี้
+Không tìm thấy mã hàng	Item not found	ไม่พบรายการ
+Không tìm thấy mã nạp	Top-up code not found	ไม่พบรหัสเติมเงิน
+Không tìm thấy nguồn	Supplier not found	ไม่พบแหล่ง
+Không tìm thấy nguồn hàng	Supplier not found	ไม่พบแหล่งสินค้า
+Không tìm thấy sản phẩm	Product not found	ไม่พบสินค้า
+Không tìm thấy tài khoản	Account not found	ไม่พบบัญชี
+Không tìm thấy tệp	File not found	ไม่พบไฟล์
+Không tìm thấy yêu cầu	Request not found	ไม่พบคำขอ
+Không tìm thấy đơn	Order not found	ไม่พบคำสั่งซื้อ
+Không tìm thấy đơn hàng	Order not found	ไม่พบคำสั่งซื้อ
+Không tìm thấy đợt gửi	Batch not found	ไม่พบชุดการส่ง
+Không tạo được Browser ID	Could not create a Browser ID	สร้าง Browser ID ไม่ได้
+Không tải lên được	Upload failed	อัปโหลดไม่ได้
+Không tải được cấu hình	Could not load settings	โหลดการตั้งค่าไม่ได้
+Không tải được danh sách	Could not load the list	โหลดรายการไม่ได้
+Không tải được danh sách đơn	Could not load orders	โหลดคำสั่งซื้อไม่ได้
+Không tải được kho	Could not load stock	โหลดสต็อกไม่ได้
+Không tải được nhật ký	Could not load the log	โหลดบันทึกไม่ได้
+Không tải được ¤	Could not load ¤	โหลด ¤ ไม่ได้
+Không xem được phim 4K	Cannot watch in 4K	ดู 4K ไม่ได้
+Không xóa được Kho riêng	Own stock cannot be deleted	ลบสต็อกส่วนตัวไม่ได้
+Không xử lý được	Could not process	ดำเนินการไม่ได้
+Không đăng nhập thay được tài khoản này	Cannot sign in as this account	เข้าสู่ระบบแทนบัญชีนี้ไม่ได้
+Không đăng nhập được	Cannot sign in	เข้าสู่ระบบไม่ได้
+Không đặt	Not set	ไม่กำหนด
+Không đọc được giao dịch trong webhook	Could not read the transaction in the webhook	อ่านธุรกรรมใน webhook ไม่ได้
+Không đọc được ¤ (khóa nhận được: ¤)	Could not read ¤ (keys received: ¤)	อ่าน ¤ ไม่ได้ (คีย์ที่ได้รับ: ¤)
+Không đọc được ảnh	Could not read the image	อ่านรูปไม่ได้
+Khẩn	Urgent	ด่วน
+Khẩu hiệu	Tagline	คำโปรย
+Khớp	Matched	จับคู่
+Kinh doanh	Business	ธุรกิจ
+Kiểm tra	Check	ตรวจสอบ
+Kiểm tra biên lãi, cân nhắc nâng giá bán.	Check the margin, consider raising the price.	ตรวจอัตรากำไร พิจารณาขึ้นราคา
+Kiểm tra giá bán	Check prices	ตรวจราคาขาย
+Kiểm tra kết nối	Test connection	ทดสอบการเชื่อมต่อ
+Kiểm tra đăng nhập	Test sign-in	ทดสอบเข้าสู่ระบบ
+Kiểu hiển thị	View	รูปแบบ
+Kéo biểu tượng bên trái để đổi thứ tự mua, nguồn trên cùng chạy trước.	Drag the handle on the left to change the buying order. The top supplier is used first.	ลากไอคอนด้านซ้ายเพื่อเปลี่ยนลำดับซื้อ แหล่งบนสุดใช้ก่อน
+Kéo thả để xếp	Drag to arrange	ลากเพื่อจัดเรียง
+Kéo để di chuyển ảnh	Drag to move the image	ลากเพื่อเลื่อนรูป
+Kéo để di chuyển, cuộn để phóng to	Drag to move, scroll to zoom	ลากเพื่อเลื่อน เลื่อนล้อเพื่อซูม
+Kéo để đổi thứ tự	Drag to reorder	ลากเพื่อเปลี่ยนลำดับ
+Kéo để đổi thứ tự mua	Drag to change buying order	ลากเพื่อเปลี่ยนลำดับซื้อ
+Kéo để đổi thứ tự ¤	Drag to reorder ¤	ลากเพื่อเปลี่ยนลำดับ ¤
+Kênh gửi	Sending channels	ช่องทางส่ง
+Kênh liên hệ	Contact channels	ช่องทางติดต่อ
+Kích hoạt trên email của bạn sau khi thanh toán bằng ví.	Activated on your email after paying from the wallet.	เปิดใช้งานบนอีเมลของคุณหลังชำระด้วยกระเป๋า
+Kích hoạt trên email của bạn, thường xong trong vài phút.	Activated on your email, usually within minutes.	เปิดใช้งานบนอีเมลของคุณ ปกติเสร็จในไม่กี่นาที
+Kích hoạt trên email của khách. Đơn ở trạng thái đang xử lý khoảng 2 phút rồi hoàn tất.	Activated on the customer's email. The order stays in progress for about 2 minutes, then completes.	เปิดใช้งานบนอีเมลลูกค้า คำสั่งซื้อดำเนินการราว 2 นาทีแล้วเสร็จ
+Ký tự tách tài khoản và mật khẩu	Character between account and password	อักขระคั่นบัญชีกับรหัสผ่าน
+Kết nối	Connect	เชื่อมต่อ
+Kết nối Telegram thành công	Telegram connected	เชื่อมต่อ Telegram สำเร็จ
+Kết nối lỗi: ¤	Connection error: ¤	เชื่อมต่อผิดพลาด: ¤
+Kết nối nguồn hàng để lấy hàng về.	Connect a supplier to import items.	เชื่อมต่อแหล่งสินค้าเพื่อดึงสินค้า
+Kết nối thành công, ¤ mã hàng, ví ¤đ	Connected, ¤ items, wallet ¤đ	เชื่อมต่อสำเร็จ ¤ รายการ กระเป๋า ¤đ
+Kết nối ổn	Connection good	การเชื่อมต่อปกติ
+Kết nối ổn, ¤ms	Connection good, ¤ms	การเชื่อมต่อปกติ ¤ms
+Kết quả	Result	ผลลัพธ์
+Kết thúc	Closing	ปิดท้าย
+Kỳ	Period	งวด
+Kỳ liền trước	Previous period	ช่วงก่อนหน้า
+Kỳ này lỗ ¤ nên chưa có lợi nhuận để chia. Phần lỗ chuyển sang kỳ ¤.	This period lost ¤, so there is nothing to distribute. The loss moves to period ¤.	งวดนี้ขาดทุน ¤ จึงยังไม่มีกำไรให้แบ่ง ยอดขาดทุนย้ายไปงวด ¤
+Kỳ này nối liền kỳ trước nên không đổi ngày bắt đầu	This period follows the previous one, so its start date is fixed	งวดนี้ต่อจากงวดก่อน จึงเปลี่ยนวันเริ่มไม่ได้
+Kỳ này vừa được tất toán	This period was just closed	งวดนี้เพิ่งถูกปิด
+Kỳ trước không có khoản cố định nào	The previous period has no fixed expenses	งวดก่อนไม่มีค่าใช้จ่ายประจำ
+Kỳ trước ¤	Previous period ¤	ช่วงก่อน ¤
+Kỳ ¤	Period ¤	งวด ¤
+Kỳ đã tất toán thì không sửa được chi phí	Expenses of a closed period cannot be changed	งวดที่ปิดแล้วแก้ไขค่าใช้จ่ายไม่ได้
+Link Telegram, Zalo, số điện thoại hoặc tên người hỗ trợ	Telegram link, Zalo, phone number or support person's name	ลิงก์ Telegram, Zalo, เบอร์โทร หรือชื่อผู้ดูแล
+Liên hệ	Contact	ติดต่อ
+Liên hệ nguồn hàng	Supplier contact	ช่องทางติดต่อแหล่ง
+Liên hệ:	Contact:	ติดต่อ:
+Liên hệ: chưa có	Contact: none	ติดต่อ: ยังไม่มี
+Liên kết	Link	ลิงก์
+Liên kết phải bắt đầu bằng https://	Links must start with https://	ลิงก์ต้องขึ้นต้นด้วย https://
+Logo nguồn	Supplier logo	โลโก้แหล่ง
+Loại	Type	ประเภท
+Loại chi tiết không hợp lệ	Detail type is not valid	ประเภทรายละเอียดไม่ถูกต้อง
+Loại nguồn hàng không hỗ trợ: ¤	Supplier type not supported: ¤	ไม่รองรับประเภทแหล่ง: ¤
+Luôn gửi ref. Mạng chập chờn gửi lại cũng không bị trừ tiền hai lần.	Always send ref. If the network drops and you resend, you are not charged twice.	ส่ง ref เสมอ เน็ตหลุดแล้วส่งซ้ำก็ไม่ถูกหักเงินสองครั้ง
+Làm sao biết yêu cầu đã được phản hồi?	How do I know my request was answered?	รู้ได้อย่างไรว่าคำขอได้รับคำตอบ?
+Làm tròn	Rounding	ปัดเศษ
+Làm tròn giá bán	Price rounding	ปัดเศษราคาขาย
+Làm tròn gần nhất	Round to nearest	ปัดใกล้สุด
+Làm tròn lên	Round up	ปัดขึ้น
+Làm tròn lên bội số	Round up to a multiple	ปัดขึ้นเป็นจำนวนเท่า
+Làm tròn xuống	Round down	ปัดลง
+Lãi	Profit	กำไร
+Lãi cao	High profit	กำไรสูง
+Lãi cao nhất	Highest profit	กำไรสูงสุด
+Lãi gộp	Gross profit	กำไรขั้นต้น
+Lãi kinh doanh	Trading profit	กำไรจากการขาย
+Lãi mang về	Profit earned	กำไรที่ได้
+Lãi mặc định	Default markup	กำไรเริ่มต้น
+Lãi mỏng	Thin margin	กำไรบาง
+Lãi mỏng, màn Kinh doanh sẽ nhắc nâng giá.	Thin margin; the Business screen will suggest a higher price.	กำไรบาง หน้าธุรกิจจะแนะนำให้ขึ้นราคา
+Lãi mỗi đơn	Profit per order	กำไรต่อคำสั่งซื้อ
+Lãi riêng	Custom markup	กำไรเฉพาะ
+Lãi ròng	Net profit	กำไรสุทธิ
+Lãi thấp nhất	Lowest profit	กำไรต่ำสุด
+Lãi trong kỳ	Profit in period	กำไรในช่วงนี้
+Lãi trên giá nhập	Markup on cost	กำไรบนต้นทุน
+Lãi tối thiểu	Minimum profit	กำไรขั้นต่ำ
+Lãi tối thiểu mỗi đơn	Minimum profit per order	กำไรขั้นต่ำต่อคำสั่งซื้อ
+Lãi tối thiểu sau thưởng, %	Minimum margin after bonus, %	กำไรขั้นต่ำหลังโบนัส %
+Lãi và bảo hành	Profit and warranty	กำไรและประกัน
+Lãi ¤	Profit ¤	กำไร ¤
+Lãi ¤ mỗi đơn, giữ nguyên khi giá nhập đổi	Profit ¤ per order, stays the same when cost changes	กำไร ¤ ต่อคำสั่งซื้อ คงเดิมเมื่อต้นทุนเปลี่ยน
+Lãi ¤ đến ¤	Profit ¤ to ¤	กำไร ¤ ถึง ¤
+Lãi đơn	Order profit	กำไรคำสั่งซื้อ
+Lên	Up	ขึ้น
+Lên đầu	To top	ขึ้นบนสุด
+Lý do	Reason	เหตุผล
+Lý do từ chối, khách sẽ thấy	Reason for declining, the customer will see it	เหตุผลที่ปฏิเสธ ลูกค้าจะเห็น
+Lưu	Save	บันทึก
+Lưu key	Save key	บันทึกคีย์
+Lưu mã QR	Save QR code	บันทึก QR
+Lưu nhật ký	Log retention	การเก็บบันทึก
+Lưu thay đổi trước khi gửi thử	Save changes before sending a test	บันทึกก่อนส่งทดสอบ
+Lưu thay đổi trước khi kiểm tra	Save changes before testing	บันทึกก่อนทดสอบ
+Lưu ý trước khi mua:	Before you buy:	ข้อควรทราบก่อนซื้อ:
+Lượt bán	Sales	ยอดขาย
+Lượt gọi mỗi phút	Calls per minute	จำนวนเรียกต่อนาที
+Lượt đã bán	Units sold	จำนวนที่ขาย
+Lấy	Import	ดึง
+Lấy ID	Get ID	รับ ID
+Lấy các mục đang lọc	Import the filtered items	ดึงรายการที่กรอง
+Lấy hàng ngay	Import now	ดึงสินค้าเดี๋ยวนี้
+Lấy hàng ¤ ngay	Import from ¤ now	ดึงสินค้า ¤ เดี๋ยวนี้
+Lấy hết	Import all	ดึงทั้งหมด
+Lấy mã hàng này về tab Sản phẩm	Bring this item into Products	นำรายการนี้เข้าแท็บสินค้า
+Lấy về	Import	ดึงเข้า
+Lấy về ¤ mã hàng	Import ¤ items	ดึง ¤ รายการ
+Lần nạp	Top-ups	การเติม
+Lần đổi	Change	ครั้งที่เปลี่ยน
+Lật ngang	Flip horizontally	พลิกแนวนอน
+Lệch	Off by	ต่างกัน
+Lệch vài giờ	A few hours off	คลาดไม่กี่ชั่วโมง
+Lệnh gọi	Endpoints	คำสั่งเรียก
+Lịch sử	History	ประวัติ
+Lịch sử giá nhập	Cost history	ประวัติต้นทุน
+Lịch sử giá nhập ¤	Cost history ¤	ประวัติต้นทุน ¤
+Lịch sử mua	Purchase history	ประวัติการซื้อ
+Lịch sử nạp	Top-up history	ประวัติเติมเงิน
+Lịch sử ví	Wallet history	ประวัติกระเป๋า
+Lịch sử đăng nhập	Sign-in history	ประวัติเข้าสู่ระบบ
+Lịch sử đơn	Order history	ประวัติคำสั่งซื้อ
+Lọc	Filter	กรอง
+Lọc giá và tồn	Filter by price and stock	กรองราคาและคงเหลือ
+Lọc theo danh mục	Filter by category	กรองตามหมวดหมู่
+Lọc theo hạng khách	Filter by customer tier	กรองตามระดับลูกค้า
+Lọc theo loại việc	Filter by activity type	กรองตามประเภทงาน
+Lọc theo nguồn	Filter by supplier	กรองตามแหล่ง
+Lọc theo trạng thái	Filter by status	กรองตามสถานะ
+Lọc theo tình trạng	Filter by condition	กรองตามสถานะ
+Lọc theo tồn	Filter by stock	กรองตามคงเหลือ
+Lỗ chuyển từ kỳ ¤	Loss carried from period ¤	ขาดทุนยกมาจากงวด ¤
+Lỗ nếu nạp thưởng cao nhất	Loss at the highest top-up bonus	ขาดทุนเมื่อโบนัสเติมสูงสุด
+Lỗ sau thưởng	Loss after bonus	ขาดทุนหลังโบนัส
+Lỗi	Error	ผิดพลาด
+Lỗi giao diện	Interface error	ข้อผิดพลาดหน้าจอ
+Lỗi kéo dài nhiều ngày	Problem lasted many days	มีปัญหาหลายวัน
+Lỗi kết nối	Connection error	เชื่อมต่อผิดพลาด
+Lỗi mạng: ¤	Network error: ¤	เครือข่ายผิดพลาด: ¤
+Lỗi ngân hàng	Bank error	ธนาคารผิดพลาด
+Lỗi tạo dữ liệu thử	Trial data error	สร้างข้อมูลทดลองผิดพลาด
+Lỗi xử lý nội bộ: ¤	Internal error: ¤	ข้อผิดพลาดภายใน: ¤
+Lỗi, sự cố ¤	Errors, incidents ¤	ข้อผิดพลาด เหตุขัดข้อง ¤
+Lời chào	Greeting	คำทักทาย
+Lời chào trong thư	Email greeting	คำทักทายในอีเมล
+Lời nhắn	Message	ข้อความ
+Lời nhắn của nút hỗ trợ đơn hàng	Order support button message	ข้อความของปุ่มช่วยเหลือ
+Lợi nhuận phân chia	Profit to distribute	กำไรที่จะแบ่ง
+Menu	Menu	เมนู
+Microsoft 365 1 năm	Microsoft 365 1 year	Microsoft 365 1 ปี
+Midjourney 1 tháng	Midjourney 1 month	Midjourney 1 เดือน
+Mua	Buy	ซื้อ
+Mua gần nhất	Last purchase	ซื้อล่าสุด
+Mua hàng	Buying	การซื้อ
+Mua hàng như thế nào?	How do I buy?	ซื้อสินค้าอย่างไร?
+Mua hàng thành công	Purchase complete	ซื้อสำเร็จ
+Mua lại	Buy again	ซื้ออีกครั้ง
+Mua lại đơn	Buy the order again	ซื้อคำสั่งซื้ออีกครั้ง
+Mua ngay	Buy now	ซื้อเลย
+Mua ngày	Bought on	วันที่ซื้อ
+Mua qua	Bought via	ซื้อผ่าน
+Mua sau	Buy after	ซื้อทีหลัง
+Mua sản phẩm này để xem hướng dẫn	Buy this product to see the guide	ซื้อสินค้านี้เพื่อดูคู่มือ
+Mua theo thứ tự ưu tiên, số nhỏ được mua trước. Cột API báo là số nguồn trả về. Cột Khách thấy chỉ cộng nguồn đang bật, còn mã và không lỗi.	Buys in priority order, lower numbers first. API says is what the supplier returns. Customers see adds only suppliers that are on, still have the item and have no error.	ซื้อตามลำดับ เลขน้อยก่อน คอลัมน์ API แจ้งคือค่าที่แหล่งส่งมา คอลัมน์ลูกค้าเห็นรวมเฉพาะแหล่งที่เปิด ยังมีรายการ และไม่ผิดพลาด
+Mua thử để thấy từng tình huống	Buy as a test to see each situation	ลองซื้อเพื่อดูแต่ละสถานการณ์
+Mua tiếp	Keep shopping	ซื้อต่อ
+Mua trong kỳ	Bought in period	ซื้อในช่วงนี้
+Mua trước	Buy first	ซื้อก่อน
+Mua trừ hoàn so với dòng ghi trong sổ ví	Purchases minus refunds against wallet ledger entries	ยอดซื้อลบเงินคืน เทียบกับสมุดกระเป๋า
+Mua từ	Buy from	ซื้อจาก
+Mua từ 2 để thử đơn chờ nạp ví nguồn.	Buy 2 or more to try an order waiting for a supplier top-up.	ซื้อ 2 ขึ้นไปเพื่อลองคำสั่งซื้อรอเติมกระเป๋าแหล่ง
+Mua từ 2 để thử: ví nguồn chỉ đủ một, phần còn lại chờ nạp ví.	Buy 2 or more to try: the supplier wallet covers only one, the rest waits.	ซื้อ 2 ขึ้นไปเพื่อลอง: กระเป๋าแหล่งพอแค่หนึ่ง ที่เหลือรอเติม
+Mua từ 2: giao một nửa, hoàn phần thiếu	Buy 2 or more: half delivered, the rest refunded	ซื้อ 2 ขึ้นไป: ส่งครึ่งหนึ่ง คืนส่วนที่ขาด
+Mua từ 2: đơn chờ vì ví nguồn thiếu. Nạp thử để thấy tự giao đủ	Buy 2 or more: the order waits because the supplier wallet is short. Top up to see it delivered	ซื้อ 2 ขึ้นไป: คำสั่งซื้อรอเพราะกระเป๋าแหล่งไม่พอ ลองเติมเพื่อดูการส่งอัตโนมัติ
+Mua từ hai lần	Bought twice or more	ซื้อตั้งแต่สองครั้ง
+Mua từ nguồn nào	Which supplier to buy from	ซื้อจากแหล่งใด
+Mua từ nguồn nào trước	Which supplier to use first	ซื้อจากแหล่งใดก่อน
+Mua, nạp tiền, xem giá và số dư từ web hoặc bot riêng	Buy, top up, check prices and balance from their own site or bot	ซื้อ เติมเงิน ดูราคาและยอดเงินจากเว็บหรือบอทของตัวเอง
+Màn hình chào	Welcome screen	หน้าจอต้อนรับ
+Màu	Color	สี
+Màu ¤	Color ¤	สี ¤
+Máy chủ	Server	เซิร์ฟเวอร์
+Máy tính	Computer	คอมพิวเตอร์
+Mã	Code	รหัส
+Mã GD	Transaction ID	รหัสธุรกรรม
+Mã QR	QR code	QR
+Mã QR có hiệu lực ¤ phút.	The QR code is valid for ¤ minutes.	QR ใช้ได้ ¤ นาที
+Mã QR mẫu	Sample QR code	QR ตัวอย่าง
+Mã giao dịch	Transaction ID	รหัสธุรกรรม
+Mã hàng	Item code	รหัสสินค้า
+Mã hàng này sẽ là một nguồn của sản phẩm.	This item becomes a supplier of the product.	รายการนี้จะเป็นแหล่งหนึ่งของสินค้า
+Mã này đã hết hạn, hãy tạo mã mới	This code has expired, create a new one	รหัสหมดอายุแล้ว สร้างใหม่
+Mã nạp	Top-up code	รหัสเติมเงิน
+Mã nạp hết hạn	Top-up code expired	รหัสเติมเงินหมดอายุ
+Mã ref dài tối đa 64 ký tự	ref can have up to 64 characters	ref ยาวไม่เกิน 64 ตัวอักษร
+Mã ref này đã dùng cho một đơn khác	This ref was used for another order	ref นี้ใช้กับคำสั่งซื้ออื่นแล้ว
+Mã riêng của bạn. Gửi lại cùng mã sẽ nhận đơn cũ, không trừ tiền hai lần	Your own code. Resending the same code returns the old order, without a second charge	รหัสของคุณ ส่งรหัสเดิมจะได้คำสั่งซื้อเดิม ไม่หักเงินซ้ำ
+Mã sản phẩm	Product code	รหัสสินค้า
+Mã số thuế ¤	Tax ID ¤	เลขประจำตัวผู้เสียภาษี ¤
+Mã đã hết hạn	The code has expired	รหัสหมดอายุแล้ว
+Mã đơn	Order code	รหัสคำสั่งซื้อ
+Mã ở nguồn	Supplier code	รหัสที่แหล่ง
+Mãi mãi	Forever	ตลอดไป
+Mô tả	Description	รายละเอียด
+Mô tả vấn đề	Describe the problem	อธิบายปัญหา
+Mất kết nối	Connection lost	ขาดการเชื่อมต่อ
+Mất kết nối ngân hàng	Bank connection lost	ขาดการเชื่อมต่อธนาคาร
+Mất kết nối, đang hiện dữ liệu đã lưu	Connection lost, showing saved data	ขาดการเชื่อมต่อ แสดงข้อมูลที่บันทึกไว้
+Mất kết nối. Bấm mua lại để tiếp tục, đơn không bị trùng	Connection lost. Press buy again to continue, the order is not duplicated	ขาดการเชื่อมต่อ กดซื้ออีกครั้งเพื่อทำต่อ คำสั่งซื้อไม่ซ้ำ
+Mất kết nối. Bấm mua lại, đơn không bị trùng	Connection lost. Press buy again, the order is not duplicated	ขาดการเชื่อมต่อ กดซื้ออีกครั้ง คำสั่งซื้อไม่ซ้ำ
+Mất kết nối. Đang thử lại	Connection lost. Trying again	ขาดการเชื่อมต่อ กำลังลองใหม่
+Mẫu	Template	เทมเพลต
+Mẫu 10.000đ	Sample 10,000đ	ตัวอย่าง 10.000đ
+Mẫu này có thay đổi chưa lưu.	This template has unsaved changes.	เทมเพลตนี้มีการแก้ไขที่ยังไม่บันทึก
+Mẫu này không có biến {¤}	This template has no field {¤}	เทมเพลตนี้ไม่มีตัวแปร {¤}
+Mẫu thư	Email template	เทมเพลตอีเมล
+Mẫu thư gửi khách	Customer email templates	เทมเพลตอีเมลลูกค้า
+Mẫu thư nạp tiền	Top-up email template	เทมเพลตอีเมลเติมเงิน
+Mẫu thư đơn hàng	Order email template	เทมเพลตอีเมลคำสั่งซื้อ
+Mật khẩu	Password	รหัสผ่าน
+Mật khẩu của ¤	Password of ¤	รหัสผ่านของ ¤
+Mật khẩu hiện tại	Current password	รหัสผ่านปัจจุบัน
+Mật khẩu hiện tại không đúng	Current password is wrong	รหัสผ่านปัจจุบันไม่ถูกต้อง
+Mật khẩu mới	New password	รหัสผ่านใหม่
+Mật khẩu mới (6 ký tự trở lên)	New password (6 characters or more)	รหัสผ่านใหม่ (6 ตัวอักษรขึ้นไป)
+Mật khẩu mới ít nhất 6 ký tự	New password needs at least 6 characters	รหัสผ่านใหม่อย่างน้อย 6 ตัวอักษร
+Mật khẩu từ 6 ký tự	Password needs 6 or more characters	รหัสผ่านอย่างน้อย 6 ตัวอักษร
+Mật khẩu từ 6 đến 64 ký tự	Password has 6 to 64 characters	รหัสผ่าน 6 ถึง 64 ตัวอักษร
+Mật khẩu ít nhất 6 ký tự	Password needs at least 6 characters	รหัสผ่านอย่างน้อย 6 ตัวอักษร
+Mật khẩu ứng dụng	App password	รหัสผ่านแอป
+Mặc định	Default	ค่าเริ่มต้น
+Mặc định tên cửa hàng	Defaults to the store name	ค่าเริ่มต้นคือชื่อร้าน
+Mặc định, ¤%	Default, ¤%	ค่าเริ่มต้น ¤%
+Mặt hàng	Item	รายการสินค้า
+Mặt hàng đang vượt giới hạn	Items over the limit	รายการที่เกินเกณฑ์
+Mặt hàng đã gỡ	Removed item	รายการที่นำออกแล้ว
+Mẹo dùng cho người đã mua	Tips for buyers	เคล็ดลับสำหรับผู้ซื้อ
+Mọi danh mục	All categories	ทุกหมวดหมู่
+Mọi lúc	All time	ทุกช่วงเวลา
+Mọi nguồn	All suppliers	ทุกแหล่ง
+Mọi nguồn của ¤ chuyển sang sản phẩm đích.	All suppliers of ¤ move to the target product.	แหล่งสินค้าทั้งหมดของ ¤ จะย้ายไปสินค้าปลายทาง
+Mọi nguồn hàng gộp về sản phẩm được giữ lại, các sản phẩm còn lại bị lưu trữ.	All suppliers merge into the kept product; the others are archived.	แหล่งสินค้าทั้งหมดรวมไว้ที่สินค้าที่เก็บ สินค้าอื่นจะถูกจัดเก็บ
+Mọi sản phẩm	All products	ทุกสินค้า
+Mọi sản phẩm còn lại	All other products	สินค้าที่เหลือทั้งหมด
+Mọi trạng thái	All statuses	ทุกสถานะ
+Mọi tình trạng	All conditions	ทุกสถานะ
+Mọi việc	All activity	ทุกงาน
+Mọi vấn đề của đơn được xử lý trong mục Hỗ trợ	Every order problem is handled in Support	ทุกปัญหาของคำสั่งซื้อจัดการในเมนูช่วยเหลือ
+Mốc đầu	Starting point	จุดเริ่มต้น
+Mỗi dòng bắt đầu bằng 1. 2. 3. sẽ thành các bước	Lines starting with 1. 2. 3. become steps	บรรทัดที่ขึ้นต้นด้วย 1. 2. 3. จะเป็นขั้นตอน
+Mỗi dòng là một tài khoản giao cho khách, ví dụ email|mật khẩu. Dòng trùng bị bỏ. Nhập thêm vào mã đã có thì cộng dồn vào tồn. Sau khi nhập, vào Sản phẩm để gán nguồn này và chọn ưu tiên so với nguồn API.	Each line is one account for a customer, for example email|password. Duplicates are dropped. Adding to an existing code increases its stock. Then open Products to attach this supplier and set its priority.	แต่ละบรรทัดคือหนึ่งบัญชีสำหรับลูกค้า เช่น email|รหัสผ่าน บรรทัดซ้ำจะถูกตัดออก เพิ่มในรหัสเดิมจะรวมเข้าสต็อก จากนั้นเปิดสินค้าเพื่อผูกแหล่งนี้และตั้งลำดับ
+Mỗi dòng một tài khoản giao cho khách. Dòng trùng bị bỏ.	One account per line, delivered to the customer. Duplicates are dropped.	หนึ่งบรรทัดต่อหนึ่งบัญชีที่ส่งให้ลูกค้า บรรทัดซ้ำจะถูกตัดออก
+Mỗi dòng một tài khoản, cần ¤ dòng	One account per line, ¤ lines needed	บรรทัดละหนึ่งบัญชี ต้องมี ¤ บรรทัด
+Mỗi dòng một tài khoản. Dòng trùng với kho sẽ bị bỏ.	One account per line. Lines already in stock are dropped.	บรรทัดละหนึ่งบัญชี บรรทัดซ้ำกับสต็อกจะถูกตัดออก
+Mỗi hàng là một sự kiện. Bật ô nào thì gửi qua kênh đó. Dòng có hình phong thư: bấm vào để sửa mẫu thư gửi khách.	Each row is an event. Tick a box to send through that channel. Rows with an envelope: press to edit the customer email.	แต่ละแถวคือเหตุการณ์ ติ๊กช่องใดก็ส่งทางช่องนั้น แถวที่มีรูปซองจดหมายกดเพื่อแก้ไขอีเมลลูกค้า
+Mỗi khách chi	Spend per customer	ยอดต่อลูกค้า
+Mỗi khách ¤	Per customer ¤	ต่อลูกค้า ¤
+Mỗi lần ¤	Each time ¤	ครั้งละ ¤
+Mỗi sản phẩm tối đa 20 hướng dẫn	Up to 20 guides per product	สูงสุด 20 คู่มือต่อสินค้า
+Mỗi tài khoản có tối đa ¤ khóa, hãy xóa khóa không dùng	Each account has up to ¤ keys, delete the ones you do not use	แต่ละบัญชีมีได้สูงสุด ¤ คีย์ ลบคีย์ที่ไม่ใช้
+Mỗi yêu cầu có trạng thái riêng. Bấm vào để xem và gửi thêm phản hồi.	Each request has its own status. Press it to view and reply.	แต่ละคำขอมีสถานะของตัวเอง กดเพื่อดูและตอบเพิ่ม
+Mỗi đơn chỉ gửi được một yêu cầu. Hủy rồi sẽ không gửi lại được.	Each order can send only one request. Once canceled it cannot be sent again.	แต่ละคำสั่งซื้อส่งคำขอได้ครั้งเดียว ยกเลิกแล้วส่งอีกไม่ได้
+Mỗi đơn ¤	Per order ¤	ต่อคำสั่งซื้อ ¤
+Một mức lãi cho mọi giá	One markup for every price	กำไรเท่ากันทุกราคา
+Một phần	Partial	บางส่วน
+Một trong ba tài khoản bị lỗi	One of three accounts has a problem	หนึ่งในสามบัญชีมีปัญหา
+Mới	New	ใหม่
+Mới / hết nguồn	New / no supplier	ใหม่ / ไม่มีแหล่ง
+Mới nhất	Newest	ใหม่ล่าสุด
+Mới nhập	Just added	เพิ่งเพิ่ม
+Mới từ nguồn hàng	New from supplier	ใหม่จากแหล่งสินค้า
+Mới về	Just arrived	มาใหม่
+Mở Hỗ trợ trên thanh menu, bấm Gửi yêu cầu.	Open Support in the menu, press Send request.	เปิดเมนูช่วยเหลือ กดส่งคำขอ
+Mở Nguồn	Open Suppliers	เปิดแหล่งสินค้า
+Mở Nạp tiền trên thanh menu, chọn số tiền rồi bấm Chuyển khoản ngân hàng.	Open Top up in the menu, choose an amount, then press Bank transfer.	เปิดเมนูเติมเงิน เลือกจำนวน แล้วกดโอนผ่านธนาคาร
+Mở bảo hành	Resume warranty	เปิดประกัน
+Mở khóa	Unlock	ปลดล็อก
+Mở liên kết	Open link	เปิดลิงก์
+Mở lại	Reopen	เปิดอีกครั้ง
+Mở lại bảo hành	Resume warranty	เปิดประกันอีกครั้ง
+Mở lại kỳ lợi nhuận	Reopen profit period	เปิดงวดกำไรอีกครั้ง
+Mở lại kỳ ¤?	Reopen period ¤?	เปิดงวด ¤ อีกครั้ง?
+Mở lại mã QR	Open the QR code again	เปิด QR อีกครั้ง
+Mở rộng 30 ngày	Extend to 30 days	ขยายเป็น 30 วัน
+Mở trang nguồn	Open supplier site	เปิดเว็บแหล่งสินค้า
+Mở video	Open video	เปิดวิดีโอ
+Mở yêu cầu hỗ trợ	Open support request	เปิดคำขอช่วยเหลือ
+Mở đơn xem nguồn nào từ chối.	Open the order to see which supplier refused.	เปิดคำสั่งซื้อเพื่อดูว่าแหล่งใดปฏิเสธ
+Mở để xem hạng mục lệch	Open to see what does not match	เปิดเพื่อดูรายการที่ไม่ตรง
+Mục Hỗ trợ và biểu tượng chuông hiện số, kèm thông báo và âm báo nếu bạn đang mở trang. Bấm vào thông báo để mở đúng yêu cầu.	Support and the bell show a number, with a pop-up and a sound if the page is open. Press the notification to open the request.	เมนูช่วยเหลือและกระดิ่งแสดงตัวเลข พร้อมแจ้งเตือนและเสียงถ้าเปิดหน้าเว็บอยู่ กดแจ้งเตือนเพื่อเปิดคำขอ
+Mục con	Subsection	หัวข้อย่อย
+Mục cấu hình	Settings section	หัวข้อการตั้งค่า
+Netflix Premium 1 tháng	Netflix Premium 1 month	Netflix Premium 1 เดือน
+Nghe nhạc không quảng cáo.	Music without ads.	ฟังเพลงไม่มีโฆษณา
+Nghe thử	Play	ลองฟัง
+Ngoại tuyến	Offline	ออฟไลน์
+Nguồn	Supplier	แหล่ง
+Nguồn báo ¤	Supplier reports ¤	แหล่งแจ้ง ¤
+Nguồn báo đơn ¤	Supplier reports order ¤	แหล่งแจ้งคำสั่งซื้อ ¤
+Nguồn chưa phản hồi. Hệ thống đang hỏi lại cùng mã nên không mua trùng.	The supplier has not answered. The system keeps asking with the same code, so nothing is bought twice.	แหล่งยังไม่ตอบ ระบบถามซ้ำด้วยรหัสเดิม จึงไม่ซื้อซ้ำ
+Nguồn hàng	Suppliers	แหล่งสินค้า
+Nguồn hàng lỗi	Supplier error	แหล่งสินค้ามีปัญหา
+Nguồn hàng này thành sản phẩm riêng, chờ duyệt.	This supplier item becomes its own product, awaiting review.	รายการนี้จะแยกเป็นสินค้าใหม่ รออนุมัติ
+Nguồn hàng đã gỡ	Removed supplier	แหล่งที่นำออกแล้ว
+Nguồn hàng, bảo hành tối đa, %	Supplier, max warranty, %	แหล่งสินค้า เคลมสูงสุด %
+Nguồn hàng, số yêu cầu từ	Supplier, claims from	แหล่งสินค้า จำนวนเคลมตั้งแต่
+Nguồn không còn mã này	Supplier no longer has this item	แหล่งไม่มีรายการนี้แล้ว
+Nguồn không phản hồi	Supplier does not answer	แหล่งไม่ตอบสนอง
+Nguồn không phản hồi lần đầu, hệ thống tự thử lại và giao sau khoảng 30 giây.	The supplier does not answer at first; the system retries and delivers in about 30 seconds.	ครั้งแรกแหล่งไม่ตอบ ระบบลองใหม่และส่งใน 30 วินาที
+Nguồn không phản hồi, tự thử lại sau 30 giây	Supplier does not answer, retries after 30 seconds	แหล่งไม่ตอบ ลองใหม่เองหลัง 30 วินาที
+Nguồn lỗi	Supplier error	แหล่งผิดพลาด
+Nguồn lỗi hoặc ví thấp	Supplier error or low wallet	แหล่งมีปัญหาหรือกระเป๋าต่ำ
+Nguồn lỗi kết nối	Supplier connection error	แหล่งสินค้าเชื่อมต่อผิดพลาด
+Nguồn ngừng bán	Supplier stopped selling	แหล่งหยุดขาย
+Nguồn nhận đơn nhưng không trả tài khoản	Supplier took the order but returned no account	แหล่งรับคำสั่งซื้อแต่ไม่ส่งบัญชี
+Nguồn này thành sản phẩm mới, đang tắt bán.	This item becomes a new product, not for sale yet.	รายการนี้จะเป็นสินค้าใหม่ ปิดขายอยู่
+Nguồn rẻ nhất	Cheapest supplier	แหล่งที่ถูกที่สุด
+Nguồn rủi ro	Risky supplier	แหล่งมีความเสี่ยง
+Nguồn thử	Trial supplier	แหล่งทดลอง
+Nguồn thử A	Trial supplier A	แหล่งทดลอง A
+Nguồn thử B ví sắp hết	Trial supplier B, wallet low	แหล่งทดลอง B กระเป๋าใกล้หมด
+Nguồn thử C mất kết nối	Trial supplier C, disconnected	แหล่งทดลอง C ขาดการเชื่อมต่อ
+Nguồn tắt	Supplier off	ปิดแหล่ง
+Nguồn từ chối	Supplier refused	แหล่งปฏิเสธ
+Nguồn từ chối đơn	Supplier refused the order	แหล่งปฏิเสธคำสั่งซื้อ
+Nguồn từ chối đơn, tiền tự hoàn về ví ngay.	Supplier refuses the order, money returns to the wallet at once.	แหล่งปฏิเสธคำสั่งซื้อ คืนเงินเข้ากระเป๋าทันที
+Nguồn từ chối, hoàn tiền ngay	Supplier refuses, refunded at once	แหล่งปฏิเสธ คืนเงินทันที
+Nguồn và so sánh giá	Suppliers and price comparison	แหล่งสินค้าและเปรียบเทียบราคา
+Nguồn ¤	Supplier ¤	แหล่ง ¤
+Nguồn ¤ms	Supplier ¤ms	แหล่ง ¤ms
+Nguồn đang bật	Active suppliers	แหล่งที่เปิดอยู่
+Nguồn đang giới hạn lượt gọi, tự thử lại sau ¤ giây	Supplier is limiting calls, retrying in ¤ seconds	แหล่งจำกัดการเรียก ลองใหม่ใน ¤ วินาที
+Nguồn đang lỗi	Supplier has an error	แหล่งมีปัญหา
+Nguồn đang mất kết nối.	Supplier is disconnected.	แหล่งขาดการเชื่อมต่ออยู่
+Nguồn đang tắt	Supplier is off	แหล่งปิดอยู่
+Nguồn đã nhận đơn, đang xử lý	Supplier accepted the order and is processing it	แหล่งรับคำสั่งซื้อแล้ว กำลังดำเนินการ
+Nguồn đã xóa	Deleted supplier	แหล่งที่ลบแล้ว
+Ngày bắt đầu	Start date	วันเริ่ม
+Ngày bắt đầu kỳ 1	Period 1 start date	วันเริ่มงวด 1
+Ngày bắt đầu phải trước hôm nay	The start date must be before today	วันเริ่มต้องก่อนวันนี้
+Ngày này muộn hơn các đơn đã mua bằng số tiền đó, chọn ngày sớm hơn	This date is later than orders paid with that money, choose an earlier one	วันนี้ช้ากว่าคำสั่งซื้อที่ใช้เงินนั้น เลือกวันที่เร็วกว่า
+Ngày nạp	Top-up date	วันที่เติม
+Ngày tạo	Created	วันที่สร้าง
+Ngày/tháng/năm	Day/month/year	วัน/เดือน/ปี
+Ngân hàng	Bank	ธนาคาร
+Ngân hàng tự báo khi có tiền vào	The bank reports incoming money automatically	ธนาคารแจ้งเงินเข้าโดยอัตโนมัติ
+Ngôn ngữ	Language	ภาษา
+Ngưng mua	Stop buying	หยุดซื้อ
+Người	People	คน
+Người làm	Who	ผู้ทำ
+Người đã mua	Buyers	ผู้ซื้อ
+Ngưỡng cảnh báo	Alert thresholds	เกณฑ์แจ้งเตือน
+Ngạc nhiên	Surprised	ประหลาดใจ
+Ngẫu nhiên	Random	สุ่ม
+Ngừng bán	Stop selling	หยุดขาย
+Ngừng lấy hàng từ nguồn hàng này. Đơn đang xử lý không bị ảnh hưởng.	Stops buying from this supplier. Orders in progress are not affected.	หยุดซื้อจากแหล่งนี้ คำสั่งซื้อที่กำลังทำไม่กระทบ
+Nhiều nguồn	Many suppliers	หลายแหล่ง
+Nhiều đơn	Many orders	คำสั่งซื้อเยอะ
+Nhân sự	Staff	บุคลากร
+Nhóm	Group	กลุ่ม
+Nhóm Zalo	Zalo group	กลุ่ม Zalo
+Nhận	Get	รับ
+Nhận 1 tài khoản	Received 1 account	ได้รับ 1 บัญชี
+Nhận chuyển khoản	Receive transfers	รับโอนเงิน
+Nhận vào ví	Added to wallet	เข้ากระเป๋า
+Nhận ¤ tài khoản	Received ¤ accounts	ได้รับ ¤ บัญชี
+Nhận ¤ tài khoản từ ¤	Received ¤ accounts from ¤	ได้รับ ¤ บัญชีจาก ¤
+Nhận đơn, chờ nạp ví rồi giao đủ	Accept the order, wait for a wallet top-up, then deliver in full	รับคำสั่งซื้อ รอเติมกระเป๋า แล้วส่งครบ
+Nhập	Cost	นำเข้า
+Nhập Gmail	Enter Gmail	ใส่ Gmail
+Nhập Gmail và mật khẩu	Enter Gmail and password	ใส่ Gmail และรหัสผ่าน
+Nhập danh sách tài khoản	Enter account list	ใส่รายการบัญชี
+Nhập email cần kích hoạt	Enter the email to activate	ใส่อีเมลที่จะเปิดใช้งาน
+Nhập giá bán	Enter price	ใส่ราคาขาย
+Nhập hàng	Buy stock	ซื้อเข้า
+Nhập kho	Add stock	เพิ่มสต็อก
+Nhập kho riêng	Add own stock	เพิ่มสต็อกส่วนตัว
+Nhập kho thủ công	Manual stock	เพิ่มสต็อกเอง
+Nhập kho: ¤	Add stock: ¤	เพิ่มสต็อก: ¤
+Nhập lý do bảo hành	Enter the warranty reason	ใส่เหตุผลขอประกัน
+Nhập lý do từ chối để khách biết	Enter a reason so the customer knows	ใส่เหตุผลที่ปฏิเสธเพื่อให้ลูกค้าทราบ
+Nhập mô tả vấn đề	Describe the problem	ใส่รายละเอียดปัญหา
+Nhập ngày theo dạng 25/11/2026	Enter the date as 25/11/2026	ใส่วันที่แบบ 25/11/2026
+Nhập nội dung	Enter a message	ใส่ข้อความ
+Nhập nội dung hoặc liên kết	Enter content or a link	ใส่เนื้อหาหรือลิงก์
+Nhập phản hồi	Type a reply	พิมพ์คำตอบ
+Nhập phản hồi cho khách	Type a reply to the customer	พิมพ์คำตอบถึงลูกค้า
+Nhập phần trăm lãi	Enter markup percent	ใส่เปอร์เซ็นต์กำไร
+Nhập phần trăm lãi cho ít nhất một khoảng giá	Enter a markup for at least one price range	ใส่เปอร์เซ็นต์กำไรอย่างน้อยหนึ่งช่วงราคา
+Nhập số tiền	Enter an amount	ใส่จำนวนเงิน
+Nhập số tiền cộng thêm	Enter the amount to add	ใส่จำนวนเงินที่บวก
+Nhập số tiền hoàn	Enter the refund amount	ใส่จำนวนเงินคืน
+Nhập số tiền hoàn lớn hơn 0	Enter a refund above 0	ใส่จำนวนเงินคืนมากกว่า 0
+Nhập số tiền lớn hơn 0	Enter an amount above 0	ใส่จำนวนเงินมากกว่า 0
+Nhập số tiền và lý do	Enter an amount and a reason	ใส่จำนวนเงินและเหตุผล
+Nhập số tiền đã nạp	Enter the amount topped up	ใส่จำนวนที่เติม
+Nhập tay	Manual	เพิ่มเอง
+Nhập thêm	Add more	เพิ่มอีก
+Nhập thêm tài khoản	Add more accounts	เพิ่มบัญชี
+Nhập tiêu đề thư và tựa	Enter the email subject and heading	ใส่หัวเรื่องและหัวข้ออีเมล
+Nhập tiêu đề và nội dung	Enter a subject and content	ใส่หัวเรื่องและเนื้อหา
+Nhập token bot và Chat ID, bật công tắc, rồi gửi thử.	Enter the bot token and Chat ID, turn it on, then send a test.	ใส่โทเคนบอทและ Chat ID เปิดสวิตช์ แล้วส่งทดสอบ
+Nhập trong kỳ	Cost in period	ต้นทุนในช่วงนี้
+Nhập tài khoản	Add accounts	เพิ่มบัญชี
+Nhập tài khoản và mật khẩu	Enter account and password	ใส่บัญชีและรหัสผ่าน
+Nhập tài khoản để giao đơn	Enter accounts to deliver the order	ใส่บัญชีเพื่อส่งคำสั่งซื้อ
+Nhập tên quy tắc	Enter rule name	ใส่ชื่อกฎ
+Nhập tên sản phẩm	Enter product name	ใส่ชื่อสินค้า
+Nhập tên thành viên	Enter a member name	ใส่ชื่อสมาชิก
+Nhập vào kho	Add to stock	เพิ่มเข้าสต็อก
+Nhật ký	Log	บันทึก
+Nhật ký thao tác	Activity log	บันทึกการทำงาน
+Nhắn nguồn	Message supplier	ข้อความถึงแหล่ง
+Nhịp tăng	Growth pace	จังหวะเพิ่ม
+Nhịp đổi giá	Price change pace	ความถี่เปลี่ยนราคา
+Nên nạp thêm	Top up soon	ควรเติมเพิ่ม
+Nên đẩy hàng này: hạ giá bán, đưa lên khuyến mãi, báo khách chờ hàng.	Push this item: lower the price, promote it, tell customers who are waiting.	ควรดันรายการนี้: ลดราคา จัดโปรโมชัน แจ้งลูกค้าที่รอ
+Nên ưu tiên	Use first	ควรใช้ก่อน
+Nút Báo khi có hàng	Notify me button	ปุ่มแจ้งเมื่อมีสินค้า
+Nút Google đang hiện	Google button is shown	ปุ่ม Google แสดงอยู่
+Nút Google đang ẩn	Google button is hidden	ปุ่ม Google ซ่อนอยู่
+Nút liên hệ góc phải	Contact button, bottom right	ปุ่มติดต่อมุมขวา
+Nút mở trang	Open page button	ปุ่มเปิดหน้า
+Nơi bạn đã mua số tài khoản này. Chỉ để thống kê.	Where you bought these accounts. For statistics only.	ที่ที่คุณซื้อบัญชีเหล่านี้ ใช้เพื่อสถิติเท่านั้น
+Nạp	Top up	เติม
+Nạp dữ liệu lớn	Load large data	โหลดข้อมูลชุดใหญ่
+Nạp gần nhất	Last top-up	เติมล่าสุด
+Nạp số dư	Top up balance	เติมยอดเงิน
+Nạp thêm ¤	Top up ¤ more	เติมเพิ่ม ¤
+Nạp thử ví nguồn D	Top up trial supplier D	ทดลองเติมกระเป๋าแหล่ง D
+Nạp tiền	Top up	เติมเงิน
+Nạp tiền thành công	Top-up successful	เติมเงินสำเร็จ
+Nạp tiền vào ví thế nào?	How do I top up my wallet?	เติมเงินเข้ากระเป๋าอย่างไร?
+Nạp tối thiểu	Minimum top-up	เติมขั้นต่ำ
+Nạp tối đa	Maximum top-up	เติมสูงสุด
+Nạp từ	Top up from	เติมตั้งแต่
+Nạp từ ¤ đến ¤	Top up from ¤ to ¤	เติมตั้งแต่ ¤ ถึง ¤
+Nạp từ ¤ đến ¤.	Top up from ¤ to ¤.	เติมตั้งแต่ ¤ ถึง ¤
+Nạp và thưởng	Top-ups and bonus	เติมเงินและโบนัส
+Nạp ví	Wallet top-ups	เติมกระเป๋า
+Nạp ví nguồn là tự giao đủ	Top up the supplier wallet to deliver	เติมกระเป๋าแหล่งแล้วส่งครบเอง
+Nạp ¤ là tự giao đủ.	Top up ¤ and it is delivered automatically.	เติม ¤ แล้วระบบส่งครบเอง
+Nạp ¤ để giao đơn ¤	Top up ¤ to deliver order ¤	เติม ¤ เพื่อส่งคำสั่งซื้อ ¤
+Nạp ¤, nhận ¤	Top up ¤, get ¤	เติม ¤ ได้รับ ¤
+Nạp, thưởng, điều chỉnh trừ doanh thu so với số dư thực	Top-ups, bonus and adjustments minus revenue against the real balance	เงินเติม โบนัส ปรับยอด ลบรายได้ เทียบกับยอดจริง
+Nếu báo sai mật khẩu, gửi yêu cầu hỗ trợ kèm ảnh màn hình.	If it says wrong password, send a support request with a screenshot.	ถ้าแจ้งว่ารหัสผ่านผิด ส่งคำขอช่วยเหลือพร้อมภาพหน้าจอ
+Nếu quá giờ	If it runs late	ถ้าเกินเวลา
+Nền	Background	พื้นหลัง
+Nền tảng	Platforms	แพลตฟอร์ม
+Nền tảng được nhận từ tên sản phẩm. Đặt tên hoặc biểu tượng riêng ở đây; để trống thì dùng tên và logo có sẵn. Biểu tượng đặt riêng trong từng sản phẩm được ưu tiên hơn.	Platforms are detected from product names. Set a name or icon here; leave empty to use the built-in ones. An icon set on a product takes priority.	ระบบรู้จักแพลตฟอร์มจากชื่อสินค้า ตั้งชื่อหรือไอคอนได้ที่นี่ เว้นว่างเพื่อใช้ค่าเดิม ไอคอนที่ตั้งในสินค้าจะใช้ก่อน
+Nối lại sau ¤	Reconnected after ¤	เชื่อมต่อใหม่หลัง ¤
+Nội dung	Content	เนื้อหา
+Nội dung CK	Transfer note	ข้อความโอน
+Nội dung PDF không hợp lệ	PDF content is not valid	เนื้อหา PDF ไม่ถูกต้อง
+Nội dung phản hồi	Reply text	ข้อความตอบกลับ
+Nội dung thư	Email content	เนื้อหาอีเมล
+Nội dung tệp không hợp lệ	File content is not valid	เนื้อหาไฟล์ไม่ถูกต้อง
+Nội dung tệp không khớp định dạng	File content does not match its format	เนื้อหาไฟล์ไม่ตรงรูปแบบ
+Nội dung ảnh không hợp lệ	Image content is not valid	เนื้อหารูปไม่ถูกต้อง
+Perplexity Pro 1 tháng	Perplexity Pro 1 month	Perplexity Pro 1 เดือน
+Phiên hỗ trợ đã đóng	This support session is closed	ปิดการช่วยเหลือแล้ว
+Phiên đã có quá nhiều tệp	Too many files in this session	มีไฟล์มากเกินไป
+Phiên đã đóng	Session closed	ปิดแล้ว
+Phát âm thanh khi có pop-up	Play a sound with pop-ups	เล่นเสียงเมื่อมีป๊อปอัป
+Phân chia	Distributed	แบ่งแล้ว
+Phân chia lợi nhuận	Profit distribution	การแบ่งผลกำไร
+Phân hạng khách	Customer tiers	ระดับลูกค้า
+Phân hạng theo tổng tiền đã mua. Mức khá và mức lớn chỉnh ở Cấu hình, Ví và thưởng.	Tiers are based on total spending. Set the mid and big levels in Settings, Wallet and bonus.	จัดระดับตามยอดซื้อรวม ปรับระดับกลางและรายใหญ่ได้ที่ ตั้งค่า กระเป๋าเงินและโบนัส
+Phí giao dịch	Transaction fees	ค่าธรรมเนียม
+Phóng to	Zoom in	ขยาย
+Phù hợp nhất	Best match	ตรงที่สุด
+Phản hồi	Reply	ตอบกลับ
+Phản hồi của bạn	Your reply	คำตอบของคุณ
+Phản hồi hỗ trợ	Support reply	ตอบกลับการช่วยเหลือ
+Phản hồi không hợp lệ (HTTP ¤)	Invalid response (HTTP ¤)	การตอบกลับไม่ถูกต้อง (HTTP ¤)
+Phản hồi ¤	Reply to ¤	ตอบกลับ ¤
+Phần chung	Shared part	ส่วนร่วม
+Phần chung của mọi thư	Shared by all emails	ส่วนร่วมของทุกอีเมล
+Phần mềm	Software	ซอฟต์แวร์
+Phần này chỉ hiện sau khi khách mua hàng.	Shown only after the customer buys.	ส่วนนี้แสดงหลังลูกค้าซื้อเท่านั้น
+Phần trăm lãi	Markup percent	เปอร์เซ็นต์กำไร
+Pop-up và âm thanh đang hoạt động.	Pop-ups and sound are working.	ป๊อปอัปและเสียงทำงานอยู่
+Quay lại	Back	กลับ
+Quay lại Sản phẩm	Back to Products	กลับไปสินค้า
+Quay lại danh mục	Back to categories	กลับไปหมวดหมู่
+Quay lại danh sách	Back to list	กลับไปรายการ
+Quay lại sản phẩm	Back to product	กลับไปสินค้า
+Quizlet Plus 1 năm	Quizlet Plus 1 year	Quizlet Plus 1 ปี
+Quy tắc	Rules	กฎ
+Quy tắc chung	Default rule	กฎทั่วไป
+Quy tắc cảnh báo	Alert rules	กฎแจ้งเตือน
+Quy tắc giá	Pricing rule	กฎราคา
+Quy tắc giá bán	Pricing rules	กฎราคาขาย
+Quy tắc giá không còn	The pricing rule no longer exists	กฎราคาไม่มีแล้ว
+Quy tắc không còn	The rule no longer exists	กฎนี้ไม่มีแล้ว
+Quy tắc mua hàng	Buying rules	กฎการซื้อ
+Quy tắc mới	New rule	กฎใหม่
+Quét mã QR bằng ứng dụng ngân hàng và giữ nguyên nội dung chuyển khoản.	Scan the QR code with your bank app and keep the transfer note as it is.	สแกน QR ด้วยแอปธนาคารและอย่าแก้ข้อความโอน
+Quét mã để nạp tiền	Scan to top up	สแกนเพื่อเติมเงิน
+Quản trị	Admin	จัดการ
+Quảng cáo	Advertising	โฆษณา
+Riêng	Custom	เฉพาะ
+Rút số dư theo yêu cầu	Balance withdrawn on request	ถอนยอดเงินตามคำขอ
+Rẻ nhất	Cheapest	ถูกสุด
+Rời nhóm	Leave the group	ออกจากกลุ่ม
+Rủi ro	Risk	ความเสี่ยง
+Rủi ro, thất thoát	Risk and losses	ความเสี่ยงและความเสียหาย
+SKU trống hoặc đã dùng	SKU is empty or already used	SKU ว่างหรือถูกใช้แล้ว
+Sai khóa API	Wrong API key	คีย์ API ผิด
+Sai khóa quá nhiều lần, thử lại sau một phút	Too many wrong keys, try again in a minute	คีย์ผิดหลายครั้ง ลองใหม่ในหนึ่งนาที
+Sai mã sản phẩm	Wrong product code	รหัสสินค้าผิด
+Sai tài khoản hoặc mật khẩu	Wrong account or password	บัญชีหรือรหัสผ่านไม่ถูกต้อง
+Sao chép	Copy	คัดลอก
+Sao chép cả dòng	Copy the whole line	คัดลอกทั้งบรรทัด
+Sao chép hết	Copy all	คัดลอกทั้งหมด
+Sao chép mã	Copy code	คัดลอกรหัส
+Sao chép thu_	Copy thu_	คัดลอก thu_
+Sao chép ¤	Copy ¤	คัดลอก ¤
+Sao chép địa chỉ	Copy address	คัดลอกที่อยู่
+Sao lưu	Backup	สำรองข้อมูล
+Sao lưu dữ liệu	Back up data	สำรองข้อมูล
+Sao lưu ngay	Back up now	สำรองเดี๋ยวนี้
+Sao lưu và lịch sử thao tác	Backups and activity history	สำรองข้อมูลและประวัติการทำงาน
+So sánh	Compare	เปรียบเทียบ
+So sánh giá các nguồn	Compare supplier prices	เปรียบเทียบราคาแหล่ง
+So sánh giá giữa các nguồn	Compare prices across suppliers	เปรียบเทียบราคาระหว่างแหล่ง
+So với giá trung bình 7 ngày	Compared with the 7-day average	เทียบกับราคาเฉลี่ย 7 วัน
+Soạn	Compose	เขียน
+Spotify Premium 1 tháng	Spotify Premium 1 month	Spotify Premium 1 เดือน
+Sticker	Sticker	สติกเกอร์
+Sticker bảo hành	Warranty stickers	สติกเกอร์ประกัน
+Sáng / Tối	Light / Dark	สว่าง / มืด
+Sáng, tối	Light, dark	สว่าง มืด
+Sản phẩm	Products	สินค้า
+Sản phẩm chưa lấy về cửa hàng.	Products not brought into the store yet.	สินค้าที่ยังไม่นำเข้าร้าน
+Sản phẩm chỉ có một nguồn	The product has only one supplier	สินค้ามีแหล่งเดียว
+Sản phẩm chọn riêng	Chosen products	สินค้าที่เลือกเอง
+Sản phẩm có bảo hành không?	Do products have a warranty?	สินค้ามีประกันไหม?
+Sản phẩm có giá riêng thì giữ giá đó.	Products with their own price keep it.	สินค้าที่มีราคาเฉพาะจะคงราคานั้น
+Sản phẩm của tôi	My products	สินค้าของฉัน
+Sản phẩm không còn nguồn nào và chưa có đơn sẽ bị xóa; đã có đơn thì được lưu trữ.	Products with no supplier left and no orders are deleted; those with orders are archived.	สินค้าที่ไม่มีแหล่งและไม่มีคำสั่งซื้อจะถูกลบ ถ้ามีคำสั่งซื้อจะถูกจัดเก็บ
+Sản phẩm không tồn tại hoặc tạm ngừng bán	The product does not exist or is not for sale	ไม่มีสินค้านี้หรือหยุดขายชั่วคราว
+Sản phẩm lãi nhất	Most profitable product	สินค้ากำไรสูงสุด
+Sản phẩm mới	New products	สินค้าใหม่
+Sản phẩm mới đã được giao. {ten} mở Lịch sử để nhận và kiểm tra giúp nhé.	The new product was delivered. {ten}, open History to get it and check it.	ส่งสินค้าใหม่แล้ว {ten} เปิดประวัติเพื่อรับและตรวจสอบนะคะ
+Sản phẩm nào nhập giá riêng ở mục Sản phẩm thì giữ giá đó.	Products with their own price in Products keep that price.	สินค้าที่ตั้งราคาเฉพาะจะคงราคานั้น
+Sản phẩm này không hỗ trợ	This product has no support	สินค้านี้ไม่รองรับการช่วยเหลือ
+Sản phẩm sắp có	Products coming soon	สินค้าเร็วๆ นี้
+Sản phẩm theo quy tắc chung	Products on the default rule	สินค้าตามกฎทั่วไป
+Sản phẩm tạm hết hàng	Product temporarily out of stock	สินค้าหมดชั่วคราว
+Sản phẩm tự bật hiển thị cho khách.	The product is shown to customers automatically.	สินค้าจะแสดงให้ลูกค้าเห็นโดยอัตโนมัติ
+Sản phẩm ¤	Products ¤	สินค้า ¤
+Sản phẩm áp dụng	Products covered	สินค้าที่ใช้กฎนี้
+Sản phẩm đang hết hàng, chọn hoàn tiền thay thế	The product is out of stock, choose a refund instead	สินค้าหมด เลือกคืนเงินแทน
+Sản phẩm đã có hàng	The product is in stock	สินค้ามีแล้ว
+Sản phẩm đã có đơn sẽ được lưu trữ, còn lại bị xóa. Mặt hàng nguồn vẫn còn ở trang Nguồn.	Products with orders are archived, the rest are deleted. Supplier items stay on the Suppliers page.	สินค้าที่มีคำสั่งซื้อจะถูกจัดเก็บ ที่เหลือจะถูกลบ รายการของแหล่งยังอยู่ในหน้าแหล่งสินค้า
+Sản phẩm đã có đơn sẽ được lưu trữ. Mặt hàng nguồn vẫn còn ở trang Nguồn.	Products with orders are archived. Supplier items stay on the Suppliers page.	สินค้าที่มีคำสั่งซื้อจะถูกจัดเก็บ รายการของแหล่งยังอยู่ในหน้าแหล่งสินค้า
+Sản phẩm đã mua	Products bought	สินค้าที่ซื้อ
+Sản phẩm đã xóa	Deleted product	สินค้าที่ลบแล้ว
+Sản phẩm, bảo hành tối đa, %	Product, max warranty, %	สินค้า เคลมสูงสุด %
+Sản phẩm, số yêu cầu từ	Product, claims from	สินค้า จำนวนเคลมตั้งแต่
+Sắp hết	Running low	ใกล้หมด
+Sắp hết giờ chờ	Waiting time almost over	ใกล้หมดเวลารอ
+Sắp hết hàng	Low stock	ใกล้หมด
+Sắp hết hàng, chỉ còn 2.	Almost gone, only 2 left.	ใกล้หมด เหลือเพียง 2
+Sắp hết, nên nạp	Running low, top up	ใกล้หมด ควรเติม
+Sắp xếp	Sort	เรียง
+Sắp xếp theo ¤	Sort by ¤	เรียงตาม ¤
+Sẽ báo qua email khi có hàng	We will email you when it is in stock	จะแจ้งทางอีเมลเมื่อมีสินค้า
+Số bắt đầu	Starting number	ตัวเลขเริ่มต้น
+Số cần nạp đã tăng	The amount to top up has increased	จำนวนที่ต้องเติมเพิ่มขึ้น
+Số dư	Balance	ยอดเงิน
+Số dư ban đầu	Opening balance	ยอดเริ่มต้น
+Số dư cao	High balance	ยอดสูง
+Số dư không đủ	Not enough balance	ยอดเงินไม่พอ
+Số dư sau	Balance after	ยอดหลัง
+Số dư trước	Balance before	ยอดก่อน
+Số dư trước khi theo dõi	Balance before tracking	ยอดก่อนเริ่มติดตาม
+Số dư ví	Wallet balance	ยอดกระเป๋าเงิน
+Số dư ví khách = tổng giao dịch ví	Customer balances = total wallet entries	ยอดกระเป๋าลูกค้า = รวมรายการกระเป๋า
+Số liệu	Figures	ตัวเลข
+Số liệu vừa thay đổi, xem lại rồi tất toán	The figures just changed, review them and close again	ตัวเลขเพิ่งเปลี่ยน ตรวจอีกครั้งแล้วปิดงวด
+Số liệu đơn hàng	Order figures	ตัวเลขคำสั่งซื้อ
+Số lượng	Quantity	จำนวน
+Số lượng hiển thị	Quantity shown	จำนวนที่แสดง
+Số lượng lỗi	Faulty quantity	จำนวนที่มีปัญหา
+Số lượng từ 1 đến ¤	Quantity from 1 to ¤	จำนวน 1 ถึง ¤
+Số lần đổi	Changes	จำนวนครั้งที่เปลี่ยน
+Số lần đổi giá của một mã trong khoảng thời gian bên dưới.	How many times one item changes price within the time below.	จำนวนครั้งที่รายการหนึ่งเปลี่ยนราคาในช่วงเวลาด้านล่าง
+Số phần	Shares	จำนวนส่วน
+Số phần phải lớn hơn 0	Shares must be above 0	จำนวนส่วนต้องมากกว่า 0
+Số tiền	Amount	จำนวนเงิน
+Số tiền hoàn	Refund amount	จำนวนเงินคืน
+Số tiền hoàn từ 1đ đến ¤	Refund from 1đ to ¤	คืนเงินตั้งแต่ 1đ ถึง ¤
+Số tiền nạp	Amount	จำนวนเงินที่เติม
+Số tiền trở lại khoản chưa rõ ngày, tổng đã nạp không đổi.	The amount returns to the undated part; the total topped up stays the same.	เงินจะกลับไปส่วนที่ไม่ทราบวันที่ ยอดเติมรวมไม่เปลี่ยน
+Số tiền đã nạp	Amount topped up	จำนวนที่เติม
+Số tài khoản	Account number	เลขบัญชี
+Số điện thoại	Phone number	เบอร์โทร
+Số điện thoại (không bắt buộc)	Phone number (optional)	เบอร์โทร (ไม่บังคับ)
+Sổ sách khớp	Books match	บัญชีตรงกัน
+Sổ tài khoản	Account book	สมุดบัญชี
+Sổ ví	Wallet ledger	สมุดกระเป๋าเงิน
+Sửa	Edit	แก้ไข
+Sửa giá	Edit price	แก้ไขราคา
+Sửa hướng dẫn	Edit guide	แก้ไขคู่มือ
+Sửa khách	Edit customer	แก้ไขลูกค้า
+Sửa kết nối	Edit connection	แก้ไขการเชื่อมต่อ
+Sửa mẫu thư	Edit email template	แก้ไขเทมเพลตอีเมล
+Sửa nguồn	Edit supplier	แก้ไขแหล่ง
+Sửa nguồn hàng	Edit supplier	แก้ไขแหล่งสินค้า
+Sửa quy tắc	Edit rule	แก้ไขกฎ
+Sửa quy tắc giá	Edit pricing rule	แก้ไขกฎราคา
+Sửa quy tắc ¤	Edit rule ¤	แก้ไขกฎ ¤
+Sửa sản phẩm	Edit product	แก้ไขสินค้า
+Sửa thành viên	Edit member	แก้ไขสมาชิก
+Sửa ¤	Edit ¤	แก้ไข ¤
+Sự kiện	Event	เหตุการณ์
+Sự kiện và nơi nhận	Events and recipients	เหตุการณ์และผู้รับ
+Sự việc	What happened	เหตุการณ์
+Telegram ¤, thư ¤	Telegram ¤, email ¤	Telegram ¤ อีเมล ¤
+Thanh toán	Payment	การชำระเงิน
+Thao tác	Actions	การทำงาน
+Thao tác quá nhanh, thử lại sau ít giây	Too fast, try again in a few seconds	ทำเร็วเกินไป ลองใหม่อีกสักครู่
+Thao tác với ¤	Actions for ¤	การทำงานกับ ¤
+Thay đổi	Change	เปลี่ยนแปลง
+Theo cột	By column	ตามคอลัมน์
+Theo danh mục	By category	ตามหมวดหมู่
+Theo danh mục ¤	By category ¤	ตามหมวดหมู่ ¤
+Theo dõi và phản hồi tiếp ngay trong yêu cầu đó.	Follow and keep replying in the same request.	ติดตามและตอบต่อในคำขอเดิม
+Theo dõi xử lý	Follow progress	ติดตามความคืบหน้า
+Theo khoảng giá	By price range	ตามช่วงราคา
+Theo mã nguồn	By supplier code	ตามรหัสแหล่ง
+Theo nhóm khách	By customer group	ตามกลุ่มลูกค้า
+Theo phần trăm	By percent	ตามเปอร์เซ็นต์
+Theo quy tắc	By rule	ตามกฎ
+Theo sản phẩm	By product	ตามสินค้า
+Theo thứ tự	In order	ตามลำดับ
+Theo tồn kho	By stock	ตามสต็อก
+Theo ví nguồn hàng	By supplier wallet	ตามกระเป๋าแหล่งสินค้า
+Theo đơn thực tế	From real orders	ตามคำสั่งซื้อจริง
+Theo ưu tiên	By priority	ตามลำดับความสำคัญ
+Thiết bị	Device	อุปกรณ์
+Thiết kế & Video	Design & Video	ออกแบบและวิดีโอ
+Thiếu 1, 2 ngày	1 or 2 days short	ขาด 1, 2 วัน
+Thiếu khóa API trong tiêu đề Authorization	API key missing in the Authorization header	ไม่มีคีย์ API ใน Authorization
+Thiếu ngày	Days missing	วันขาด
+Thiếu nhiều ngày	Many days short	ขาดหลายวัน
+Thiếu ref, mã riêng của bạn cho đơn này	Missing ref, your own code for this order	ขาด ref รหัสของคุณสำหรับคำสั่งซื้อนี้
+Thiếu thư viện cho Auto Bank VCB: ¤	Missing library for VCB Auto Bank: ¤	ขาดไลบรารีสำหรับ Auto Bank VCB: ¤
+Thiếu thư viện: ¤	Missing library: ¤	ขาดไลบรารี: ¤
+Thu	Money in	รายรับ
+Thu hồi	Revoke	เพิกถอน
+Thu hồi khóa này?	Revoke this key?	เพิกถอนคีย์นี้?
+Thu hồi khóa ¤ của ¤	Revoke key ¤ of ¤	เพิกถอนคีย์ ¤ ของ ¤
+Thu nhỏ	Zoom out	ย่อ
+Thu phóng	Zoom	ซูม
+Thành công	Success	สำเร็จ
+Thành viên	Members	สมาชิก
+Tháng này	This month	เดือนนี้
+Tháng sau	Next month	เดือนหน้า
+Tháng trước	Previous month	เดือนก่อน
+Tháng ¤, ¤	¤/¤	เดือน ¤, ¤
+Thêm	Add	เพิ่ม
+Thêm Zalo, Telegram, Gọi	Add Zalo, Telegram, Call	เพิ่ม Zalo, Telegram, โทร
+Thêm bậc	Add tier	เพิ่มระดับ
+Thêm chi phí	Add expense	เพิ่มค่าใช้จ่าย
+Thêm danh mục	Add category	เพิ่มหมวดหมู่
+Thêm hướng dẫn	Add guide	เพิ่มคู่มือ
+Thêm khách	Add customer	เพิ่มลูกค้า
+Thêm kênh	Add channel	เพิ่มช่องทาง
+Thêm liên kết	Add link	เพิ่มลิงก์
+Thêm nguồn	Add supplier	เพิ่มแหล่ง
+Thêm nguồn hàng	Add supplier	เพิ่มแหล่งสินค้า
+Thêm người trong nhóm để phân chia lợi nhuận.	Add people to distribute profit.	เพิ่มคนในกลุ่มเพื่อแบ่งผลกำไร
+Thêm quy tắc	Add rule	เพิ่มกฎ
+Thêm sản phẩm	Add product	เพิ่มสินค้า
+Thêm thành viên trước khi tất toán	Add members before closing the period	เพิ่มสมาชิกก่อนปิดงวด
+Thêm tài khoản	Add accounts	เพิ่มบัญชี
+Thêm tài khoản vào sản phẩm này.	Add accounts to this product.	เพิ่มบัญชีให้สินค้านี้
+Thêm video, ảnh, tệp hoặc bài viết. Khách thấy ngay trong sản phẩm và đơn đã mua.	Add a video, image, file or article. Customers see it on the product and in their order.	เพิ่มวิดีโอ รูป ไฟล์ หรือบทความ ลูกค้าเห็นในสินค้าและคำสั่งซื้อ
+Thêm vào kho	Add to stock	เพิ่มเข้าสต็อก
+Thêm ¤	Add ¤	เพิ่ม ¤
+Thêm ¤ tài khoản	Add ¤ accounts	เพิ่ม ¤ บัญชี
+Thêm ít nhất một thành viên trước khi tất toán	Add at least one member before closing	เพิ่มสมาชิกอย่างน้อยหนึ่งคนก่อนปิดงวด
+Thông báo	Notifications	การแจ้งเตือน
+Thông báo khi chặn	Message when blocked	ข้อความเมื่อหยุด
+Thông báo thử	Test notification	ทดสอบแจ้งเตือน
+Thông báo trang chủ	Home page notice	ประกาศหน้าแรก
+Thông tin	Details	ข้อมูล
+Thông tin khách	Customer details	ข้อมูลลูกค้า
+Thông tin tài khoản	Account details	ข้อมูลบัญชี
+Thông tin tài khoản đã bị thay đổi sau khi giao nên không thuộc phạm vi bảo hành.	The account details were changed after delivery, so this is outside the warranty.	ข้อมูลบัญชีถูกเปลี่ยนหลังส่ง จึงไม่อยู่ในประกัน
+Thông tin đơn	Order details	ข้อมูลคำสั่งซื้อ
+Thương hiệu	Brand	แบรนด์
+Thưởng	Bonus	โบนัส
+Thưởng mặc định	Default bonus	โบนัสเริ่มต้น
+Thưởng nạp	Top-up bonus	โบนัสเติมเงิน
+Thưởng nạp cho khách	Top-up bonus to customers	โบนัสเติมเงินให้ลูกค้า
+Thưởng nạp ¤%	Top-up bonus ¤%	โบนัสเติมเงิน ¤%
+Thưởng nạp ăn mất lãi	Top-up bonus eats the profit	โบนัสเติมเงินกินกำไร
+Thưởng ¤ cần lãi từ ¤, đang lỗ ¤ sản phẩm	A ¤ bonus needs a markup from ¤; ¤ products lose money	โบนัส ¤ ต้องมีกำไรตั้งแต่ ¤ ตอนนี้ขาดทุน ¤ สินค้า
+Thưởng đã cộng	Bonus credited	โบนัสที่ให้แล้ว
+Thấp	Low	ต่ำ
+Thấp nhất	Lowest	ต่ำสุด
+Thấp nhất ¤, cao nhất ¤ (¤ lần đổi giá)	Lowest ¤, highest ¤ (¤ price changes)	ต่ำสุด ¤ สูงสุด ¤ (เปลี่ยนราคา ¤ ครั้ง)
+Thấp ¤, cao ¤, biên độ ¤	Low ¤, high ¤, range ¤	ต่ำ ¤ สูง ¤ ช่วง ¤
+Thất bại	Failed	ไม่สำเร็จ
+Thời gian	Time	เวลา
+Thời gian chờ tối đa	Maximum wait	รอได้นานสุด
+Thời gian lưu không hợp lệ	Retention time is not valid	ระยะเวลาเก็บไม่ถูกต้อง
+Thời hạn gói tính từ lúc kích hoạt nên có thể lệch vài giờ so với giờ mua. Mong {ten} thông cảm. Nếu cần dùng tiếp ngay, {ten} báo để chúng tôi ưu tiên giao gói mới.	The plan runs from its activation time, so it can differ from your purchase time by a few hours. Thank you for understanding, {ten}. If you need it right away, tell us and we will deliver a new plan first.	อายุแพ็กเกจนับจากเวลาเปิดใช้งาน จึงอาจคลาดจากเวลาซื้อไม่กี่ชั่วโมง ขออภัย {ten} ด้วยนะคะ ถ้าต้องใช้ต่อทันที แจ้งเราได้ เราจะส่งแพ็กเกจใหม่ให้ก่อน
+Thời điểm	Moment	ช่วงเวลา
+Thứ tự từ trên xuống là thứ tự mua: nguồn đứng trên được mua trước.	Top to bottom is the buying order: suppliers higher up are used first.	ลำดับจากบนลงล่างคือลำดับการซื้อ แหล่งที่อยู่บนจะถูกซื้อก่อน
+Thử giá	Try a price	ลองราคา
+Thử lại	Retry	ลองใหม่
+Thử đăng nhập quá nhiều lần, đợi vài phút	Too many sign-in attempts, wait a few minutes	ลองเข้าสู่ระบบหลายครั้งเกินไป รอสักครู่
+Thực nhận	You get	ได้รับจริง
+Tin nhắn mẫu	Message templates	ข้อความสำเร็จรูป
+Tiêu đề	Title	หัวข้อ
+Tiêu đề thư	Email subject	หัวเรื่องอีเมล
+Tiếc quá	What a pity	น่าเสียดาย
+Tiến trình	Progress	ความคืบหน้า
+Tiến trình xử lý	Progress	ขั้นตอนดำเนินการ
+Tiếng Việt	Tiếng Việt	Tiếng Việt
+Tiếp	Next	ต่อไป
+Tiếp nhận	Acknowledge	รับเรื่อง
+Tiếp nhận: chúng tôi phản hồi ngay trên web.	Received: we reply right here on the web.	รับเรื่อง: เราตอบบนเว็บทันที
+Tiếp tục với Google	Continue with Google	ดำเนินการต่อด้วย Google
+Tiềm năng	Potential	มีโอกาส
+Tiền	Money	เงิน
+Tiền cao	Highest amount	เงินมากสุด
+Tiền của đơn {ma} đã được hoàn vào ví. {ten} kiểm tra số dư nhé.	Order {ma} was refunded to your wallet. {ten}, please check your balance.	คืนเงินคำสั่งซื้อ {ma} เข้ากระเป๋าแล้ว {ten} ตรวจยอดเงินได้เลยค่ะ
+Tiền hoàn = tổng hoàn trên đơn	Refunds = total refunds on orders	เงินคืน = รวมเงินคืนในคำสั่งซื้อ
+Tiền hoàn cộng thẳng vào ví và dùng được ngay. Đơn không giao được cũng tự hoàn đủ vào ví.	Refunds go straight to your wallet and can be used at once. Undelivered orders are also refunded in full.	เงินคืนเข้ากระเป๋าทันทีและใช้ได้เลย คำสั่งซื้อที่ส่งไม่ได้ก็คืนเต็มจำนวน
+Tiền khách còn trong ví	Customer money left in wallets	เงินลูกค้าที่เหลือในกระเป๋า
+Tiền khách gửi trong ví	Customer money held in wallets	เงินลูกค้าในกระเป๋า
+Tiền khách nạp và tiền nhập hàng	Customer top-ups and stock cost	เงินเติมของลูกค้าและค่าสินค้าเข้า
+Tiền khách nạp và tiền nhập hàng theo thời gian	Customer top-ups and stock cost over time	เงินเติมของลูกค้าและค่าสินค้าเข้าตามเวลา
+Tiền mua	Spent	ยอดซื้อ
+Tiền mua = tổng đơn hàng	Spending = total orders	ยอดซื้อ = รวมคำสั่งซื้อ
+Tiền nhập	Cost	ต้นทุน
+Tiền nhập hàng	Stock cost	ค่าสินค้าเข้า
+Tiền nhập trong kỳ	Stock cost in period	ค่าสินค้าเข้าในช่วงนี้
+Tiền nạp	Top-up	เงินที่เติม
+Tiền nạp = tổng nạp đã thanh toán	Top-ups = total paid top-ups	เงินเติม = รวมการเติมที่ชำระแล้ว
+Tiền thưởng	Bonus	โบนัส
+Tiền trong kỳ	Money in period	เงินในช่วงนี้
+Tiền trong ví	Money in wallet	เงินในกระเป๋า
+Tiền trong ví các nguồn	Money in supplier wallets	เงินในกระเป๋าแหล่งสินค้า
+Tiền vào	Money in	เงินเข้า
+Tiền vào ví	Credited to wallet	เงินเข้ากระเป๋า
+Tiền vào ví tự động sau vài giây, không cần gửi biên lai.	Money reaches your wallet in seconds, no receipt needed.	เงินเข้ากระเป๋าในไม่กี่วินาที ไม่ต้องส่งสลิป
+Tiền vào ví tự động sau vài giây.	Money reaches your wallet in a few seconds.	เงินเข้ากระเป๋าอัตโนมัติในไม่กี่วินาที
+Tiền ở ví các nguồn	Money in supplier wallets	เงินในกระเป๋าแหล่งสินค้า
+Trang	Page	หน้า
+Trang chủ	Home	หน้าแรก
+Trang khách	Customer site	หน้าลูกค้า
+Trang sau	Next page	หน้าถัดไป
+Trang trước	Previous page	หน้าก่อน
+Trang trợ giúp CapCut	CapCut help page	หน้าช่วยเหลือ CapCut
+Trong 30 ngày	In 30 days	ใน 30 วัน
+Trong 30 ngày, không tính lỗi hết tiền ví	In 30 days, not counting empty-wallet errors	ใน 30 วัน ไม่นับเงินกระเป๋าหมด
+Trong cửa hàng	In the store	ในร้าน
+Trong kho	In stock	ในสต็อก
+Trong kỳ này	In this period	ในช่วงนี้
+Trong kỳ đang xem	In the selected period	ในช่วงที่ดูอยู่
+Trong suốt	Transparent	โปร่งใส
+Trong vòng	Within	ภายใน
+Trong đó thưởng ¤	Including ¤ bonus	รวมโบนัส ¤
+Trung bình	Average	เฉลี่ย
+Trình duyệt	Browser	เบราว์เซอร์
+Trùng ¤	Duplicates ¤	ซ้ำ ¤
+Trạng thái	Status	สถานะ
+Trạng thái đơn	Order status	สถานะคำสั่งซื้อ
+Trạng thái đơn: ¤	Order status: ¤	สถานะคำสั่งซื้อ: ¤
+Trả lại	Returned	คืนกลับ
+Trả tiền nhập hàng	Paid for stock	จ่ายค่าสินค้าเข้า
+Trắng	White	ขาว
+Trọn bộ ứng dụng Adobe.	All Adobe apps.	แอป Adobe ครบชุด
+Trừ	Deduct	หัก
+Trừ khác	Other deductions	หักอื่นๆ
+Trừ lại khoản cộng nhầm	Deduct an amount added by mistake	หักคืนยอดที่เพิ่มผิด
+Trừ số dư	Deduct balance	หักยอดเงิน
+Trừ tiền trong ví và trả tài khoản ngay.	Charges the wallet and returns the account at once.	หักเงินในกระเป๋าและส่งบัญชีทันที
+Trừ ở nguồn, không qua đơn của web	Deducted at the supplier, not through a web order	หักที่แหล่ง ไม่ผ่านคำสั่งซื้อของเว็บ
+Tuần đến ¤	Week to ¤	สัปดาห์ถึง ¤
+Tài khoản	Account	บัญชี
+Tài khoản 3 đến 24 ký tự	Username has 3 to 24 characters	ชื่อบัญชี 3 ถึง 24 ตัวอักษร
+Tài khoản Số	Tài khoản Số	Tài khoản Số
+Tài khoản báo sai mật khẩu, tôi đã thử trên hai thiết bị.	The account says wrong password, I tried on two devices.	บัญชีแจ้งว่ารหัสผ่านผิด ลองสองอุปกรณ์แล้ว
+Tài khoản bị khóa	The account is locked	บัญชีถูกล็อก
+Tài khoản bị khóa tạm do đăng nhập nhiều lần. {ten} chờ 15 phút rồi thử lại nhé.	The account is locked for a while after many sign-ins. {ten}, wait 15 minutes and try again.	บัญชีถูกล็อกชั่วคราวเพราะเข้าสู่ระบบหลายครั้ง {ten} รอ 15 นาทีแล้วลองใหม่นะคะ
+Tài khoản bị đăng xuất liên tục sau vài phút.	The account keeps signing out after a few minutes.	บัญชีถูกออกจากระบบหลังไม่กี่นาที
+Tài khoản cao cấp, giá tốt, giao ngay	Premium accounts, good prices, instant delivery	บัญชีพรีเมียม ราคาดี ส่งทันที
+Tài khoản của bạn: ¤	Your account: ¤	บัญชีของคุณ: ¤
+Tài khoản giao ngay sau khi thanh toán.	Delivered right after payment.	ส่งบัญชีทันทีหลังชำระเงิน
+Tài khoản hết hạn sớm	The account expired early	บัญชีหมดอายุก่อนกำหนด
+Tài khoản khách	Customer account	บัญชีลูกค้า
+Tài khoản lỗi.	Faulty account.	บัญชีมีปัญหา
+Tài khoản nhận	Receiving account	บัญชีรับเงิน
+Tài khoản nhập tay còn trong kho, mới nhất ở trên	Manually added accounts still in stock, newest first	บัญชีที่เพิ่มเองและยังอยู่ในสต็อก ใหม่สุดอยู่บน
+Tài khoản nào lỗi	Which account fails	บัญชีใดมีปัญหา
+Tài khoản này tạm dừng gửi yêu cầu hỗ trợ	This account cannot send support requests for now	บัญชีนี้หยุดส่งคำขอช่วยเหลือชั่วคราว
+Tài khoản này tạm dừng gửi yêu cầu hỗ trợ. Bạn liên hệ Zalo của cửa hàng để được mở lại.	This account cannot send support requests for now. Contact the store on Zalo to reopen.	บัญชีนี้หยุดส่งคำขอชั่วคราว ติดต่อ Zalo ของร้านเพื่อเปิดอีกครั้ง
+Tài khoản quản trị không đăng nhập bằng Google	Admin accounts cannot sign in with Google	บัญชีแอดมินเข้าสู่ระบบด้วย Google ไม่ได้
+Tài khoản riêng	Private account	บัญชีส่วนตัว
+Tài khoản sẽ hiện ở Lịch sử khi xong	The account appears in History when ready	บัญชีจะแสดงในประวัติเมื่อเสร็จ
+Tài khoản số giao ngay	Digital accounts, delivered at once	บัญชีดิจิทัล ส่งทันที
+Tài khoản số giao tự động, thanh toán bằng ví.	Digital accounts, delivered automatically, paid from your wallet.	บัญชีดิจิทัลส่งอัตโนมัติ ชำระด้วยกระเป๋าเงิน
+Tài khoản số giá tốt	Digital accounts at good prices	บัญชีดิจิทัลราคาดี
+Tài khoản số giá tốt, giao tự động	Digital accounts, good prices, automatic delivery	บัญชีดิจิทัลราคาดี ส่งอัตโนมัติ
+Tài khoản thứ hai.	The second account.	บัญชีที่สอง
+Tài khoản thử chỉ mua được sản phẩm thử, để không tốn tiền ví nguồn thật	Trial accounts can only buy trial products, so real supplier money is not spent	บัญชีทดลองซื้อได้เฉพาะสินค้าทดลอง เพื่อไม่ให้เสียเงินกระเป๋าแหล่งจริง
+Tài khoản trong kho (không bắt buộc)	Accounts in stock (optional)	บัญชีในสต็อก (ไม่บังคับ)
+Tài khoản trống hoặc đã tồn tại	Account is empty or already exists	บัญชีว่างหรือมีอยู่แล้ว
+Tài khoản tạm dừng hỗ trợ tự động	Automatic support is paused for this account	หยุดการช่วยเหลืออัตโนมัติของบัญชีนี้
+Tài khoản tự nhập	Manually added accounts	บัญชีที่เพิ่มเอง
+Tài khoản vẫn báo lỗi.	The account still has the error.	บัญชียังมีข้อผิดพลาด
+Tài khoản ¤. Khách bị đăng xuất khỏi mọi thiết bị.	Account ¤. The customer is signed out on every device.	บัญชี ¤ ลูกค้าจะออกจากระบบทุกอุปกรณ์
+Tài khoản đang có thiết bị khác đăng nhập. {ten} đã chia sẻ tài khoản này cho ai chưa?	Another device is signed in to this account. {ten}, have you shared it with anyone?	มีอุปกรณ์อื่นเข้าสู่ระบบบัญชีนี้อยู่ {ten} แบ่งบัญชีนี้ให้ใครหรือเปล่าคะ
+Tài khoản đang hoạt động bình thường. {ten} thử lại rồi báo kết quả nhé.	The account is working normally. {ten}, please try again and tell us the result.	บัญชีใช้งานได้ปกติ {ten} ลองใหม่แล้วแจ้งผลนะคะ
+Tài khoản đang được khôi phục, bạn chờ thêm ít phút.	The account is being restored, please wait a few minutes.	กำลังกู้คืนบัญชี รอสักครู่
+Tài khoản đã bị khoá	This account is locked	บัญชีถูกล็อก
+Tài khoản đã bị khóa	The account is locked	บัญชีถูกล็อกแล้ว
+Tài khoản đã bị đổi mật khẩu nên không thuộc phạm vi bảo hành.	The password was changed, so this is outside the warranty.	บัญชีถูกเปลี่ยนรหัสผ่าน จึงไม่อยู่ในประกัน
+Tài khoản đã tồn tại	This account already exists	มีบัญชีนี้แล้ว
+Tài khoản được cấp tự động sau khi thanh toán bằng ví.	The account is issued automatically after paying from the wallet.	ออกบัญชีอัตโนมัติหลังชำระด้วยกระเป๋า
+Tài khoản, mỗi dòng một tài khoản	Accounts, one per line	บัญชี บรรทัดละหนึ่งบัญชี
+Tài liệu	Document	เอกสาร
+Tài liệu API	API docs	เอกสาร API
+Tài liệu PDF	PDF document	เอกสาร PDF
+Tách	Split	แยก
+Tách nguồn hàng	Split supplier	แยกแหล่งสินค้า
+Tách sản phẩm	Split product	แยกสินค้า
+Tách thành sản phẩm riêng	Split into its own product	แยกเป็นสินค้าใหม่
+Tách thành sản phẩm riêng?	Split into its own product?	แยกเป็นสินค้าใหม่?
+Tách ¤	Split ¤	แยก ¤
+Tên	Name	ชื่อ
+Tên A đến Z	Name A to Z	ชื่อ A ถึง Z
+Tên A-Z	Name A-Z	ชื่อ A-Z
+Tên A–Z	Name A–Z	ชื่อ A–Z
+Tên Z đến A	Name Z to A	ชื่อ Z ถึง A
+Tên cột thứ hai	Second column name	ชื่อคอลัมน์ที่สอง
+Tên cột thứ nhất	First column name	ชื่อคอลัมน์แรก
+Tên cửa hàng	Store name	ชื่อร้าน
+Tên hiển thị	Display name	ชื่อที่แสดง
+Tên hiển thị ¤	Display name of ¤	ชื่อที่แสดง ¤
+Tên hiện	Shown name	ชื่อที่แสดง
+Tên hiện của ¤	Shown name of ¤	ชื่อที่แสดงของ ¤
+Tên khách	Customer name	ชื่อลูกค้า
+Tên này đã có trong nhóm	This name is already in the group	มีชื่อนี้ในกลุ่มแล้ว
+Tên quy tắc	Rule name	ชื่อกฎ
+Tên rất dài	Very long name	ชื่อยาวมาก
+Tên sản phẩm	Product name	ชื่อสินค้า
+Tên sản phẩm mới	New product name	ชื่อสินค้าใหม่
+Tên thành viên	Member name	ชื่อสมาชิก
+Tên đăng nhập	Username	ชื่อผู้ใช้
+Tên đặc điểm	Feature name	ชื่อคุณสมบัติ
+Tên ở nguồn	Supplier name	ชื่อที่แหล่ง
+Tìm	Search	ค้นหา
+Tìm cài đặt	Search settings	ค้นหาการตั้งค่า
+Tìm icon, ví dụ: shield	Search icons, e.g. shield	ค้นหาไอคอน เช่น shield
+Tìm khách	Search customers	ค้นหาลูกค้า
+Tìm mã GD, nội dung	Search transaction ID, note	ค้นหารหัสธุรกรรม ข้อความ
+Tìm mã hàng	Search items	ค้นหารายการ
+Tìm mã đơn	Search order code	ค้นหารหัสคำสั่งซื้อ
+Tìm mã đơn hoặc sản phẩm	Search order code or product	ค้นหารหัสคำสั่งซื้อหรือสินค้า
+Tìm mã đơn, khách hoặc sản phẩm	Search order code, customer or product	ค้นหารหัสคำสั่งซื้อ ลูกค้า หรือสินค้า
+Tìm mã, số tiền	Search code, amount	ค้นหารหัส จำนวนเงิน
+Tìm mẫu	Search templates	ค้นหาเทมเพลต
+Tìm mặt hàng	Search items	ค้นหารายการ
+Tìm mặt hàng ở mọi nguồn	Search items across suppliers	ค้นหาสินค้าในทุกแหล่ง
+Tìm nhanh	Quick search	ค้นหาด่วน
+Tìm nhanh (Ctrl+K)	Quick search (Ctrl+K)	ค้นหาด่วน (Ctrl+K)
+Tìm nội dung, số tiền	Search note, amount	ค้นหาข้อความ จำนวนเงิน
+Tìm sản phẩm	Search products	ค้นหาสินค้า
+Tìm sản phẩm, mã, nguồn	Search product, code, supplier	ค้นหาสินค้า รหัส แหล่ง
+Tìm trang, hành động	Search pages, actions	ค้นหาหน้า การทำงาน
+Tìm trong danh sách	Search the list	ค้นหาในรายการ
+Tìm trong nhật ký	Search the log	ค้นหาในบันทึก
+Tìm tài khoản, khách, đơn	Search account, customer, order	ค้นหาบัญชี ลูกค้า คำสั่งซื้อ
+Tìm tên, email	Search name, email	ค้นหาชื่อ อีเมล
+Tìm tên, mã, nguồn	Search name, code, supplier	ค้นหาชื่อ รหัส แหล่ง
+Tìm đơn, khách	Search order, customer	ค้นหาคำสั่งซื้อ ลูกค้า
+Tìm đơn, sản phẩm	Search orders, products	ค้นหาคำสั่งซื้อ สินค้า
+Tình trạng	Status	สถานะ
+Tình trạng đơn	Order status	สถานะคำสั่งซื้อ
+Tích hợp vào web	Bring into store	นำเข้าร้าน
+Tím	Purple	ม่วง
+Tính cho từng khách, từ 10 đến 600	Per customer, from 10 to 600	คิดต่อลูกค้า 10 ถึง 600
+Tính theo tổng đã mua từ trước đến nay	Based on total purchases to date	คิดจากยอดซื้อรวมทั้งหมด
+Tính trên giá nhập ¤	Based on cost ¤	คิดจากต้นทุน ¤
+tính trên giá nhập ¤	based on cost ¤	คิดจากต้นทุน ¤
+Tính từ 0 giờ ngày này.	Counts from midnight on this day.	นับจาก 0 นาฬิกาของวันนี้
+Tính từ trước đến nay	Counted from the beginning	นับตั้งแต่เริ่มต้น
+Tôi gửi ảnh ở đây.	Here is the image.	ส่งรูปที่นี่
+Tôi không biết đăng nhập ở đâu.	I do not know where to sign in.	ไม่รู้ว่าเข้าสู่ระบบที่ไหน
+Tôi làm rồi vẫn bị đăng xuất.	I did that and still get signed out.	ทำแล้วแต่ยังถูกออกจากระบบ
+Tôi mua 3 tài khoản, 1 tài khoản không vào được.	I bought 3 accounts, 1 does not open.	ซื้อ 3 บัญชี เข้าไม่ได้ 1 บัญชี
+Tôi vào được rồi, cảm ơn.	It works now, thank you.	เข้าได้แล้ว ขอบคุณ
+Tôi đổi mật khẩu xong thì không vào được nữa.	After I changed the password I cannot get in.	เปลี่ยนรหัสผ่านแล้วเข้าไม่ได้
+Tăng	Up	เพิ่ม
+Tăng ngày, từ	Daily increase, from	เพิ่มต่อวัน ตั้งแต่
+Tạm dừng	Pause	หยุดชั่วคราว
+Tạm dừng bảo hành	Pause warranty	หยุดประกันชั่วคราว
+Tạm dừng bảo hành?	Pause warranty?	หยุดประกันชั่วคราว?
+Tạm dừng nguồn hàng	Pause supplier	หยุดแหล่งสินค้า
+Tạm ngừng bán khi nguồn lỗi	Stop selling when the supplier fails	หยุดขายเมื่อแหล่งมีปัญหา
+Tạm ngừng nhận đơn	Not taking orders for now	หยุดรับคำสั่งซื้อชั่วคราว
+Tạm tính	Subtotal	ยอดรวม
+Tạm tính theo nguồn đầu tiên, đang ¤	Estimated from the first supplier, now ¤	ประมาณจากแหล่งแรก ตอนนี้ ¤
+Tạo OAuth client loại Web trong Google Cloud, thêm địa chỉ ¤ vào Authorized JavaScript origins, rồi dán Client ID vào ô này. Dán cả đoạn cũng được, hệ thống tự lấy Client ID.	Create a Web OAuth client in Google Cloud, add ¤ to Authorized JavaScript origins, then paste the Client ID here. Pasting the whole snippet also works.	สร้าง OAuth client แบบ Web ใน Google Cloud เพิ่ม ¤ ใน Authorized JavaScript origins แล้ววาง Client ID ที่นี่ วางทั้งข้อความก็ได้
+Tạo dữ liệu mẫu	Create sample data	สร้างข้อมูลตัวอย่าง
+Tạo dữ liệu thử	Create trial data	สร้างข้อมูลทดลอง
+Tạo khóa	Create key	สร้างคีย์
+Tạo khóa API	Create API key	สร้างคีย์ API
+Tạo mã nạp quá nhanh, thử lại sau ít giây	Too many top-up codes, try again in a few seconds	สร้างรหัสเติมเงินเร็วเกินไป ลองใหม่อีกสักครู่
+Tạo mật khẩu ứng dụng	Create an app password	สร้างรหัสผ่านแอป
+Tạo ngẫu nhiên	Generate	สร้างแบบสุ่ม
+Tạo sản phẩm mới	Create new product	สร้างสินค้าใหม่
+Tạo tài khoản	Create account	สร้างบัญชี
+Tạo tài khoản thành công	Account created	สร้างบัญชีสำเร็จ
+Tạo yêu cầu	Create request	สร้างคำขอ
+Tạo yêu cầu cho đơn ¤. Khách sẽ nhận thông báo.	Create a request for order ¤. The customer is notified.	สร้างคำขอให้คำสั่งซื้อ ¤ ลูกค้าจะได้รับแจ้ง
+Tạo yêu cầu hỗ trợ	Create support request	สร้างคำขอช่วยเหลือ
+Tạo đơn	Create order	สร้างคำสั่งซื้อ
+Tạo đơn ¤ x ¤ qua ¤, trừ ví ¤	Order created ¤ x ¤ via ¤, wallet charged ¤	สร้างคำสั่งซื้อ ¤ x ¤ ผ่าน ¤ หักกระเป๋า ¤
+Tạo đơn ¤ × ¤ qua ¤, trừ ví ¤	Order created ¤ × ¤ via ¤, wallet charged ¤	สร้างคำสั่งซื้อ ¤ × ¤ ผ่าน ¤ หักกระเป๋า ¤
+Tạo ảnh bằng AI, giao sau khi thanh toán.	Create images with AI, delivered after payment.	สร้างภาพด้วย AI ส่งหลังชำระเงิน
+Tải .txt	Download .txt	ดาวน์โหลด .txt
+Tải về	Download	ดาวน์โหลด
+Tải xuống	Download	ดาวน์โหลด
+Tải ảnh	Upload	อัปโหลดรูป
+Tải ảnh lên	Upload image	อัปโหลดรูป
+Tải ảnh sản phẩm	Upload product image	อัปโหลดรูปสินค้า
+Tất cả	All	ทั้งหมด
+Tất cả danh mục	All categories	ทุกหมวดหมู่
+Tất cả khách	All customers	ลูกค้าทั้งหมด
+Tất cả nguồn	All suppliers	ทุกแหล่ง
+Tất cả nguồn đang bật	All active suppliers	แหล่งที่เปิดทั้งหมด
+Tất cả thông báo	All notifications	การแจ้งเตือนทั้งหมด
+Tất toán	Close period	ปิดงวด
+Tất toán kỳ lợi nhuận	Close profit period	ปิดงวดกำไร
+Tất toán kỳ ¤?	Close period ¤?	ปิดงวด ¤?
+Tắt	Off	ปิด
+Tắt VPN	Turn off VPN	ปิด VPN
+Tắt bán	Stop selling	ปิดขาย
+Tắt bán nhiều	Turn off many	ปิดขายหลายรายการ
+Tắt âm thanh	Turn sound off	ปิดเสียง
+Tệp	File	ไฟล์
+Tệp hỏng hoặc sai định dạng	The file is broken or has the wrong format	ไฟล์เสียหรือรูปแบบไม่ถูกต้อง
+Tệp không còn	The file no longer exists	ไฟล์ไม่มีแล้ว
+Tệp quá lớn, tối đa 5 MB	File is too large, up to 5 MB	ไฟล์ใหญ่เกินไป ไม่เกิน 5 MB
+Tệp trống	Empty file	ไฟล์ว่าง
+Tệp tối đa ¤ MB	File up to ¤ MB	ไฟล์ไม่เกิน ¤ MB
+Tệp tối đa ¤ MB. Video dài thì dán liên kết YouTube.	File up to ¤ MB. For long videos, paste a YouTube link.	ไฟล์ไม่เกิน ¤ MB วิดีโอยาวให้วางลิงก์ YouTube
+Tệp đính kèm	Attachment	ไฟล์แนบ
+Tệp đính kèm không hợp lệ	Attachment is not valid	ไฟล์แนบไม่ถูกต้อง
+Tỉ lệ khung	Aspect ratio	สัดส่วนภาพ
+Tối thiểu ¤	Minimum ¤	ขั้นต่ำ ¤
+Tối đa 20 địa chỉ IP	Up to 20 IP addresses	สูงสุด 20 ที่อยู่ IP
+Tối đa 40 quy tắc	Up to 40 rules	สูงสุด 40 กฎ
+Tối đa 5000 dòng mỗi lần	Up to 5000 lines at a time	สูงสุด 5000 บรรทัดต่อครั้ง
+Tối đa 6 tệp mỗi tin nhắn	Up to 6 files per message	สูงสุด 6 ไฟล์ต่อข้อความ
+Tối đa mỗi đơn	Max per order	สูงสุดต่อคำสั่งซื้อ
+Tối đa ¤	Maximum ¤	สูงสุด ¤
+Tối đa ¤ mỗi đơn	Up to ¤ per order	สูงสุด ¤ ต่อคำสั่งซื้อ
+Tồn	Stock	เหลือ
+Tồn dưới 10	Stock under 10	คงเหลือต่ำกว่า 10
+Tồn kho	Stock	สต็อก
+Tồn kho và đã bán	Stock and sold	คงเหลือและขายแล้ว
+Tồn nhiều nhất	Most stock	คงเหลือมากสุด
+Tồn theo nguồn	Stock by supplier	คงเหลือตามแหล่ง
+Tồn thấp	Low stock	คงเหลือน้อย
+Tồn ¤	Stock ¤	คงเหลือ ¤
+Tồn ¤, đổi ¤ lần gần nhất	Stock ¤, changed ¤ last time	คงเหลือ ¤ เปลี่ยน ¤ ครั้งล่าสุด
+Tồn ít nhất	Least stock	คงเหลือน้อยสุด
+Tồn ở nguồn	Stock at supplier	คงเหลือที่แหล่ง
+Tổng	Total	รวม
+Tổng bán	Total sales	ยอดขายรวม
+Tổng quan	Overview	ภาพรวม
+Tổng tiền	Total	ยอดรวม
+Tổng ví	Total wallets	กระเป๋ารวม
+Tổng đã mua	Total spent	ยอดซื้อรวม
+Từ	From	ตั้งแต่
+Từ 10	From 10	ตั้งแต่ 10
+Từ 50	From 50	ตั้งแต่ 50
+Từ chối	Decline	ปฏิเสธ
+Từ chối bảo hành	Warranty declined	ปฏิเสธประกัน
+Từ chối yêu cầu	Decline request	ปฏิเสธคำขอ
+Từ ¤	From ¤	ตั้งแต่ ¤
+Từ đơn hoàn ¤	From refunded order ¤	จากคำสั่งซื้อที่คืนเงิน ¤
+Từng mua	Has bought	เคยซื้อ
+Tự bỏ qua	Skip automatically	ข้ามอัตโนมัติ
+Tự cập nhật giá bán	Update prices automatically	อัปเดตราคาอัตโนมัติ
+Tự cập nhật khi xong	Updates when done	อัปเดตเองเมื่อเสร็จ
+Tự do	Free	อิสระ
+Tự hoàn đủ tiền vào ví	Full refund to your wallet	คืนเงินเต็มจำนวนเข้ากระเป๋า
+Tự lấy	Import automatically	ดึงอัตโนมัติ
+Tự nhận biết	Detect automatically	ตรวจจับอัตโนมัติ
+Tự nhận biết: tách theo dấu | hoặc theo email:mật khẩu. Chọn một ký tự cụ thể nếu nguồn hàng trả định dạng khác. Dòng bắt đầu bằng http hoặc https luôn là liên kết.	Automatic: splits on | or email:password. Pick a character if your supplier uses another format. Lines starting with http or https are always links.	อัตโนมัติ: แยกด้วย | หรือ email:password เลือกอักขระเองถ้าแหล่งใช้รูปแบบอื่น บรรทัดที่ขึ้นต้นด้วย http หรือ https เป็นลิงก์เสมอ
+Tự nhận từ địa chỉ bạn đang mở: ¤	Taken from the address you have open: ¤	ใช้ที่อยู่ที่คุณเปิดอยู่: ¤
+Tự nhận, ¤	Automatic, ¤	อัตโนมัติ ¤
+Tự tăng theo ngày	Grow daily	เพิ่มเองทุกวัน
+Tự động	Automatic	อัตโนมัติ
+Tự động chỉ hỗ trợ Vietcombank, ngân hàng khác dùng webhook	Automatic mode supports Vietcombank only, use a webhook for other banks	อัตโนมัติรองรับเฉพาะ Vietcombank ธนาคารอื่นใช้ webhook
+Tự động nhận tiền	Receive money automatically	รับเงินอัตโนมัติ
+Tự ẩn khỏi cửa hàng	Hide from the store	ซ่อนจากร้านอัตโนมัติ
+Tự ẩn sản phẩm	Hide product automatically	ซ่อนสินค้าอัตโนมัติ
+Tựa lớn trong thư	Large heading in the email	หัวข้อใหญ่ในอีเมล
+Tỷ lệ bảo hành cao	High warranty rate	อัตราเคลมสูง
+Tỷ lệ bảo hành cao: ¤	High warranty rate: ¤	อัตราเคลมสูง: ¤
+Tỷ lệ hoàn (%)	Refund rate (%)	อัตราคืนเงิน (%)
+Tỷ lệ đơn lỗi cao	High failure rate	อัตราผิดพลาดสูง
+Tỷ trọng	Share	สัดส่วน
+Uy tín	Trust	คะแนน
+Uy tín cao nhất	Most trusted	น่าเชื่อถือสุด
+Uy tín nhất	Most trusted	น่าเชื่อถือสุด
+Uy tín ¤, giữ lại ¤ doanh thu, ¤ đơn trong kỳ	Trust ¤, keeps ¤ of revenue, ¤ orders in period	ความน่าเชื่อถือ ¤ เหลือ ¤ ของรายได้ ¤ คำสั่งซื้อในช่วงนี้
+Video hướng dẫn	Guide video	วิดีโอแนะนำ
+Viết hướng dẫn	Write a guide	เขียนคู่มือ
+Vui lòng đăng nhập	Please sign in	กรุณาเข้าสู่ระบบ
+Vuông	Square	จัตุรัส
+Vài trăm đơn, để xem bảng dài (chỉ có trong bộ dữ liệu lớn)	Several hundred orders, to see long tables (large data only)	หลายร้อยคำสั่งซื้อ เพื่อดูตารางยาว (เฉพาะข้อมูลชุดใหญ่)
+Vào cửa hàng với tài khoản ¤. Có nút "Về admin" để quay lại.	Open the store as ¤. Use the "Back to admin" button to return.	เข้าร้านด้วยบัญชี ¤ กดปุ่ม "กลับแอดมิน" เพื่อกลับ
+Vào tài khoản khách	Enter customer account	เข้าบัญชีลูกค้า
+Vào ví của bạn	To your wallet	เข้ากระเป๋าของคุณ
+Ví	Wallet	กระเป๋าเงิน
+Ví & thưởng	Wallet & bonus	กระเป๋าและโบนัส
+Ví còn	Wallet left	กระเป๋าเหลือ
+Ví của khóa này tính bằng ¤, hệ thống chỉ hỗ trợ VND	This key's wallet is in ¤; only VND is supported	กระเป๋าของคีย์นี้เป็น ¤ ระบบรองรับเฉพาะ VND
+Ví dụ 5.000	Example 5,000	เช่น 5.000
+Ví dụ 50.000	Example 50,000	เช่น 50.000
+Ví dụ: Canva Pro 1 tháng	Example: Canva Pro 1 month	เช่น Canva Pro 1 เดือน
+Ví dụ: Cách đăng nhập	Example: How to sign in	เช่น วิธีเข้าสู่ระบบ
+Ví dụ: Hàng giá rẻ	Example: Low-price items	เช่น สินค้าราคาถูก
+Ví dụ: Video cách đăng nhập	Example: Sign-in video	เช่น วิดีโอวิธีเข้าสู่ระบบ
+Ví dụ: không đăng nhập được, báo sai mật khẩu	Example: cannot sign in, says wrong password	เช่น เข้าสู่ระบบไม่ได้ แจ้งรหัสผ่านผิด
+Ví dụ: vốn ¤, cộng ¤ là ¤, làm tròn lên	Example: cost ¤, plus ¤ is ¤, rounded up	เช่น ต้นทุน ¤ บวก ¤ เป็น ¤ ปัดขึ้น
+Ví hết tiền	Wallet empty	กระเป๋าหมดเงิน
+Ví khách	Customer wallets	กระเป๋าลูกค้า
+Ví nguồn	Supplier wallet	กระเป๋าแหล่งสินค้า
+Ví nguồn hàng	Supplier wallets	กระเป๋าแหล่งสินค้า
+Ví nguồn hàng thấp	Supplier wallet low	กระเป๋าแหล่งสินค้าต่ำ
+Ví nguồn hết tiền	Supplier wallet is empty	กระเป๋าแหล่งหมดเงิน
+Ví nguồn không đủ tiền	Supplier wallet is short	เงินในกระเป๋าแหล่งไม่พอ
+Ví nguồn sắp hết	Supplier wallet running low	กระเป๋าแหล่งใกล้หมด
+Ví nguồn thấp	Supplier wallet low	กระเป๋าแหล่งสินค้าต่ำ
+Ví sắp hết	Wallet running low	กระเป๋าใกล้หมด
+Ví và nạp tiền	Wallet and top-ups	กระเป๋าเงินและเติมเงิน
+Ví và thưởng	Wallet and bonus	กระเป๋าเงินและโบนัส
+Ví và đơn hàng	Wallet and orders	กระเป๋าเงินและคำสั่งซื้อ
+Văn phòng	Office	สำนักงาน
+Vượt giá tối đa	Above max cost	เกินต้นทุนสูงสุด
+Vượt giới hạn	Over limit	เกินเกณฑ์
+Vượt số dư	Over balance	เกินยอดเงิน
+Vẫn bán	Keep selling	ขายต่อ
+Vẫn chưa vào được, máy hiện thông báo dài: phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại bằng mật khẩu mới nhất rồi thử lại sau 24 giờ.	Still cannot get in, it shows a long message: the session has expired, sign in again with the latest password and retry after 24 hours.	ยังเข้าไม่ได้ เครื่องแจ้งยาวว่า เซสชันหมดอายุ กรุณาเข้าสู่ระบบด้วยรหัสผ่านล่าสุดแล้วลองใหม่หลัง 24 ชั่วโมง
+Vẫn mua	Still buy	ยังซื้อ
+Vẫn nhận đơn, khách thấy Đang chuẩn bị hàng kèm giờ hẹn. Bạn nhận thông báo cần nạp bao nhiêu vào nguồn nào. Nạp xong, hoặc nhập tài khoản có sẵn, là giao đủ một lần. Quá giờ hẹn thì tự hoàn đủ tiền.	Still takes the order; the customer sees Preparing your order with a promised time. You are told how much to top up and where. Once topped up, or once you enter accounts, it is delivered in full. Past the time, it is refunded in full.	ยังรับคำสั่งซื้อ ลูกค้าเห็นกำลังเตรียมสินค้าพร้อมเวลานัด คุณได้รับแจ้งว่าต้องเติมเท่าไรที่แหล่งใด เมื่อเติมแล้วหรือใส่บัญชีเอง ระบบส่งครบในครั้งเดียว เกินเวลาจะคืนเงินเต็มจำนวน
+Về admin	Back to admin	กลับแอดมิน
+Về danh sách cấu hình	Back to settings list	กลับไปรายการตั้งค่า
+Về kỳ đang chạy	Back to current period	กลับงวดปัจจุบัน
+Về mẫu gốc	Restore original	กลับเป็นต้นฉบับ
+Về mặc định	Restore default	กลับค่าเริ่มต้น
+Vị trí	Location	ตำแหน่ง
+Vốn	Cost	ต้นทุน
+Vốn mỗi tài khoản	Cost per account	ต้นทุนต่อบัญชี
+Vốn ¤	Cost ¤	ต้นทุน ¤
+Vừa khung	Fit	พอดีกรอบ
+Vừa xong	Just now	เมื่อครู่
+Web bán hàng	Sales website	เว็บขายสินค้า
+Web hoặc bot đang dùng khóa ¤ sẽ ngừng kết nối ngay.	Any site or bot using key ¤ stops connecting at once.	เว็บหรือบอทที่ใช้คีย์ ¤ จะหยุดเชื่อมต่อทันที
+Webhook lạ	Unknown webhook	Webhook ไม่รู้จัก
+Xanh dương	Blue	น้ำเงิน
+Xanh lá	Green	เขียว
+Xem	View	ดู
+Xem giá	View price	ดูราคา
+Xem hàng	View items	ดูสินค้า
+Xem kinh doanh	View business	ดูข้อมูลธุรกิจ
+Xem lãi lỗ	View profit and loss	ดูกำไรขาดทุน
+Xem lại bất cứ lúc nào	Review any time	ดูย้อนหลังได้ทุกเมื่อ
+Xem lại giá	Review price	ดูราคาอีกครั้ง
+Xem ngay	View now	ดูเลย
+Xem nguồn	View supplier	ดูแหล่ง
+Xem như khách	View as customer	ดูแบบลูกค้า
+Xem sau khi mua	See it after buying	ดูได้หลังซื้อ
+Xem sản phẩm	View products	ดูสินค้า
+Xem số tiền còn trong ví.	Shows the money left in the wallet.	ดูเงินที่เหลือในกระเป๋า
+Xem thêm	Show more	ดูเพิ่ม
+Xem thêm ¤ giao dịch	Show ¤ more transactions	ดูอีก ¤ ธุรกรรม
+Xem thêm ¤ khách	Show ¤ more customers	ดูอีก ¤ ลูกค้า
+Xem thêm ¤ yêu cầu	Show ¤ more requests	ดูอีก ¤ คำขอ
+Xem thử	Try it	ลองดู
+Xem trên máy tính	View on computer	ดูบนคอมพิวเตอร์
+Xem trên điện thoại	View on phone	ดูบนมือถือ
+Xem trước	Preview	ดูตัวอย่าง
+Xem trước thư	Preview email	ดูตัวอย่างอีเมล
+Xem trước thẻ	Preview card	ดูตัวอย่างการ์ด
+Xem trước, đúng như khách thấy	Preview, exactly as customers see it	ตัวอย่าง เหมือนที่ลูกค้าเห็น
+Xem tài khoản	View account	ดูบัญชี
+Xem tài liệu	View docs	ดูเอกสาร
+Xem tất cả	View all	ดูทั้งหมด
+Xem tồn kho	View stock	ดูสต็อก
+Xem tồn theo nguồn	View stock by supplier	ดูคงเหลือตามแหล่ง
+Xem tồn theo nguồn và đơn đã bán	View stock by supplier and sold orders	ดูคงเหลือตามแหล่งและคำสั่งซื้อที่ขายแล้ว
+Xem từng nguồn	View each supplier	ดูแต่ละแหล่ง
+Xem ví	View wallet	ดูกระเป๋า
+Xem yêu cầu	View request	ดูคำขอ
+Xem yêu cầu hỗ trợ	View support request	ดูคำขอช่วยเหลือ
+Xem đơn	View order	ดูคำสั่งซื้อ
+Xem ảnh	View image	ดูรูป
+Xin hoàn tiền	Ask for a refund	ขอคืนเงิน
+Xin lỗi	Sorry	ขอโทษ
+Xin lỗi bạn	We are sorry	ขออภัยค่ะ
+Xin lỗi chờ lâu	Sorry for the wait	ขออภัยที่ให้รอ
+Xin lỗi {ten} vì đã chờ lâu. Đơn {ma} đang được ưu tiên xử lý.	Sorry for the wait, {ten}. Order {ma} is being handled first.	ขออภัย {ten} ที่ให้รอนาน คำสั่งซื้อ {ma} กำลังได้รับการดูแลก่อน
+Xin video	Ask for a video	ขอวิดีโอ
+Xoay	Rotate	หมุน
+Xoay 90 độ	Rotate 90 degrees	หมุน 90 องศา
+Xoay phải	Rotate right	หมุนขวา
+Xoay trái	Rotate left	หมุนซ้าย
+Xong	Done	เสร็จ
+Xong: ¤ thành công	Done: ¤ succeeded	เสร็จ: สำเร็จ ¤
+Xuất	Export	ส่งออก
+Xuất đơn hàng	Export orders	ส่งออกคำสั่งซื้อ
+Xuống	Down	ลง
+Xuống tin mới nhất	Jump to latest	ไปข้อความล่าสุด
+Xác nhận	Confirm	ยืนยัน
+Xác nhận mua	Confirm purchase	ยืนยันการซื้อ
+Xác nhận phần ¤: nhận ¤ tài khoản	Part ¤ confirmed: received ¤ accounts	ยืนยันส่วน ¤: ได้รับ ¤ บัญชี
+Xác nhận đã nhận ¤ cho ¤.	Confirm ¤ received for ¤.	ยืนยันว่าได้รับ ¤ สำหรับ ¤ แล้ว
+Xám nhạt	Light gray	เทาอ่อน
+Xóa	Delete	ลบ
+Xóa bậc	Delete tier	ลบระดับ
+Xóa chi phí	Delete expense	ลบค่าใช้จ่าย
+Xóa dữ liệu mẫu	Delete sample data	ลบข้อมูลตัวอย่าง
+Xóa dữ liệu thử	Delete trial data	ลบข้อมูลทดลอง
+Xóa hướng dẫn	Delete guide	ลบคู่มือ
+Xóa hướng dẫn?	Delete this guide?	ลบคู่มือนี้?
+Xóa kho riêng	Delete own stock	ลบสต็อกส่วนตัว
+Xóa khách, sản phẩm, đơn, nạp tiền và yêu cầu hỗ trợ thử. Hệ thống sao lưu trước khi xóa, dữ liệu thật giữ nguyên.	Deletes trial customers, products, orders, top-ups and requests. A backup is made first; real data stays.	ลบลูกค้า สินค้า คำสั่งซื้อ การเติมเงิน และคำขอทดลอง ระบบสำรองก่อนลบ ข้อมูลจริงยังอยู่
+Xóa khóa	Delete key	ลบคีย์
+Xóa khóa API	Delete API key	ลบคีย์ API
+Xóa khóa này?	Delete this key?	ลบคีย์นี้?
+Xóa khóa ¤	Delete key ¤	ลบคีย์ ¤
+Xóa kênh này?	Delete this channel?	ลบช่องทางนี้?
+Xóa lần nạp này	Delete this top-up	ลบการเติมนี้
+Xóa lần nạp này?	Delete this top-up?	ลบการเติมนี้?
+Xóa lọc	Clear filters	ล้างตัวกรอง
+Xóa nguồn	Delete supplier	ลบแหล่ง
+Xóa nguồn hàng	Delete supplier	ลบแหล่งสินค้า
+Xóa nhiều sản phẩm	Delete many products	ลบหลายสินค้า
+Xóa phần còn lại	Delete the rest	ลบส่วนที่เหลือ
+Xóa quy tắc giá	Delete pricing rule	ลบกฎราคา
+Xóa quy tắc ¤?	Delete rule ¤?	ลบกฎ ¤?
+Xóa sản phẩm	Delete product	ลบสินค้า
+Xóa toàn bộ dữ liệu thử?	Delete all trial data?	ลบข้อมูลทดลองทั้งหมด?
+Xóa tài khoản kho	Delete stock account	ลบบัญชีในสต็อก
+Xóa tài khoản này	Delete this account	ลบบัญชีนี้
+Xóa ¤	Delete ¤	ลบ ¤
+Xóa ¤ sản phẩm?	Delete ¤ products?	ลบ ¤ สินค้า?
+Xóa ¤?	Delete ¤?	ลบ ¤?
+Xử lý: đổi tài khoản mới hoặc hoàn tiền vào ví.	Handled: a new account or a refund to your wallet.	จัดการ: เปลี่ยนบัญชีใหม่หรือคืนเงินเข้ากระเป๋า
+YouTube Premium 1 tháng	YouTube Premium 1 month	YouTube Premium 1 เดือน
+Yêu cầu bảo hành chưa được duyệt	Warranty request not approved	คำขอประกันไม่ได้รับอนุมัติ
+Yêu cầu bị từ chối	Request declined	คำขอถูกปฏิเสธ
+Yêu cầu của bạn đang được xử lý	Your request is being handled	กำลังดำเนินการคำขอของคุณ
+Yêu cầu của bạn đã được xử lý xong.	Your request has been handled.	จัดการคำขอของคุณเสร็จแล้ว
+Yêu cầu của {ten} sẽ được xử lý trong hôm nay.	{ten}, your request will be handled today.	คำขอของ {ten} จะจัดการภายในวันนี้
+Yêu cầu hỗ trợ	Support requests	คำขอช่วยเหลือ
+Yêu cầu hỗ trợ dài, nhiều ảnh	Long support request, many images	คำขอช่วยเหลือยาว หลายรูป
+Yêu cầu hỗ trợ mới	New support request	คำขอช่วยเหลือใหม่
+Yêu cầu hỗ trợ đã hoàn tất	Support request completed	คำขอช่วยเหลือเสร็จสิ้น
+Yêu cầu hỗ trợ, bảo hành	Support, warranty	ขอความช่วยเหลือ ประกัน
+Yêu cầu không đủ điều kiện bảo hành.	The request does not qualify for warranty.	คำขอไม่เข้าเงื่อนไขประกัน
+Yêu cầu vừa được xử lý	The request was just handled	คำขอเพิ่งถูกจัดการ
+Yêu cầu đang được xử lý hoặc đã đóng, không thể hủy	The request is being handled or closed and cannot be canceled	คำขอกำลังดำเนินการหรือปิดแล้ว ยกเลิกไม่ได้
+Yêu cầu đã có quá nhiều phản hồi, vui lòng chờ chúng tôi xử lý	The request has too many replies, please wait for us	คำขอมีการตอบกลับมากเกินไป กรุณารอเราดำเนินการ
+Yêu cầu đã xử lý	Request handled	จัดการคำขอแล้ว
+Yêu cầu đã xử lý xong. Cảm ơn {ten} đã sử dụng dịch vụ.	Your request is done. Thank you for using our service, {ten}.	จัดการคำขอเสร็จแล้ว ขอบคุณ {ten} ที่ใช้บริการค่ะ
+Yêu cầu đã đóng.	Request closed.	ปิดคำขอแล้ว
+Yêu cầu đã được gửi	Request sent	ส่งคำขอแล้ว
+Yêu cầu đã được hủy.	Request canceled.	ยกเลิกคำขอแล้ว
+Yêu cầu đã được xử lý	The request has been handled	จัดการคำขอแล้ว
+Yêu quá	Love it	รักเลย
+Yêu thích	Loved	ชอบมาก
+Zalo / SĐT	Zalo / phone	Zalo / เบอร์โทร
+biến động	changes	รายการ
+biểu tượng	icon	ไอคอน
+bạn	you	คุณ
+bảo hành	warranty	ประกัน
+bảo hành nhiều	many warranty claims	เคลมเยอะ
+bật	on	เปิด
+bật bán	on sale	เปิดขาย
+bỏ qua ¤ trùng	skipped ¤ duplicates	ข้ามซ้ำ ¤
+bỏ ¤ dòng trùng	drop ¤ duplicate lines	ตัด ¤ บรรทัดซ้ำ
+bỏ ¤ trùng	skip ¤ duplicates	ข้าม ¤ รายการซ้ำ
+chia đều	split evenly	แบ่งเท่ากัน
+cho ¤ lần nạp	for ¤ top-ups	จาก ¤ ครั้งที่เติม
+chưa có đơn	no orders yet	ยังไม่มีคำสั่งซื้อ
+chưa mua	not bought	ยังไม่ซื้อ
+chưa nhập liên hệ	no contact entered	ยังไม่ใส่ช่องทางติดต่อ
+chưa rõ nguồn đã bán chưa, mã gửi ¤. Hỏi nguồn rồi mở đơn bấm Hoàn tiền.	unclear whether the supplier sold it, code sent ¤. Ask the supplier, then open the order and press Refund.	ยังไม่แน่ใจว่าแหล่งขายแล้วหรือไม่ รหัสที่ส่ง ¤ ถามแหล่งแล้วเปิดคำสั่งซื้อกดคืนเงิน
+chỉ xem	view only	ดูอย่างเดียว
+cách chọn nguồn	supplier choice	วิธีเลือกแหล่ง
+cách tính giá	pricing method	วิธีคิดราคา
+còn ¤ ngày	¤ days left	เหลือ ¤ วัน
+của ¤ khách	of ¤ customers	ของ ¤ ลูกค้า
+danh mục	category	หมวดหมู่
+danh sách sản phẩm	product list	รายการสินค้า
+email|mật khẩu	email|password	email|รหัสผ่าน
+ghi chú	note	หมายเหตุ
+giao dịch	transactions	ธุรกรรม
+giao lỗi nhiều	many failed deliveries	ส่งพลาดเยอะ
+giá cố định	fixed price	ราคาคงที่
+giá nhập tăng vọt	cost jumped	ต้นทุนพุ่ง
+giá nhập tối đa	max cost	ต้นทุนสูงสุด
+giây	seconds	วินาที
+giờ	hours	ชั่วโมง
+giữ lại ¤	keeps ¤	เหลือ ¤
+gấp ¤ lần	¤ times more	¤ เท่า
+hoàn tiền	refund	คืนเงิน
+hoặc	or	หรือ
+hàng giao	delivered goods	สินค้าที่ส่ง
+hàng nguồn này đang ẩn với khách	items from this supplier are hidden from customers	สินค้าของแหล่งนี้ซ่อนจากลูกค้าอยู่
+hôm nay	today	วันนี้
+kho ¤ tài khoản	stock ¤ accounts	สต็อก ¤ บัญชี
+khách	customers	ลูกค้า
+khách #¤ ¤đ ¤	customer #¤ ¤đ ¤	ลูกค้า #¤ ¤đ ¤
+khách khá	mid-size customer	ลูกค้าระดับกลาง
+khách lớn	big customer	ลูกค้ารายใหญ่
+khóa	lock	ล็อก
+khóa API	API key	คีย์ API
+không khuyến mãi	no promotion	ไม่มีโปรโมชัน
+không rõ	unknown	ไม่ทราบ
+không trả lời. Hệ thống vẫn hỏi lại cùng mã ¤ nên không mua trùng. Hỏi ¤ trước khi hoàn tiền.	does not answer. The system keeps asking with the same code ¤, so nothing is bought twice. Ask ¤ before refunding.	ไม่ตอบ ระบบถามซ้ำด้วยรหัสเดิม ¤ จึงไม่ซื้อซ้ำ ถาม ¤ ก่อนคืนเงิน
+kỳ trước ¤	previous period ¤	ช่วงก่อน ¤
+liên hệ	contact	ติดต่อ
+là	is	เป็น
+lãi	profit	กำไร
+lãi ròng	net profit	กำไรสุทธิ
+lãi thực ¤%	real profit ¤%	กำไรจริง ¤%
+lãi ¤%	profit ¤%	กำไร ¤%
+lãi ¤%, làm tròn ¤	markup ¤%, rounded ¤	กำไร ¤% ปัดเศษ ¤
+lý do nằm ở	the reason is in	เหตุผลอยู่ใน
+lượt vừa kéo	just pulled	ที่เพิ่งดึง
+lần	times	ครั้ง
+lỗi	error	ผิดพลาด
+muốn ¤, ví chỉ đủ ¤. Nạp thêm ví nguồn hàng.	wants ¤, the wallet covers only ¤. Top up the supplier wallet.	ต้องการ ¤ กระเป๋าพอแค่ ¤ เติมกระเป๋าแหล่งสินค้า
+mã gửi ¤, ¤. Kiểm tra ví nguồn có bị trừ không để đòi lại.	code sent ¤, ¤. Check whether the supplier wallet was charged and claim it back.	รหัสที่ส่ง ¤, ¤ ตรวจว่ากระเป๋าแหล่งถูกหักหรือไม่เพื่อขอคืน
+mã nguồn ¤. Hỏi ¤.	supplier code ¤. Ask ¤.	รหัสแหล่ง ¤ ถาม ¤
+mô tả	description	รายละเอียด
+mỗi đơn ¤	per order ¤	ต่อคำสั่งซื้อ ¤
+một phần	partial	บางส่วน
+mức báo ví	wallet alert level	ระดับเตือนกระเป๋า
+nguồn	supplier	แหล่ง
+ngày	days	วัน
+ngày ¤/	on ¤/	วันที่ ¤/
+nhãn	labels	ป้าย
+nên kiểm tra kỹ	check carefully	ควรตรวจละเอียด
+năm	year	ปี
+nạp ¤ trước ¤, quá giờ tự hoàn tiền cho khách.	top up ¤ before ¤, or the customer is refunded automatically.	เติม ¤ ก่อน ¤ เกินเวลาจะคืนเงินลูกค้าเอง
+phút	minutes	นาที
+phần trăm lãi	markup percent	เปอร์เซ็นต์กำไร
+quy tắc giá	pricing rule	กฎราคา
+sản phẩm biến mất khỏi danh sách và cửa hàng. Đơn cũ vẫn giữ nguyên lịch sử. Tài khoản nhập tay chưa bán bị xóa.	disappears from the list and the store. Past orders keep their history. Unsold manual accounts are deleted.	จะหายจากรายการและหน้าร้าน คำสั่งซื้อเก่ายังมีประวัติ บัญชีที่เพิ่มเองและยังไม่ขายจะถูกลบ
+sản phẩm chỉ có nguồn này sẽ hết hàng. Nếu đã có đơn, nguồn chỉ bị tắt.	products that only have this supplier go out of stock. If it has orders, the supplier is only turned off.	สินค้าที่มีแหล่งนี้แหล่งเดียวจะหมด ถ้ามีคำสั่งซื้อแล้ว แหล่งจะถูกปิดเท่านั้น
+sản phẩm đổi giá khi lưu	products change price on save	สินค้าเปลี่ยนราคาเมื่อบันทึก
+số dư	balance	ยอดเงิน
+số lượng ¤, ¤ trừ từ ví	quantity ¤, ¤ from the wallet	จำนวน ¤ หัก ¤ จากกระเป๋า
+số tối đa	maximum	จำนวนสูงสุด
+tháng	month	เดือน
+tiền	money	เงิน
+trên ¤ khách	of ¤ customers	จาก ¤ ลูกค้า
+tài khoản	accounts	บัญชี
+tên	name	ชื่อ
+tên trang Facebook	Facebook page name	ชื่อเพจ Facebook
+tạm dừng	paused	หยุดชั่วคราว
+tắt	off	ปิด
+từ ¤	from ¤	ตั้งแต่ ¤
+tỷ lệ ¤%	rate ¤%	อัตรา ¤%
+và	and	และ
+và ¤ mục khác	and ¤ more	และอีก ¤ รายการ
+vượt giá nhập cao nhất	above max cost	เกินต้นทุนสูงสุด
+yêu cầu trong ¤ ngày, đã hoàn ¤.	requests in ¤ days, refunded ¤.	คำขอใน ¤ วัน คืนเงินแล้ว ¤
+yêu cầu, tỷ lệ ¤%	requests, rate ¤%	คำขอ อัตรา ¤%
+{sp} kết thúc sớm hơn dự kiến, chúng tôi xin lỗi {ten}. Chúng tôi hoàn đúng số ngày còn thiếu vào ví, dùng mua tiếp được ngay.	{sp} ended earlier than planned, we are sorry, {ten}. We refund exactly the missing days to your wallet and you can use it right away.	{sp} หมดอายุก่อนกำหนด ขออภัย {ten} ค่ะ เราคืนเงินตามจำนวนวันที่ขาดเข้ากระเป๋า ใช้ซื้อต่อได้ทันที
+{sp} đang hết hàng để đổi. {ten} muốn chờ hàng về hay hoàn tiền vào ví?	{sp} is out of stock for a replacement. {ten}, would you like to wait or get a refund to your wallet?	{sp} ไม่มีสินค้าให้เปลี่ยน {ten} ต้องการรอสินค้าหรือคืนเงินเข้ากระเป๋าคะ
+{ten} cho biết tài khoản nào trong đơn {ma} đang bị lỗi nhé.	{ten}, which account in order {ma} has the problem?	{ten} แจ้งด้วยนะคะว่าบัญชีใดในคำสั่งซื้อ {ma} มีปัญหา
+{ten} gửi giúp ảnh chụp màn hình thông báo lỗi nhé.	{ten}, please send a screenshot of the error.	{ten} ช่วยส่งภาพหน้าจอข้อผิดพลาดด้วยนะคะ
+{ten} kiểm tra giúp đã dùng ổn chưa nhé?	{ten}, is it working well now?	{ten} ช่วยดูหน่อยนะคะว่าใช้ได้ดีหรือยัง
+{ten} mở Lịch sử, bấm vào đơn {ma} để xem tài khoản.	{ten}, open History and press order {ma} to see the account.	{ten} เปิดประวัติ กดคำสั่งซื้อ {ma} เพื่อดูบัญชี
+{ten} thử đăng nhập bằng tab ẩn danh, dán đúng tài khoản và mật khẩu, không thừa khoảng trắng.	{ten}, try signing in from a private tab and paste the account and password without extra spaces.	{ten} ลองเข้าสู่ระบบในแท็บไม่ระบุตัวตน วางบัญชีและรหัสผ่านให้ถูกต้อง ไม่มีเว้นวรรคเกิน
+{ten} tắt VPN hoặc đổi mạng rồi đăng nhập lại nhé.	{ten}, turn off your VPN or switch network, then sign in again.	{ten} ปิด VPN หรือเปลี่ยนเครือข่าย แล้วเข้าสู่ระบบใหม่นะคะ
+{ten} đã đổi mật khẩu hoặc email của tài khoản này chưa?	{ten}, have you changed the password or email of this account?	{ten} เปลี่ยนรหัสผ่านหรืออีเมลของบัญชีนี้หรือยังคะ
+~¤ ngày	~¤ days	~¤ วัน
+¤ 1 tháng	¤ 1 month	¤ 1 เดือน
+¤ Chưa nhập API key	¤ No API key yet	¤ ยังไม่ใส่คีย์ API
+¤ Hiện	¤ Show	¤ แสดง
+¤ Khách chỉ thấy các câu thông báo này, không bao giờ thấy chữ nguồn hàng, API hay ví nhập hàng. Nguồn lỗi giữa chừng thì tự chuyển nguồn khác, không còn nguồn nào thì hoàn đủ tiền.	¤ Customers only see these messages, never the words supplier, API or supplier wallet. If a supplier fails midway the system switches to another; if none is left it refunds in full.	¤ ลูกค้าเห็นเฉพาะข้อความเหล่านี้ ไม่เห็นคำว่าแหล่งสินค้า API หรือกระเป๋าแหล่ง ถ้าแหล่งผิดพลาดระบบจะเปลี่ยนแหล่ง ถ้าไม่มีแหล่งเหลือจะคืนเงินเต็มจำนวน
+¤ Sao chép	¤ Copy	¤ คัดลอก
+¤ Tải	¤ Download	¤ ดาวน์โหลด
+¤ báo hoàn tất	¤ reports it is complete	¤ แจ้งว่าเสร็จแล้ว
+¤ bước hệ thống	¤ system steps	¤ ขั้นตอนของระบบ
+¤ bản, ¤	¤ copies, ¤	¤ ชุด ¤
+¤ bậc thưởng, khách lớn từ ¤	¤ bonus tiers, big customer from ¤	¤ ระดับโบนัส ลูกค้ารายใหญ่ตั้งแต่ ¤
+¤ cho ¤	¤ for ¤	¤ ให้ ¤
+¤ chuyển từ sản phẩm khác	¤ moved from another product	¤ ย้ายจากสินค้าอื่น
+¤ chưa đọc	¤ unread	¤ ยังไม่อ่าน
+¤ chỉ giao ¤/¤, lấy phần thiếu ở nguồn khác	¤ delivered only ¤/¤, getting the rest from another supplier	¤ ส่งเพียง ¤/¤ เอาส่วนที่ขาดจากแหล่งอื่น
+¤ chọn	¤ selected	เลือก ¤
+¤ chờ ghép	¤ to match	¤ รอจับคู่
+¤ còn lại	¤ left	เหลือ ¤
+¤ danh mục, ¤	¤ categories, ¤	¤ หมวดหมู่ ¤
+¤ doanh thu	¤ revenue	¤ รายได้
+¤ dòng	¤ lines	¤ บรรทัด
+¤ giao dịch	¤ transactions	¤ ธุรกรรม
+¤ giá sẽ đổi	¤ prices will change	¤ ราคาจะเปลี่ยน
+¤ giờ	¤ hours	¤ ชั่วโมง
+¤ giờ trước	¤ hours ago	¤ ชั่วโมงที่แล้ว
+¤ gói	¤ plans	¤ แพ็กเกจ
+¤ hiển thị, ¤ thực tế	¤ shown, ¤ real	แสดง ¤ จริง ¤
+¤ hiện có thể mua ¤.	¤ now has ¤ available.	¤ ตอนนี้ซื้อได้ ¤
+¤ hoàn ¤	¤ refunded ¤	¤ คืน ¤
+¤ hàng	¤ items	¤ รายการ
+¤ hàng sẽ chuyển sản phẩm	¤ items will change product	¤ รายการจะย้ายสินค้า
+¤ hàng, chuyển ¤	¤ items, moved ¤	¤ รายการ ย้าย ¤
+¤ hủy đơn ¤ (¤)	¤ canceled order ¤ (¤)	¤ ยกเลิกคำสั่งซื้อ ¤ (¤)
+¤ khoảng ¤	¤ range ¤	¤ ช่วง ¤
+¤ khách	¤ customers	¤ ลูกค้า
+¤ khách có Gmail	¤ customers with Gmail	¤ ลูกค้ามี Gmail
+¤ khách lớn mang về hơn nửa số tiền	¤ big customers bring in over half the money	ลูกค้ารายใหญ่ ¤ คนทำเงินเกินครึ่ง
+¤ khách mẫu, ¤ nguồn mẫu, ¤ sản phẩm mới	¤ sample customers, ¤ sample suppliers, ¤ new products	¤ ลูกค้าตัวอย่าง ¤ แหล่งตัวอย่าง ¤ สินค้าใหม่
+¤ khách mới	¤ new customers	¤ ลูกค้าใหม่
+¤ khách, bạn cần giao hàng cho số tiền này	¤ customers, you owe them goods for this money	¤ ลูกค้า คุณต้องส่งสินค้าตามเงินจำนวนนี้
+¤ khóa	¤ locked	¤ ถูกล็อก
+¤ không chờ nữa, hoàn đủ tiền	¤ stopped waiting, refunded in full	¤ ไม่รอแล้ว คืนเงินเต็มจำนวน
+¤ không phản hồi, sẽ hỏi lại cùng mã ¤	¤ does not answer, will ask again with the same code ¤	¤ ไม่ตอบ จะถามซ้ำด้วยรหัสเดิม ¤
+¤ kênh	¤ channels	¤ ช่องทาง
+¤ kết quả	¤ results	¤ ผลลัพธ์
+¤ lượt trước	¤ runs ago	¤ รอบก่อน
+¤ lần	¤ times	¤ ครั้ง
+¤ lần mua trong 30 ngày	¤ purchases in 30 days	ซื้อ ¤ ครั้งใน 30 วัน
+¤ lần trong ¤ giờ. Nguồn chưa ổn định, nên tạm ẩn hoặc chuyển nguồn khác.	¤ times in ¤ hours. The supplier is unstable; hide it or switch supplier.	¤ ครั้งใน ¤ ชั่วโมง แหล่งยังไม่นิ่ง ควรซ่อนหรือเปลี่ยนแหล่ง
+¤ lần, gần nhất ¤	¤ times, last ¤	¤ ครั้ง ล่าสุด ¤
+¤ lỗi	¤ errors	¤ ผิดพลาด
+¤ mã hàng	¤ items	¤ รายการ
+¤ mất kết nối	¤ lost connection	¤ ขาดการเชื่อมต่อ
+¤ mở phiếu hỗ trợ #	¤ opened support ticket #	¤ เปิดคำขอช่วยเหลือ #
+¤ mục	¤ items	¤ รายการ
+¤ nguồn	¤ suppliers	¤ แหล่ง
+¤ nguồn lỗ	¤ suppliers at a loss	¤ แหล่งขาดทุน
+¤ ngày	¤ days	¤ วัน
+¤ ngày trước	¤ days ago	¤ วันที่แล้ว
+¤ người	¤ people	¤ คน
+¤ nhận đơn ¤ nhưng không trả tài khoản	¤ took order ¤ but returned no account	¤ รับคำสั่งซื้อ ¤ แต่ไม่ส่งบัญชี
+¤ nhập ¤ tài khoản vào Kho riêng	¤ added ¤ accounts to Own stock	¤ เพิ่ม ¤ บัญชีเข้าสต็อกส่วนตัว
+¤ năm	¤ year	¤ ปี
+¤ phút	¤ minutes	¤ นาที
+¤ phút trước	¤ minutes ago	¤ นาทีที่แล้ว
+¤ sang ¤, ¤	¤ to ¤, ¤	¤ เป็น ¤, ¤
+¤ sản phẩm	¤ products	¤ สินค้า
+¤ sản phẩm sẽ về quy tắc chung và đổi giá theo.	¤ products return to the default rule and change price.	¤ สินค้าจะกลับไปใช้กฎทั่วไปและเปลี่ยนราคา
+¤ sản phẩm đổi giá	¤ products changed price	¤ สินค้าเปลี่ยนราคา
+¤ sản phẩm đổi giá nhập	¤ products changed cost	¤ สินค้าเปลี่ยนต้นทุน
+¤ sản phẩm: ¤	¤ products: ¤	¤ สินค้า: ¤
+¤ sẽ ngừng bán ngay.	¤ will stop selling right away.	¤ จะหยุดขายทันที
+¤ theo thời gian	¤ over time	¤ ตามเวลา
+¤ tháng	¤ months	¤ เดือน
+¤ tiền mua	¤ spent	¤ ยอดซื้อ
+¤ tr	¤M	¤ ล้าน
+¤ trên ¤ lần mua không thành công (¤)	¤ of ¤ purchases failed (¤)	ซื้อไม่สำเร็จ ¤ จาก ¤ ครั้ง (¤)
+¤ tài khoản	¤ accounts	¤ บัญชี
+¤ tài khoản, ¤	¤ accounts, ¤	¤ บัญชี, ¤
+¤ tắt	¤ off	¤ ปิด
+¤ tặng thêm ¤: ¤	¤ gave ¤ extra: ¤	¤ แถม ¤: ¤
+¤ tệp đính kèm	¤ attachments	¤ ไฟล์แนบ
+¤ từ chối bảo hành #	¤ declined warranty #	¤ ปฏิเสธประกัน #
+¤ từ chối: ¤	¤ refused: ¤	¤ ปฏิเสธ: ¤
+¤ từ ¤	¤ from ¤	¤ จาก ¤
+¤ tỷ	¤B	¤ พันล้าน
+¤ vào tài khoản ¤	¤ into account ¤	¤ เข้าบัญชี ¤
+¤ vào ¤	¤ into ¤	¤ เข้า ¤
+¤ vì tỷ lệ bảo hành ¤%. Bật lại ở tab Rủi ro.	¤ because the warranty rate is ¤%. Turn it back on in the Risk tab.	¤ เพราะอัตราเคลม ¤% เปิดอีกครั้งที่แท็บความเสี่ยง
+¤ về ví ¤.	¤ to wallet ¤.	¤ เข้ากระเป๋า ¤
+¤ x¤, tổng ¤.	¤ x¤, total ¤.	¤ x¤ รวม ¤
+¤ x¤, ¤ đã trả ¤	¤ x¤, ¤ paid ¤	¤ x¤, ¤ จ่าย ¤ แล้ว
+¤ x¤: nạp ¤.	¤ x¤: top up ¤.	¤ x¤: เติม ¤
+¤ x¤: đã hoàn ¤ cho khách.	¤ x¤: refunded ¤ to the customer.	¤ x¤: คืน ¤ ให้ลูกค้าแล้ว
+¤ yêu cầu	¤ requests	¤ คำขอ
+¤ yêu cầu, ¤ số hàng đã bán	¤ requests, ¤ of items sold	¤ คำขอ ¤ ของสินค้าที่ขาย
+¤ đang bán nhưng không nguồn nào còn hàng và có lãi.	¤ is on sale but no supplier has stock at a profit.	¤ เปิดขายอยู่แต่ไม่มีแหล่งใดมีสินค้าและมีกำไร
+¤ đang trực tuyến	¤ online	¤ ออนไลน์
+¤ đang xử lý	¤ in progress	¤ กำลังดำเนินการ
+¤ đã nhận đơn ¤, đang xử lý	¤ accepted order ¤, processing	¤ รับคำสั่งซื้อ ¤ แล้ว กำลังดำเนินการ
+¤ đã nạp	¤ topped up	เติมแล้ว ¤
+¤ đã xử lý	¤ resolved	¤ จัดการแล้ว
+¤ đóng hỗ trợ #	¤ closed support #	¤ ปิดการช่วยเหลือ #
+¤ đơn	¤ orders	¤ คำสั่งซื้อ
+¤ đơn vị	¤ units	¤ หน่วย
+¤ đơn đang chờ nạp ví nguồn	¤ orders waiting for a supplier wallet top-up	¤ คำสั่งซื้อรอเติมกระเป๋าแหล่งสินค้า
+¤ đơn đang xử lý lâu	¤ orders processing for a long time	¤ คำสั่งซื้อดำเนินการนาน
+¤ đơn, cần nạp thêm ¤	¤ orders, ¤ more to top up	¤ คำสั่งซื้อ ต้องเติมอีก ¤
+¤ đơn, ¤ số đơn	¤ orders, ¤ of all orders	¤ คำสั่งซื้อ ¤ ของทั้งหมด
+¤ đơn, ¤ yêu cầu	¤ orders, ¤ requests	¤ คำสั่งซื้อ ¤ คำขอ
+¤ đặt lại cho khách #	¤ reset for customer #	¤ รีเซ็ตให้ลูกค้า #
+¤ đến ¤	¤ to ¤	¤ ถึง ¤
+¤tr	¤M	¤ล้าน
+© ¤ ¤. Bảo lưu mọi quyền.	© ¤ ¤. All rights reserved.	© ¤ ¤ สงวนลิขสิทธิ์
+Áp dụng	Apply	ใช้
+Áp dụng cho danh mục	Applies to category	ใช้กับหมวดหมู่
+Áp dụng cho ¤	Applies to ¤	ใช้กับ ¤
+Áp giá	Apply price	ใช้ราคา
+Áp quy tắc	Apply rule	ใช้กฎ
+Âm lượng (0 đến 100)	Volume (0 to 100)	ระดับเสียง (0 ถึง 100)
+Ít hơn thì chưa xếp hạng uy tín	Fewer than this is not ranked	น้อยกว่านี้ยังไม่จัดอันดับ
+Ý nổi bật, mỗi dòng một ý, {gia} là giá thấp nhất	Highlights, one per line, {gia} is the lowest price	จุดเด่น บรรทัดละหนึ่งข้อ {gia} คือราคาต่ำสุด
+Đang bán	On sale	กำลังขาย
+Đang bán ¤	Selling at ¤	กำลังขาย ¤
+Đang bảo trì	Under maintenance	กำลังปรับปรุง
+Đang bảo trì. Tạm ngừng nhận đơn	Under maintenance. Orders are paused	กำลังปรับปรุง หยุดรับคำสั่งซื้อชั่วคราว
+Đang bật	On	เปิดอยู่
+Đang chuẩn bị	Preparing	กำลังเตรียม
+Đang chuẩn bị hàng	Preparing your order	กำลังเตรียมสินค้า
+Đang chuẩn bị hàng, giao chậm nhất ¤. Quá giờ tự hoàn đủ tiền vào ví.	Preparing your order, delivered by ¤. If late, it is refunded in full to your wallet.	กำลังเตรียมสินค้า ส่งภายใน ¤ เกินเวลาคืนเงินเต็มจำนวนเข้ากระเป๋า
+Đang chạy	Running	กำลังทำงาน
+Đang chặn	Blocked	กำลังบล็อก
+Đang chờ	Waiting	กำลังรอ
+Đang chờ thanh toán	Waiting for payment	กำลังรอชำระเงิน
+Đang có yêu cầu chưa xử lý xong	There is a request still in progress	มีคำขอที่ยังดำเนินการไม่เสร็จ
+Đang có đợt gửi chạy, chờ xong rồi gửi tiếp	A batch is being sent, wait for it to finish	มีชุดกำลังส่งอยู่ รอให้เสร็จก่อน
+Đang dùng địa chỉ bạn nhập	Using the address you entered	ใช้ที่อยู่ที่คุณใส่
+Đang giao hàng	Delivering	กำลังส่งสินค้า
+Đang giữ lúc này	Holding now	ถืออยู่ตอนนี้
+Đang gửi	Sending	กำลังส่ง
+Đang gửi ¤/	Sending ¤/	กำลังส่ง ¤/
+Đang hoạt động tốt	Working well	ใช้งานได้ดี
+Đang hết hàng, khách bấm Báo khi có hàng.	Out of stock; customers press Notify me.	สินค้าหมด ลูกค้ากดแจ้งเมื่อมีสินค้า
+Đang kiểm tra	Checking	กำลังตรวจ
+Đang kiểm tra hạn	Checking the term	กำลังตรวจวันหมดอายุ
+Đang kiểm tra lại, sẽ phản hồi trong hôm nay.	Checking again, we will reply today.	กำลังตรวจอีกครั้ง จะตอบภายในวันนี้
+Đang kích hoạt	Activating	กำลังเปิดใช้งาน
+Đang kết nối Vietcombank	Connecting to Vietcombank	กำลังเชื่อมต่อ Vietcombank
+Đang làm nguồn chính	Is the main supplier	เป็นแหล่งหลักอยู่
+Đang lấy	Loading	กำลังดึง
+Đang lấy hàng	Getting the goods	กำลังเอาสินค้า
+Đang lỗ	Losing money	กำลังขาดทุน
+Đang lỗi	Has errors	มีปัญหาอยู่
+Đang mua	Buying from here	กำลังซื้อจากที่นี่
+Đang mua từ ¤, giá nhập ¤.	Buying from ¤, cost ¤.	กำลังซื้อจาก ¤ ต้นทุน ¤
+Đang mở	Open	เปิดอยู่
+Đang thử	Testing	กำลังทดสอบ
+Đang treo	Stuck	ค้างอยู่
+Đang trực tuyến	Online	ออนไลน์
+Đang tạm dừng	Paused	หยุดชั่วคราว
+Đang tải	Loading	กำลังโหลด
+Đang tải khóa	Loading keys	กำลังโหลดคีย์
+Đang tắt	Off	ปิดอยู่
+Đang tắt bán	Not for sale	ปิดขายอยู่
+Đang tắt bán.	Not for sale.	ปิดขายอยู่
+Đang xem hộ khách nên không tạo hoặc xóa khóa API được	API keys cannot be created or deleted while viewing as a customer	กำลังดูแทนลูกค้า จึงสร้างหรือลบคีย์ API ไม่ได้
+Đang xảy ra	Happening now	กำลังเกิดขึ้น
+Đang xử lý	Processing	กำลังดำเนินการ
+Đang xử lý khoảng 2 phút rồi xong	Processing for about 2 minutes, then done	กำลังดำเนินการราว 2 นาทีแล้วเสร็จ
+Đang đặt giá riêng	Custom priced	ตั้งราคาเฉพาะอยู่
+Đang đọc giao dịch Vietcombank	Reading Vietcombank transactions	กำลังอ่านธุรกรรม Vietcombank
+Đang ẩn	Hidden	ซ่อนอยู่
+Đen	Black	ดำ
+Điều chỉnh	Adjustment	ปรับยอด
+Điều hướng	Navigation	การนำทาง
+Điều khoản sử dụng	Terms of use	ข้อกำหนดการใช้งาน
+Điện thoại	Phone	มือถือ
+Điện, mạng	Power, internet	ไฟฟ้า อินเทอร์เน็ต
+Đuôi 9	Ends in 9	ลงท้าย 9
+Đuôi số 9	End in 9	ลงท้ายด้วย 9
+Đã TT	Paid	ชำระแล้ว
+Đã bán	Sold	ขายแล้ว
+Đã bán gần đây	Sold recently	เพิ่งขาย
+Đã bán ¤	¤ sold	ขายแล้ว ¤
+Đã bật	Turned on	เปิดแล้ว
+Đã bật API	API is on	เปิด API แล้ว
+Đã bỏ qua	Skipped	ข้ามแล้ว
+Đã chép ¤ khoản	Copied ¤ expenses	คัดลอก ¤ รายการแล้ว
+Đã chọn	Selected	เลือกแล้ว
+Đã chọn ¤	¤ selected	เลือก ¤ แล้ว
+Đã có dữ liệu lớn	Large data already loaded	มีข้อมูลชุดใหญ่แล้ว
+Đã có dữ liệu thử	Trial data already exists	มีข้อมูลทดลองแล้ว
+Đã có kết quả chưa?	Any result yet?	มีผลหรือยัง?
+Đã có quy tắc tên này	A rule with this name exists	มีกฎชื่อนี้แล้ว
+Đã có sản phẩm tên này	A product with this name exists	มีสินค้าชื่อนี้แล้ว
+Đã có tài khoản	I have an account	มีบัญชีแล้ว
+Đã cập nhật	Updated	อัปเดตแล้ว
+Đã cập nhật ¤ sản phẩm	Updated ¤ products	อัปเดต ¤ สินค้าแล้ว
+Đã cộng	Credited	เพิ่มแล้ว
+Đã cộng ¤ vào ví	¤ added to the wallet	เพิ่ม ¤ เข้ากระเป๋าแล้ว
+Đã cộng ¤ vào ví của bạn.	¤ added to your wallet.	เพิ่ม ¤ เข้ากระเป๋าของคุณแล้ว
+Đã duyệt ¤	Approved ¤	อนุมัติ ¤ แล้ว
+Đã ghi lần nạp	Top-up recorded	บันทึกการเติมแล้ว
+Đã ghép đủ	All matched	จับคู่ครบแล้ว
+Đã giao	Delivered	ส่งแล้ว
+Đã giao ¤/	Delivered ¤/	ส่งแล้ว ¤/
+Đã giao đơn cho khách	Order delivered to the customer	ส่งคำสั่งซื้อให้ลูกค้าแล้ว
+Đã giao đủ	Fully delivered	ส่งครบแล้ว
+Đã giao, có tài khoản	Delivered, account included	ส่งแล้ว มีบัญชี
+Đã gắn	Attached	ผูกแล้ว
+Đã gắn vào ¤	Attached to ¤	ผูกกับ ¤ แล้ว
+Đã gắn ¤ hàng vào ¤	Attached ¤ items to ¤	ผูก ¤ รายการกับ ¤ แล้ว
+Đã gắn ¤ nguồn	Attached ¤ suppliers	ผูก ¤ แหล่งแล้ว
+Đã gộp	Merged	รวมแล้ว
+Đã gỡ ¤	Removed ¤	นำ ¤ ออกแล้ว
+Đã gửi	Sent	ส่งแล้ว
+Đã gửi lại ¤	Resent ¤	ส่ง ¤ อีกครั้งแล้ว
+Đã gửi thư thử tới ¤. Kiểm tra hộp thư rồi bấm Lưu.	Test email sent to ¤. Check the inbox, then press Save.	ส่งอีเมลทดสอบไปที่ ¤ แล้ว ตรวจกล่องจดหมายแล้วกดบันทึก
+Đã gửi thử tới ¤	Test sent to ¤	ส่งทดสอบไปที่ ¤ แล้ว
+Đã gửi yêu cầu hỗ trợ	Support request sent	ส่งคำขอช่วยเหลือแล้ว
+Đã hiểu	Got it	เข้าใจแล้ว
+Đã hiện	Shown	แสดงแล้ว
+Đã hiện ¤ / ¤	Showing ¤ / ¤	แสดง ¤ / ¤
+Đã hoàn	Refunded	คืนแล้ว
+Đã hoàn một phần tiền đơn	Order partly refunded	คืนเงินบางส่วนแล้ว
+Đã hoàn tiền	Refunded	คืนเงินแล้ว
+Đã hoàn tiền bảo hành	Warranty refund done	คืนเงินตามประกันแล้ว
+Đã hoàn tiền cho khách	Customer refunded	คืนเงินลูกค้าแล้ว
+Đã hoàn tiền vào ví	Refunded to wallet	คืนเงินเข้ากระเป๋าแล้ว
+Đã hoàn tiền vào ví, mong bạn thông cảm.	Refunded to your wallet, sorry for the trouble.	คืนเงินเข้ากระเป๋าแล้ว ขออภัยในความไม่สะดวก
+Đã hoàn vào ví	Refunded to wallet	คืนเข้ากระเป๋าแล้ว
+Đã hoàn ¤	Refunded ¤	คืน ¤ แล้ว
+Đã hoàn ¤ vào ví	Refunded ¤ to the wallet	คืน ¤ เข้ากระเป๋าแล้ว
+Đã hướng dẫn đăng nhập.	Sign-in explained.	แนะนำวิธีเข้าสู่ระบบแล้ว
+Đã hết hạn	Expired	หมดอายุแล้ว
+Đã hết lượt ¤ cho đơn này	No more ¤ for this order	ใช้สิทธิ์ ¤ ของคำสั่งซื้อนี้ครบแล้ว
+Đã hồi phục	Recovered	กลับมาปกติ
+Đã hỗ trợ trước đó	Supported before	เคยช่วยเหลือแล้ว
+Đã hủy	Canceled	ยกเลิกแล้ว
+Đã hủy yêu cầu	Request canceled	ยกเลิกคำขอแล้ว
+Đã hủy đơn	Order canceled	ยกเลิกคำสั่งซื้อแล้ว
+Đã khóa	Locked	ล็อกแล้ว
+Đã kích hoạt cho ¤	Activated for ¤	เปิดใช้งานให้ ¤ แล้ว
+Đã kết nối	Connected	เชื่อมต่อแล้ว
+Đã lưu	Saved	บันทึกแล้ว
+Đã lưu giá ¤	Saved price ¤	บันทึกราคา ¤ แล้ว
+Đã lưu key	Key saved	บันทึกคีย์แล้ว
+Đã lưu key, đang kiểm tra kết nối	Key saved, testing the connection	บันทึกคีย์แล้ว กำลังทดสอบการเชื่อมต่อ
+Đã lưu mẫu	Template saved	บันทึกเทมเพลตแล้ว
+Đã lưu quy tắc	Rule saved	บันทึกกฎแล้ว
+Đã lưu thứ tự nguồn	Supplier order saved	บันทึกลำดับแหล่งแล้ว
+Đã lưu ¤	Saved ¤	บันทึก ¤ แล้ว
+Đã lấy	Imported	ดึงแล้ว
+Đã mua	Purchased	ซื้อแล้ว
+Đã mua hàng	Purchased	ซื้อสินค้าแล้ว
+Đã mở khóa	Unlocked	ปลดล็อกแล้ว
+Đã mở lại bảo hành	Warranty resumed	เปิดประกันอีกครั้งแล้ว
+Đã mở lại kỳ ¤	Period ¤ reopened	เปิดงวด ¤ อีกครั้งแล้ว
+Đã nhận tiền	Payment received	ได้รับเงินแล้ว
+Đã nhập, còn	Added, left	เพิ่มแล้ว เหลือ
+Đã nhập, đơn vẫn chưa đủ số lượng	Added, the order still needs more	เพิ่มแล้ว คำสั่งซื้อยังไม่ครบ
+Đã nạp	Topped up	เติมแล้ว
+Đã nạp dữ liệu lớn	Large data loaded	โหลดข้อมูลชุดใหญ่แล้ว
+Đã nạp thử 1.000.000đ, đơn đang chờ được giao	Topped up 1,000,000đ as a test, the waiting order is being delivered	ทดลองเติม 1.000.000đ แล้ว คำสั่งซื้อที่รอกำลังส่ง
+Đã nạp ¤	Topped up ¤	เติม ¤ แล้ว
+Đã phản hồi	Replied	ตอบแล้ว
+Đã rời nhóm, các kỳ cũ vẫn giữ tên	Left the group; past periods keep the name	ออกจากกลุ่มแล้ว งวดเก่ายังมีชื่ออยู่
+Đã sao chép	Copied	คัดลอกแล้ว
+Đã sao chép. Dán vào khung chat với ¤	Copied. Paste it into your chat with ¤	คัดลอกแล้ว วางในแชตกับ ¤
+Đã sao lưu	Backed up	สำรองแล้ว
+Đã sẵn sàng gửi cho bạn.	Ready to send to you.	พร้อมส่งให้คุณ
+Đã sẵn sàng gửi thư.	Ready to send email.	พร้อมส่งอีเมล
+Đã sửa	Edited	แก้ไขแล้ว
+Đã thanh toán	Paid	ชำระแล้ว
+Đã thu hồi	Revoked	เพิกถอนแล้ว
+Đã thêm	Added	เพิ่มแล้ว
+Đã thêm ¤	Added ¤	เพิ่ม ¤ แล้ว
+Đã thêm ¤ tài khoản	Added ¤ accounts	เพิ่ม ¤ บัญชีแล้ว
+Đã tiếp nhận	Received	รับเรื่องแล้ว
+Đã trừ	Deducted	หักแล้ว
+Đã tách	Split done	แยกแล้ว
+Đã tạm dừng bảo hành	Warranty paused	หยุดประกันแล้ว
+Đã tạo dữ liệu thử	Trial data created	สร้างข้อมูลทดลองแล้ว
+Đã tạo yêu cầu hỗ trợ	Support request created	สร้างคำขอช่วยเหลือแล้ว
+Đã tất toán	Closed	ปิดงวดแล้ว
+Đã tất toán kỳ ¤	Period ¤ closed	ปิดงวด ¤ แล้ว
+Đã tắt	Turned off	ปิดแล้ว
+Đã tắt API	API is off	ปิด API แล้ว
+Đã tắt cho sản phẩm	Off for this product	ปิดสำหรับสินค้านี้
+Đã tắt, giữ lịch sử đơn	Turned off, order history kept	ปิดแล้ว เก็บประวัติคำสั่งซื้อไว้
+Đã từ chối	Declined	ปฏิเสธแล้ว
+Đã tự ẩn sản phẩm	Product hidden automatically	ซ่อนสินค้าอัตโนมัติแล้ว
+Đã tự ẩn: ¤	Hidden automatically: ¤	ซ่อนอัตโนมัติ: ¤
+Đã xem	Seen	เห็นแล้ว
+Đã xuất ¤ dòng	Exported ¤ rows	ส่งออก ¤ แถวแล้ว
+Đã xóa	Deleted	ลบแล้ว
+Đã xóa chi phí	Expense deleted	ลบค่าใช้จ่ายแล้ว
+Đã xóa dữ liệu thử	Trial data deleted	ลบข้อมูลทดลองแล้ว
+Đã xóa khóa	Key deleted	ลบคีย์แล้ว
+Đã xóa quy tắc	Rule deleted	ลบกฎแล้ว
+Đã xóa sản phẩm	Product deleted	ลบสินค้าแล้ว
+Đã xóa ¤	Deleted ¤	ลบ ¤ แล้ว
+Đã xóa ¤ sản phẩm	Deleted ¤ products	ลบ ¤ สินค้าแล้ว
+Đã xử lý	Handled	จัดการแล้ว
+Đã xử lý ¤	Handled ¤	จัดการ ¤ แล้ว
+Đã áp dụng	Applied	ใช้แล้ว
+Đã áp dụng, ¤ sản phẩm đổi giá	Applied, ¤ products changed price	ใช้แล้ว ¤ สินค้าเปลี่ยนราคา
+Đã đóng	Closed	ปิดแล้ว
+Đã đăng ký	Registered	ลงชื่อแล้ว
+Đã đặt mật khẩu	Password set	ตั้งรหัสผ่านแล้ว
+Đã đồng bộ	Synced	ซิงค์แล้ว
+Đã đổi	Replaced	เปลี่ยนแล้ว
+Đã đổi logo	Logo changed	เปลี่ยนโลโก้แล้ว
+Đã đổi mật khẩu	Password changed	เปลี่ยนรหัสผ่านแล้ว
+Đã đổi mới	Replaced	เปลี่ยนใหม่แล้ว
+Đã đổi ngày bắt đầu	Start date changed	เปลี่ยนวันเริ่มแล้ว
+Đã đổi sản phẩm mới	Replaced with a new product	เปลี่ยนสินค้าใหม่แล้ว
+Đã đổi thông tin	Details changed	เปลี่ยนข้อมูลแล้ว
+Đã đổi thông tin chưa	Were details changed	เปลี่ยนข้อมูลหรือยัง
+Đã đổi tài khoản mới, bạn xem trong Lịch sử.	A new account is ready, see it in History.	เปลี่ยนบัญชีใหม่แล้ว ดูได้ในประวัติ
+Đã đổi ¤ mã hàng	Changed ¤ items	เปลี่ยน ¤ รายการแล้ว
+Đã ẩn	Hidden	ซ่อนแล้ว
+Đã ổn chưa	Is it fine now	ใช้ได้หรือยัง
+Đính kèm	Attach	แนบ
+Đính kèm ảnh hoặc tệp	Attach an image or file	แนบรูปหรือไฟล์
+Đính kèm ảnh, hoặc dán bằng Ctrl+V	Attach an image, or paste with Ctrl+V	แนบรูป หรือวางด้วย Ctrl+V
+Đính kèm, hoặc dán ảnh bằng Ctrl+V	Attach, or paste an image with Ctrl+V	แนบไฟล์ หรือวางรูปด้วย Ctrl+V
+Đòi bù ngày	Claim missing days	ขอชดเชยวัน
+Đóng	Close	ปิด
+Đóng lời nhắn	Close message	ปิดข้อความ
+Đóng yêu cầu	Close request	ปิดคำขอ
+Đóng yêu cầu, đã xử lý	Request closed, resolved	ปิดคำขอ จัดการแล้ว
+Đóng đơn, hoàn tiền	Close order, refund	ปิดคำสั่งซื้อ คืนเงิน
+Đúng định dạng. Bấm Lưu để bật nút.	Correct format. Press Save to show the button.	รูปแบบถูกต้อง กดบันทึกเพื่อเปิดปุ่ม
+Đúng định dạng. Bấm Lưu để áp dụng.	Correct format. Press Save to apply.	รูปแบบถูกต้อง กดบันทึกเพื่อใช้
+Đăng ký	Sign up	สมัครสมาชิก
+Đăng ký tài khoản thế nào?	How do I create an account?	สมัครบัญชีอย่างไร?
+Đăng nhập	Sign in	เข้าสู่ระบบ
+Đăng nhập (SĐT)	Sign-in (phone)	เข้าสู่ระบบ (เบอร์โทร)
+Đăng nhập Google	Google sign-in	เข้าสู่ระบบ Google
+Đăng nhập Google không hợp lệ	Google sign-in is not valid	การเข้าสู่ระบบ Google ไม่ถูกต้อง
+Đăng nhập bằng Google	Sign in with Google	เข้าสู่ระบบด้วย Google
+Đăng nhập gần nhất	Last sign-in	เข้าสู่ระบบล่าสุด
+Đăng nhập lại	Sign in again	เข้าสู่ระบบใหม่
+Đăng nhập nơi khác	Signed in elsewhere	เข้าสู่ระบบที่อื่น
+Đăng nhập quản trị	Admin sign-in	แอดมินเข้าสู่ระบบ
+Đăng nhập rồi gửi yêu cầu, chúng tôi xử lý ngay trên web.	Sign in and send a request, we handle it here on the web.	เข้าสู่ระบบแล้วส่งคำขอ เราดูแลบนเว็บนี้
+Đăng nhập thay	Sign in as customer	เข้าสู่ระบบแทนลูกค้า
+Đăng nhập tài khoản này	Sign in to this account	เข้าสู่ระบบบัญชีนี้
+Đăng nhập được nhưng không có tính năng Pro, tôi muốn hoàn tiền.	I can sign in but Pro features are missing, I want a refund.	เข้าได้แต่ไม่มีฟีเจอร์ Pro ต้องการคืนเงิน
+Đăng nhập để mua	Sign in to buy	เข้าสู่ระบบเพื่อซื้อ
+Đăng nhập để nhận thông báo	Sign in to be notified	เข้าสู่ระบบเพื่อรับแจ้งเตือน
+Đăng nhập để tạo khóa	Sign in to create a key	เข้าสู่ระบบเพื่อสร้างคีย์
+Đăng nhập để xem, mật khẩu chung ¤	Sign in to view, shared password ¤	เข้าสู่ระบบเพื่อดู รหัสผ่านร่วม ¤
+Đăng nhập, bảo trì	Sign-in, maintenance	เข้าสู่ระบบ ปิดปรับปรุง
+Đăng xuất	Sign out	ออกจากระบบ
+Đơn	Orders	คำสั่งซื้อ
+Đơn #¤: ¤. Kiểm tra và hoàn tiền tay nếu cần.	Order #¤: ¤. Check it and refund by hand if needed.	คำสั่งซื้อ #¤: ¤ ตรวจสอบและคืนเงินเองหากจำเป็น
+Đơn 30 ngày	Orders, 30 days	คำสั่งซื้อ 30 วัน
+Đơn bị kẹt	Order stuck	คำสั่งซื้อค้าง
+Đơn chưa giao được	Order not delivered	ส่งคำสั่งซื้อไม่ได้
+Đơn chưa giao được, đã hoàn ¤ vào ví.	Order not delivered, ¤ refunded to the wallet.	ส่งคำสั่งซื้อไม่ได้ คืน ¤ เข้ากระเป๋าแล้ว
+Đơn chưa hoàn tất ở nguồn hàng: ¤	Order not finished at the supplier: ¤	คำสั่งซื้อยังไม่เสร็จที่แหล่ง: ¤
+Đơn chưa rõ kết quả	Order result unclear	ยังไม่ทราบผลคำสั่งซื้อ
+Đơn chờ nguồn quá 24 giờ	Order waiting on supplier over 24 hours	คำสั่งซื้อรอแหล่งเกิน 24 ชั่วโมง
+Đơn chờ nạp ví nguồn	Order waiting for supplier wallet top-up	คำสั่งซื้อรอเติมกระเป๋าแหล่งสินค้า
+Đơn còn bảo hành sẽ hiện ở đây để bạn chọn.	Orders still under warranty appear here.	คำสั่งซื้อที่ยังมีประกันจะแสดงที่นี่
+Đơn cần kiểm tra tay	Order needs a manual check	คำสั่งซื้อต้องตรวจเอง
+Đơn giao xong	Order delivered	ส่งคำสั่งซื้อแล้ว
+Đơn giá	Unit price	ราคาต่อหน่วย
+Đơn gần đây	Recent orders	คำสั่งซื้อล่าสุด
+Đơn gốc	Original order	คำสั่งซื้อเดิม
+Đơn hoàn tất	Order completed	คำสั่งซื้อเสร็จสิ้น
+Đơn hàng	Orders	คำสั่งซื้อ
+Đơn hàng cần hỗ trợ?	Need help with an order?	ต้องการความช่วยเหลือเรื่องคำสั่งซื้อ?
+Đơn hàng và ví khách trùng nhau	Orders and customer wallets agree	คำสั่งซื้อและกระเป๋าลูกค้าตรงกัน
+Đơn hàng đã hoàn tất	Order completed	คำสั่งซื้อเสร็จสิ้นแล้ว
+Đơn hàng, tiền nạp và phản hồi hỗ trợ sẽ tự hiện ở đây.	Orders, top-ups and support replies appear here.	คำสั่งซื้อ การเติมเงิน และการตอบกลับจะแสดงที่นี่
+Đơn không còn tiền để hoàn	The order has nothing left to refund	คำสั่งซื้อไม่มีเงินเหลือให้คืน
+Đơn không giao được	Order could not be delivered	ส่งคำสั่งซื้อไม่ได้
+Đơn không giao được sẽ tự hoàn đủ tiền vào ví. Yêu cầu bảo hành chọn hoàn tiền được cộng vào ví theo đúng giá đã mua của số lượng lỗi. Tiền hoàn nằm trong ví để mua tiếp. Liên hệ chúng tôi nếu cần xử lý trường hợp đặc biệt.	Orders that cannot be delivered are refunded in full to your wallet. Warranty refunds are added at the price you paid for the faulty quantity. Refunds stay in the wallet for your next purchase. Contact us for special cases.	คำสั่งซื้อที่ส่งไม่ได้คืนเงินเต็มจำนวนเข้ากระเป๋า การคืนเงินตามประกันคิดตามราคาที่ซื้อของจำนวนที่มีปัญหา เงินคืนอยู่ในกระเป๋าเพื่อซื้อต่อ ติดต่อเราหากเป็นกรณีพิเศษ
+Đơn không xử lý được, đã hoàn ¤ vào ví.	The order could not be processed, ¤ was refunded to the wallet.	ดำเนินการคำสั่งซื้อไม่ได้ คืน ¤ เข้ากระเป๋าแล้ว
+Đơn không ở trạng thái chờ hàng	The order is not waiting for goods	คำสั่งซื้อไม่ได้อยู่ในสถานะรอสินค้า
+Đơn kẹt do lỗi hệ thống	Order stuck because of a system error	คำสั่งซื้อค้างจากข้อผิดพลาดระบบ
+Đơn lỗ ¤, nên đòi nguồn bù.	The order loses ¤, ask the supplier to cover it.	คำสั่งซื้อขาดทุน ¤ ควรให้แหล่งชดเชย
+Đơn lỗi	Failed orders	คำสั่งซื้อผิดพลาด
+Đơn lỗi hoặc thiếu hàng	Order failed or short of goods	คำสั่งซื้อผิดพลาดหรือสินค้าไม่พอ
+Đơn mua	Purchases	คำสั่งซื้อของฉัน
+Đơn mẫu	Sample order	คำสั่งซื้อตัวอย่าง
+Đơn mới	New order	คำสั่งซื้อใหม่
+Đơn này chưa thể bảo hành	This order is not covered yet	คำสั่งซื้อนี้ยังใช้ประกันไม่ได้
+Đơn này không đổi mới được, chỉ hoàn tiền	This order cannot be replaced, refund only	คำสั่งซื้อนี้เปลี่ยนไม่ได้ คืนเงินได้อย่างเดียว
+Đơn này đã có yêu cầu hỗ trợ	This order already has a support request	คำสั่งซื้อนี้มีคำขอช่วยเหลือแล้ว
+Đơn thiếu email khách	Order is missing the customer email	คำสั่งซื้อขาดอีเมลลูกค้า
+Đơn thất bại	Order failed	คำสั่งซื้อไม่สำเร็จ
+Đơn treo quá 30 phút	Orders stuck for over 30 minutes	คำสั่งซื้อค้างเกิน 30 นาที
+Đơn và hỗ trợ	Orders and support	คำสั่งซื้อและช่วยเหลือ
+Đơn vẫn lãi ¤.	The order still makes ¤.	คำสั่งซื้อยังกำไร ¤
+Đơn vị cấp hàng chưa phản hồi, có thể họ đã trừ tiền ở ví nguồn. Hỏi họ trước rồi hãy hoàn.	The supplier has not answered and may have charged your supplier wallet. Ask them before refunding.	แหล่งยังไม่ตอบ อาจหักเงินจากกระเป๋าแหล่งแล้ว ถามก่อนคืนเงิน
+Đơn vừa thay đổi, tải lại rồi thử lại	The order just changed, reload and try again	คำสั่งซื้อเพิ่งเปลี่ยน โหลดใหม่แล้วลองอีกครั้ง
+Đơn xong, tài khoản hiện ngay trên màn hình. Bạn xem lại bất cứ lúc nào ở Lịch sử.	When the order is done, the account appears on screen. See it again any time in History.	เมื่อเสร็จ บัญชีแสดงบนหน้าจอทันที ดูย้อนหลังได้ในประวัติ
+Đơn {ma} đang được chuẩn bị và sẽ giao đủ một lần. Quá giờ hẹn hệ thống tự hoàn đủ tiền vào ví, {ten} yên tâm nhé.	Order {ma} is being prepared and will arrive in full. If it runs late, the system refunds everything to your wallet, {ten}.	กำลังเตรียมคำสั่งซื้อ {ma} และจะส่งครบในครั้งเดียว เกินเวลานัดระบบคืนเงินเต็มจำนวนเข้ากระเป๋า {ten} สบายใจได้ค่ะ
+Đơn {ma} đã hết hạn bảo hành nên chưa thể đổi hoặc hoàn tiền. Mong {ten} thông cảm.	The warranty on order {ma} has ended, so it cannot be replaced or refunded. Thank you for understanding, {ten}.	คำสั่งซื้อ {ma} หมดประกันแล้ว จึงเปลี่ยนหรือคืนเงินไม่ได้ ขออภัย {ten} ด้วยนะคะ
+Đơn {ma} đã được hỗ trợ một lần. {ten} cho biết lỗi lần này khác lần trước ở điểm nào nhé.	Order {ma} was already supported once. {ten}, how is the problem different this time?	คำสั่งซื้อ {ma} เคยช่วยเหลือแล้วหนึ่งครั้ง {ten} แจ้งด้วยนะคะว่าครั้งนี้ต่างจากเดิมอย่างไร
+Đơn ¤	Order ¤	คำสั่งซื้อ ¤
+Đơn ¤ chờ nguồn quá lâu	Order ¤ has waited too long on the supplier	คำสั่งซื้อ ¤ รอแหล่งนานเกินไป
+Đơn ¤ cần kiểm tra tay	Order ¤ needs a manual check	คำสั่งซื้อ ¤ ต้องตรวจเอง
+Đơn ¤ cần nạp thêm	Order ¤ needs a top-up	คำสั่งซื้อ ¤ ต้องเติมเพิ่ม
+Đơn ¤ không giao được, đã hoàn tiền	Order ¤ not delivered, refunded	ส่งคำสั่งซื้อ ¤ ไม่ได้ คืนเงินแล้ว
+Đơn ¤ sắp tự hoàn tiền	Order ¤ will be refunded soon	คำสั่งซื้อ ¤ ใกล้คืนเงินอัตโนมัติ
+Đơn ¤: nguồn không trả tài khoản	Order ¤: supplier returned no account	คำสั่งซื้อ ¤: แหล่งไม่ส่งบัญชี
+Đơn đang xử lý ở nguồn hàng: ¤	Order in progress at the supplier: ¤	คำสั่งซื้อกำลังดำเนินการที่แหล่ง: ¤
+Đơn đang xử lý, chờ xong rồi gửi yêu cầu	Order in progress, wait for it to finish before sending a request	คำสั่งซื้อกำลังดำเนินการ รอให้เสร็จก่อนส่งคำขอ
+Đơn đang xử lý, chờ xong rồi hoàn tiền	Order in progress, wait for it to finish before refunding	คำสั่งซื้อกำลังดำเนินการ รอให้เสร็จก่อนคืนเงิน
+Đơn đang được chuẩn bị. Hủy bây giờ thì toàn bộ tiền về ví ngay.	Your order is being prepared. Cancel now and all the money returns to your wallet.	กำลังเตรียมคำสั่งซื้อ ยกเลิกตอนนี้เงินทั้งหมดกลับเข้ากระเป๋าทันที
+Đơn đang được giao, không hủy được nữa	The order is being delivered and cannot be canceled	กำลังส่งคำสั่งซื้อ ยกเลิกไม่ได้แล้ว
+Đơn đã dùng hết lượt bảo hành	The order has used all its warranty	คำสั่งซื้อใช้สิทธิ์ประกันครบแล้ว
+Đơn đã hết hạn bảo hành	The order's warranty has expired	คำสั่งซื้อหมดประกันแล้ว
+Đơn đóng lại, toàn bộ tiền về ví khách.	The order closes and all the money returns to the customer's wallet.	ปิดคำสั่งซื้อ เงินทั้งหมดกลับเข้ากระเป๋าลูกค้า
+Đơn đổi	Replaced order	คำสั่งซื้อที่เปลี่ยน
+Đơn đổi mới	Replacement order	คำสั่งซื้อเปลี่ยนใหม่
+Đơn đổi mới từ ¤	Replacement for order ¤	คำสั่งซื้อเปลี่ยนใหม่จาก ¤
+Đơn đổi mới từ ¤ (bảo hành #¤) do ¤ duyệt	Replacement for ¤ (warranty #¤), approved by ¤	คำสั่งซื้อเปลี่ยนจาก ¤ (ประกัน #¤) อนุมัติโดย ¤
+Đơn đổi mới ¤ đã được tạo, xem trong mục Lịch sử.	Replacement order ¤ was created, see it in History.	สร้างคำสั่งซื้อเปลี่ยนใหม่ ¤ แล้ว ดูได้ในประวัติ
+Đơn, tiền nạp và yêu cầu hỗ trợ mới sẽ tự hiện ở đây.	New orders, top-ups and support requests appear here.	คำสั่งซื้อ การเติมเงิน และคำขอใหม่จะแสดงที่นี่
+Đại lý	Reseller	ตัวแทน
+Mua qua API	Buying by API	ซื้อผ่าน API
+Kết nối dùng khóa này dừng ngay. Tiền trong ví của khách không đổi.	The connection using this key stops at once. The customer's wallet balance stays the same.	การเชื่อมต่อที่ใช้คีย์นี้จะหยุดทันที เงินในกระเป๋าลูกค้าไม่เปลี่ยน
+Đang kết nối	Connected	เชื่อมต่ออยู่
+Đặc điểm	Features	คุณสมบัติ
+Đặt giá bán ¤.	Set the price to ¤.	ตั้งราคาขาย ¤
+Đặt lãi	Set markup	ตั้งกำไร
+Đặt lúc ¤	Ordered ¤	สั่งเมื่อ ¤
+Đặt lại	Reset	รีเซ็ต
+Đặt lại mật khẩu	Reset password	รีเซ็ตรหัสผ่าน
+Đặt mật khẩu	Set password	ตั้งรหัสผ่าน
+Đặt trong từng sản phẩm, luôn được ưu tiên	Set inside each product, always takes priority	ตั้งในแต่ละสินค้า ใช้ก่อนเสมอ
+Đặt ¤	Set ¤	ตั้ง ¤
+Đặt đơn quá nhanh, thử lại sau ít giây	Ordering too fast, try again in a few seconds	สั่งซื้อเร็วเกินไป ลองใหม่อีกสักครู่
+Đến	To	ถึง
+Đều	Even	สม่ำเสมอ
+Để sau	Later	ภายหลัง
+Để trống: theo quy tắc giá	Leave empty to use the pricing rule	เว้นว่าง: ใช้กฎราคา
+Để xử lý đúng, {ten} quay giúp đoạn video đăng nhập từ đầu, thấy rõ tài khoản, thông báo lỗi và ngày giờ nhé.	To handle this properly, {ten}, please record a video signing in from the start, showing the account, the error and the date and time.	เพื่อให้ช่วยได้ถูกต้อง {ten} ช่วยถ่ายวิดีโอเข้าสู่ระบบตั้งแต่ต้น ให้เห็นบัญชี ข้อผิดพลาด และวันเวลาด้วยนะคะ
+Địa chỉ	Address	ที่อยู่
+Địa chỉ API	API address	ที่อยู่ API
+Địa chỉ IP	IP address	ที่อยู่ IP
+Địa chỉ IP không đúng: ¤	IP address is not correct: ¤	ที่อยู่ IP ไม่ถูกต้อง: ¤
+Địa chỉ IP ¤ chưa được phép dùng khóa này	IP address ¤ is not allowed to use this key	ที่อยู่ IP ¤ ไม่ได้รับอนุญาตให้ใช้คีย์นี้
+Địa chỉ web	Web address	ที่อยู่เว็บ
+Địa chỉ web chưa đúng, ví dụ https://tencuahang.vn	Web address is not correct, for example https://yourstore.com	ที่อยู่เว็บไม่ถูกต้อง เช่น https://yourstore.com
+Địa chỉ web khi bấm nút trong thư	Web address opened by the email button	ที่อยู่เว็บเมื่อกดปุ่มในอีเมล
+Địa chỉ web trong thư	Web address in emails	ที่อยู่เว็บในอีเมล
+Địa chỉ ¤	Address of ¤	ที่อยู่ ¤
+Định dạng không được hỗ trợ	Format not supported	ไม่รองรับรูปแบบนี้
+Định dạng không được hỗ trợ. Nhận ảnh, PDF, văn bản, bảng tính, nén	Format not supported. Images, PDF, text, spreadsheets and archives only	ไม่รองรับรูปแบบนี้ รับรูป PDF ข้อความ ตาราง และไฟล์บีบอัด
+Đối soát	Reconcile	กระทบยอด
+Đối tượng	Target	เป้าหมาย
+Đồng bộ	Sync	ซิงค์
+Đồng bộ sản phẩm	Sync products	ซิงค์สินค้า
+Đồng bộ ¤	Sync ¤	ซิงค์ ¤
+Đồng ý	Agree	ตกลง
+Đồng ý và xử lý: đổi tài khoản hoặc hoàn tiền theo chính sách bảo hành, bạn nhận thông báo khi xong.	Approve and handle: replace the account or refund under the warranty policy; you are notified when done.	อนุมัติและจัดการ: เปลี่ยนบัญชีหรือคืนเงินตามนโยบายประกัน คุณจะได้รับแจ้งเมื่อเสร็จ
+Đổi	Change	เปลี่ยน
+Đổi API key	Change API key	เปลี่ยนคีย์ API
+Đổi bảo hành	Warranty replacement	เปลี่ยนตามประกัน
+Đổi cấu hình	Change settings	เปลี่ยนการตั้งค่า
+Đổi dồn dập	Rapid changes	เปลี่ยนถี่
+Đổi giao diện	Change theme	เปลี่ยนธีม
+Đổi giá	Change price	เปลี่ยนราคา
+Đổi giá bán	Change price	เปลี่ยนราคาขาย
+Đổi giá nhiều nhất	Most price changes	เปลี่ยนราคาบ่อยสุด
+Đổi hình	Change picture	เปลี่ยนรูป
+Đổi hạn lưu nhật ký	Change log retention	เปลี่ยนระยะเก็บบันทึก
+Đổi kênh liên hệ	Change contact channels	เปลี่ยนช่องทางติดต่อ
+Đổi logo	Change logo	เปลี่ยนโลโก้
+Đổi logo nguồn	Change supplier logo	เปลี่ยนโลโก้แหล่ง
+Đổi logo ¤	Change logo of ¤	เปลี่ยนโลโก้ ¤
+Đổi lãi nhiều sản phẩm	Change markup on many products	เปลี่ยนกำไรหลายสินค้า
+Đổi lần cuối ¤	Last changed ¤	เปลี่ยนล่าสุด ¤
+Đổi mã hàng	Change item	เปลี่ยนรายการ
+Đổi mật khẩu	Change password	เปลี่ยนรหัสผ่าน
+Đổi mật khẩu rồi báo lỗi	Changed the password, then errors	เปลี่ยนรหัสผ่านแล้วมีปัญหา
+Đổi mới	Replace	เปลี่ยนใหม่
+Đổi mới xong	Replacement done	เปลี่ยนใหม่เสร็จ
+Đổi nguồn chính	Change main supplier	เปลี่ยนแหล่งหลัก
+Đổi ngày bắt đầu	Change start date	เปลี่ยนวันเริ่ม
+Đổi nhiều mã hàng	Change many items	เปลี่ยนหลายรายการ
+Đổi sản phẩm mới	Replace product	เปลี่ยนสินค้าใหม่
+Đổi số tiền	Change amount	เปลี่ยนจำนวนเงิน
+Đổi tài khoản lỗi	Replace faulty account	เปลี่ยนบัญชีที่มีปัญหา
+Đổi tài khoản mới	New account given	เปลี่ยนบัญชีใหม่
+Đổi đơn	Change order	เปลี่ยนคำสั่งซื้อ
+Đổi ảnh	Change image	เปลี่ยนรูป
+Độ trễ	Delay	ความหน่วง
+Đợi ¤	Waited ¤	รอ ¤
+Đủ dùng	Enough	เพียงพอ
+Đủ mua	Enough for	พอซื้อ
+Đủ mua khoảng ¤ ngày	Enough for about ¤ days	พอซื้อราว ¤ วัน
+Đủ mọi loại đơn, nạp tiền và yêu cầu hỗ trợ	All kinds of orders, top-ups and requests	คำสั่งซื้อ การเติมเงิน และคำขอทุกแบบ
+Đủ số lượng là giao cho khách ngay. Dư thì nằm lại Kho riêng.	Once there are enough, they go to the customer. Extras stay in Own stock.	ครบจำนวนแล้วส่งให้ลูกค้าทันที ที่เกินเก็บไว้ในสต็อกส่วนตัว
+Đủ ¤ ngày	Enough for ¤ days	พอ ¤ วัน
+Đừng đặt khóa trong trang web hoặc ứng dụng của khách.	Never put the key in a web page or a customer app.	อย่าใส่คีย์ในหน้าเว็บหรือแอปของลูกค้า
+đ	đ	đ
+đang có khuyến mãi	on promotion	กำลังมีโปรโมชัน
+đang lỗ	losing money	กำลังขาดทุน
+đang ở ¤	on ¤	อยู่ที่ ¤
+điện thoại	phone	โทรศัพท์
+đuôi ¤	ends in ¤	ลงท้าย ¤
+đã chuyển ¤	transferred ¤	โอน ¤ แล้ว
+đã gỡ	removed	นำออกแล้ว
+đã hoàn ¤	refunded ¤	คืน ¤ แล้ว
+đã hoàn ¤ vào ví của bạn.	refunded ¤ to your wallet.	คืน ¤ เข้ากระเป๋าของคุณแล้ว
+đã hoàn ¤ vào ví.	refunded ¤ to the wallet.	คืน ¤ เข้ากระเป๋าแล้ว
+đơn	orders	คำสั่งซื้อ
+đơn ¤. Bạn sẽ nhận thông báo ngay khi chúng tôi phản hồi.	order ¤. You will be notified as soon as we reply.	คำสั่งซื้อ ¤ คุณจะได้รับแจ้งทันทีเมื่อเราตอบ
+đến ¤	to ¤	ถึง ¤
+địa chỉ	address	ที่อยู่
+địa chỉ chưa đúng	address is not correct	ที่อยู่ไม่ถูกต้อง
+đổi sản phẩm mới	replacement	เปลี่ยนสินค้าใหม่
+đủ bán khoảng ¤ ngày	enough for about ¤ days	พอขายราว ¤ วัน
+đủ mua	enough for	พอซื้อ
+Ưu tiên	Priority	ลำดับ
+Ưu đãi khi nạp	Top-up offers	สิทธิพิเศษเมื่อเติม
+ưu tiên	priority	ลำดับ
+Ảnh	Image	รูป
+Ảnh hoặc tệp, tối đa 6	Image or file, up to 6	รูปหรือไฟล์ สูงสุด 6
+Ảnh minh họa	Illustration	ภาพประกอบ
+Ảnh nhỏ, sẽ mờ	Small image, will look blurry	รูปเล็ก อาจเบลอ
+Ảnh nét	Sharp image	รูปคมชัด
+Ảnh quá lớn, tối đa 1,5 MB	Image is too large, up to 1.5 MB	รูปใหญ่เกินไป ไม่เกิน 1,5 MB
+Ảnh sau	Next image	รูปถัดไป
+Ảnh trước	Previous image	รูปก่อนหน้า
+Ảnh tối đa 12 MB	Image up to 12 MB	รูปไม่เกิน 12 MB
+Ảnh tối đa 4 MB	Image up to 4 MB	รูปไม่เกิน 4 MB
+Ảnh vuông, tối thiểu 256px	Square image, at least 256px	รูปจัตุรัส อย่างน้อย 256px
+ảnh	image	รูป
+Ẩn	Hide	ซ่อน
+Ẩn khi hết hàng	Hide when out of stock	ซ่อนเมื่อหมด
+Ẩn khi lãi dưới tối thiểu	Hide when profit is under the minimum	ซ่อนเมื่อกำไรต่ำกว่าขั้นต่ำ
+Ẩn sản phẩm	Hide product	ซ่อนสินค้า
+Ẩn sản phẩm khi vượt ngưỡng	Hide products over the threshold	ซ่อนสินค้าที่เกินเกณฑ์
+Ổn	Good	ปกติ
+Ổn định	Stable	คงที่
+Tất cả ¤	All ¤	ทั้งหมด ¤
+Đang xử lý ¤	In progress ¤	กำลังดำเนินการ ¤
+Chờ phản hồi ¤	Waiting for reply ¤	รอการตอบกลับ ¤
+Đã phản hồi ¤	Replied ¤	ตอบแล้ว ¤
+Đã đóng ¤	Closed ¤	ปิดแล้ว ¤
+Nguồn thử D ví còn ít	Trial supplier D, wallet low	แหล่งทดลอง D กระเป๋าเหลือน้อย
+¤ và ¤ mục khác	¤ and ¤ more	¤ และอีก ¤ รายการ
+nâng giá lên ¤	raise the price to ¤	ขึ้นราคาเป็น ¤
+Quảng cáo Facebook	Facebook ads	โฆษณา Facebook
+Quảng cáo Facebook tháng 12	Facebook ads, December	โฆษณา Facebook เดือน 12
+Điện và mạng văn phòng	Office power and internet	ค่าไฟและเน็ตสำนักงาน
+Điện và mạng	Power and internet	ค่าไฟและอินเทอร์เน็ต
+Khách dùng thẻ giả	Customer used a fake card	ลูกค้าใช้บัตรปลอม
+Khách dùng ảnh giả	Customer sent a fake receipt	ลูกค้าส่งสลิปปลอม
+Kỳ 1	Period 1	งวด 1
+Mẫu (chạy thử)	Sample (test run)	ตัวอย่าง (ทดลอง)
+Hàng giá rẻ	Low-price items	สินค้าราคาถูก
+Tài khoản AI	AI accounts	บัญชี AI
+¤ × ¤, đã hoàn ¤	¤ × ¤, refunded ¤	¤ × ¤, คืน ¤ แล้ว
+Bị đăng xuất sau vài phút.	Signed out after a few minutes.	ถูกออกจากระบบหลังไม่กี่นาที
+Tài khoản báo sai mật khẩu.	The account says wrong password.	บัญชีแจ้งว่ารหัสผ่านผิด
+Gói hết hạn sớm hơn mô tả.	The plan ended earlier than described.	แพ็กเกจหมดอายุก่อนที่ระบุ
+Máy báo vượt quá số thiết bị.	It says too many devices.	เครื่องแจ้งว่าเกินจำนวนอุปกรณ์
+Đăng nhập được nhưng không có gói Pro.	I can sign in but there is no Pro plan.	เข้าได้แต่ไม่มีแพ็กเกจ Pro
+Tôi không thấy tài khoản trong đơn.	I do not see the account in the order.	ไม่เห็นบัญชีในคำสั่งซื้อ
+Gói 30 ngày mà mới 28 ngày đã báo hết hạn.	A 30-day plan, but it expired after 28 days.	แพ็กเกจ 30 วัน แต่ 28 วันก็แจ้งหมดอายุแล้ว
+Lỗi rồi, hoàn hết tiền gấp cho mình!	It is broken, refund everything now!	มีปัญหาแล้ว คืนเงินทั้งหมดด่วนเลย!
+Tài khoản lỗi, hoàn tiền giúp.	Faulty account, please refund.	บัญชีมีปัญหา ช่วยคืนเงินด้วย
+Đợt ¤	Period ¤	งวด ¤
+Cửa hàng của tôi	My store	ร้านของฉัน
+Chờ nạp ¤ vào ¤, hạn ¤	Waiting for a ¤ top-up to ¤, due ¤	รอเติม ¤ เข้า ¤ ภายใน ¤
+¤ ngày ¤/¤	¤, ¤/¤	¤ วันที่ ¤/¤
+Hàng thử	Trial item	สินค้าทดลอง
+Canva Pro 1 tháng chính chủ	Canva Pro 1 month, own account	Canva Pro 1 เดือน บัญชีเจ้าของ
+Phản hồi hỗ trợ sẽ tự hiện ở đây.	Support replies appear here.	การตอบกลับจะแสดงที่นี่
+Hỗ trợ: đã tiếp nhận	Support: received	ช่วยเหลือ: รับเรื่องแล้ว
+Đơn đã giao	Delivered orders	คำสั่งซื้อที่ส่งแล้ว
+tắt bán	stopped selling	ปิดขาย
+¤ hôm nay	¤ today	¤ วันนี้
+Hạn ¤ hôm nay	By ¤ today	ภายใน ¤ วันนี้
+Hoàn ¤ vào ví. Đơn vẫn lãi ¤.	Refund ¤ to the wallet. The order still makes ¤.	คืน ¤ เข้ากระเป๋า คำสั่งซื้อยังกำไร ¤
+Hoàn ¤ vào ví. Đơn lỗ ¤, nên đòi nguồn bù.	Refund ¤ to the wallet. The order loses ¤, ask the source to cover it.	คืน ¤ เข้ากระเป๋า คำสั่งซื้อขาดทุน ¤ ควรขอให้แหล่งชดเชย
+Luôn gửi ref để lỡ gửi lại cũng không bị trừ tiền hai lần.	Always send ref, so a repeated request is never charged twice.	ส่ง ref ทุกครั้ง ส่งซ้ำก็ไม่ถูกหักเงินสองครั้ง
+Khóa của bạn	Your keys	คีย์ของคุณ
+Gương mờ	Frosted glass	กระจกฝ้า
+Bật gương mờ	Turn on frosted glass	เปิดกระจกฝ้า
+Giao diện	Appearance	หน้าตา
+Trong	Clear	ใส
+Mờ	Frosted	ฝ้า
+Độ mờ của gương	Glass opacity	ระดับความฝ้า
+Khách muốn hủy	Customer wants to cancel	ลูกค้าอยากยกเลิก
+Đơn {ma} đang được lấy hàng riêng cho {ten} nên không hủy giữa chừng được. Quá giờ hẹn mà chưa đủ hàng, toàn bộ tiền tự về ví.	Order {ma} is being prepared just for {ten}, so it cannot be canceled midway. If it is not complete by the promised time, all the money returns to the wallet.	คำสั่งซื้อ {ma} กำลังจัดหาให้ {ten} โดยเฉพาะ จึงยกเลิกกลางทางไม่ได้ ถ้าเลยเวลานัดแล้วของยังไม่ครบ เงินทั้งหมดกลับเข้ากระเป๋าเอง
+Toàn màn hình	Full screen	เต็มจอ
+Chưa có video cho mục này	No video for this section yet	ยังไม่มีวิดีโอสำหรับส่วนนี้
+Chưa mở được video	Could not open the video	เปิดวิดีโอไม่ได้
+Hướng dẫn: Tổng quan	Guide: Overview	คู่มือ: ภาพรวม
+Hướng dẫn: Kinh doanh	Guide: Business	คู่มือ: ธุรกิจ
+Hướng dẫn: Đơn hàng	Guide: Orders	คู่มือ: คำสั่งซื้อ
+Hướng dẫn: Giao dịch	Guide: Transactions	คู่มือ: ธุรกรรม
+Hướng dẫn: Khách hàng	Guide: Customers	คู่มือ: ลูกค้า
+Hướng dẫn: Hỗ trợ	Guide: Support	คู่มือ: ช่วยเหลือ
+Hướng dẫn: Sản phẩm	Guide: Products	คู่มือ: สินค้า
+Hướng dẫn: Nguồn	Guide: Supplier	คู่มือ: แหล่ง
+Hướng dẫn: Cấu hình	Guide: Settings	คู่มือ: ตั้งค่า
+Đọc và lọc	Read and filter	อ่านและกรอง
+Trả lời, xử lý	Reply and resolve	ตอบและจัดการ
+Chọn hàng	Pick items	เลือกสินค้า
+Kết nối nguồn	Connect a source	เชื่อมต่อแหล่งสินค้า

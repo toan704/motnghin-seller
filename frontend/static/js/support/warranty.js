@@ -102,7 +102,7 @@
     const gs = [...new Set(claims().map(grpOf))].sort((x, y) => x.localeCompare(y, 'vi')), dg = DD['spG' + sfx()];
     if (dg) { const lab = [{ value: '', label: 'Mọi sản phẩm' }].concat(gs.map(g => ({ value: g, label: g }))); if (JSON.stringify(lab) !== JSON.stringify(dg.options)) { dg.options = lab; ddRender('spG' + sfx()); } } const gw = document.getElementById('spG' + sfx()); const gr = document.getElementById('spG' + sfx()); if (gr) gr.style.display = gs.length > 1 && claims().length > 5 ? '' : 'none';
     L.innerHTML = l.length ? l.map(c => { const lm = [...c.msgs].reverse().find(m => m.from !== 'sys') || { text: '', from: 'user', atts: [] }, u = unreadOf(c), mine = lm.from === 'admin' ? a : !a, pre = mine ? '' : (a ? '' : 'Hỗ trợ: '), tone = isOpenSt(c) ? (u > 0 || (!a && c.last === 'admin') ? 'go' : 'wait') : (c.status === 'done' ? 'ok' : c.status === 'rejected' ? 'bad' : 'off');
-      return `<button class="sp-i ${SP.sel === c.id ? 'on' : ''} ${u > 0 ? 'un' : ''} ${isOpenSt(c) ? '' : 'rg-' + tone}" data-id="${c.id}" onclick="supSel(${c.id})"><span class="sp-lg">${plg(c.product_name, 28)}</span><span class="sp-ib2"><span class="sp-i1"><b class="ellip">${esc(c.product_name)}${c.qty > 1 ? ' x' + c.qty : ''}</b><span class="sp-tm tnum">${stamp(lastAt(c))}</span></span><span class="sp-i3"><span class="ellip">${pre}${esc(lm.text) || (lm.atts && lm.atts.length ? 'Tệp đính kèm' : esc(c.order))}</span>${u > 0 ? `<i class="sp-un tnum">${u}</i>` : ''}</span><span class="sp-i2b"><span class="ellip sp-cu">${a ? ic('user', 11) + esc(cu(c)) : esc(c.order)}</span><span class="sp-i4">${chipOf(c)}</span></span></span></button>`; }).join('') + (all.length > lim ? `<button type="button" class="btn btn-ghost btn-sm sp-more" onclick="supMore()">Xem thêm ${all.length - lim} yêu cầu</button>` : '')
+      return `<button class="sp-i ${SP.sel === c.id ? 'on' : ''} ${u > 0 ? 'un' : ''} ${isOpenSt(c) ? '' : 'rg-' + tone}" data-id="${c.id}" onclick="supSel(${c.id})"><span class="sp-lg">${plg(c.product_name, 28)}</span><span class="sp-ib2"><span class="sp-i1"><b class="ellip">${esc(c.product_name)}${c.qty > 1 ? ' x' + c.qty : ''}</b><span class="sp-tm tnum">${stamp(lastAt(c))}</span></span><span class="sp-i3"><span class="sp-pv">${pre ? `<span>${pre}</span>` : ''}${esc(lm.text) || (lm.atts && lm.atts.length ? 'Tệp đính kèm' : esc(c.order))}</span>${u > 0 ? `<i class="sp-un tnum">${u}</i>` : ''}</span><span class="sp-i2b"><span class="ellip sp-cu">${a ? ic('user', 11) + esc(cu(c)) : esc(c.order)}</span><span class="sp-i4">${chipOf(c)}</span></span></span></button>`; }).join('') + (all.length > lim ? `<button type="button" class="btn btn-ghost btn-sm sp-more" onclick="supMore()">Xem thêm ${all.length - lim} yêu cầu</button>` : '')
       : kit.empty('msg', claims().length ? 'Không có kết quả' : (a ? 'Chưa có yêu cầu hỗ trợ' : 'Bạn chưa có yêu cầu hỗ trợ'), 'sp-e');
     const nb = document.getElementById('spNewBtnU'); if (nb) nb.disabled = !!WAR.blocked;
   }
@@ -160,9 +160,9 @@
     const x = a && c.ctx ? c.ctx : null, dt = t => { const q = new Date(t * 1000); return q.getDate() + '/' + (q.getMonth() + 1) + '/' + q.getFullYear(); };
     const side = x ? `<ul class="sp-ocx">
       <li>${ic('calendar-check', 13)}<span>Mua ngày</span><b class="tnum">${x.bought ? dt(x.bought) : '-'}</b></li>
-      <li>${ic('package', 13)}<span>Số lượng</span><b class="tnum">${x.qty}${x.channel === 'api' ? ' (API)' : ''}</b></li>
-      <li>${ic('key', 13)}<span>Tài khoản</span><b class="tnum ellip" data-tip="${esc(x.acc)}">${esc(x.acc) || '-'}</b></li>
-      <li>${ic('rotate-ccw', 13)}<span>Đã hoàn</span><b class="tnum">${x.refund ? fmt(x.refund) : '0đ'}</b></li></ul>` : '';
+      <li>${ic('key', 13)}<span>Tài khoản</span><b class="tnum acc">${esc(x.acc) || '-'}</b></li>
+      ${c.adm ? `<li class="${c.adm.risk ? 'bad' : ''}">${ic('user', 13)}<span>Khách</span><b class="tnum">${c.adm.orders} đơn, ${c.adm.claims} yêu cầu${c.adm.risk ? ', nên kiểm tra kỹ' : ''}</b></li><li>${ic('trend', 13)}<span>Lãi đơn</span><b class="tnum">${(c.adm.profit < 0 ? '−' : '') + fmt(Math.abs(c.adm.profit))}</b></li>` : ''}
+      ${x.refund ? `<li>${ic('rotate-ccw', 13)}<span>Đã hoàn</span><b class="tnum">${fmt(x.refund)}</b></li>` : ''}</ul>` : '';
     return `<div class="sp-oc ${a ? "ot" : "me"} ${k}${x ? ' wide' : ''}" role="button" tabindex="0" data-tip="Bấm để xem đơn" onclick="supOrder('${esc(c.order)}')" onkeydown="if(event.key==='Enter')supOrder('${esc(c.order)}')"><div class="sp-ocm1"><span class="sp-oci">${plg(c.product_name, 24)}</span><div class="sp-ocb"><b>${esc(c.product_name)}${c.qty > 1 ? ' x' + c.qty : ''}</b><span class="sp-ock">${KIND[c.kind] || ''}</span><ul class="sp-ocl"><li>${ic('file-text', 13)}<span class="tnum">${esc(c.order)}</span></li>${c.unit_price ? `<li>${ic('wallet', 13)}<span class="tnum">${fmt(c.unit_price)}</span></li>` : ''}<li>${ic('shield', 13)}<span>${war}</span></li></ul></div></div>${side}${!a && c.status === 'pending' ? `<div class="sp-ocf"><button type="button" class="btn btn-ghost btn-sm no" onclick="event.stopPropagation();supCancel()">${ic('x', 13)}Hủy yêu cầu</button></div>` : ''}</div>`;
   }
   let STK = null;
@@ -246,17 +246,20 @@
   var PT = { cid: 0, tot: 0, used: 0, pct: 100, amt: 0, base: 0 };
   function ptInit(c) {
     const m = /(\d+)\s*(ngày|tháng|năm)/i.exec(c.product_name || ''), tot = m ? (+m[1]) * ({ 'ngày': 1, 'tháng': 30, 'năm': 365 }[m[2].toLowerCase()]) : 0, base = Math.max(0, (c.unit_price || 0) * c.qty);
-    PT = { cid: c.id, tot, used: 0, pct: 100, amt: base, base }; return PT;
+    const used = tot && c.ctx && c.ctx.bought ? Math.min(tot, Math.max(0, Math.floor(((c.created_at || Date.now() / 1000) - c.ctx.bought) / 86400))) : 0, miss = tot ? tot - used : 0;
+    PT = { cid: c.id, tot, used, pct: tot ? Math.round(miss * 1000 / tot) / 10 : 100, amt: tot ? Math.round(base * miss / tot) : base, base, note: '' }; return PT;
   }
   window.supPt = (k, v) => {
     const n = parseN(v), P = PT; if (k === 'tot') P.tot = n; else if (k === 'used') P.used = n; else if (k === 'pct') { P.pct = Math.min(100, n); P.amt = Math.round(P.base * P.pct / 100); } else { P.amt = Math.min(P.base, n); P.pct = P.base ? Math.round(P.amt * 1000 / P.base) / 10 : 0; }
     if (k === 'tot' || k === 'used') { if (P.tot > 0) { const miss = P.tot - Math.min(P.used, P.tot); P.pct = Math.round(miss * 1000 / P.tot) / 10; P.amt = Math.round(P.base * miss / P.tot); } }
     ptPaint(k);
   };
+  const ptSum = P => { const c = byId(P.cid), g = c && c.adm ? c.adm.profit - P.amt : null; return `Hoàn ${fmt(P.amt)} vào ví.` + (g == null ? '' : g >= 0 ? ` Đơn vẫn lãi ${fmt(g)}.` : ` Đơn lỗ ${fmt(-g)}, nên đòi nguồn bù.`); };
   function ptPaint(skip) {
     const P = PT, set = (id, v, k) => { const e = document.getElementById(id); if (e && k !== skip) e.value = v; };
     set('ptPct', String(P.pct).replace('.', ','), 'pct'); set('ptAmt', fmtN(P.amt), 'amt');
-    const pv = document.getElementById('ptPv'); if (pv) pv.textContent = P.amt > 0 ? `Hoàn ${fmt(P.amt)} vào ví, khách giữ ${fmt(Math.max(0, P.base - P.amt))} trên giá bán ${fmt(P.base)}` : 'Nhập số tiền hoàn';
+    const pv = document.getElementById('ptPv'); if (pv) pv.textContent = P.amt > 0 ? ptSum(P) : 'Nhập số tiền hoàn';
+    const nt = document.getElementById('spNote'), miss = P.tot - Math.min(P.used, P.tot); if (nt && nt.value === (P.note || '')) { P.note = P.tot && miss > 0 && P.amt > 0 && P.amt === Math.round(P.base * miss / P.tot) ? T(`Gói ${P.tot} ngày, bạn dùng được ${Math.min(P.used, P.tot)} ngày. Chúng tôi hoàn ${miss} ngày còn lại là ${fmt(P.amt)} vào ví. Mong bạn thông cảm.`) : ''; nt.value = P.note; }
   }
   window.supAct = k => { SP.act = k; const c = byId(SP.sel); if (c) paintAct(c); const n = document.getElementById('spNote'); if (n && !mob()) setTimeout(() => n.focus(), 60); };
   window.supDo = async function () {
@@ -452,7 +455,7 @@
   };
   window.supTplG = i => { SP.tg = i; window.supTplQ(); };
   window.supTplUse = function (g, t) {
-    const c = byId(SP.sel), ta = document.getElementById('spIn'); if (!c || !ta) return; const txt = window.supTplFill(window.SUP_TPL[g][1][t][1], c);
+    const c = byId(SP.sel), ta = document.getElementById('spIn'); if (!c || !ta) return; if (window.SUP_TPL[g][2]) { copyTxt(window.supTplFill(window.SUP_TPL[g][1][t][1], c)); const m0 = document.getElementById('spTpl'); if (m0) m0.remove(); toast('Đã sao chép. Dán vào khung chat với ' + ((c.adm || {}).sup || 'nguồn')); return; } const txt = window.supTplFill(window.SUP_TPL[g][1][t][1], c);
     ta.value = ta.value && !/\s$/.test(ta.value) ? ta.value + ' ' + txt : ta.value + txt; draft(c.id).text = ta.value; autosize(ta); sendState(); const m = document.getElementById('spTpl'); if (m) m.remove(); ta.focus();
   };
   var AWANT = null, AF = { q: '', rows: [], code: '', reason: '', kind: 'replace' };
@@ -554,7 +557,7 @@
         const m = /openOrder\('([^']+)'/.exec(tr.getAttribute('onclick') || ''); const last = tr.lastElementChild; if (!m || !last) return;
         const o = ORD.find(x => x.id === m[1]), w = (o && o.raw && o.raw.war) || { s: '', t: '' }, code = w.r || m[1];
         if (!tr.querySelector('.td-war')) {
-          const st5 = tr.children[4]; const os = (o && o.raw && o.raw.status) || '', spec = { processing: ['st-run', 'Đang xử lý', 'Tự cập nhật khi xong'], failed: ['st-err', 'Không giao được', 'Đã hoàn tiền vào ví'], refunded: ['st-idle', 'Đã hoàn tiền', 'Vào ví của bạn'] }[os]; if (!(o && o.raw && o.raw.warranty_until) && !spec) tr.classList.add('no-war'); if (st5 && st5 !== last) st5.classList.add('td-oc');
+          const st5 = tr.children[4]; const os = (o && o.raw && o.raw.status) || '', hd = o && o.raw && o.raw.hold, spec = { processing: hd ? ['st-run', 'Đang chuẩn bị', 'Chậm nhất ' + hmd(hd.until)] : ['st-run', 'Đang xử lý', 'Tự cập nhật khi xong'], failed: o && o.raw && o.raw.cancelled ? ['st-idle', 'Đã hủy', 'Đã hoàn tiền vào ví'] : ['st-err', 'Chưa giao được', 'Đã hoàn tiền vào ví'], refunded: ['st-idle', 'Đã hoàn tiền', 'Vào ví của bạn'] }[os]; if (!(o && o.raw && o.raw.warranty_until) && !spec) tr.classList.add('no-war'); if (st5 && st5 !== last) st5.classList.add('td-oc');
           const until = o && o.raw && o.raw.warranty_until, now = Date.now() / 1000, cl = WAR.claims.find(c => c.order === code && isOpenSt(c));
           let main = '', cls = 'st-idle', sub = '';
           if (w.s === 'replace') { main = w.t || 'Đơn đổi'; }
@@ -563,9 +566,9 @@
           else { main = 'Còn ' + daysLeft(until) + ' ngày'; cls = 'st-ok'; sub = 'đến ' + dm(until); }
           const lc = WAR.claims.filter(c => c.order === code).sort((x, y) => y.id - x.id)[0]; let tone = '';
           if (os === 'partial') { sub = `Giao ${o.raw.delivered}/${o.raw.qty}, đã hoàn phần thiếu`; tone = 'go'; }
-          if (cl) { sub = cl.last === 'admin' ? 'Hỗ trợ: đã phản hồi' : 'Hỗ trợ: chờ xử lý'; tone = 'go'; }
+          if (cl) { sub = cl.last === 'admin' ? 'Hỗ trợ: đã phản hồi' : 'Hỗ trợ: đã tiếp nhận'; tone = 'go'; }
           else if (lc && lc.status === 'done') { sub = 'Bảo hành thành công'; tone = 'ok'; }
-          else if (lc && lc.status === 'rejected') { sub = 'Bảo hành thất bại'; tone = 'bad'; }
+          else if (lc && lc.status === 'rejected') { sub = 'Chưa đủ điều kiện bảo hành'; tone = 'bad'; }
           if (spec && !cl) { [cls, main, sub] = spec; tone = ''; }
           last.insertAdjacentHTML('beforebegin', `<td class="td-war nowrap${spec && !cl ? ' td-sp' : ''}"><span class="sp-wc">${stTxt(cls, main)}${sub ? `<small class="tnum ${tone ? 'sp-wo ' + tone : 'muted'}">${esc(sub)}</small>` : ''}</span></td>`);
         }

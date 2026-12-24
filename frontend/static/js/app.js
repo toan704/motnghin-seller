@@ -413,7 +413,8 @@ function rowMenu(e, items) {
 }
 function rmGo(i) { $('#rmenu').classList.remove('open'); RM[i].f(); }
 var msgCb = null;
-function confirmBox({ title, body, ok = 'Đồng ý', danger, onOk, keepExtra }) {
+function confirmBox({ title, body, ok = 'Đồng ý', no = 'Hủy', danger, onOk, keepExtra }) {
+  const nb = [...document.querySelectorAll('#modalMsg button')].find(x => !x.closest('#msgExtra') && /closeModal/.test(x.getAttribute('onclick') || '') && !x.classList.contains('icon-btn')); if (nb) nb.textContent = no;
   $('#msgTitle').textContent = title; $('#msgBody').textContent = body; if (!keepExtra) $('#msgExtra').innerHTML = '';
   const b = $('#msgOk'); b.textContent = ok; b.style.background = ''; b.classList.toggle('is-danger', !!danger); msgCb = onOk; b.onclick = () => { closeModal('modalMsg'); msgCb && msgCb(); }; openModal('modalMsg'); setTimeout(() => b.focus(), 60);
 }
@@ -525,6 +526,7 @@ function changeKey() {
 function applyTheme(t) { document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('rs_theme', t); } catch (e) { } $('#btnTheme').innerHTML = ic(t === 'dark' ? 'sun' : 'moon'); }
 function toggleTheme() { applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
 var flagVi = `<span class="flag-ico"><svg viewBox="0 0 24 16" width="17" height="12"><rect width="24" height="16" fill="#da251d"/><polygon points="12.00,3.55 13.08,6.87 16.57,6.87 13.74,8.92 14.82,12.23 12.00,10.18 9.18,12.23 10.26,8.92 7.43,6.87 10.92,6.87" fill="#ff0"/></svg></span>`;
+var flagTh = `<span class="flag-ico"><svg viewBox="0 0 24 16" width="17" height="12"><rect width="24" height="16" fill="#a51931"/><rect y="2.67" width="24" height="10.66" fill="#f4f5f8"/><rect y="5.33" width="24" height="5.34" fill="#2d2a4a"/></svg></span>`;
 var flagEn = `<span class="flag-ico"><svg viewBox="0 0 24 16" width="17" height="12"><rect width="24" height="16" fill="#012169"/><path d="M0,0 L24,16 M24,0 L0,16" stroke="#fff" stroke-width="3"/><path d="M12,0 V16 M0,8 H24" stroke="#fff" stroke-width="5"/><path d="M12,0 V16 M0,8 H24" stroke="#c8102e" stroke-width="3"/></svg></span>`;
 
 function renderAll() { renderAdmTabs(); if (S.tab === 'admin') admShow(S.adm); renderShop(); renderBuy(); if (S.tab === 'history') renderHist(); }

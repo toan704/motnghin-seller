@@ -3,6 +3,7 @@ import time
 from typing import Dict
 
 from app.core import database as db
+from app.integrations import suppliers
 from app.services.catalog import catalog
 from app.services.notify import notify
 from app.services.orders import reconcile_pending
@@ -31,9 +32,13 @@ async def sync_loop() -> None:
     while True:
         try:
             _stock_watch()
-            for s in db.q("SELECT id, poll_sec, last_sync, enabled, fail_count FROM suppliers WHERE enabled=1"):
+            rows = db.q("SELECT id, kind, poll_sec, last_sync, enabled, fail_count FROM suppliers WHERE enabled=1")
+            for s in rows:
                 fails = 1 + min(5, int(s["fail_count"] or 0))
                 wait = (6 if live_on() else int(s["poll_sec"])) * fails
+                rpm = getattr(suppliers.KINDS.get(s["kind"]), "host_rpm", 0)
+                if rpm:  # nhiều khóa chung một tên miền thì chia đều lượt gọi, mỗi lượt hai lệnh, chừa một phần ba cho mua hàng
+                    wait = max(wait, -(-2 * 60 * sum(1 for x in rows if x["kind"] == s["kind"]) * 3 // (2 * rpm)))
                 t = running.get(s["id"])
                 if (t is None or t.done()) and db.now() - int(s["last_sync"] or 0) >= wait:
                     running[s["id"]] = asyncio.create_task(sync_supplier(s["id"]))

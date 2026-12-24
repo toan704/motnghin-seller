@@ -30,22 +30,22 @@ class Local(Supplier):
 
     async def create_order(self, code: str, ext_id: str, qty: int, ref: str) -> Dict[str, Any]:
         sid = self._sid()
-        done = db.q("SELECT line FROM local_stock WHERE supplier_id=? AND sold_ref=?", (sid, ref))
+        done = db.q("SELECT line, cost FROM local_stock WHERE supplier_id=? AND sold_ref=?", (sid, ref))
         it = db.one("SELECT cost FROM local_items WHERE supplier_id=? AND code=?", (sid, code))
         if not it:
             raise SupplierError("notfound", "Sai mã sản phẩm")
         if done:
-            return {"ext_code": ref, "accounts": [d["line"] for d in done], "total": it["cost"] * len(done),
+            return {"ext_code": ref, "accounts": [d["line"] for d in done], "total": sum(d["cost"] or it["cost"] for d in done),
                     "balance_after": None, "duplicated": True}
         with db.tx() as c:
             rows = c.execute(
-                "SELECT id, line FROM local_stock WHERE supplier_id=? AND code=? AND sold_ref IS NULL ORDER BY id LIMIT ?",
+                "SELECT id, line, cost FROM local_stock WHERE supplier_id=? AND code=? AND sold_ref IS NULL ORDER BY id LIMIT ?",
                 (sid, code, qty),
             ).fetchall()
             if len(rows) < qty:
                 raise SupplierError("stock", "Insufficient stock")
             c.executemany("UPDATE local_stock SET sold_ref=? WHERE id=?", [(ref, r[0]) for r in rows])
-        return {"ext_code": ref, "accounts": [r[1] for r in rows], "total": it["cost"] * qty,
+        return {"ext_code": ref, "accounts": [r[1] for r in rows], "total": sum(r[2] or it["cost"] for r in rows),
                 "balance_after": None, "duplicated": False}
 
     async def get_order(self, ext_code: str) -> Dict[str, Any]:

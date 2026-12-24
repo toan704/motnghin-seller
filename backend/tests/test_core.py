@@ -16,10 +16,12 @@ from fastapi.testclient import TestClient
 import server
 from app.core import database as db
 from app.integrations.payments import payment_client
+from app.jobs import scheduler
 from app.services.catalog import sold_show
 from app.services.notify import _tg_safe
 
 ROOT = Path(__file__).resolve().parents[1]
+scheduler.start = lambda: None  # vòng tự đồng bộ chạy nền chen giữa hai phép đo làm kết quả lúc đạt lúc không
 
 
 @pytest.fixture(scope="module")
@@ -244,6 +246,7 @@ def test_root_layout():
         ".env.example",
         ".gitignore",
         "start_web.bat",
+        "day_len_github.bat",
         "cai_thu_vien.bat",
     }
     assert {p.name for p in ROOT.parent.iterdir()} <= allowed
@@ -434,7 +437,7 @@ def test_brand_category_and_tidy():
     assert db.one("SELECT enabled FROM suppliers WHERE id=?", (sid,))["enabled"] == 1
 
 
-def test_product_manual_stock_delete():
+def test_product_manual_stock_delete(monkeypatch):
     import asyncio
     from fastapi.testclient import TestClient  # noqa: F401
     from app.core import database as db
@@ -444,12 +447,12 @@ def test_product_manual_stock_delete():
     class R:  # request giả
         pass
 
-    ap.need_admin = lambda r: {"username": "t"}
+    monkeypatch.setattr(ap, "need_admin", lambda r: {"username": "t"})
 
     async def fake_body(r):
         return R.data
 
-    ap.body = fake_body
+    monkeypatch.setattr(ap, "body", fake_body)
     R.data = {"name": "Canva test 1 tháng", "price": 20000}
     pid = asyncio.run(ap.adm_product_create(R()))["id"]
     R.data = {"lines": "a|1\nb|2\na|1", "cost": 5000}

@@ -39,15 +39,15 @@ function renderRail() {
     if (ME) h += it(S.tab === 'history', 'file', 'Lịch sử', "go('history')");
     if (ME && !isA) h += it(S.tab === 'support', 'headset', 'Hỗ trợ', "go('support')", window.supNav ? supNav() : 0);
     if (ME) h += it(S.tab === 'topup', 'credit-card', 'Nạp tiền', "go('topup')");
-    if (ME && PUB && PUB.api) h += it(S.tab === 'api', 'code', 'API đại lý', "go('api')");
-    if (isA) h += it(false, 'shield', 'Quản trị', "go('admin',S.adm||'dash')", 0, 'rl-mob rl-adm');
+    if (ME && PUB && PUB.api) h += it(S.tab === 'api', 'code', 'Tài liệu API', "go('api')");
+    if (isA) h += it(false, 'shield', 'Quản trị', "go('admin',S.adm||'dash')", 0, 'rl-adm');
   }
   h += '</nav><div class="rl-foot">';
   if (!adm) {
     if (ME) h += `<div class="rl-bal" onclick="go('topup')" role="button" tabindex="0"><span class="rl-bl">Số dư ví</span><b class="tnum">${fmt(bal)}</b></div>`;
     else h += `<button class="btn btn-primary btn-sm rl-login" onclick="railToggle(false);openAuth('login')">${ic('login', 14)}Đăng nhập</button>`;
   }
-  if (ME && adm) h += `<div class="rl-atools"><button class="tb-ic" onclick="toggleTheme();tbarRender();renderRail()" aria-label="Sáng, tối" data-tip="Sáng, tối">${ic(document.documentElement.getAttribute('data-theme') === 'dark' ? 'sun' : 'moon', 16)}</button>${window.supBell ? supBell('tb-ic') : ''}</div>`;
+  if (ME) h += `<div class="rl-atools"><button class="tb-ic" onclick="toggleTheme();tbarRender();renderRail()" aria-label="Sáng, tối" data-tip="Sáng, tối">${ic(document.documentElement.getAttribute('data-theme') === 'dark' ? 'sun' : 'moon', 16)}</button>${window.supBell ? supBell('tb-ic') : ''}<div class="lang-w"></div>${adm ? '' : `<button class="tb-ic rl-me ${S.tab === 'account' ? 'on' : ''}" onclick="go('account')" aria-label="Tài khoản" data-tip="Tài khoản">${ic('user', 16)}</button>`}</div>`;
   if (ME) h += `<div class="rl-user ${S.tab === 'account' ? 'on' : ''}"><button class="rl-uin" onclick="railToggle(false);go('account')" data-tip="Tài khoản">${ic('user', 15)}<span>Tài khoản</span></button><button class="rl-out" onclick="doLogout()" aria-label="Đăng xuất" data-tip="Đăng xuất">${ic('logout', 15)}</button></div>`;
   h += `<div class="rl-tools"><button class="rl-tool" onclick="toggleTheme();tbarRender();renderRail()" aria-label="Sáng, tối">${ic(document.documentElement.getAttribute('data-theme') === 'dark' ? 'sun' : 'moon', 16)}</button>${window.supBell ? supBell('rl-tool') : ''}<div class="lang-w"></div></div>`;
   h += '</div></div>';

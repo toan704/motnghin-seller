@@ -577,11 +577,13 @@ def _biz_extra(a, b, stt, prods, sups, b_avg, b_max, mm, step, top, bon, up, tip
 
     def buckets(lo_: int, hi_: int, ords: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """Chia kỳ thành các mốc đều nhau: đơn, doanh thu, giá nhập, lãi, khách, tiền nạp. Kỳ trước dùng cùng hàm nên so được từng mốc."""
-        n_ = int(max(3600, hi_ - lo_ - 1) // unit) + 1
-        out = [{"i": i, "t": hi_ - (n_ - 1 - i) * unit, "orders": 0, "rev": 0, "cost": 0, "profit": 0, "fail": 0, "topup": 0, "bonus": 0, "refund": 0, "u": set()} for i in range(n_)]
+        even = unit <= 86400  # giờ và ngày chia theo đầu giờ, đầu ngày Việt Nam để khớp mọi màn
+        end = -(-(hi_ + 25200) // unit) * unit - 25200 if even else hi_
+        n_ = max(1, -(-(end - lo_) // unit)) if even else int(max(3600, hi_ - lo_ - 1) // unit) + 1
+        out = [{"i": i, "t": end - (n_ - i) * unit if even else hi_ - (n_ - 1 - i) * unit, "orders": 0, "rev": 0, "cost": 0, "profit": 0, "fail": 0, "topup": 0, "bonus": 0, "refund": 0, "u": set()} for i in range(n_)]
 
         def at(t_):
-            return out[max(0, min(n_ - 1, n_ - 1 - int((hi_ - t_) // unit)))]
+            return out[max(0, min(n_ - 1, n_ - 1 - int((end - 1 - t_ if even else hi_ - t_) // unit)))]
 
         for o in ords:
             if o["status"] == "processing":
@@ -827,6 +829,9 @@ def _biz_extra(a, b, stt, prods, sups, b_avg, b_max, mm, step, top, bon, up, tip
                 "s": f"{issues['stuck']} đơn đang xử lý lâu",
             },
         )
+    hold = db.one("SELECT COUNT(*) n, COALESCE(SUM(hold_need),0) m FROM orders WHERE status='processing' AND hold_until>0")
+    if hold["n"]:
+        tips.insert(0, {"lv": "bad", "view": "issue", "f": "stuck", "t": "Khách đang chờ nạp ví nguồn", "s": f"{hold['n']} đơn, cần nạp thêm {fmt(hold['m'])}"})
     if stockout:
         tips.append(
             {

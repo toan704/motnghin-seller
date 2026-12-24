@@ -190,7 +190,7 @@ async def adm_product_put(pid: int, r: Request):
                 "UPDATE product_sources SET priority=?, enabled=? WHERE id=? AND product_id=?",
                 (to_int(s.get("priority"), 10), 1 if s.get("enabled") else 0, to_int(s.get("ps_id")), pid),
             )
-    db.audit(a["username"], "product.update", p["sku"], ",".join(k for k in d)[:200])
+    db.audit(a["username"], "product.update", p["sku"], ",".join(("on" if d[k] else "off") if k == "enabled" else k for k in d)[:200])
     bus.publish("catalog")
     return {"ok": True, "product": _adm_product(catalog(pid)[0])}
 
@@ -307,43 +307,24 @@ async def adm_product_stock(pid: int, r: Request):
     p = db.one("SELECT * FROM products WHERE id=?", (pid,))
     if not p:
         raise BizError(404, "Không tìm thấy sản phẩm")
-    from app.services import commercial
-    from app.services.supplier_sync import sync_supplier
+    from app.services import stockin
+    from app.services.orders import resume_holds
 
-    sid = commercial.ensure_local()
-    code = "p%d" % pid
     cost = max(0, to_int(d.get("cost"), 0))
     lines = [x.strip()[:500] for x in str(d.get("lines") or "").splitlines() if x.strip()]
     if not lines:
         raise BizError(400, "Nhập danh sách tài khoản")
     if len(lines) > 5000:
         raise BizError(400, "Tối đa 5000 dòng mỗi lần")
-    origin = str(d.get("origin") or "").strip()[:60]
-    have = {x["line"] for x in db.q("SELECT line FROM local_stock WHERE supplier_id=?", (sid,))}
-    uniq = list(dict.fromkeys(lines))
-    new = [x for x in uniq if x not in have]
     if d.get("dry"):
-        return {"ok": True, "dry": True, "valid": len(new), "dupe": len(lines) - len(new), "bad": 0}
-    with db.tx() as c:
-        c.execute(
-            "INSERT INTO local_items(supplier_id, code, title, cost) VALUES(?,?,?,?) ON CONFLICT(supplier_id, code) DO UPDATE SET title=excluded.title, cost=excluded.cost",
-            (sid, code, p["name"], cost),
-        )
-        c.executemany("INSERT INTO local_stock(supplier_id, code, line, created_at, origin, cost) VALUES(?,?,?,?,?,?)", [(sid, code, x, db.now(), origin, cost) for x in new])
-    await sync_supplier(sid)
-    it = db.one("SELECT id FROM supplier_items WHERE supplier_id=? AND code=?", (sid, code))
-    if it:
-        m = db.one("SELECT product_id FROM product_sources WHERE item_id=?", (it["id"],))
-        if m and m["product_id"] != pid:
-            other = m["product_id"]
-            db.ex("UPDATE product_sources SET product_id=? WHERE item_id=?", (pid, it["id"]))
-            if not db.one("SELECT 1 FROM product_sources WHERE product_id=?", (other,)) and not db.one("SELECT 1 FROM orders WHERE product_id=?", (other,)):
-                db.ex("DELETE FROM products WHERE id=?", (other,))
-        elif not m:
-            db.ex("INSERT INTO product_sources(product_id, item_id, priority) VALUES(?,?,1)", (pid, it["id"]))
-    db.audit(a["username"], "product.stock", str(pid), f"+{len(new)}")
+        have = {x["line"] for x in db.q("SELECT line FROM local_stock WHERE supplier_id IN (SELECT id FROM suppliers WHERE kind='local')")}
+        n = sum(1 for x in dict.fromkeys(lines) if x not in have)
+        return {"ok": True, "dry": True, "valid": n, "dupe": len(lines) - n, "bad": 0}
+    res = await stockin.add(pid, lines, cost, str(d.get("origin") or "").strip()[:60])
+    await resume_holds()
+    db.audit(a["username"], "product.stock", str(pid), f"+{res['added']}")
     bus.publish("catalog")
-    return {"ok": True, "added": len(new), "skipped": len(lines) - len(new)}
+    return {"ok": True, **res}
 
 
 @router.post("/api/admin/products/bulk")

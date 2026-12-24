@@ -152,7 +152,7 @@ head = """<!DOCTYPE html>
 <link rel="manifest" href="/manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem("rs_theme");if(t)document.documentElement.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<script>try{var t=localStorage.getItem("rs_theme");if(t)document.documentElement.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.setAttribute("data-theme","dark");var g=localStorage.getItem("rs_glass");if(g!==null){var r=document.documentElement;r.classList.add("glass");r.style.setProperty("--gl-a",Math.round(54+g*.4)+"%");r.style.setProperty("--gl-b",Math.round(12+g*.16)+"px")}}catch(e){}</script>
 <script>try{var _s=JSON.parse(localStorage.getItem('rs_splash')||'{}'),_h=document.documentElement;_h.dataset.splash=(_s.on===false||_s.boot===false)?'off':(_s.effect||'pop')}catch(e){document.documentElement.dataset.splash='pop'}</script>
 <link rel="stylesheet" href="/static/css/app.css">
 </head>
@@ -165,6 +165,7 @@ tail = """
 <script src="/static/js/core/kit.js"></script>
 <script src="/static/js/core/tsort.js"></script>
 <script src="/static/js/core/vv.js"></script>
+<script src="/static/js/core/glass.js"></script>
 <script src="/static/js/core/bridge.js"></script>
 <script src="/static/js/shop/shop.js"></script>
 <script src="/static/js/admin/admin.js"></script>
@@ -192,9 +193,11 @@ tail = """
 <script src="/static/js/support/warranty.js"></script>
 <script src="/static/js/shell/notifs.js"></script>
 <script src="/static/js/shop/cash.js"></script>
+<script src="/static/js/admin/share.js"></script>
 <script src="/static/js/admin/biz.js"></script>
 <script src="/static/js/admin/catalog/format.js"></script>\n<script src="/static/js/admin/catalog/store.js"></script>\n<script src="/static/js/admin/catalog/ui.js"></script>\n<script src="/static/js/admin/catalog/history.js"></script>\n<script src="/static/js/admin/catalog/products.js"></script>\n<script src="/static/js/admin/catalog/crop.js"></script>\n<script src="/static/js/admin/catalog/editor.js"></script>\n<script src="/static/js/admin/catalog/editor_pick.js"></script>\n<script src="/static/js/admin/catalog/guard.js"></script>\n<script src="/static/js/admin/catalog/rules.js"></script>\n<script src="/static/js/admin/mailtpl.js"></script>\n<script src="/static/js/admin/audit.js"></script>\n<script src="/static/js/admin/catalog/sources.js"></script>\n<script src="/static/js/admin/catalog/main.js"></script>
 <script src="/static/js/admin/live.js"></script>
+<script src="/static/js/admin/help.js"></script>
 <script src="/static/js/admin/cfglay.js"></script>
 <script src="/static/js/shop/wallet.js"></script>\n<script src="/static/js/shell/sfx.js"></script>\n<script src="/static/js/shop/okpop.js"></script>
 <script src="/static/js/shell/boot.js"></script>

@@ -257,6 +257,7 @@ def test_mua_that_theo_uu_tien_cua_san_pham(adm, monkeypatch):
         p = prod(route=way)
         ids = [item(sup(), 49000, 5), item(sup(), 45000, 5)]
         link(p, ids[0], 10), link(p, ids[1], 20)
+        db.ex("UPDATE suppliers SET balance=1000000 WHERE balance=0")
         uid = db.one("SELECT id FROM users WHERE role='admin'")["id"]
         n = next(_n)
         oid = db.ex(

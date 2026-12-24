@@ -189,6 +189,11 @@ async def adm_settings_put(r: Request):
             hs = new.get("help_steps")
             new["help_steps"] = [str(x).strip()[:200] for x in (hs if isinstance(hs, list) else [])[:5] if str(x).strip()]
             new["hero_on"] = bool(new.get("hero_on", True))
+            new["glass_on"] = bool(new.get("glass_on", False))
+            try:
+                new["glass"] = max(0, min(100, int(new.get("glass", 60))))
+            except (TypeError, ValueError):
+                new["glass"] = 60
             for k_, n_ in (("hero_title", 80), ("hero_sub", 240), ("hero_btn", 30), ("hero_help", 30)):
                 if k_ in new:
                     new[k_] = str(new[k_] or "").strip()[:n_]
@@ -242,7 +247,8 @@ async def adm_settings_put(r: Request):
             new["src_act"] = new.get("src_act") if new.get("src_act") in ("warn", "skip") else "warn"
         if sec == "ops":
             new["show"] = new.get("show") if new.get("show") in ("wallet", "exact") else "wallet"
-            new["short"] = new.get("short") if new.get("short") in ("reject", "partial") else "reject"
+            new["short"] = new.get("short") if new.get("short") in ("wait", "reject") else "wait"
+            new["hold_min"] = max(15, min(1440, to_int(new.get("hold_min"), 120)))
             for k_ in ("short_msg", "refund_msg"):
                 new[k_] = str(new.get(k_) or "").strip()[:200] or db.DEFAULT_SETTINGS["ops"][k_]
             new["wait_on"] = bool(new.get("wait_on"))

@@ -1,4 +1,5 @@
 """Phần dùng chung cho các nguồn hàng gọi API JSON qua HTTP."""
+import re
 import time
 from typing import Any, Dict, List, Optional
 
@@ -78,6 +79,7 @@ def _retry_after(r: httpx.Response, data: Any) -> int:
 class HttpSupplier(Supplier):
     auth_header = "X-API-Key"
     auth_prefix = ""
+    host_rpm = 0  # nguồn giới hạn lượt gọi chung theo IP mỗi phút, 0 là không
     ok_key: Optional[str] = "ok"  # khóa báo thành công, None nếu không có
 
     def headers(self) -> Dict[str, str]:
@@ -86,7 +88,8 @@ class HttpSupplier(Supplier):
     async def req(self, method: str, path: str, extra_headers: Optional[Dict[str, str]] = None, **kw) -> Any:
         if not self.api_key:
             raise SupplierError("auth", "Chưa nhập API key")
-        left = int(_COOL.get(self.api_key, 0) - time.time()) + 1
+        host = "host:" + httpx.URL(self.base_url).host
+        left = int(max(_COOL.get(self.api_key, 0), _COOL.get(host, 0)) - time.time()) + 1
         if left > 0:
             raise SupplierError("network", f"Nguồn đang giới hạn lượt gọi, tự thử lại sau {left} giây")
         h = self.headers()
@@ -106,7 +109,9 @@ class HttpSupplier(Supplier):
             raise SupplierError("network", f"Phản hồi không hợp lệ (HTTP {r.status_code})")
         if r.status_code == 429:
             wait = _retry_after(r, data)
-            _COOL[self.api_key] = time.time() + wait
+            sc = str(r.headers.get("X-RateLimit-Scope") or pick(pick(data, "rateLimit", default={}), "scope", default="")).lower()
+            # phạt theo địa chỉ IP thì mọi khóa cùng tên miền đều phải nghỉ, gọi tiếp bằng khóa khác chỉ làm phạt nặng thêm
+            _COOL[host if sc.endswith("ip") else self.api_key] = time.time() + wait
             raise SupplierError("network", f"Nguồn đang giới hạn lượt gọi, tự thử lại sau {wait} giây")
         failed = r.status_code >= 400 or (self.ok_key and isinstance(data, dict) and data.get(self.ok_key) is False)
         if failed:
@@ -118,7 +123,9 @@ class HttpSupplier(Supplier):
                 kind = "balance"
             elif r.status_code == 404 or "not_found" in low:
                 kind = "notfound"
-            elif "stock" in low or "unavailable" in low or "hết hàng" in low or "kho" in low:
+            elif re.search(r"in progress|đang xử lý|temporarily", low):
+                kind = "network"
+            elif re.search(r"stock|unavailable|inventory|hết hàng|không đủ hàng|tồn kho|\bkho\b", low):
                 kind = "stock"
             elif r.status_code == 429 or r.status_code >= 500:
                 kind = "network"

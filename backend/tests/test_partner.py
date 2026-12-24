@@ -1,4 +1,4 @@
-"""API đại lý, hướng dẫn sản phẩm, kênh liên hệ, tiêu đề thư."""
+"""API cho khách, hướng dẫn sản phẩm, kênh liên hệ, tiêu đề thư."""
 
 import pytest
 from fastapi.testclient import TestClient
@@ -132,3 +132,12 @@ def test_contacts_and_mail(client):  # noqa: F811
         m = mailtpl.render(k, {})
         assert m["subject"].startswith(f"[{tag}]"), (k, m["subject"])
         assert len(m["subject"]) <= 78, m["subject"]
+
+
+def test_key_one_tap(client):  # noqa: F811
+    """Bấm một nút là có khóa: không gửi tên, quyền hay địa chỉ IP (D-185)."""
+    client = _user(client, "t_onetap")
+    d = client.post("/api/me/keys", json={}).json()
+    assert d["ok"] and len(d["key"]) > 30 and len(d["keys"]) == 1 and d["keys"][0]["buy"] and not d["keys"][0]["ips"]
+    r = client.get("/api/v1/balance", headers={"Authorization": "Bearer " + d["key"]}).json()
+    assert r["ok"] and r["balance"] == 0

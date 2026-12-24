@@ -91,7 +91,7 @@ def route(srcs: List[Dict[str, Any]], routing: str) -> List[Dict[str, Any]]:
     else:
 
         def key(s):
-            return (s["sup_status"] == "err", s["priority"], s["sup_priority"], s["cost"])
+            return (s["sup_status"] == "err", s["priority"], s["sup_kind"] != "local", s["sup_priority"], s["cost"])  # cùng thứ tự thì dùng hàng đã có sẵn trước
 
     return sorted(usable, key=key)
 
@@ -140,6 +140,7 @@ def catalog(pid: Optional[int] = None) -> List[Dict[str, Any]]:
                 r["retail_original"] = r["retail_price"]
                 r["retail_price"] = disc
         r["avail"] = _affordable(order, r["retail_price"])
+        r["reach"] = _affordable(order, r["retail_price"], True)  # số mua được nếu ví nguồn đủ tiền
         r["avail_raw_items"] = r.pop("avail_raw", [])
         r["agent_price"] = r.get("retail_price")
         r["low_margin"] = bool(
@@ -151,7 +152,7 @@ def catalog(pid: Optional[int] = None) -> List[Dict[str, Any]]:
     return out
 
 
-def _affordable(order: List[Dict[str, Any]], price: Optional[int]) -> int:
+def _affordable(order: List[Dict[str, Any]], price: Optional[int], rich: bool = False) -> int:
     left: Dict[int, int] = {}
     total = 0
     for s in order:
@@ -161,7 +162,7 @@ def _affordable(order: List[Dict[str, Any]], price: Optional[int]) -> int:
             continue
         sid = s["supplier_id"]
         if sid not in left:
-            left[sid] = int(s.get("sup_balance") or 0) if s["sup_status"] != "new" and s.get("sup_kind") != "local" else 10**12
+            left[sid] = int(s.get("sup_balance") or 0) if not rich and s["sup_status"] != "new" and s.get("sup_kind") != "local" else 10**12
         k = min(s["stock"], left[sid] // max(1, s["cost"]))
         if k > 0:
             left[sid] -= k * s["cost"]
@@ -201,6 +202,13 @@ def badges(raw: Any) -> List[Dict[str, str]]:
         if isinstance(b, dict) and str(b.get("t", "")).strip():
             out.append({"t": str(b["t"]).strip()[:40], "i": str(b.get("i", ""))[:30], "c": str(b.get("c", ""))[:9]})
     return out
+
+
+def _shown(r: Dict[str, Any]) -> int:
+    ops = db.get_section("ops")
+    if ops.get("short") == "wait":  # thiếu tiền ví nguồn thì đơn chờ nạp, nên khách vẫn đặt được đủ số nguồn đang có
+        return min(r["stock"], r["reach"])
+    return r["stock"] if ops.get("show") == "exact" else min(r["stock"], r["avail"])
 
 
 _HOUR_W = [1, 1, 1, 1, 1, 2, 3, 5, 6, 6, 6, 6, 7, 6, 6, 6, 6, 7, 8, 9, 10, 10, 8, 4]
@@ -258,7 +266,7 @@ def public_product(r: Dict[str, Any]) -> Dict[str, Any]:
         "price": price,
         "orig": r.get("retail_original") or 0,
         "retail_price": r["retail_price"],
-        "stock": min(r["stock"] if db.get_section("ops").get("show") == "exact" else min(r["stock"], r["avail"]), 999),
+        "stock": min(_shown(r), 999),
         "max_qty": r["max_qty"],
         "need": r.get("need") or 0,
         "warranty_days": r["warranty_days"],

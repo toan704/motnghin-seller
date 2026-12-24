@@ -1,6 +1,6 @@
 # motnghin
 
-Web bán tài khoản số: nhiều nguồn hàng, thanh toán bằng ví, API cho đại lý.
+Web bán tài khoản số: nhiều nguồn hàng, thanh toán bằng ví, có API để tích hợp.
 
 ## Chạy
 
@@ -38,11 +38,19 @@ Lần khởi động đầu sau bản 22/12, web tự sao lưu rồi tạo một
 2. Khai báo trong `app/integrations/suppliers/__init__.py` (`KINDS`).
 3. Khởi động lại, vào Quản trị, Sản phẩm, Nguồn, Thêm.
 
-Sản phẩm trùng tên giữa các nguồn tự gộp thành một sản phẩm nhiều nguồn. Đơn lấy nguồn theo ưu tiên hoặc rẻ nhất (chọn ở Sản phẩm, Nguồn), tự bỏ nguồn hết hàng hoặc không có lãi, giao thiếu thì tự hoàn tiền phần còn lại.
+Sản phẩm trùng tên giữa các nguồn tự gộp thành một sản phẩm nhiều nguồn. Đơn lấy nguồn theo ưu tiên hoặc rẻ nhất (chọn ở Sản phẩm, Nguồn), tự bỏ nguồn hết hàng hoặc không có lãi, không gom đủ số lượng thì hoàn đủ tiền.
 
-## API đại lý
+## Khi ví nguồn thiếu tiền
 
-Khách tạo khóa ở trang API đại lý (`#api`), nơi có tài liệu từng lệnh kèm mẫu gửi và nhận. Địa chỉ `PUBLIC_URL/api/v1`, tiêu đề `Authorization: Bearer <khóa>`.
+Khách vẫn đặt được và thấy Đang chuẩn bị hàng kèm giờ hẹn. Quản trị nhận chuông, email, Telegram ghi rõ cần nạp bao nhiêu vào nguồn nào. Nạp xong, hoặc mở đơn bấm Nhập tài khoản, là giao đủ một lần; quá giờ hẹn (mặc định 120 phút) tự hoàn đủ tiền. Không có đơn giao lẻ. Chỉnh ở Cấu hình, Bán hàng.
+
+## Nguồn canboso
+
+Mỗi bot trên canboso là một người bán với một khóa và một danh sách hàng riêng. Thêm mỗi bot thành một nguồn loại Canboso, dán đúng khóa của bot đó.
+
+## API
+
+Khách tạo khóa ở trang Tài liệu API (`#api`), nơi có tài liệu từng lệnh kèm mẫu gửi và nhận. Địa chỉ `PUBLIC_URL/api/v1`, tiêu đề `Authorization: Bearer <khóa>`.
 
 | Phương thức | Đường dẫn | Mục đích |
 |---|---|---|
@@ -54,11 +62,12 @@ Khách tạo khóa ở trang API đại lý (`#api`), nơi có tài liệu từn
 | GET | /topups/{mã} | Trạng thái mã nạp |
 | GET | /wallet | Biến động ví |
 
-Bật, tắt, giới hạn lượt gọi, thu hồi khóa: Cấu hình > Bán hàng > API đại lý.
+Bật, tắt, giới hạn lượt gọi, thu hồi khóa: Cấu hình > Bán hàng > API.
 
 ## Theo dõi nguồn hàng
 
 Kinh doanh > Nguồn hàng: đã nạp, đã mua, còn trong ví, đủ mấy ngày, lãi, khách chọn nguồn nào, tỷ lệ lỗi giao, bảo hành, uy tín, gợi ý nên ưu tiên hay nạp thêm. Bấm ô Còn trong ví để xem tiền nằm ở nguồn nào. Bấm một nguồn để xem số dư theo thời gian, từng lần nạp và mua, sản phẩm, khách, sự cố.
+Kinh doanh > Phân chia lợi nhuận: khai thành viên, kê chi phí (máy chủ, điện, rủi ro, phí, bảo hành), bấm Tất toán là chốt phần từng người và sang kỳ mới; kỳ cũ xem lại được mãi  
 
 - Sổ ví tự ghi: mỗi đơn mua là một dòng trừ; số dư ở nguồn tăng ngoài đơn là một lần nạp. Tiền nạp trước khi có sổ hiện thành một khoản, bấm "Ghi lần nạp cũ" để tách theo ngày.
 - Uy tín = tỷ lệ giao đủ trừ tỷ lệ bảo hành trong 30 ngày, cùng cách tính với màn Sản phẩm.
@@ -136,6 +145,7 @@ Giao diện tĩnh được sinh bởi `frontend/pipeline/build.py` từ `fronten
 - **Popup**: khóa cuộn nền khi mở (`body.has-modal`), kích thước cố định, căn giữa kể cả mobile.
 - **Tooltip**: thuộc tính `data-tip`, vẽ bằng lớp nổi trong `core/layers.js`.
 - **Hướng dẫn sản phẩm**: bài viết, ảnh, video, tệp, liên kết trong trang sửa sản phẩm (`catalog/editor_guide.js`, `services/content.py`); tệp tối đa 100 MB, để ngoài thư mục công khai, có thể khóa cho người đã mua.
+- **Video hướng dẫn quản trị**: bấm tiêu đề màn là mở video của màn đó (`admin/help.js`, `api/admin_help.py`, tệp ở `backend/app/help`), chỉ quản trị xem được. Tổng quan và Hỗ trợ: bấm lại mục đang chọn ở thanh bên. Kiểm bằng `ai/kit/help_check.py`.
 - **Khung focus**: không viền đen mặc định; chỉ bàn phím mới thấy vòng nhạt.
 - **Menu mobile**: trạng thái nằm ở `RAIL_OPEN`, đổi qua `railToggle()`; chưa đăng nhập thì giao diện tối và ngôn ngữ nằm ngoài thanh trên.
 

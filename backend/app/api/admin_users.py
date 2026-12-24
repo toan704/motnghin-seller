@@ -29,7 +29,7 @@ async def adm_users(r: Request):
         "  SUM(CASE WHEN kind='topup' AND created_at BETWEEN ? AND ? THEN amount ELSE 0 END) dep,\n"
         "  SUM(CASE WHEN kind='bonus' AND created_at BETWEEN ? AND ? THEN amount ELSE 0 END) bonus\n"
         "  FROM wallet_tx WHERE kind IN ('topup','bonus') GROUP BY user_id)\n"
-        "SELECT u.id, u.username, u.email, u.full_name, u.picture, u.phone, u.role, u.balance, u.blocked, u.note, u.created_at, u.last_seen, u.last_login,\n"
+        "SELECT u.id, u.username, u.email, u.full_name, u.picture, u.phone, u.role, u.balance, u.blocked, u.war_off, u.note, u.created_at, u.last_seen, u.last_login,\n"
         "  COALESCE(o.orders,0) orders, COALESCE(o.fails,0) fails, COALESCE(o.spent,0) spent, COALESCE(w.dep,0) dep, COALESCE(w.bonus,0) bonus, o.last_order last_order\n"
         "FROM users u LEFT JOIN o ON o.user_id=u.id LEFT JOIN w ON w.user_id=u.id ORDER BY u.id DESC",
         (a, b) * 5,
@@ -41,7 +41,7 @@ async def adm_users(r: Request):
 async def adm_user(uid: int, r: Request):
     need_admin(r)
     u = db.one(
-        "SELECT id, username, email, full_name, picture, phone, role, balance, blocked, note, created_at, last_seen, last_login, last_ip, login_count, pass_changed, pass_plain FROM users WHERE id=?",
+        "SELECT id, username, email, full_name, picture, phone, role, balance, blocked, war_off, note, created_at, last_seen, last_login, last_ip, login_count, pass_changed, pass_plain FROM users WHERE id=?",
         (uid,),
     )
     if not u:

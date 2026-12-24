@@ -40,11 +40,10 @@ function initPages() {
 function tbarRender() {
   const v = $('#view-shop'); if (!v) return; let top = $('#shopTop');
   if (!top) { v.insertAdjacentHTML('afterbegin', '<div class="shop-top" id="shopTop"><div class="tbar" id="tbar"></div></div>'); top = $('#shopTop'); const c = $('#catRail'); if (c) top.insertBefore(c, top.firstChild); const pb = $('#promoBanner'); if (pb) top.insertAdjacentElement('afterend', pb); }
-  const t = $('#tbar'), dark = document.documentElement.getAttribute('data-theme') === 'dark', isA = typeof isAdmin === 'function' && isAdmin();
-  t.innerHTML = `<button class="tb-ic" onclick="toggleTheme();tbarRender();renderRail()" aria-label="Sáng, tối" data-tip="Sáng, tối">${ic(dark ? 'sun' : 'moon', 16)}</button>${window.supBell ? supBell('tb-ic') : ''}<div class="lang-w"></div>` +
-    (ME && ME.imp ? `<button class="tb-adm" onclick="impExit()" data-tip="Về admin">${ic('undo', 15)}<span>Về admin</span></button>` : '') +
-    (isA ? `<button class="tb-adm" onclick="go('admin',S.adm||'dash')" data-tip="Quản trị">${ic('shield', 15)}<span>Quản trị</span></button>` : '') +
-    (ME ? `<div class="tb-acc"><button class="tb-ic" onclick="tbMenu(event)" aria-label="Tài khoản" data-tip="Tài khoản">${ic('user', 16)}</button><div class="tb-menu" id="tbMenu"><div class="tb-mh">${esc(ME.username)}</div><button onclick="tbMenu();go('account')">${ic('user', 15)}Tài khoản</button><button class="dg" onclick="tbMenu();doLogout()">${ic('logout', 15)}Đăng xuất</button></div></div>` : `<button class="btn btn-primary btn-sm" onclick="openAuth('login')">${ic('login', 14)}Đăng nhập</button>`);
+  const t = $('#tbar'), dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  t.innerHTML = ME ? (ME.imp ? `<button class="tb-adm" onclick="impExit()" data-tip="Về admin">${ic('undo', 15)}<span>Về admin</span></button>` : '') :
+    `<button class="tb-ic" onclick="toggleTheme();tbarRender();renderRail()" aria-label="Sáng, tối" data-tip="Sáng, tối">${ic(dark ? 'sun' : 'moon', 16)}</button><div class="lang-w"></div><button class="btn btn-primary btn-sm" onclick="openAuth('login')">${ic('login', 14)}Đăng nhập</button>`;
+  top.classList.toggle('bare', !!ME && !ME.imp);
   if (window.langRender) langRender();
 }
 async function impExit() { try { await API.post('/api/impersonate/exit'); location.reload(); } catch (e) { toast(e.message, 1); } }
@@ -122,7 +121,7 @@ async function acRender() {
   const kv = (k, v) => `<span>${k}</span><span class="v tnum">${v}</span>`;
   const sec = (h, b) => `<section class="ac-s"><h3>${h}</h3>${b}</section>`, adm = u.role === 'admin';
   $('#acBody').innerHTML = sec('Thông tin', `<div class="kv">${kv('Tên đăng nhập', esc(u.username))}${u.phone ? kv('Điện thoại', esc(u.phone)) : ''}${kv('Ngày tạo', T(pf.created_at || u.created_at))}${kv('Đăng nhập gần nhất', T(pf.last_login || pf.last_seen))}</div>`)
-    + (adm ? '' : sec('Ví và đơn hàng', `<div class="kv">${kv('Số dư ví', `<b class="t-amber">${fmt(bal)}</b>`)}${kv('Đã nạp', fmt(pf.topup_total || 0) + (pf.topup_count ? `<small>${fmtN(pf.topup_count)} lần</small>` : ''))}${kv('Đã mua', fmt(pf.spent || 0) + (pf.orders ? `<small>${fmtN(pf.orders)} đơn</small>` : ''))}</div><div class="pg-act"><button class="btn btn-ghost btn-sm" onclick="go('topup')">${ic('wallet', 13)}Nạp tiền</button><button class="btn btn-ghost btn-sm" onclick="go('history')">${ic('file', 13)}Lịch sử đơn</button></div>`))
+    + (adm ? '' : sec('Ví và đơn hàng', `<div class="kv">${kv('Số dư ví', `<b class="t-green">${fmt(bal)}</b>`)}${kv('Đã nạp', fmt(pf.topup_total || 0) + (pf.topup_count ? `<small>${fmtN(pf.topup_count)} lần</small>` : ''))}${kv('Đã mua', fmt(pf.spent || 0) + (pf.orders ? `<small>${fmtN(pf.orders)} đơn</small>` : ''))}</div><div class="pg-act"><button class="btn btn-ghost btn-sm" onclick="go('topup')">${ic('wallet', 13)}Nạp tiền</button><button class="btn btn-ghost btn-sm" onclick="go('history')">${ic('file', 13)}Lịch sử đơn</button></div>`))
     + sec('Đổi mật khẩu', `<p class="ac-n">${pf.pass_changed ? 'Đổi lần cuối ' + T(pf.pass_changed) : 'Chưa đổi lần nào'}</p><div class="inline-err" id="pwErr"></div><div class="ac-pw"><div class="fg"><label>Mật khẩu hiện tại</label><input id="pwOld" class="inp no-ico" type="password" autocomplete="current-password"></div><div class="fg"><label>Mật khẩu mới</label><input id="pwNew" class="inp no-ico" type="password" autocomplete="new-password"></div><button class="btn btn-primary btn-sm" onclick="savePw()">${ic('lock', 13)}Đổi mật khẩu</button></div>`)
     + `<div class="pg-act"><button class="btn btn-ghost btn-sm ac-out" onclick="doLogout()">${ic('logout', 13)}Đăng xuất</button></div>`;
 }
