@@ -38,7 +38,7 @@ def topup_view(t: Dict[str, Any]) -> Dict[str, Any]:
         "qr": payment_client.build_qr(
             BANK_BINS.get(b.get("bank"), "970422"), b.get("account") or "0", t["amount"], t["code"]
         )
-        if b.get("account")
+        if b.get("account") and t["status"] == "pending" and exp > db.now()  # mã đã xong hoặc hết hạn thì không vẽ QR
         else "",
     }
 

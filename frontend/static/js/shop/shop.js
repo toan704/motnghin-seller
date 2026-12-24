@@ -179,6 +179,7 @@ openOrder = async function (id, admin) {
 };
 
 function tlHtml(ev) {
+  const money = ev.some(e => /^Hoàn .+ về ví/.test(e.msg)); if (money) ev = ev.filter((e, i) => !(i === ev.length - 1 && /^Không giao được, đã hoàn/.test(e.msg))).map(e => /, hoàn đủ tiền$/.test(e.msg) ? { ...e, msg: e.msg.replace(/, hoàn đủ tiền$/, '') } : e);
   let d0 = ''; const I = { ok: 'circle-check', warn: 'triangle-alert', error: 'circle-x' };
   return `<div class="dw-sec"><h4>Tiến trình</h4>${ev.length ? `<ol class="tl">${ev.map(e => { const t = ms(e.at), d = dmy(t), s = d === d0 ? '' : ' ' + d; d0 = d; return `<li class="${e.level}">${ic(I[e.level] || 'circle', 16)}<span>${esc(e.msg)}</span><time class="tnum">${hms(t)}${s}</time></li>`; }).join('')}</ol>` : '<div class="muted">Chưa có bước xử lý nào</div>'}</div>`;
 }

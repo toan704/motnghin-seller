@@ -196,6 +196,9 @@ D:790 D-203 Bấm tiêu đề màn quản trị là mở video hướng dẫn
 D:797 D-204 Tài liệu API là cho mọi người, không câu dặn dò thừa
 D:802 D-205 (24/12) Tài liệu API dùng Swagger UI chính thức (thay phần tr…
 D:807 D-206 (24/12) Không tự dời chỗ thành phần
+D:810 D-207 (24/12) Màu icon theo việc của nút
+D:814 D-208 (24/12) Dữ liệu phải về dưới 100ms
+D:817 D-209 (24/12) Chữ hiện đủ, không lặp, không trong suốt
 R:7 2026-12-07  Popup chi tiết khách trên mobile bị cắt nhãn bên trái
 R:8 2026-12-07  Popup hoàn tiền: ô nhập lệch trái, nút Hoàn đỏ đậm khác nút c…
 R:9 2026-12-07  Nội dung chuyển khoản thiếu tên khách

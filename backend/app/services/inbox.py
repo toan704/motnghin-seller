@@ -20,6 +20,7 @@ ADMIN_GROUP = {
     "newuser": "customer",
     "cost": "cost",
 }
+REPEAT = {"short", "bank", "risk"}
 USER_GROUP = {"welcome": "account", "order": "order", "topup": "wallet", "warranty": "support", "restock": "shop"}
 ADMIN_LINK = {"order": "orders", "wallet": "tx", "support": "sup", "customer": "users", "cost": "products"}
 USER_LINK = {"order": "history", "wallet": "topup", "support": "support", "shop": "shop", "account": "account"}
@@ -96,6 +97,9 @@ def from_admin_event(event: str, text: str) -> None:
         if o:
             db.ex("UPDATE notifs SET body=? WHERE id=?", (body[:300], o["id"]))
             return
+    # Cùng một nội dung trong 6 giờ thì không báo lại, kể cả khi máy chủ vừa khởi động lại (hết hàng rồi có rồi lại hết)
+    if event in REPEAT and db.one("SELECT 1 FROM notifs WHERE user_id=? AND title=? AND body=? AND created_at>?", (ADMIN, lines[0][:120], " ".join(lines[1:])[:300], db.now() - 6 * 3600)):
+        return
     push(ADMIN, g, lines[0], " ".join(lines[1:]), ADMIN_LINK.get(g, ""), event)
 
 

@@ -186,3 +186,8 @@ Triệu chứng: `.sp-os` cao 220px làm hàng thứ 4 bị cắt, phía dưới
 | 24/12 | Tab Cửa hàng, Thông báo trong Cấu hình trống khi xem tiếng Anh, Thái | so chữ đang hiện với nhãn tiếng Việt; phải so bằng viText() | lang_check.py báo TAB TRONG |
 | 24/12 | Banner khách lạ hiện "Chỉ từ" không có giá khi chưa có hàng | bỏ dòng có {gia} khi không có giá | guest.js |
 | 24/12 | Nút mũi tên xuống bị tin nhắn đè, Hỗ trợ cuộn cả trang trên điện thoại | .sp-bub có z-index 1 còn nút không có; khung danh sách không có chiều cao | sup_scroll.py |
+| 24/12 | Chữ lọt qua tiêu đề bảng trong popup khi bật gương mờ | biến nền nhạt bị đổi thành trong suốt cho cả popup, tiêu đề dính dùng chung biến đó | opaque_check.py (sáng, tối, bật tắt gương) |
+| 24/12 | Popup xám đục, tiêu đề mục thành vệt trắng khi bật gương mờ | nền popup trong 78% trên lớp phủ tối | popup có bảng 98%, popup thường 95% |
+| 24/12 | Cụm sáng tối, chuông, ngôn ngữ, tài khoản bị dời xuống thanh bên | AI tự gom khi soát lỗi | owner_check đo vị trí; D-206 cấm tự dời |
+| 24/12 | Ví và Hỗ trợ của khách nhiều đơn chậm nửa giây, cả máy chủ phải đợi | vẽ 50 mã QR đã xong; mở 861 kết nối cho một lần gọi | test_fast.py |
+| 24/12 | "Hết nguồn mua được" báo đi báo lại | bộ nhớ chống lặp mất khi khởi động lại | test_same_notice_once_in_six_hours |

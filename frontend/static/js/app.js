@@ -74,7 +74,7 @@ var P = {
   pkg: '<line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>',
   trend: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>'
 };
-var ic = (n, s = 14, x = '') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;${x}">${P[n] || ''}</svg>`;
+var ic = (n, s = 14, x = '') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i-${n}" style="flex-shrink:0;${x}">${P[n] || ''}</svg>`;
 function hydrate(root = document) { $$('[data-ic]', root).forEach(e => { if (e.dataset.done) return; e.innerHTML = ic(e.dataset.ic, +e.dataset.s || 14); e.dataset.done = 1; if (!e.style.display) e.style.display = 'inline-flex'; e.style.alignItems = 'center'; }); }
 
 function toast(m, err) { const t = $('#toast'); t.className = 'toast show' + (err ? ' err' : ''); t.innerHTML = ic(err ? 'alert' : 'check', 14) + '<span>' + esc(m) + '</span>'; clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2200); }
@@ -145,7 +145,7 @@ var ADM = [['dash', 'Tổng quan', 'activity'], ['orders', 'Đơn hàng', 'file'
 var RANGE_TABS = ['dash', 'orders', 'tx'];
 var ordersIn = (a, b) => ORD.filter(o => o.ts >= a && o.ts <= b);
 function sums(l) { const ok = l.filter(countsRev); const rev = ok.reduce((s, o) => s + o.total, 0), cost = ok.reduce((s, o) => s + o.costTotal, 0); return { rev, cost, profit: rev - cost, n: ok.length, all: l.length, fail: l.filter(o => o.st === 'FAIL').length }; }
-var deltaHtml = (a, b) => { if (!b) return '<span class="delta flat">—</span>'; const d = (a - b) / b * 100; if (Math.abs(d) < .05) return `<span class="delta flat">0%</span>`; return `<span class="delta ${d > 0 ? 'up' : 'down'}">${ic(d > 0 ? 'arrUp' : 'arrDn', 11)}${fmtPct(Math.abs(d))}</span>`; };
+var deltaHtml = (a, b) => { if (!a) return ''; if (!b) return '<span class="delta flat">—</span>'; const d = (a - b) / b * 100; if (Math.abs(d) < .05) return `<span class="delta flat">0%</span>`; return `<span class="delta ${d > 0 ? 'up' : 'down'}">${ic(d > 0 ? 'arrUp' : 'arrDn', 11)}${fmtPct(Math.abs(d))}</span>`; };
 var needCount = () => ORD.filter(o => NOW - o.ts < DAY && (o.st === 'FAIL' || o.pay === 'PENDING')).length;
 var supDays = () => { const w = sums(ordersIn(NOW - 7 * DAY, NOW)); const avg = w.cost / 7; return avg ? SUP.balance / avg : 99; };
 

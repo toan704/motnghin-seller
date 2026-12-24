@@ -40,9 +40,10 @@ async function boot() {
   if (!['shop', 'history', 'admin', 'topup', 'account', 'support', 'api'].includes(tab)) tab = 'shop';
   if ((tab === 'admin' && !isAdmin()) || (tab === 'api' && !PUB.api)) tab = 'shop'; if ((tab === 'history' || tab === 'topup' || tab === 'account' || tab === 'support') && !ME) tab = 'shop';
   go(tab, adm || 'dash'); renderShop(); renderBuy();
+  if (ME && ME.role !== 'admin' && !LOAD.mine) setTimeout(() => { if (ME && !LOAD.mine) loadMine().then(() => { if (S.tab === 'history') renderHist(); }).catch(() => { }); }, 500);
   await splashFinishBoot();
-  connectStream(); setInterval(() => { NOW = Date.now(); }, 30000);
   setTimeout(showNotice, 600);
+  connectStream(); setInterval(() => { NOW = Date.now(); }, 30000);
 }
 window.addEventListener('hashchange', () => { const h = (location.hash || '').replace('#', '').split('/'); if (h[0] && (h[0] !== S.tab || (h[1] && h[1] !== S.adm))) go(h[0], h[1]); });
 boot();

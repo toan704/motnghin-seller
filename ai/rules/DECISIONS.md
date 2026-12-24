@@ -806,3 +806,16 @@ Trang khách trên PC: bốn nút nằm góc phải trên trang Cửa hàng, có
 
 ## D-206 (24/12) Không tự dời chỗ thành phần
 - Khi soát lỗi hoặc trau chuốt, không chuyển nút, menu, thanh công cụ sang chỗ khác nếu chủ dự án không yêu cầu. Thấy nên dời thì hỏi trước. Kiểm: `owner_check.py` đo vị trí cụm công cụ.
+
+## D-207 (24/12) Màu icon theo việc của nút
+- Nút phụ và mục menu: icon thêm, xác nhận, đổi mới xanh lá; xem, sửa, sao chép, gửi, tải, kết nối, hỗ trợ xanh dương; tiền (ví, hoàn tiền, quy tắc %) vàng đậm; xóa, từ chối, đăng xuất đỏ. Chữ giữ màu thường, nền không tô. Nút chính vẫn cam chữ trắng. Khối 66 của `polish.css`, dựa trên lớp `i-<tên icon>`.
+- Tăng xanh lá, giảm đỏ. Chưa có số liệu trong kỳ thì không ghi "giảm 100%".
+
+## D-208 (24/12) Dữ liệu phải về dưới 100ms
+- Đọc cơ sở dữ liệu dùng một kết nối giữ sẵn mỗi luồng (`database._reader`). Không vẽ mã QR cho lần nạp đã xong. Khách được tải sẵn Lịch sử lúc rảnh. Kiểm: `test_fast.py`, `speed_check.py`.
+
+## D-209 (24/12) Chữ hiện đủ, không lặp, không trong suốt
+- Tên, email, nội dung thông báo xuống dòng chứ không cắt "...". Riêng mô tả ở thẻ sản phẩm tối đa ba dòng vì popup mua hiện đủ. Kiểm: `tidy_check.py`.
+- Phần dính (tiêu đề bảng, thanh nút) luôn nền đặc, kể cả khi bật gương mờ; popup có bảng gần như đặc (98%), popup thường 95%. Kiểm: `opaque_check.py`.
+- Cùng một thông báo trong 6 giờ chỉ báo một lần. Nhật ký không lặp tên người và tên việc. Mặt hàng trùng tên sản phẩm thì ghi "Đã gắn". Khách ngoại tuyến thì để trống.
+- Điện thoại, tablet: kênh liên hệ hiện ở đầu trang Cửa hàng, cuộn xuống xem hàng thì thu vào để không che giá và nút mua.

@@ -55,3 +55,9 @@
   const look = n => { if (n.classList.contains('open')) { if (!seen.has(n)) { seen.add(n); M.sheet(n.querySelector('.modal, .drawer')); } } else seen.delete(n); };
   new MutationObserver(l => { for (const m of l) { const n = m.target; if (n.classList && (n.classList.contains('modal-bg') || n.classList.contains('drawer-bg'))) look(n); else if (n.classList && n.classList.contains('tb-menu') && n.classList.contains('open') && !seen.has(n)) { seen.add(n); M.menu(n, n.previousElementSibling); } else if (n.classList && n.classList.contains('tb-menu') && !n.classList.contains('open')) seen.delete(n); } }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class'] });
 })();
+(function () {
+  const Q = '.utabs, .bz-ch, .adm-tabs', set = e => e.classList.toggle('more-r', innerWidth <= 900 && e.scrollWidth - e.clientWidth - e.scrollLeft > 6);
+  let t = 0; const all = () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => document.querySelectorAll(Q).forEach(e => { if (e.offsetWidth) set(e); })); };
+  document.addEventListener('scroll', e => { if (e.target.matches && e.target.matches(Q)) set(e.target); }, { capture: true, passive: true });
+  document.addEventListener('click', () => { if (innerWidth <= 900) setTimeout(all, 240); }); addEventListener('resize', all); setTimeout(all, 1500);
+})();

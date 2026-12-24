@@ -1,6 +1,7 @@
 import copy
 import json
 import sqlite3
+import threading
 import time
 from contextlib import contextmanager, suppress
 from typing import Any, Dict, Iterator, List, Optional
@@ -343,20 +344,43 @@ def _d(r: Optional[sqlite3.Row]) -> Optional[Dict[str, Any]]:
     return dict(r) if r is not None else None
 
 
-def q(sql: str, args: tuple = ()) -> List[Dict[str, Any]]:
-    c = connect()
-    try:
-        return [dict(r) for r in c.execute(sql, args).fetchall()]
-    finally:
+_tls = threading.local()
+
+
+def _reader() -> sqlite3.Connection:
+    """Mỗi luồng giữ sẵn một kết nối để đọc: mở kết nối mới tốn gần nửa mili giây, một màn có thể đọc hàng trăm lần."""
+    p = str(config.DB_PATH)
+    if getattr(_tls, "path", None) != p:
+        _drop()
+        _tls.conn, _tls.path = connect(), p
+    return _tls.conn
+
+
+def _drop() -> None:
+    c = getattr(_tls, "conn", None)
+    _tls.conn = _tls.path = None
+    if c is not None:
         c.close()
+
+
+def _read(sql: str, args: tuple, many: bool) -> Any:
+    try:
+        cur = _reader().execute(sql, args)
+        try:
+            return cur.fetchall() if many else cur.fetchone()
+        finally:
+            cur.close()  # trả khóa đọc ngay, không giữ bản cũ của dữ liệu
+    except sqlite3.Error:
+        _drop()
+        raise
+
+
+def q(sql: str, args: tuple = ()) -> List[Dict[str, Any]]:
+    return [dict(r) for r in _read(sql, args, True)]
 
 
 def one(sql: str, args: tuple = ()) -> Optional[Dict[str, Any]]:
-    c = connect()
-    try:
-        return _d(c.execute(sql, args).fetchone())
-    finally:
-        c.close()
+    return _d(_read(sql, args, False))
 
 
 def ex(sql: str, args: tuple = ()) -> int:

@@ -8,8 +8,8 @@ B = os.environ.get("BASE", "http://127.0.0.1:8090")
 LIST = """()=>{const e=[...document.querySelectorAll('.sp-list')].find(x=>x.offsetWidth);e.scrollTop=200;
 const day=Math.abs(innerHeight-e.getBoundingClientRect().bottom)<2, app=[...document.querySelectorAll('body,.app')].every(x=>x.scrollHeight-x.clientHeight<2);
 return day&&app&&(e.scrollTop>0||e.scrollHeight-e.clientHeight<2)}"""
-DOWN = """()=>new Promise(r=>{const M=[...document.querySelectorAll('.sp-m')].find(x=>x.offsetWidth),d=M.querySelector('.sp-dn'),bad=[];let y=0;
-const go=()=>{M._stuck=false;M.scrollTop=y;setTimeout(()=>{if(!M.classList.contains('away')){return r(bad.length===0)}const b=d.getBoundingClientRect();for(const p of [.15,.5,.85]){const t=document.elementFromPoint(b.x+b.width/2,b.y+b.height*p);if(!d.contains(t))bad.push(y)}
+DOWN = """()=>new Promise(r=>{const M=[...document.querySelectorAll('.sp-m')].find(x=>x.offsetWidth),bad=[];let y=0;
+const go=()=>{M._stuck=false;M.scrollTop=y;setTimeout(()=>{if(!M.classList.contains('away')){return r(bad.length===0)}const d=M.querySelector('.sp-dn'),b=d.getBoundingClientRect();for(const p of [.15,.5,.85]){const t=document.elementFromPoint(b.x+b.width/2,b.y+b.height*p);if(!d.contains(t))bad.push(y)}
 y+=23;y<400?go():r(bad.length===0)},190)};go()})"""
 ok = n = 0
 with sync_playwright() as p:

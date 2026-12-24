@@ -49,10 +49,11 @@
     if (window.__setTitleN) window.__setTitleN(NF.unread);
   }
 
+  const uniq = l => { const k = new Set(); return l.filter(n => { const x = n.grp === 'support' ? 'i' + n.id : n.title + '|' + (n.body || ''); return k.has(x) ? false : k.add(x); }); };
   const row = n => { const g = gInfo(n.grp); return `<button type="button" class="nf-i ${n.read && !NF.hl.has(n.id) ? '' : 'un'}" data-id="${n.id}" onclick="nfOpen(${n.id})"><span class="nf-ic g-${esc(n.grp)}">${ic(g[2], 15)}</span><span class="nf-tx"><b>${esc(n.title)}</b>${n.body ? `<span>${esc(n.body)}</span>` : ''}<small>${ago(n.created_at)}</small></span></button>`; };
   const chips = () => '';
   const cats = () => { if (!isA()) return ''; const c = {}; NF.items.forEach(n => { c[n.grp] = (c[n.grp] || 0) + 1; }); return `<div class="nf-cats">${[['', 'Tất cả', NF.items.length]].concat(GA.map(g => [g[0], g[1], c[g[0]] || 0])).map(x => `<button type="button" class="${(NF.filter || '') === x[0] ? 'on' : ''}" onclick="nfFilter('${x[0]}')">${x[1]}${x[2] ? `<i class="tnum">${x[2]}</i>` : ''}</button>`).join('')}</div>`; };
-  const list = (max) => { const l = NF.items.filter(n => !NF.filter || n.grp === NF.filter).slice(0, max || 200); return l.length ? l.map(row).join('') : `<div class="nf-empty"><b>Chưa có thông báo</b><span>${isA() ? 'Đơn, tiền nạp và yêu cầu hỗ trợ mới sẽ tự hiện ở đây.' : 'Phản hồi hỗ trợ sẽ tự hiện ở đây.'}</span></div>`; };
+  const list = (max) => { const l = NF.items.filter(n => !NF.filter || n.grp === NF.filter).slice(0, max || 200); return l.length ? uniq(l).map(row).join('') : `<div class="nf-empty"><b>Chưa có thông báo</b><span>${isA() ? 'Đơn, tiền nạp và yêu cầu hỗ trợ mới sẽ tự hiện ở đây.' : 'Phản hồi hỗ trợ sẽ tự hiện ở đây.'}</span></div>`; };
 
   function paintPanel() {
     const p = document.getElementById('nfPanel'); if (!p) return;

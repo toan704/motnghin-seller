@@ -29,8 +29,10 @@ Cập nhật 23/12/2026. Trái với luật cũ ở DECISIONS.md thì theo file 
 - Mỗi nguồn hàng một logo riêng (`kit.src`): khung bo nhỏ nền rất nhạt, hình cùng tông màu trầm, dùng giống nhau ở mọi màn. Không nền đặc, không màu rực, không icon trần nhiều màu.
 
 ## Tài liệu API
-- Năm mục: Kết nối, Số dư, Sản phẩm, Mua hàng, Xem đơn. Mỗi mục một câu, địa chỉ, bảng tham số ngắn, ô Gửi và ô Nhận. Danh mục trái đứng yên, chỉ nội dung cuộn. Trông như GitBook: icon ở danh mục và tiêu đề, chữ bên trái mã bên phải, hộp gợi ý có icon, thẻ trang trước sau.
+- Dùng đúng Swagger UI bản gốc (D-205), khóa của khách nằm trên cùng, tạo xong tự điền vào Authorize.
 - Thao tác tạo (khóa API) chỉ một nút, bấm là xong. Không hỏi tên, quyền, địa chỉ IP hay thứ gì đoán được.
+
+- Icon trong nút phụ có màu theo việc: thêm xanh lá, xem sửa gửi xanh dương, tiền vàng đậm, xóa từ chối đỏ; chữ màu thường.
 
 ## Chữ và số
 - Mảnh, nhỏ, đều: thân 13 đến 14px, tiêu đề mục 13 đến 14px độ đậm 500, số lớn 20 đến 22px. Không khối nào to đậm hơn hẳn phần còn lại.

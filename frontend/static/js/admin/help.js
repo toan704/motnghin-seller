@@ -18,7 +18,7 @@
     const v = m.querySelector('video'), B = [...m.querySelectorAll('.hp-l button')], p = d.parts.find(x => x.k === k), jump = s => { v.currentTime = s + .05; const r = v.play(); r && r.catch(() => {}); };
     const mark = () => { let i = -1; B.forEach((b, n) => { if (v.currentTime >= +b.dataset.s) i = n; }); B.forEach((b, n) => b.classList.toggle('on', n === i)); };
     B.forEach(b => { b.onclick = () => jump(+b.dataset.s); }); v.addEventListener('timeupdate', mark); v.addEventListener('seeked', mark); m.querySelector('.hp-f').onclick = () => full(v); v.addEventListener('dblclick', () => { if (!document.fullscreenElement) full(v); });
-    const s = p ? p.s : 0; if (v.readyState) jump(s); else v.addEventListener('loadedmetadata', () => jump(s), { once: true });
+    const s = p ? p.s : 0; B.forEach(b => b.classList.toggle('on', +b.dataset.s === s)); if (v.readyState) jump(s); else v.addEventListener('loadedmetadata', () => jump(s), { once: true });
   };
   document.addEventListener('click', e => {
     if (!window.S || S.tab !== 'admin' || !isAdmin()) return;

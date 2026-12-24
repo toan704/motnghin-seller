@@ -63,7 +63,7 @@
   window.apiDraw = async function () {
     const h = document.getElementById('apBody'); if (!h) return; const n = ++drawing, s = [window.LANG ? LANG() : 'vi', (PUB && PUB.public_url) || ''].join('|');
     if (!document.getElementById('apSw') || sig !== s) {
-      ui = null; sig = s; h.innerHTML = `<div id="apSw"><section id="apKeys" slot="keys">${keyBox()}</section></div>`;
+      ui = null; sig = s; h.innerHTML = `<div id="apSw"><section id="apKeys" slot="keys">${keyBox()}</section><div class="sw-sk" aria-hidden="true">${'<i class="skl"></i>'.repeat(9)}</div></div>`;
       let css; try { css = await load(); } catch (e) { sig = ''; toast('Chưa tải được tài liệu API, thử lại sau ít giây', 1); return; }
       const w = document.getElementById('apSw'); if (n !== drawing && w.shadowRoot) return;
       const r = w.shadowRoot || w.attachShadow({ mode: 'open' }); r.innerHTML = `<style>${css.replace(/html\.dark-mode/g, '.dark-mode')}</style><style>${FIT}</style><div class="sw-t"><div></div></div>`; theme();
@@ -71,6 +71,7 @@
     }
     keyDraw(); if (ME) { try { keys = (await API.get('/api/me/keys')).keys; keyDraw(); } catch (e) { toast(e.message, 1); } }
   };
+  document.addEventListener('pointerover', e => { if (!lib && e.target.closest && e.target.closest('.rl[onclick*="\'api\'"]')) load().catch(() => {}); });
   window.apiTo = id => { const w = document.getElementById('apSw'), b = w && w.shadowRoot && w.shadowRoot.querySelector(`[id^="operations-"][id$="-${id}"]`); if (!b) return false; if (!b.classList.contains('is-open')) b.querySelector('.opblock-summary-control').click(); b.scrollIntoView({ block: 'start' }); return true; };
   let busy = false;
   window.apiNew = async () => {
