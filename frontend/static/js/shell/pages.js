@@ -40,10 +40,11 @@ function initPages() {
 function tbarRender() {
   const v = $('#view-shop'); if (!v) return; let top = $('#shopTop');
   if (!top) { v.insertAdjacentHTML('afterbegin', '<div class="shop-top" id="shopTop"><div class="tbar" id="tbar"></div></div>'); top = $('#shopTop'); const c = $('#catRail'); if (c) top.insertBefore(c, top.firstChild); const pb = $('#promoBanner'); if (pb) top.insertAdjacentElement('afterend', pb); }
-  const t = $('#tbar'), dark = document.documentElement.getAttribute('data-theme') === 'dark';
-  t.innerHTML = ME ? (ME.imp ? `<button class="tb-adm" onclick="impExit()" data-tip="Về admin">${ic('undo', 15)}<span>Về admin</span></button>` : '') :
-    `<button class="tb-ic" onclick="toggleTheme();tbarRender();renderRail()" aria-label="Sáng, tối" data-tip="Sáng, tối">${ic(dark ? 'sun' : 'moon', 16)}</button><div class="lang-w"></div><button class="btn btn-primary btn-sm" onclick="openAuth('login')">${ic('login', 14)}Đăng nhập</button>`;
-  top.classList.toggle('bare', !!ME && !ME.imp);
+  const t = $('#tbar'), dark = document.documentElement.getAttribute('data-theme') === 'dark', isA = typeof isAdmin === 'function' && isAdmin();
+  t.innerHTML = `<button class="tb-ic" onclick="toggleTheme();tbarRender();renderRail()" aria-label="Sáng, tối" data-tip="Sáng, tối">${ic(dark ? 'sun' : 'moon', 16)}</button>${window.supBell ? supBell('tb-ic') : ''}<div class="lang-w"></div>` +
+    (ME && ME.imp ? `<button class="tb-adm" onclick="impExit()" data-tip="Về admin">${ic('undo', 15)}<span>Về admin</span></button>` : '') +
+    (isA ? `<button class="tb-adm" onclick="go('admin',S.adm||'dash')" data-tip="Quản trị">${ic('shield', 15)}<span>Quản trị</span></button>` : '') +
+    (ME ? `<div class="tb-acc"><button class="tb-ic" onclick="tbMenu(event)" aria-label="Tài khoản" data-tip="Tài khoản">${ic('user', 16)}</button><div class="tb-menu" id="tbMenu"><div class="tb-mh">${esc(ME.username)}</div><button onclick="tbMenu();go('account')">${ic('user', 15)}Tài khoản</button><button class="dg" onclick="tbMenu();doLogout()">${ic('logout', 15)}Đăng xuất</button></div></div>` : `<button class="btn btn-primary btn-sm" onclick="openAuth('login')">${ic('login', 14)}Đăng nhập</button>`);
   if (window.langRender) langRender();
 }
 async function impExit() { try { await API.post('/api/impersonate/exit'); location.reload(); } catch (e) { toast(e.message, 1); } }

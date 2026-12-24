@@ -43,7 +43,7 @@ async def _lifespan(_app):
     yield
 
 
-app = FastAPI(title="motnghin", docs_url=None, redoc_url=None, lifespan=_lifespan)
+app = FastAPI(title="motnghin", docs_url=None, redoc_url=None, openapi_url=None, lifespan=_lifespan)
 app.add_middleware(GZipMiddleware, minimum_size=800)
 
 

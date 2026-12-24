@@ -767,11 +767,11 @@ Chữ gốc là tiếng Việt, bản dịch ở `frontend/pipeline/lang.tsv`, d
 ## D-197 (23/12) Chủ cửa hàng thấy đúng như khách
 Trang Cửa hàng khi quản trị đăng nhập giống hệt khi chưa đăng nhập, không lẫn hàng thử. Hàng thử chỉ hiện với tài khoản thu_. Kiểm: test_admin_storefront_same_as_guest.
 
-## D-198 (23/12) Công cụ chung nằm một chỗ
-Khách đã đăng nhập trên PC: sáng tối, chuông, ngôn ngữ, tài khoản nằm cuối thanh bên như trang quản trị, trang nào cũng có; Cửa hàng không còn hàng nút riêng phía trên. Mép phải các trang thẳng nhau, chừa chỗ cho nút liên hệ nên không che thẻ hàng. Kiểm: `owner_check.py`.
+## D-198 (23/12, sửa 24/12) Chỗ của nút sáng tối, chuông, ngôn ngữ, tài khoản
+Trang khách trên PC: bốn nút nằm góc phải trên trang Cửa hàng, có thêm nút Quản trị với chủ cửa hàng; KHÔNG đưa xuống thanh bên. Trang quản trị: sáng tối, chuông, ngôn ngữ ở đáy thanh bên. Ngày 23/12 AI tự gom xuống thanh bên khi soát lỗi, chủ dự án không yêu cầu và bắt trả lại. Mép phải các trang thẳng nhau, chừa chỗ cho nút liên hệ. Kiểm: `owner_check.py`.
 
 ## D-199 Tài liệu API gọn, tiêu đề bảng dính không hở (thay phần thẻ và hộp màu của D-185)
-- Trang API chỉ còn: khóa của bạn, gọi thử, bốn lệnh gọi. Không thẻ lặp lại danh mục, không hộp cảnh báo màu, không nút trang trước/sau, không vòng số bước, không khung viền quanh mã. Điều cần nhớ là một dòng chữ xám. Điện thoại: năm tab vừa một hàng, không cuộn ngang.
+- (Đã thay bằng D-205) Trang API chỉ còn: khóa của bạn, gọi thử, bốn lệnh gọi. Không thẻ lặp lại danh mục, không hộp cảnh báo màu, không nút trang trước/sau, không vòng số bước, không khung viền quanh mã. Điều cần nhớ là một dòng chữ xám. Điện thoại: năm tab vừa một hàng, không cuộn ngang.
 - Tiêu đề bảng dính không được để lọt chữ phía trên ở mọi mức phóng: bảng có tiêu đề dính dùng border-collapse separate. Kiểm: `ai/kit/gap_check.py`.
 
 ## D-200 Hỗ trợ trên điện thoại chỉ cuộn danh sách
@@ -798,3 +798,11 @@ Khách đã đăng nhập trên PC: sáng tối, chuông, ngôn ngữ, tài kho�
 - Tên hiển thị là "Tài liệu API" (khách) và "API" (quản trị, cột Mua qua). Không gọi là "API đại lý": ai cũng có thể nối.
 - Giao diện không viết câu răn dạy kiểu "Giữ khóa ở máy chủ, đừng đặt trong trang web". Chỉ ghi điều người dùng cần để làm xong việc.
 - Kiểm: lint `noi-dung-thua`.
+
+## D-205 (24/12) Tài liệu API dùng Swagger UI chính thức (thay phần trang API của D-180, D-185, D-199)
+- Nhúng Swagger UI bản gốc ở `frontend/static/vendor/swagger` (Apache-2.0, giữ tệp LICENSE), trong shadow DOM. Chỉ chỉnh phông, lề, chỗ chạm; không vẽ lại màu và bố cục.
+- Khóa của bạn nằm dưới phần giới thiệu; tạo khóa xong tự điền vào Authorize. Rời trang thì quên khóa.
+- Thêm hoặc đổi đường `/api/v1` thì sửa `spec()` trong `apidoc.js` và `lang.tsv`. Kiểm: `test_apidoc.py`, `owner_check.py`.
+
+## D-206 (24/12) Không tự dời chỗ thành phần
+- Khi soát lỗi hoặc trau chuốt, không chuyển nút, menu, thanh công cụ sang chỗ khác nếu chủ dự án không yêu cầu. Thấy nên dời thì hỏi trước. Kiểm: `owner_check.py` đo vị trí cụm công cụ.

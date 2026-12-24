@@ -145,6 +145,7 @@ Giao diện tĩnh được sinh bởi `frontend/pipeline/build.py` từ `fronten
 - **Popup**: khóa cuộn nền khi mở (`body.has-modal`), kích thước cố định, căn giữa kể cả mobile.
 - **Tooltip**: thuộc tính `data-tip`, vẽ bằng lớp nổi trong `core/layers.js`.
 - **Hướng dẫn sản phẩm**: bài viết, ảnh, video, tệp, liên kết trong trang sửa sản phẩm (`catalog/editor_guide.js`, `services/content.py`); tệp tối đa 100 MB, để ngoài thư mục công khai, có thể khóa cho người đã mua.
+- **Tài liệu API**: Swagger UI bản gốc ở `static/vendor/swagger`, mô tả lệnh trong `shop/apidoc.js` (hàm `spec`), khớp với `api/partner.py` nhờ `test_apidoc.py`.
 - **Video hướng dẫn quản trị**: bấm tiêu đề màn là mở video của màn đó (`admin/help.js`, `api/admin_help.py`, tệp ở `backend/app/help`), chỉ quản trị xem được. Tổng quan và Hỗ trợ: bấm lại mục đang chọn ở thanh bên. Kiểm bằng `ai/kit/help_check.py`.
 - **Khung focus**: không viền đen mặc định; chỉ bàn phím mới thấy vòng nhạt.
 - **Menu mobile**: trạng thái nằm ở `RAIL_OPEN`, đổi qua `railToggle()`; chưa đăng nhập thì giao diện tối và ngôn ngữ nằm ngoài thanh trên.

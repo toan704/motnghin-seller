@@ -2826,3 +2826,52 @@ Hướng dẫn: Cấu hình	Guide: Settings	คู่มือ: ตั้งค�
 Trả lời, xử lý	Reply and resolve	ตอบและจัดการ
 Chọn hàng	Pick items	เลือกสินค้า
 Kết nối nguồn	Connect a source	เชื่อมต่อแหล่งสินค้า
+Dữ liệu gửi chưa đúng, hoặc ví không đủ tiền	Invalid data, or not enough balance	ข้อมูลไม่ถูกต้อง หรือยอดเงินไม่พอ
+Thiếu khóa hoặc khóa không đúng	Missing or invalid key	ไม่มีคีย์หรือคีย์ไม่ถูกต้อง
+Khóa không có quyền này	This key is not allowed to do that	คีย์นี้ไม่มีสิทธิ์
+Số dòng mỗi trang	Rows per page	จำนวนแถวต่อหน้า
+Tổng số dòng	Total rows	จำนวนแถวทั้งหมด
+Mã riêng bạn đã gửi	The ref you sent	ref ที่คุณส่งมา
+processing: đang lấy hàng. completed: đã giao. failed: không giao được, tiền đã hoàn vào ví	processing: getting the item. completed: delivered. failed: not delivered, refunded to wallet	processing: กำลังเตรียมสินค้า completed: ส่งแล้ว failed: ส่งไม่ได้ คืนเงินเข้ากระเป๋าแล้ว
+Số tài khoản đã giao	Accounts delivered	จำนวนบัญชีที่ส่งแล้ว
+Tiền đã trừ	Amount charged	ยอดที่หัก
+Tiền đã hoàn	Amount refunded	ยอดที่คืน
+Giây Unix	Unix seconds	วินาที Unix
+Hết bảo hành, giây Unix	Warranty end, Unix seconds	วันหมดประกัน วินาที Unix
+Lý do khi đơn lỗi	Reason when the order failed	เหตุผลเมื่อคำสั่งซื้อผิดพลาด
+Xem sản phẩm, mua hàng và nạp ví từ web hoặc bot của bạn. Số tiền tính bằng đồng, thời gian là giây Unix.	View products, buy and top up from your own website or bot. Amounts are in VND, times are Unix seconds.	ดูสินค้า ซื้อ และเติมเงินจากเว็บหรือบอทของคุณ จำนวนเงินเป็นดองเวียดนาม เวลาเป็นวินาที Unix
+Số tiền còn trong ví	Money left in the wallet	ยอดเงินคงเหลือในกระเป๋า
+Danh sách sản phẩm	List products	รายการสินค้า
+Tìm theo tên hoặc sku	Search by name or sku	ค้นหาด้วยชื่อหรือ sku
+Chỉ lấy hàng đang còn	Only items in stock	เฉพาะสินค้าที่มีของ
+Một sản phẩm	One product	สินค้าหนึ่งรายการ
+Trừ tiền trong ví và trả tài khoản ngay. Bấm Execute ở đây là mua thật. Gửi lại cùng ref sẽ nhận đơn cũ, không trừ tiền hai lần.	Charges the wallet and returns the accounts right away. Pressing Execute here is a real purchase. Sending the same ref again returns the old order and does not charge twice.	หักเงินจากกระเป๋าและส่งบัญชีทันที การกด Execute ที่นี่คือการซื้อจริง ส่ง ref เดิมซ้ำจะได้คำสั่งซื้อเดิม ไม่หักเงินซ้ำ
+true khi ref đã có đơn từ trước	true when this ref already has an order	true เมื่อ ref นี้มีคำสั่งซื้ออยู่แล้ว
+Danh sách đơn	List orders	รายการคำสั่งซื้อ
+Không kèm tài khoản đã giao, muốn lấy thì xem từng đơn.	Delivered accounts are not included, open each order to get them.	ไม่รวมบัญชีที่ส่งแล้ว หากต้องการให้ดูทีละคำสั่งซื้อ
+Tìm theo mã riêng của bạn	Find by your own ref	ค้นหาด้วย ref ของคุณ
+Đơn đang processing thì gọi lại mỗi 5 giây cho đến khi có kết quả.	While an order is processing, call again every 5 seconds until it has a result.	ถ้าคำสั่งซื้อยัง processing ให้เรียกซ้ำทุก 5 วินาทีจนกว่าจะมีผล
+Tạo mã nạp	Create a top-up	สร้างรหัสเติมเงิน
+Trả về tài khoản nhận, nội dung chuyển khoản và ảnh QR.	Returns the receiving account, the transfer note and a QR image.	ส่งคืนบัญชีรับเงิน ข้อความโอน และรูป QR
+Số tiền muốn nạp	Amount to top up	จำนวนเงินที่ต้องการเติม
+Xem mã nạp	View a top-up	ดูรหัสเติมเงิน
+Dán khóa đã tạo ở đầu trang.	Paste the key created at the top of the page.	วางคีย์ที่สร้างไว้ด้านบนของหน้า
+Mã sản phẩm, dùng khi mua	Product ID, used when buying	รหัสสินค้า ใช้ตอนซื้อ
+Giá một tài khoản	Price per account	ราคาต่อบัญชี
+Số mua được ngay	How many you can buy now	จำนวนที่ซื้อได้ทันที
+true thì phải gửi email khi mua	true means an email is required when buying	true คือต้องส่งอีเมลตอนซื้อ
+Số ngày bảo hành	Warranty days	จำนวนวันรับประกัน
+Mã riêng của bạn cho đơn này	Your own ref for this order	ref ของคุณสำหรับคำสั่งซื้อนี้
+Chỉ cần khi sản phẩm có need_email	Only when the product has need_email	เฉพาะเมื่อสินค้ามี need_email
+Tài khoản đã giao	Delivered accounts	บัญชีที่ส่งแล้ว
+pending: chờ chuyển khoản. paid: đã vào ví. expired: hết hạn	pending: waiting for the transfer. paid: credited. expired: timed out	pending: รอการโอน paid: เข้ากระเป๋าแล้ว expired: หมดอายุ
+Số tiền đã vào ví	Amount credited	ยอดที่เข้ากระเป๋าแล้ว
+Nội dung chuyển khoản, ghi đúng từng chữ	Transfer note, copy it exactly	ข้อความโอน พิมพ์ให้ตรงทุกตัว
+Ảnh QR	QR image	รูป QR
+Âm là tiền ra	Negative means money out	ค่าลบคือเงินออก
+Số dư sau giao dịch	Balance after the transaction	ยอดเงินหลังทำรายการ
+Mã đơn hoặc mã nạp	Order or top-up code	รหัสคำสั่งซื้อหรือรหัสเติมเงิน
+Lý do, đọc được ngay	Readable reason	เหตุผลที่อ่านได้ทันที
+Mã lỗi để bot xử lý	Error code for your bot	รหัสข้อผิดพลาดสำหรับบอท
+Cất khóa ngay, rời trang là không xem lại được. Khóa này đã điền sẵn vào Authorize.	Save the key now, it is not shown again after you leave. It is already filled in Authorize.	เก็บคีย์ทันที ออกจากหน้าแล้วดูอีกไม่ได้ คีย์นี้ใส่ใน Authorize ให้แล้ว
+Chưa tải được tài liệu API, thử lại sau ít giây	Could not load the API docs, try again in a few seconds	โหลดเอกสาร API ไม่ได้ ลองใหม่ในอีกไม่กี่วินาที

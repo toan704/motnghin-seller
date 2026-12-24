@@ -187,13 +187,15 @@ D:758 D-194 (23/12) Phân chia lợi nhuận trong Kinh doanh (không dùng ch�
 D:761 D-195 (23/12) Tạm dừng bảo hành từng khách
 D:764 D-196 (23/12) Ba ngôn ngữ: Việt, Anh, Thái
 D:767 D-197 (23/12) Chủ cửa hàng thấy đúng như khách
-D:770 D-198 (23/12) Công cụ chung nằm một chỗ
+D:770 D-198 (23/12, sửa 24/12) Chỗ của nút sáng tối, chuông, ngôn ngữ, tà…
 D:773 D-199 Tài liệu API gọn, tiêu đề bảng dính không hở (thay phần thẻ v…
 D:777 D-200 Hỗ trợ trên điện thoại chỉ cuộn danh sách
 D:780 D-201 Gương mờ bật tắt được
 D:785 D-202 Khách không hủy được đơn đang chuẩn bị (thay phần khách tự hủ…
 D:790 D-203 Bấm tiêu đề màn quản trị là mở video hướng dẫn
 D:797 D-204 Tài liệu API là cho mọi người, không câu dặn dò thừa
+D:802 D-205 (24/12) Tài liệu API dùng Swagger UI chính thức (thay phần tr…
+D:807 D-206 (24/12) Không tự dời chỗ thành phần
 R:7 2026-12-07  Popup chi tiết khách trên mobile bị cắt nhãn bên trái
 R:8 2026-12-07  Popup hoàn tiền: ô nhập lệch trái, nút Hoàn đỏ đậm khác nút c…
 R:9 2026-12-07  Nội dung chuyển khoản thiếu tên khách
