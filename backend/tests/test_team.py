@@ -14,8 +14,8 @@ def two(monkeypatch):
     team._init()
     for t in ("share_members", "team_events", "team_sent"):
         db.ex(f"DELETE FROM {t}")
-    share.member_save(0, "An", None)
-    share.member_save(0, "Bình", None)
+    for n in ("An", "Bình"):
+        db.ex("INSERT INTO share_members(name, created_at) VALUES(?,1)", (n,))
     return [m["id"] for m in db.q("SELECT id FROM share_members ORDER BY id")] + [got]
 
 
@@ -70,3 +70,49 @@ def test_every_event_reaches_bell():
 
     assert set(db.EVENTS) == set(inbox.ADMIN_GROUP)
     assert set(db.DEFAULT_SETTINGS["telegram"]["events"]) == set(db.EVENTS) == set(db.DEFAULT_SETTINGS["mail"]["owner_events"])
+
+
+def test_members_are_system_accounts():
+    """Người trong nhóm là tài khoản có sẵn: tìm ra, thêm vào, tên đi theo tài khoản; người nhập tên tay từ trước gắn lại không mất tiền góp."""
+    share._init()
+    db.ex("DELETE FROM share_members")
+    ids = [db.ex("INSERT OR REPLACE INTO users(username, pass_hash, full_name, email, role, blocked, created_at) VALUES(?,'x',?,?,?,?,1)", x) for x in (("tm_cau", "Cậu Admin", "cau@x.vn", "admin", 0), ("tm_lan", "", "lan@x.vn", "user", 0), ("tm_khoa", "Bị khóa", "", "user", 1))]
+    try:
+        assert ids[0] in [u["id"] for u in share.accounts("")] and ids[1] not in [u["id"] for u in share.accounts("")], "chưa gõ thì chỉ gợi ý quản trị"
+        assert [u["name"] for u in share.accounts("tm_")] == ["Cậu Admin", "tm_lan"], "tài khoản bị khóa không hiện"
+        a = share.member_add(ids[0])
+        assert ids[0] not in [u["id"] for u in share.accounts("tm_")]
+        for bad in (ids[0], ids[2], 0, 999999):
+            with pytest.raises(BizError):
+                share.member_add(bad)
+        db.ex("UPDATE users SET full_name='Cậu Mới' WHERE id=?", (ids[0],))
+        m = share.people(True)[0]
+        assert (m["name"], m["email"], m["username"]) == ("Cậu Mới", "cau@x.vn", "tm_cau")
+        share.member_off(a)
+        assert share.member_add(ids[0]) == a, "quay lại đúng dòng cũ"
+        old = db.ex("INSERT INTO share_members(name, created_at) VALUES('Huy gõ tay',1)")
+        assert share.member_add(ids[1], old) == old and share.people()[-1]["name"] == "tm_lan"
+        share.member_set(old, 2, "lan@x.vn", "")
+        assert db.one("SELECT email, part FROM share_members WHERE id=?", (old,)) == {"email": "", "part": 2}, "trùng email tài khoản thì không chép riêng"
+    finally:
+        db.ex("DELETE FROM share_members")
+        db.ex("DELETE FROM users WHERE username LIKE 'tm_%'")
+
+
+def test_tasks():
+    """Giao việc cho tài khoản trong nhóm: phải có người, đánh dấu xong được, xóa được."""
+    share._init()
+    db.ex("DELETE FROM share_members")
+    i = db.ex("INSERT INTO share_members(name, created_at) VALUES('An',1)")
+    for bad in ({"title": "", "who": [i]}, {"title": "Đăng bài", "who": []}, {"title": "Đăng bài", "who": [999]}):
+        with pytest.raises(BizError):
+            team.task_save(bad, "admin")
+    a = team.task_save({"title": "Đăng bài CapCut", "who": [i], "due": "2026-12-30"}, "admin")
+    b = team.task_save({"title": "Kiểm kho", "who": [i]}, "admin")
+    assert [t["id"] for t in team.tasks()] == [a, b], "có hạn đứng trước"
+    team.task_done(a, True, "cauadmin")
+    assert [(t["id"], t["done_by"]) for t in team.tasks()] == [(b, ""), (a, "cauadmin")]
+    team.task_del(a)
+    team.task_del(b)
+    assert not team.tasks()
+    db.ex("DELETE FROM share_members")

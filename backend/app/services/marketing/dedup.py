@@ -54,10 +54,10 @@ def prepare(rows: Iterable[Dict[str, Any]]) -> Dict[str, Any]:
         if not valid(e):
             bad += 1
             continue
-        row = {"email": e, "organization_id": r.get("organization_id") or None, "department": _clean(r.get("department")), "cohort": _clean(r.get("cohort"))}
+        row = {"email": e, "name": (_clean(r.get("name")) or "")[:80], "organization_id": r.get("organization_id") or None, "department": _clean(r.get("department")), "cohort": _clean(r.get("cohort"))}
         if e in idx:  # lặp trong file: giữ một dòng nhưng gom nhãn nguồn từ các dòng lặp
             dup += 1
-            for k in ("organization_id", "department", "cohort"):
+            for k in ("name", "organization_id", "department", "cohort"):
                 idx[e][k] = idx[e][k] or row[k]
             continue
         idx[e] = row
@@ -71,7 +71,7 @@ def existing(emails: List[str]) -> Dict[str, Dict[str, Any]]:
     for i in range(0, len(emails), CHUNK):
         part = emails[i : i + CHUNK]
         q = ",".join("?" * len(part))
-        for r in db.q(f"SELECT id, email, organization_id, department, cohort FROM contacts WHERE email IN ({q})", tuple(part)):
+        for r in db.q(f"SELECT id, email, name, organization_id, department, cohort FROM contacts WHERE email IN ({q})", tuple(part)):
             found[r["email"]] = r
     return found
 
@@ -135,10 +135,11 @@ def import_rows(
                 upd.append((o["id"], f))
     with db.tx() as c:
         c.executemany(
-            "INSERT OR IGNORE INTO contacts(email, organization_id, department, cohort, source_type, source_detail, tags, status, send_count, unsub_token, created_at, updated_at) "
-            "VALUES(?,?,?,?,?,?,'[]','never_sent',0,?,?,?)",
-            [(r["email"], r["organization_id"], r["department"], r["cohort"], source_type, source_name[:200], schema.new_token(), t, t) for r in new],
+            "INSERT OR IGNORE INTO contacts(email, name, organization_id, department, cohort, source_type, source_detail, tags, status, send_count, unsub_token, created_at, updated_at) "
+            "VALUES(?,?,?,?,?,?,?,'[]','never_sent',0,?,?,?)",
+            [(r["email"], r["name"], r["organization_id"], r["department"], r["cohort"], source_type, source_name[:200], schema.new_token(), t, t) for r in new],
         )
+        c.executemany("UPDATE contacts SET name=? WHERE id=? AND name=''", [(r["name"], ex[r["email"]]["id"]) for r in p["rows"] if r["name"] and r["email"] in ex])
         for cid, f in upd:
             sets = ", ".join(f"{k}=?" for k in f)
             c.execute(f"UPDATE contacts SET {sets}, updated_at=? WHERE id=?", (*f.values(), t, cid))

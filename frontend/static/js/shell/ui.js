@@ -11,7 +11,7 @@ rowHtml = function (p) {
   const out = p.stock <= 0, bd = (p.badges || []).slice(0, 3);
   return `<button class="pcard ${out ? 'out' : ''}" style="--pc:${esc(window.pfOf ? pfTint(pfOf(p)) : '')}" data-id="${p.id}" onclick="openBuy(${p.id})"><div class="pc-img">${imgOf(p)}${p.orig ? `<span class="pc-sale">-${Math.round((1 - p.price / p.orig) * 100)}%</span>` : ''}${out ? '<span class="pc-out"><b>Hết hàng</b></span>' : ''}</div>
     <div class="pc-body"><div class="pc-name">${esc(p.name)}</div>${p.desc ? `<div class="pc-desc">${esc(p.desc)}</div>` : ''}${bd.length ? `<div class="pc-badges">${bd.map(b => chipHtml(b, 1)).join('')}</div>` : ''}
-    <div class="pc-foot"><div class="pc-pr"><span class="pc-price">${fmt(p.price)}${p.orig ? `<s class="pc-old">${fmt(p.orig)}</s>` : ''}</span>${out ? '' : `<span class="pc-st tnum">${stockLbl(p.stock)}</span>`}</div>${out ? '' : `<span class="pc-btn" data-tip="Mua">${ic('cart', 16)}</span>`}</div></div></button>`;
+    <div class="pc-foot"><div class="pc-pr"><span class="pc-price">${fmt(p.price)}${p.orig ? `<s class="pc-old">${fmt(p.orig)}</s>` : ''}</span>${out ? '' : `<span class="pc-st tnum">${stockLbl(p.stock)}${p.sold >= 10 ? `<span class="pc-so">Đã bán ${fmtN(p.sold)}</span>` : ''}</span>`}</div>${out ? '' : `<span class="pc-btn" data-tip="Mua">${ic('cart', 16)}</span>`}</div></div></button>`;
 };
 phHtml = function (p) { const a = okColor(p.accent), h = catHue(p.cat), bg = a ? mixA(a, .1) : `hsl(${h} 60% 96%)`, fg = a || `hsl(${h} 55% 38%)`; return `<div class="ph" style="background:${bg};color:${fg}"><span class="ph-ic">${ic(p.icon || CAT_IC[p.cat] || 'bag', 30)}</span><span class="ph-t">${esc(String(p.name).split(' ')[0])}</span></div>`; };
 const _buyView = buyView;

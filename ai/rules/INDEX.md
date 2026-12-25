@@ -231,6 +231,17 @@ D:939 D-239 (25/12) Nguồn hàng trong Kinh doanh là một bảng quản trị
 D:942 D-240 (25/12) Làm việc nhóm: góp rồi tất toán từng đợt
 D:944 D-241 (25/12) Zalo cho nhiều quản trị
 D:950 D-242 (25/12) Thông báo nổi và danh sách chọn
+D:953 D-243 (25/12) Người trong nhóm là tài khoản có sẵn
+D:957 D-244 (25/12) Hỗ trợ ghi rõ quản trị nào đã nhắn
+D:959 D-245 (25/12) Bộ sản phẩm gốc và hàng thử
+D:962 D-246 (25/12) Số đã bán là số thật
+D:964 D-247 (25/12) Trang Tài khoản có lại ví và đơn hàng
+D:966 D-248 (25/12) Chú giải khi rê chuột dùng chung một khung
+D:968 D-249 (25/12) Gmail: cất tài khoản và nối là một việc
+D:970 D-250 (25/12) Marketing phủ hết màn hình
+D:972 D-251 (25/12) Nhiều tài khoản Zalo
+D:974 D-252 (25/12) Làm việc nhóm có Giao việc (thay phần "không giao việ…
+D:976 D-253 (25/12) Video theo giao diện mới
 R:7 2026-12-07  Popup chi tiết khách trên mobile bị cắt nhãn bên trái
 R:8 2026-12-07  Popup hoàn tiền: ô nhập lệch trái, nút Hoàn đỏ đậm khác nút c…
 R:9 2026-12-07  Nội dung chuyển khoản thiếu tên khách

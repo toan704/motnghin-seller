@@ -1,4 +1,4 @@
-"""Làm việc nhóm (D-231): lịch ai rảnh, ai bận, họp lúc nào. Không giao việc, không tin nhắn."""
+"""Làm việc nhóm (D-231, D-252): giao việc cho tài khoản trong nhóm; lịch ai rảnh, ai bận, họp lúc nào."""
 
 import json
 import re
@@ -33,7 +33,7 @@ def _ev(r: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _all() -> List[Dict[str, Any]]:
-    return db.q("SELECT id, name, email, tg FROM share_members WHERE active=1 ORDER BY id")
+    return share.people(True)
 
 
 def _dm(d: str) -> str:
@@ -74,7 +74,7 @@ def view(d1: str, d2: str) -> Dict[str, Any]:
     if not 0 <= (b - a).days <= 62:
         raise BizError(400, "Xem tối đa hai tháng một lần")
     ev = db.q("SELECT * FROM team_events WHERE d1<=? AND d2>=? ORDER BY d1, at, id", (b.isoformat(), a.isoformat()))
-    return {"members": db.q("SELECT id, name, part, active, email, tg FROM share_members ORDER BY id"), "events": [_ev(x) for x in ev]}
+    return {"members": share.people(), "events": [_ev(x) for x in ev]}
 
 
 def mark(who: int, day: Any, kind: str, note: str = "") -> None:
@@ -128,3 +128,67 @@ def meet_del(eid: int) -> None:
     if e:
         db.ex("DELETE FROM team_events WHERE id=?", (eid,))
         _told(e, "Hủy họp")
+
+
+# ---------- giao việc (D-252) ----------
+
+
+def _names(ids: List[int]) -> str:
+    n = {m["id"]: m["name"] for m in share.people()}
+    return ", ".join(n[i] for i in ids if i in n)
+
+
+def tasks() -> List[Dict[str, Any]]:
+    """Việc chưa xong xếp theo hạn, rồi 40 việc xong gần nhất."""
+    _init()
+    db.ex("CREATE TABLE IF NOT EXISTS team_tasks (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, who TEXT NOT NULL DEFAULT '[]', due TEXT NOT NULL DEFAULT '', by TEXT NOT NULL DEFAULT '', done_by TEXT NOT NULL DEFAULT '', done_at INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL)")
+    a = db.q("SELECT * FROM team_tasks WHERE done_at=0 ORDER BY due='', due, id DESC") + db.q("SELECT * FROM team_tasks WHERE done_at>0 ORDER BY done_at DESC LIMIT 40")
+    return [{**r, "who": json.loads(r["who"])} for r in a]
+
+
+def task_save(d: Dict[str, Any], actor: str) -> int:
+    tasks()
+    title = " ".join(str(d.get("title") or "").split())[:200]
+    ok = {m["id"] for m in _all()}
+    who = [i for i in d.get("who") or [] if i in ok]
+    due = _day(d["due"]).isoformat() if d.get("due") else ""
+    if not title:
+        raise BizError(400, "Nhập việc cần làm")
+    if not who:
+        raise BizError(400, "Chọn người làm")
+    tid = d.get("id") if isinstance(d.get("id"), int) else 0
+    old = db.one("SELECT * FROM team_tasks WHERE id=?", (tid,)) if tid else None
+    if tid and not old:
+        raise BizError(404, "Việc này đã bị xóa")
+    if old:
+        db.ex("UPDATE team_tasks SET title=?, who=?, due=? WHERE id=?", (title, json.dumps(who), due, tid))
+    else:
+        tid = db.ex("INSERT INTO team_tasks(title, who, due, by, created_at) VALUES(?,?,?,?,?)", (title, json.dumps(who), due, actor, db.now()))
+    new = [i for i in who if not old or i not in json.loads(old["who"])]
+    if new:
+        notify("team_new", f"<b>Việc mới</b>\n{title}. Giao cho {_names(new)}{', hạn ' + _dm(due) if due else ''}", people=[m for m in _all() if m["id"] in new])
+    return tid
+
+
+def task_done(tid: int, on: bool, actor: str) -> None:
+    tasks()
+    db.ex("UPDATE team_tasks SET done_at=?, done_by=? WHERE id=?", (db.now() if on else 0, actor if on else "", tid))
+
+
+def task_del(tid: int) -> None:
+    tasks()
+    db.ex("DELETE FROM team_tasks WHERE id=?", (tid,))
+
+
+def adopt_admins() -> int:
+    """Nhóm còn trống thì các tài khoản quản trị vào nhóm sẵn, làm đúng một lần; ai không tham gia thì cho rời nhóm."""
+    _init()
+    if db.one("SELECT 1 FROM settings WHERE k='team_admins'"):
+        return 0
+    n = 0
+    if not db.one("SELECT 1 FROM share_members"):
+        for u in db.q("SELECT id FROM users WHERE role='admin' AND blocked=0 ORDER BY id"):
+            share.member_add(u["id"])
+            n += 1
+    db.ex("INSERT OR IGNORE INTO settings(k, v) VALUES('team_admins', '1')")
+    return n

@@ -950,3 +950,28 @@ Trang khách trên PC: bốn nút nằm góc phải trên trang Cửa hàng, có
 ## D-242 (25/12) Thông báo nổi và danh sách chọn
 - Thông báo nổi luôn nằm trên cùng bên phải, ngay dưới hàng chuông, ngôn ngữ, Quản trị, ở cả trang khách và quản trị. Không đặt ở đáy.
 - Danh sách chọn rộng tối thiểu bằng ô bấm, mép thẳng nhau, cách 4px, viền mảnh bo 10px. Kiểm bằng `ai/kit/pop_check.py`.
+## D-243 (25/12) Người trong nhóm là tài khoản có sẵn
+- Làm việc nhóm không có ô gõ tên: tìm trong tài khoản của hệ thống (tên, tên đăng nhập, email, số điện thoại) rồi bấm Thêm. Chưa gõ gì thì gợi ý các quản trị chưa vào nhóm. Tài khoản bị khóa không hiện.
+- Tên, ảnh, email lấy theo tài khoản và đổi theo. Trong nhóm chỉ sửa số phần khi chia và nơi nhận tin. Rời nhóm rồi thêm lại thì về đúng dòng cũ, còn nguyên tiền đã góp.
+- Người nhập tên tay từ bản trước vẫn giữ, có nút Gắn tài khoản. Kiểm bằng `test_members_are_system_accounts`.
+## D-244 (25/12) Hỗ trợ ghi rõ quản trị nào đã nhắn
+- Dưới tin và ở dòng xem trước hiện ảnh, tên tài khoản quản trị đã gửi (`claim_msgs.actor`), tin cũ tìm lại trong Nhật ký. Khách không thấy tên, chỉ thấy "Hỗ trợ" (`for_guest`).
+## D-245 (25/12) Bộ sản phẩm gốc và hàng thử
+- `services/starter.py` tạo một lần 6 sản phẩm (CapCut 7 ngày, 14 ngày, 1 tháng, 1 năm; Canva 1 tháng, 1 năm) có sẵn mô tả, bảo hành. Chưa gắn nguồn thì khách không thấy. Thêm một lần 8 mẫu thư, dòng giá gắn với sản phẩm.
+- Bảng Sản phẩm ẩn hàng thử khi đã có hàng thật, có dòng "N hàng thử đang ẩn" để mở. Bộ lọc có Khách đang thấy, Bật mà khách chưa thấy. Dữ liệu thử chỉ gồm CapCut và Canva.
+## D-246 (25/12) Số đã bán là số thật
+- Trang khách và màn sửa sản phẩm chỉ đếm đơn đã giao, không cộng số giả lập (nối D-056). Thẻ sản phẩm hiện "Đã bán N" từ 10 trở lên. Kiểm bằng `test_starter_products`.
+## D-247 (25/12) Trang Tài khoản có lại ví và đơn hàng
+- Mọi tài khoản, kể cả quản trị: Đã nạp, Đã dùng, Còn lại và 5 đơn gần nhất.
+## D-248 (25/12) Chú giải khi rê chuột dùng chung một khung
+- Từ điển ở `core/hint.js` (tên cột, tên ô), nút thì ghi `data-tip`. Khung `.tipbox` nền sáng, viền mảnh, bo 9px. Không dùng `title=` của trình duyệt.
+## D-249 (25/12) Gmail: cất tài khoản và nối là một việc
+- Một popup: thông tin tài khoản ở trên, cách nối ở dưới (Mật khẩu ứng dụng, Đăng nhập Google, Chỉ lưu). Mật khẩu ứng dụng đứng đầu vì không có hạn; đăng nhập Google để Testing thì 7 ngày phải làm lại. Có cả hai thì dùng mật khẩu trước, hỏng mới tới Google.
+## D-250 (25/12) Marketing phủ hết màn hình
+- Đợt gửi: chưa có đợt nào thì ô dán chiếm trọn, có rồi thì bảng cuộn bên dưới. Kho email mỗi người một hàng: tên, lô, tình trạng, đã gửi, phản hồi, mẫu, Gmail gửi, lần cuối. Tên lấy từ danh sách dán, cột Tên của file, hoặc từ thư khách phản hồi.
+## D-251 (25/12) Nhiều tài khoản Zalo
+- Dải ảnh tài khoản ở đầu danh sách: Tất cả hoặc từng tài khoản, có số chưa đọc. Xem gộp thì ảnh nhỏ ở góc cho biết tin tới tài khoản nào; đầu hội thoại và ô soạn ghi tài khoản đang dùng.
+## D-252 (25/12) Làm việc nhóm có Giao việc (thay phần "không giao việc" của D-231)
+- Gõ việc, bấm chọn người trong nhóm, chọn hạn. Người làm nhận thông báo. Các tài khoản quản trị tự vào nhóm một lần khi nhóm còn trống.
+## D-253 (25/12) Video theo giao diện mới
+- 28 đoạn, thêm Zalo, Nối Gmail, Kho email và gửi thư, Giao việc. Bấm tiêu đề tab hoặc mục đang mở ở thanh bên là mở đúng đoạn. Kiểm: `help_check.py`.

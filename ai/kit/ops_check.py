@@ -59,6 +59,8 @@ with sync_playwright() as p:
         J("go('admin','cfg');cfgGo('ops','qty')", 900)
         ck(f"{W} Cấu hình không còn Giá và nguồn, Số lượng hiển thị", J("!document.querySelector('#cfgNav [data-k=buy]')&&!document.querySelector('#adm-cfg').innerText.includes('Số lượng hiển thị')&&!!document.querySelector('#ddShort .c-dd-btn')"))
         J("go('admin','products')", 1100)
+        d = J("()=>{const b=document.createElement('div');b.innerHTML='<label data-tap-ok><input type=checkbox class=cb><b>x</b></label><div data-tap-ok><input type=checkbox class=cb><b>x</b></div>';document.body.append(b);const r=[...b.querySelectorAll('b')].map(x=>{x.click();return x.previousElementSibling.checked});b.remove();return r}")
+        ck(f"{W} bấm chữ hay mép cạnh ô tích thì ô được tích đúng một lần", d == [True, True], d)
         J("CP.editProduct(+document.querySelector('.cp-r[data-id]').dataset.id)", 1300)
         ck(f"{W} trang sửa sản phẩm có Số lượng hiển thị", J("!!document.querySelector('[data-sq]')"))
         J("document.querySelector('.ed-bk').click()", 400)

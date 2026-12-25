@@ -326,6 +326,9 @@ def init() -> None:
     for col, ddl in (("atts", "TEXT NOT NULL DEFAULT '[]'"), ("reply_to", "INTEGER NOT NULL DEFAULT 0")):
         if mcols and col not in mcols:
             c.execute(f"ALTER TABLE claim_msgs ADD COLUMN {col} {ddl}")
+    if mcols and "actor" not in mcols:  # ai trong nhóm quản trị đã nhắn (D-244); tin cũ tìm lại trong Nhật ký
+        c.execute("ALTER TABLE claim_msgs ADD COLUMN actor TEXT NOT NULL DEFAULT ''")
+        c.execute("UPDATE claim_msgs SET actor=COALESCE((SELECT a.actor FROM audit a WHERE a.action IN ('warranty.say','warranty.open') AND a.detail='#'||claim_msgs.claim_id AND a.created_at BETWEEN claim_msgs.created_at-1 AND claim_msgs.created_at+3 LIMIT 1),'') WHERE sender='admin'")
     if "accent" not in cols:
         c.execute("ALTER TABLE products ADD COLUMN accent TEXT NOT NULL DEFAULT ''")
     if "price_rule" not in cols:

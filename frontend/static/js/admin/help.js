@@ -4,8 +4,9 @@
   const load = async () => IX || (IX = (await API.get('/api/admin/help')).tabs);
   const tab = () => S.adm === 'products' && document.querySelector('#cpV-s') && document.querySelector('#cpV-s').offsetWidth ? 'src' : S.adm;
   const part = t => {
-    if (t === 'biz') { const b = document.querySelector('#bizTabs .on'); const v = b && b.dataset.v, u = v === 'share' && LS.get('rs_team', 'dot') !== 'lich'; return u ? 'money' : v; }
+    if (t === 'biz') { const b = document.querySelector('#bizTabs .on'); const v = b && b.dataset.v, w = LS.get('rs_team', 'dot'); return v !== 'share' || w === 'lich' ? v : w === 'viec' ? 'task' : 'money'; }
     if (t === 'cfg') { const p = document.querySelector('#adm-cfg .cfg-pane.on'), k = p && p.id.slice(5); return k; }
+    if (t === 'marketing') { const b = document.querySelector('#mkTabs .on'), v = b && b.dataset.v; return v === 'gmail' ? 'gmail' : 'kho'; }
     return '';
   };
   const full = v => { const f = v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen; if (f) f.call(v); };
@@ -25,6 +26,6 @@
     const h = e.target.closest('.card-hdr h2, .cp-hdr h2'); if (h && h.closest('.adm-sub.active')) { const t = tab(); helpOpen(t, part(t)); }
   });
   document.addEventListener('click', e => {
-    const b = e.target.closest('#rail .rl.on'); if (b && window.S && S.tab === 'admin' && isAdmin() && (S.adm === 'dash' || S.adm === 'sup') && !e.target.closest('.nf-bell')) helpOpen(S.adm);
+    const b = e.target.closest('#rail .rl.on'); if (b && window.S && S.tab === 'admin' && isAdmin() && ['dash', 'sup', 'zalo'].includes(S.adm) && !e.target.closest('.nf-bell')) helpOpen(S.adm);
   }, true);
 })();

@@ -101,7 +101,7 @@ def _pasted(d: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     """Danh sách dán vào hoặc file, đã bỏ trùng và địa chỉ sai."""
     if not d.get("filename") and not str(d.get("text") or "").strip():
         return None
-    p = dedup.prepare([{"email": e} for e in importer.emails(d)])
+    p = dedup.prepare(importer.people(d))
     return {"emails": [r["email"] for r in p["rows"]], "dup": p["dup_in_file"], "invalid": p["invalid"]}
 
 

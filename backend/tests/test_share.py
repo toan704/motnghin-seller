@@ -25,6 +25,11 @@ def uid(client):  # noqa: F811
     db.ex("DELETE FROM orders WHERE user_id=?", (u,))
 
 
+def _m(*names):
+    for n in names:
+        db.ex("INSERT INTO share_members(name, created_at) VALUES(?,1)", (n,))
+
+
 def _o(uid, total, cost, ago, st="completed", ch="web"):
     t = db.now() - ago
     return db.ex("INSERT INTO orders(code,user_id,product_id,product_name,qty,delivered,unit_price,total,cost_total,status,channel,created_at,updated_at) VALUES(?,?,1,'x',1,1,?,?,?,?,?,?,?)", (f"SH{uid}{ago}{total}", uid, total, total, cost, st, ch, t, t))
@@ -42,9 +47,8 @@ def test_round_trip(uid):
     _o(uid, 900000, 0, 100, st="processing")
     assert a.get(U + "book").json()["round"]["profit"] - p0 == 550001, "trừ cả tiền nhập hàng đổi bảo hành, đơn đang xử lý chưa tính"
     assert a.post(U + "close", json={}).status_code == 400, "chưa có ai"
-    for n in ("An", "Bình", "Chi"):
-        assert a.post(U + "member", json={"name": n}).status_code == 200
-    assert a.post(U + "member", json={"name": "an"}).status_code == 400
+    assert a.post(U + "member", json={"name": "Tên gõ tay"}).status_code == 404, "không thêm người bằng tên gõ tay"
+    _m("An", "Bình", "Chi")
     i, j, k = [m["id"] for m in db.q("SELECT id FROM share_members ORDER BY id")]
     for bad in ({"kind": "in", "amount": 5}, {"kind": "in", "who": i, "amount": 0}, {"kind": "out", "amount": 5}, {"kind": "x", "who": i, "amount": 5, "note": "a"}):
         assert a.post(U + "book", json=bad).status_code == 400
@@ -77,8 +81,7 @@ def test_round_trip(uid):
 
 
 def test_loss_is_shared(uid):
-    for n in ("An", "Bình"):
-        share.member_save(0, n, None)
+    _m("An", "Bình")
     i, j = [m["id"] for m in db.q("SELECT id FROM share_members ORDER BY id")]
     p = book.view()["round"]["profit"]
     book.add("in", i, 100000, "")
@@ -90,8 +93,7 @@ def test_loss_is_shared(uid):
 
 def test_old_data_moves_over(uid):
     """Chi phí kỳ này và quỹ thử nguồn của bản trước vào sổ mới đúng một lần, bảng cũ còn nguyên."""
-    for n in ("An", "Bình"):
-        share.member_save(0, n, None)
+    _m("An", "Bình")
     i, j = [m["id"] for m in db.q("SELECT id FROM share_members ORDER BY id")]
     r, t = share._open()["id"], db.now()
     db.ex("CREATE TABLE fund_moves (id INTEGER PRIMARY KEY, kind TEXT, member_id INTEGER, amount INTEGER, back INTEGER, src TEXT, item TEXT, qty INTEGER, result TEXT, note TEXT, split TEXT, cost_id INTEGER, at INTEGER)")
@@ -125,7 +127,7 @@ def test_income_adds_up(uid):
 def test_proof_photos(uid):
     """Ảnh minh chứng: chỉ quản trị xem, xem được cả sau khi chia, xóa khoản thì ảnh cũng đi."""
     a, U = _adm(), "/api/admin/team/"
-    share.member_save(0, "An", None)
+    _m("An")
     png = b"\x89PNG\r\n\x1a\n" + b"0" * 64
     b = a.post(U + "book", json={"kind": "out", "amount": 1000, "note": "Máy chủ"}).json()["id"]
     assert a.post(U + f"book/{b}/pic", content=b"<svg onload=x>").status_code == 400

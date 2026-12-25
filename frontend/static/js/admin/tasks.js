@@ -1,0 +1,27 @@
+'use strict';
+(function () {
+  const $id = i => document.getElementById(i), p2 = n => String(n).padStart(2, '0'), iso = t => { const d = new Date(t); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`; }, dm = s => s.slice(8) + '/' + s.slice(5, 7);
+  const DAY = 864e5, near = () => [['Hôm nay', Date.now()], ['Ngày mai', Date.now() + DAY], ['Ba ngày nữa', Date.now() + 3 * DAY], ['Một tuần nữa', Date.now() + 7 * DAY]];
+  let L = null, who = new Set(), due = Date.now() + DAY, mine = false, edit = 0;
+  const run = async (p, msg) => { try { L = (await p).tasks; draw(); if (msg) toast(msg); return true; } catch (e) { toast(e.message, 1); return false; } };
+  const me = () => (teamMembers().find(m => m.username && window.ME && m.username === ME.username) || {}).id;
+  const face = i => { const m = teamMembers().find(x => x.id === i); return m ? `<span class="tk-w">${gav(m.pic || '', 22, m.name)}<span data-noi18n>${esc(m.name)}</span></span>` : ''; };
+  const row = t => { const d0 = iso(Date.now()), late = !t.done_at && t.due && t.due < d0; return `<div class="tk-r ${t.done_at ? 'done' : ''}"><label class="cp-hit" data-tap-ok><input type="checkbox" class="cb" ${t.done_at ? 'checked' : ''} aria-label="Đã xong: ${esc(t.title)}" onchange="taskDone(${t.id},this.checked)"></label><span class="tk-t" data-noi18n>${esc(t.title)}</span><span class="tk-ws">${t.who.map(face).join('')}</span><span class="tk-d tnum ${late ? 'bad' : ''}">${t.done_at ? `<span data-noi18n>${esc(t.done_by)}</span> xong ${dt(t.done_at * 1000)}` : t.due ? `${late ? 'Quá hạn ' : t.due === d0 ? 'Hôm nay, ' : 'Hạn '}${dm(t.due)}` : 'Không hạn'}</span><span class="tk-a">${t.done_at ? '' : `<button type="button" class="icon-btn" onclick="taskEdit(${t.id})" aria-label="Sửa ${esc(t.title)}" data-tip="Sửa">${ic('pen-line', 15)}</button>`}<button type="button" class="icon-btn" onclick="taskCut(${t.id})" aria-label="Xóa ${esc(t.title)}" data-tip="Xóa">${ic('trash-2', 15)}</button></span></div>`; };
+  function lists() { const id = me(), l = mine && id ? L.filter(t => t.who.includes(id)) : L, a = l.filter(t => !t.done_at), b = l.filter(t => t.done_at); return `<header class="tk-h"><h3>Cần làm</h3><span class="tnum">${a.length}</span><span class="cp-fill"></span>${id ? `<div class="cp-seg" role="group" aria-label="Xem việc của">${[[false, 'Cả nhóm'], [true, 'Của tôi']].map(([k, t]) => `<button type="button" class="${mine === k ? 'on' : ''}" aria-pressed="${mine === k}" onclick="taskMine(${k})">${t}</button>`).join('')}</div>` : ''}</header>${a.map(row).join('') || '<p class="tm-0">Không còn việc nào.</p>'}${b.length ? `<header class="tk-h"><h3>Đã xong</h3><span class="tnum">${b.length}</span></header>${b.map(row).join('')}` : ''}`; }
+  const chips = () => teamMembers().map(m => `<button type="button" class="tk-c ${who.has(m.id) ? 'on' : ''}" aria-pressed="${who.has(m.id)}" onclick="taskWho(${m.id})">${gav(m.pic || '', 22, m.name)}<span data-noi18n>${esc(m.name)}</span></button>`).join('') || `<button type="button" class="btn btn-ghost btn-sm" onclick="teamWho()">${ic('user-plus', 15)}Thêm người vào nhóm</button>`;
+  const go = () => `<button type="button" class="btn btn-primary btn-sm" onclick="taskAdd()">${ic(edit ? 'check' : 'plus', 15)}${edit ? 'Lưu' : 'Giao'}</button>${edit ? `<button type="button" class="btn btn-ghost btn-sm no" onclick="taskEdit(0)">${ic('x', 15)}Hủy</button>` : ''}`;
+  function draw() {
+    const b = $id('tkBox'); if (!b || !L) return;
+    if (!$id('tkT')) b.innerHTML = `<section class="bz-c tk-f"><input id="tkT" class="inp no-ico" maxlength="200" placeholder="Việc cần làm" aria-label="Việc cần làm" autocomplete="off" onkeydown="if(event.key==='Enter')taskAdd()"><div class="tk-p"><span class="tk-l">Giao cho</span><div id="tkW"></div></div><div class="tk-p"><span class="tk-l">Hạn xong</span><div id="tkD"></div><span class="cp-fill"></span><div id="tkG"></div></div></section><section id="tkL"></section>`;
+    kit.put($id('tkW'), chips()); kit.put($id('tkG'), go()); if (!$id('tkD').firstChild) day(); kit.put($id('tkL'), lists());
+  }
+  const day = () => { $id('tkD').innerHTML = kit.day('tkDay', due, { quick: near(), cb: t => { due = t; } }); };
+  window.taskLoad = async () => { await teamNeed(); return run(API.get('/api/admin/team/tasks')); };
+  window.taskMount = () => { draw(); taskLoad(); };
+  window.taskWho = i => { who.has(i) ? who.delete(i) : who.add(i); draw(); };
+  window.taskMine = k => { mine = k; draw(); };
+  window.taskAdd = async () => { const e = $id('tkT'), t = e.value.trim(); if (!t) { toast('Nhập việc cần làm', 1); e.focus(); return; } if (!who.size) { toast('Chọn người làm', 1); return; } if (await run(API.post('/api/admin/team/tasks', { id: edit, title: t, who: [...who], due: iso(due) }), edit ? 'Đã lưu' : 'Đã giao và báo cho người làm')) { edit = 0; who.clear(); $id('tkT').value = ''; draw(); } };
+  window.taskEdit = i => { const t = L.find(x => x.id === i); edit = i; who = new Set(t ? t.who : []); $id('tkT').value = t ? t.title : ''; due = t && t.due ? new Date(t.due + 'T00:00').getTime() : Date.now() + DAY; day(); draw(); if (t) $id('tkT').focus(); };
+  window.taskDone = (i, on) => run(API.post(`/api/admin/team/tasks/${i}/done`, { on }));
+  window.taskCut = i => confirmBox({ title: 'Xóa việc này?', body: L.find(t => t.id === i).title, ok: 'Xóa', danger: true, onOk: () => run(API.del('/api/admin/team/tasks/' + i), 'Đã xóa') });
+})();

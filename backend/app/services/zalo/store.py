@@ -320,6 +320,7 @@ def threads(acc: int = 0, f: str = "all", q: str = "", kind: str = "", before: i
         base += " AND t.acc_id=:acc"
         p["acc"] = acc
     new = {r["kind"]: r["n"] for r in db.q(f"SELECT t.kind, COUNT(*) n FROM zalo_threads t JOIN zalo_accounts a ON a.id=t.acc_id WHERE {base} AND t.unread>0 GROUP BY t.kind", {k: v for k, v in p.items() if k == "acc"})}
+    per = {r["i"]: r["n"] for r in db.q("SELECT t.acc_id i, COUNT(*) n FROM zalo_threads t JOIN zalo_accounts a ON a.id=t.acc_id WHERE a.enabled=1 AND t.last_at>0 AND t.unread>0 AND t.kind=? GROUP BY 1", (int(kind) if kind in ("0", "1") else 0,))}
     if kind in ("0", "1"):
         base += f" AND t.kind={kind}"
     counts = db.one(f"SELECT {', '.join(f'COALESCE(SUM({w}),0) "{k}"' for k, w in FILTER.items())} FROM zalo_threads t JOIN zalo_accounts a ON a.id=t.acc_id WHERE {base}", p)
@@ -333,7 +334,7 @@ def threads(acc: int = 0, f: str = "all", q: str = "", kind: str = "", before: i
         p["b"] = before
     p["n"] = min(200, max(10, size))
     rows = db.q(f"SELECT t.* FROM zalo_threads t JOIN zalo_accounts a ON a.id=t.acc_id WHERE {w} ORDER BY t.pin DESC, t.last_at DESC LIMIT :n", p)
-    return {"rows": [_tv(r) for r in rows], "counts": counts, "new": [new.get(0, 0), new.get(1, 0)], "more": len(rows) == p["n"]}
+    return {"rows": [_tv(r) for r in rows], "counts": counts, "new": [new.get(0, 0), new.get(1, 0)], "new_acc": per, "more": len(rows) == p["n"]}
 
 
 def _tv(r: Dict[str, Any]) -> Dict[str, Any]:

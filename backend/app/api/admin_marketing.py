@@ -75,7 +75,7 @@ def _where(tab: Any, q: Any, times: Any = "", lot: Any = ""):
     w, a = f"({TABS.get(str(tab or ''), '1=1')})", ()
     q = str(q or "").strip().lower()
     if q:
-        w, a = w + " AND c.email LIKE ? ESCAPE '!'", ("%" + q.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%",)
+        w, a = w + " AND (c.email LIKE ? ESCAPE '!' OR c.name LIKE ? ESCAPE '!')", ("%" + q.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%",) * 2
     if str(times or "") in ("0", "1", "2", "3"):
         w += " AND " + pool.times_sql([int(times)])
     lw, la = lots.where(lot)
@@ -104,13 +104,24 @@ def _target(d: Dict[str, Any]):
 
 
 SEE = (
-    "SELECT c.id, c.email, c.status, c.send_count, c.last_sent_at, c.created_at, c.locked_by_campaign_id IS NOT NULL locked, c.suppress_reason reason, "
+    "SELECT c.id, c.email, COALESCE(NULLIF(c.name,''), (SELECT u.full_name FROM users u WHERE u.email=c.email AND u.email<>'' LIMIT 1), '') name, "
+    "(SELECT u.picture FROM users u WHERE u.email=c.email AND u.email<>'' LIMIT 1) pic, (SELECT u.id FROM users u WHERE u.email=c.email AND u.email<>'' LIMIT 1) user, "
+    "(SELECT COALESCE(SUM(b.got),0) FROM box_threads b WHERE b.contact_id=c.id) replies, (SELECT MAX(b.last_at) FROM box_threads b WHERE b.contact_id=c.id AND b.got>0) reply_at, "
+    "(SELECT l.sender_account_id FROM campaign_logs l WHERE l.contact_id=c.id AND l.status='sent' ORDER BY l.id DESC LIMIT 1) sid, c.status, c.send_count, c.last_sent_at, c.created_at, c.locked_by_campaign_id IS NOT NULL locked, c.suppress_reason reason, "
     "EXISTS(SELECT 1 FROM campaign_logs l WHERE l.contact_id=c.id AND l.campaign_id=c.locked_by_campaign_id AND l.status='pending' AND l.sender_account_id IS NOT NULL AND l.not_before>?) sending, "
     "(SELECT COALESCE(NULLIF(k.tpl_name,''),k.name) FROM campaign_logs l JOIN campaigns k ON k.id=l.campaign_id WHERE l.contact_id=c.id AND l.status='sent' ORDER BY l.id DESC LIMIT 1) template, "
     "(SELECT l.error_message FROM campaign_logs l WHERE l.contact_id=c.id AND l.status='failed' ORDER BY l.id DESC LIMIT 1) error, "
     "(SELECT b.id FROM box_threads b WHERE b.contact_id=c.id AND b.got>0 AND b.trash=0 ORDER BY b.last_at DESC LIMIT 1) mail, "
     "(SELECT GROUP_CONCAT(o.name, ', ') FROM lot_contacts z JOIN email_lots o ON o.id=z.lot_id WHERE z.contact_id=c.id) lots FROM contacts c "
 )
+
+
+def _via(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Gmail đã gửi thư gần nhất cho từng người."""
+    who = queue._names()
+    for r in rows:
+        r["via"] = who.get(r.pop("sid"), "")
+    return rows
 
 
 @router.get(P + "/contacts")
@@ -124,7 +135,7 @@ async def mk_contacts(r: Request):
 
     def load() -> Dict[str, Any]:
         o = ORDER.get(tab, "c.id DESC")
-        rows = db.q(f"{SEE} WHERE c.id IN (SELECT c.id FROM contacts c WHERE {w} ORDER BY {o} LIMIT ? OFFSET ?) ORDER BY {o}", (db.now(), *a, size, off))
+        rows = _via(db.q(f"{SEE} WHERE c.id IN (SELECT c.id FROM contacts c WHERE {w} ORDER BY {o} LIMIT ? OFFSET ?) ORDER BY {o}", (db.now(), *a, size, off)))
         return {"total": db.one(f"SELECT COUNT(*) n FROM contacts c WHERE {w}", a)["n"], "rows": rows, "counts": pool.counts(p.get("lot")), "lots": lots.rows()}
 
     return {"ok": True, **await asyncio.to_thread(load)}
@@ -145,10 +156,10 @@ async def mk_contacts_export(r: Request):
     p = r.query_params
     w, args = _where(p.get("tab"), p.get("q"), p.get("times"), p.get("lot"))
     kind = "xlsx" if p.get("kind") == "xlsx" else "csv"
-    rows = db.q(f"{SEE} WHERE {w} ORDER BY c.id", (db.now(), *args))
+    rows = _via(db.q(f"{SEE} WHERE {w} ORDER BY c.id", (db.now(), *args)))
     d = lambda t: time.strftime("%d/%m/%Y %H:%M", time.localtime(t)) if t else ""  # noqa: E731
     st = lambda x: "bad" if x["status"] in pool.SUPPRESSED else "wait" if x["locked"] else "sent" if x["send_count"] else "never"  # noqa: E731
-    out = [["Email", "Lô", "Tình trạng", "Số lần gửi", "Lần cuối", "Phản hồi", "Mẫu gần nhất", "Lý do lỗi"], *([x["email"], x["lots"] or "", STATE_VI[st(x)], x["send_count"], d(x["last_sent_at"]), "Có" if x["mail"] else "", x["template"] or "", x["reason"] or x["error"] or ""] for x in rows)]
+    out = [["Email", "Tên", "Lô", "Tình trạng", "Số lần gửi", "Lần cuối", "Số phản hồi", "Mẫu gần nhất", "Gmail gửi", "Lý do lỗi"], *([x["email"], x["name"], x["lots"] or "", STATE_VI[st(x)], x["send_count"], d(x["last_sent_at"]), x["replies"], x["template"] or "", x["via"], x["reason"] or x["error"] or ""] for x in rows)]
     db.audit(a["username"], "marketing.contacts_export", "", str(len(rows)))
     return _file(await asyncio.to_thread(importer.dump, out, kind), "kho-email", kind)
 
@@ -156,7 +167,10 @@ async def mk_contacts_export(r: Request):
 @router.get(P + "/contacts/{cid}/history")
 async def mk_contact_history(cid: int, r: Request):
     need_admin(r)
-    return {"ok": True, "rows": queue.history(cid), "mails": queue.mails(cid)}
+    u = db.one("SELECT u.id, u.username, u.created_at FROM users u JOIN contacts c ON c.email=u.email WHERE c.id=? AND u.email<>'' LIMIT 1", (cid,))
+    if u:
+        u |= db.one("SELECT COUNT(*) orders, COALESCE(SUM(total-refund),0) spent, COALESCE(MAX(created_at),0) last FROM orders WHERE user_id=? AND status<>'failed'", (u["id"],))
+    return {"ok": True, "rows": queue.history(cid), "mails": queue.mails(cid), "user": u}
 
 
 @router.post(P + "/contacts/import")
@@ -210,10 +224,13 @@ async def mk_contacts_lot(r: Request):
 @router.put(P + "/contacts/{cid}")
 async def mk_contact_put(cid: int, r: Request):
     a = need_admin(r)
-    em = dedup.norm((await body(r)).get("email"))
+    d = await body(r)
     c = db.one("SELECT * FROM contacts WHERE id=?", (cid,))
     if not c:
         raise BizError(404, "Không tìm thấy email")
+    if d.get("name") is not None:
+        db.ex("UPDATE contacts SET name=?, updated_at=? WHERE id=?", (" ".join(str(d["name"]).split())[:80], db.now(), cid))
+    em = dedup.norm(d["email"]) if d.get("email") is not None else c["email"]
     if not dedup.valid(em):
         raise BizError(400, "Địa chỉ email không đúng")
     if em == c["email"]:
@@ -413,7 +430,7 @@ async def mk_oauth_cfg_put(r: Request):
 async def mk_oauth_start(r: Request):
     need_admin(r)
     d = await body(r)
-    return {"ok": True, **oauth.start(d.get("label"), d.get("daily_quota"), d.get("from_name"))}
+    return {"ok": True, **oauth.start(d.get("label"), d.get("daily_quota"), d.get("from_name"), str(d.get("email") or ""))}
 
 
 @router.get("/api/marketing/oauth/callback")

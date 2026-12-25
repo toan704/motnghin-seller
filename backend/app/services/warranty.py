@@ -64,7 +64,7 @@ def _msg_rows(ids: List[int]) -> Dict[int, List[Dict[str, Any]]]:
             {"id": f["id"], "name": f["name"], "size": f["size"], "img": f["mime"].startswith("image/")}
         )
     for m in db.q(
-        f"SELECT id, claim_id, sender, text, created_at, reply_to FROM claim_msgs WHERE claim_id IN ({q}) ORDER BY id"
+        f"SELECT m.id, m.claim_id, m.sender, m.text, m.created_at, m.reply_to, m.actor by, COALESCE(u.picture,'') by_pic, COALESCE(NULLIF(u.full_name,''), m.actor) by_name FROM claim_msgs m LEFT JOIN users u ON u.username=m.actor AND m.actor<>'' WHERE m.claim_id IN ({q}) ORDER BY m.id"
     ):
         m["atts"] = files.get(m["id"], [])
         by.setdefault(m["claim_id"], []).append(m)
@@ -127,6 +127,7 @@ def _claim_view(c: Dict[str, Any], msgs: Optional[List[Dict[str, Any]]] = None) 
                 "at": m["created_at"],
                 "atts": m["atts"],
                 "reply": m["reply"],
+                **({"by": {"id": m["by"], "name": m["by_name"], "pic": m["by_pic"]}} if m["by"] and m["sender"] == "admin" else {}),
             }
             for m in msgs
         ],
@@ -245,8 +246,8 @@ def claim_say(
     ):
         rp = int(reply_to)
     mid = db.ex(
-        "INSERT INTO claim_msgs(claim_id, sender, text, created_at, reply_to) VALUES(?,?,?,?,?)",
-        (cid, sender, text, db.now(), rp),
+        "INSERT INTO claim_msgs(claim_id, sender, text, created_at, reply_to, actor) VALUES(?,?,?,?,?,?)",
+        (cid, sender, text, db.now(), rp, actor if sender == "admin" else ""),
     )
     for f in files:
         db.ex("UPDATE claim_files SET msg_id=? WHERE id=?", (mid, f["id"]))
@@ -328,12 +329,19 @@ def war_info(o: Dict[str, Any], cls: List[Dict[str, Any]], now: int) -> Dict[str
     return {"s": "active", "t": "Còn " + left[4:], "n": ""} if left else {"s": "expired", "t": "Hết hạn", "n": ""}
 
 
+def for_guest(c: Dict[str, Any]) -> Dict[str, Any]:
+    """Khách chỉ thấy "Hỗ trợ", không thấy tên tài khoản quản trị nào đã nhắn (D-244)."""
+    for m in c["msgs"]:
+        m.pop("by", None)
+    return c
+
+
 def my_claims(user_id: int) -> List[Dict[str, Any]]:
     rows = db.q(
         "SELECT w.*, o.code, o.product_name, o.total o_total, o.unit_price o_unit, o.warranty_until o_until FROM warranty_claims w JOIN orders o ON o.id=w.order_id WHERE w.user_id=? ORDER BY w.id DESC LIMIT 200",
         (user_id,),
     )
-    return claims_views(rows)
+    return [for_guest(c) for c in claims_views(rows)]
 
 
 def _root_order(o: Dict[str, Any]) -> Dict[str, Any]:
@@ -457,7 +465,7 @@ def admin_open_claim(code: str, actor: str, reason: str = "", want: str = "") ->
         "INSERT INTO warranty_claims(order_id, user_id, kind, qty, reason, status, created_at, user_seen, admin_seen) VALUES(?,?,?,?,?,'pending',?,0,?)",
         (root["id"], o["user_id"], kind, max(1, int(o["delivered"] or o["qty"])), reason, t, t + 1),
     )
-    db.ex("INSERT INTO claim_msgs(claim_id, sender, text, created_at) VALUES(?,?,?,?)", (cid, "admin", reason, t))
+    db.ex("INSERT INTO claim_msgs(claim_id, sender, text, created_at, actor) VALUES(?,?,?,?,?)", (cid, "admin", reason, t, actor))
     log_order(o["id"], f"{actor} mở phiếu hỗ trợ #{cid}")
     db.audit(actor, "warranty.open", o["code"], f"#{cid}")
     bus.publish("me", {"what": "warranty"}, user_id=o["user_id"])
@@ -602,7 +610,7 @@ async def resolve_claim(cid: int, action: str, note: str, actor: str, amount: Op
         raise
     if note:
         db.ex(
-            "INSERT INTO claim_msgs(claim_id, sender, text, created_at) VALUES(?,?,?,?)", (cid, "admin", note, db.now())
+            "INSERT INTO claim_msgs(claim_id, sender, text, created_at, actor) VALUES(?,?,?,?,?)", (cid, "admin", note, db.now(), actor)
         )
     db.ex("UPDATE warranty_claims SET admin_seen=? WHERE id=?", (db.now() + 1, cid))
     bus.publish("me", {"what": "balance"}, user_id=w["user_id"])

@@ -29,7 +29,7 @@ def at(tab, k):
 
 
 CASES = [("biz", "#adm-biz .card-hdr h2", "", "biz", 0), ("biz", "#adm-biz .card-hdr h2", "bizView('sup')", "biz", at("biz", "sup")), ("orders", "#adm-orders h2", "", "orders", 0), ("tx", "#adm-tx h2", "", "tx", 0),
-         ("users", "#adm-users h2", "", "users", 0), ("products", "#cpV-p .cp-hdr h2", "", "products", 0), ("cfg", "#adm-cfg > .card > .card-hdr h2", "cfgGo('bank')", "cfg", at("cfg", "bank")), ("dash", "RAIL", "", "dash", 0), ("sup", "RAIL", "", "sup", 0)]
+         ("users", "#adm-users h2", "", "users", 0), ("marketing", "#adm-marketing :is(.card-hdr, .cp-hdr) h2", "MK.go('kho')", "marketing", at("marketing", "kho")), ("biz", "#adm-biz .card-hdr h2", "bizView('share');teamSub('task')", "biz", at("biz", "task")), ("products", "#cpV-p .cp-hdr h2", "", "products", 0), ("cfg", "#adm-cfg > .card > .card-hdr h2", "cfgGo('bank')", "cfg", at("cfg", "bank")), ("dash", "RAIL", "", "dash", 0), ("sup", "RAIL", "", "sup", 0)]
 STY = "e=>{const c=getComputedStyle(e);return [c.cursor,c.color,c.textDecorationLine,c.backgroundColor].join('|')}"
 
 with sync_playwright() as pw:

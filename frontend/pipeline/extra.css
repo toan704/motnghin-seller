@@ -711,7 +711,7 @@ body.has-modal { overflow: hidden; }
 .tf-c { font-size: 12px; }
 .pg-sh { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 @media (max-width: 640px) { .tfilter, .tf-slot { width: 100%; } .tf-s { flex: 1 1 100%; } .tf-s .inp-mini { width: 100%; } .tfilter .c-dd { flex: 1; } .tfilter .c-dd-btn { width: 100%; } .tf-c { margin-left: auto; } }
-.tipbox { position: fixed; z-index: 1500; pointer-events: none; opacity: 0; transition: opacity .12s; background: #1f2937; color: #fff; font-size: 12px; line-height: 1.3; padding: 5px 9px; border-radius: 7px; max-width: 260px; white-space: normal; box-shadow: 0 6px 16px rgba(15, 23, 42, .25); }
+.tipbox { position: fixed; z-index: 10000; pointer-events: none; opacity: 0; transition: opacity .12s; background: var(--surface); color: var(--text); border: 1px solid var(--border); font-size: 12px; line-height: 18px; padding: 7px 11px; border-radius: 9px; max-width: 280px; white-space: normal; box-shadow: 0 8px 24px rgba(16, 24, 40, .13); }
 .tipbox.on { opacity: 1; }
 @media (max-width: 640px) { .card-hdr .tf-slot { flex: 1 1 100%; } .card-hdr:has(.tf-slot) { flex-wrap: wrap; } }
 

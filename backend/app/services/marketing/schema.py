@@ -223,6 +223,8 @@ ADDED = [
     ("marketing_settings", "gap_days", "INTEGER NOT NULL DEFAULT 7"),
     ("marketing_settings", "skip_same", "INTEGER NOT NULL DEFAULT 1"),
     ("email_lots", "owner", "TEXT NOT NULL DEFAULT ''"),
+    ("contacts", "name", "TEXT NOT NULL DEFAULT ''"),
+    ("marketing_settings", "starter", "INTEGER NOT NULL DEFAULT 0"),
 ]
 
 # Mẫu có sẵn, sửa trong tab Mẫu thư: (tên, tiêu đề thư, các ô của phiếu báo giá)

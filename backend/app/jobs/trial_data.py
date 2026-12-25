@@ -18,20 +18,20 @@ WHO = "username LIKE 'thu\\_%' ESCAPE '\\' AND username NOT LIKE '%@%'"
 H, D = 3600, 86400
 # mã, tên, giá bán, bảo hành, bật bán, mô tả, [(nguồn, tình huống, giá nhập, tồn, cần email)]
 GOODS = [
-    ("01", "ChatGPT Plus 1 tháng", 110000, 30, 1, "Tài khoản giao ngay sau khi thanh toán.", [("A", "OK", 85000, 60, 0), ("B", "OK", 84000, 20, 0)]),
-    ("02", "CapCut Pro 30 ngày", 10000, 15, 1, "Giao ngay, có kèm hướng dẫn sử dụng.", [("A", "OK", 6500, 140, 0)]),
-    ("03", "Netflix Premium 1 tháng", 54000, 30, 1, "Giao đủ ngay.", [("A", "OK", 38000, 40, 0)]),
-    ("04", "Spotify Premium 1 tháng", 33000, 30, 1, "Nghe nhạc không quảng cáo.", [("A", "FAIL", 22000, 50, 0)]),
-    ("05", "YouTube Premium 1 tháng", 26000, 30, 1, "Kích hoạt trên email của bạn, thường xong trong vài phút.", [("A", "SLOW", 18000, 35, 1)]),
-    ("06", "Canva Pro 1 năm", 99000, 30, 1, "Dùng đủ tính năng Pro trong 1 năm.", [("A", "NET", 60000, 30, 0)]),
-    ("07", "Claude Pro 1 tháng", 110000, 30, 1, "Sắp hết hàng, chỉ còn 2.", [("A", "OK", 78000, 2, 0)]),
-    ("08", "Gemini Advanced 1 tháng", 85000, 30, 1, "Đang hết hàng, khách bấm Báo khi có hàng.", [("A", "OK", 62000, 0, 0)]),
-    ("09", "Microsoft 365 1 năm", 124000, 90, 1, "Dùng trên máy tính và điện thoại.", [("A", "OK", 119500, 25, 0)]),
-    ("10", "Adobe CC All Apps 1 tháng", 52000, 14, 1, "Trọn bộ ứng dụng Adobe.", [("A", "OK", 55000, 18, 0)]),
-    ("11", "Duolingo Super 1 năm", 140000, 30, 0, "Đang tắt bán.", [("A", "OK", 70000, 15, 0)]),
-    ("12", "Grammarly Premium 1 tháng", 21000, 0, 1, "Dùng cho một thiết bị, kiểm tra chính tả và ngữ pháp tiếng Anh, gợi ý viết lại câu, kiểm tra trùng lặp.\n\nLưu ý trước khi mua:\n- Không đổi mật khẩu và email khôi phục\n- Không đăng nhập quá một thiết bị cùng lúc\n- Kiểm tra tài khoản ngay sau khi nhận", [("A", "OK", 14000, 44, 0)]),
-    ("13", "Quizlet Plus 1 năm", 60000, 14, 1, "Học thẻ ghi nhớ không giới hạn.", [("C", "OK", 40000, 12, 0)]),
-    ("14", "Perplexity Pro 1 tháng", 75000, 30, 1, "Còn hàng nhưng chưa bán được đơn nào.", [("A", "OK", 50000, 22, 0)]),
+    ("01", "CapCut Pro 1 tháng", 55000, 30, 1, "Tài khoản giao ngay sau khi thanh toán.", [("A", "OK", 34000, 60, 0), ("B", "OK", 33000, 20, 0)]),
+    ("02", "CapCut Pro 7 ngày", 10000, 7, 1, "Giao ngay, có kèm hướng dẫn sử dụng.", [("A", "OK", 6500, 140, 0)]),
+    ("03", "Canva Pro 1 tháng", 24000, 30, 1, "Giao đủ ngay.", [("A", "OK", 15000, 40, 0)]),
+    ("04", "Canva Pro 14 ngày", 14000, 14, 1, "Đủ mẫu, ảnh và phông chữ Pro.", [("A", "FAIL", 8000, 50, 0)]),
+    ("05", "Canva Pro 1 năm, dùng email của bạn", 95000, 30, 1, "Kích hoạt trên email của bạn, thường xong trong vài phút.", [("A", "SLOW", 60000, 35, 1)]),
+    ("06", "CapCut Pro 1 năm", 390000, 30, 1, "Dùng đủ tính năng Pro trong 1 năm.", [("A", "NET", 270000, 30, 0)]),
+    ("07", "CapCut Pro 14 ngày", 18000, 14, 1, "Sắp hết hàng, chỉ còn 2.", [("A", "OK", 11000, 2, 0)]),
+    ("08", "Canva Pro 7 ngày", 8000, 7, 1, "Đang hết hàng, khách bấm Báo khi có hàng.", [("A", "OK", 4000, 0, 0)]),
+    ("09", "CapCut Pro 6 tháng", 215000, 30, 1, "Dùng trên máy tính và điện thoại.", [("A", "OK", 211000, 25, 0)]),
+    ("10", "Canva Pro 3 tháng", 52000, 30, 1, "Trọn bộ mẫu và ảnh Pro.", [("A", "OK", 55000, 18, 0)]),
+    ("11", "Canva Pro 6 tháng", 78000, 30, 0, "Đang tắt bán.", [("A", "OK", 45000, 15, 0)]),
+    ("12", "CapCut Pro 3 tháng", 120000, 0, 1, "Dùng cho một thiết bị, đủ hiệu ứng, bộ lọc và mẫu Pro, xuất video 4K không dính logo.\n\nLưu ý trước khi mua:\n- Không đổi mật khẩu và email khôi phục\n- Không đăng nhập quá một thiết bị cùng lúc\n- Kiểm tra tài khoản ngay sau khi nhận", [("A", "OK", 88000, 44, 0)]),
+    ("13", "Canva Pro 1 năm", 90000, 30, 1, "Dùng đủ tính năng Pro trong 1 năm.", [("C", "OK", 58000, 12, 0)]),
+    ("14", "Canva Pro 2 năm", 170000, 30, 1, "Còn hàng nhưng chưa bán được đơn nào.", [("A", "OK", 115000, 22, 0)]),
 ]
 # tên, tên hiện, số ngày trước khi đăng ký, số đơn nền, mức nạp
 PEOPLE = [
@@ -292,11 +292,11 @@ def create(seed: int = 26) -> Dict[str, Any]:
         g = B["baohanh"]
         long = [("user" if i % 2 == 0 else "admin", ["Tài khoản vẫn báo lỗi.", "Bạn gửi giúp ảnh màn hình lỗi.", "Tôi gửi ảnh ở đây.", "Chúng tôi đã nhận, đang kiểm tra.", "Đã có kết quả chưa?", "Tài khoản đang được khôi phục, bạn chờ thêm ít phút.", "Vẫn chưa vào được, máy hiện thông báo dài: phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại bằng mật khẩu mới nhất rồi thử lại sau 24 giờ.", "Chúng tôi sẽ đổi tài khoản mới nếu hôm nay chưa xong."][i % 8], now - (26 - i) * H, {"f": ["anh"]} if i % 8 == 2 else {}) for i in range(24)]
         case(g, 3, "01", lambda o, t: claim(o, long[0][2], "replace", "Lỗi kéo dài nhiều ngày", "pending", long, seen=(now - 3 * H, now - 4 * H)))
-        case(g, 2, "03", lambda o, t: claim(o, now - 90 * 60, "refund", "Không xem được phim 4K", "pending", [("user", "Gói không xem được 4K như mô tả, tôi muốn hoàn tiền.", now - 90 * 60)]))
+        case(g, 2, "03", lambda o, t: claim(o, now - 90 * 60, "refund", "Mẫu Pro bị khóa", "pending", [("user", "Vào được nhưng mẫu Pro vẫn khóa, tôi muốn hoàn tiền.", now - 90 * 60)]))
         case(g, 4, "02", done_refund)
         case(g, 5, "02", done_refund)
         case(g, 6, "07", done_swap)
-        case(B["vy"], 1.5, "06", lambda o, t: claim(o, now - 26 * H, "replace", "Chờ quá một ngày", "pending", [("user", "Canva báo hết lượt dùng, nhờ kiểm tra giúp.", now - 26 * H)]))
+        case(B["vy"], 1.5, "06", lambda o, t: claim(o, now - 26 * H, "replace", "Chờ quá một ngày", "pending", [("user", "CapCut báo hết hạn gói, nhờ kiểm tra giúp.", now - 26 * H)]))
         case(B["khachlon"], 2.5, "01", lambda o, t: claim(o, now - 6 * H, "refund", "Một trong ba tài khoản bị lỗi", "pending", [("user", "Tôi mua 3 tài khoản, 1 tài khoản không vào được.", now - 6 * H), ("admin", "Bạn cho biết tài khoản nào bị lỗi.", now - 5 * H), ("user", "Tài khoản thứ hai.", now - 30 * 60)], seen=(now - 30 * 60, now - 5 * H)), 3)
         B["daily"].at(now - 50 * 60, lambda ts: order(B["daily"], ts, "05", 1, "wait", "api"))
         for b in B.values():
@@ -383,8 +383,8 @@ def wait_demo() -> None:
     with db.tx() as c:
         top = c.execute("SELECT COALESCE(MAX(priority),0) m FROM suppliers").fetchone()["m"]
         sid = c.execute("INSERT INTO suppliers(name, kind, base_url, enabled, priority, poll_sec, warn_balance, balance, status, last_sync, latency_ms, created_at) VALUES('AI Key Việt','trial','',1,?,60,0,120000,'ok',?,140,?)", (top + 1, now, now - 20 * D)).lastrowid
-        name = "Midjourney 1 tháng"
-        pid = c.execute("INSERT INTO products(sku, name, category, description, status, enabled, retail_mode, retail_fixed, agent_mode, warranty_days, max_qty, created_at) VALUES(?,?,?,?,'active',1,'fixed',130000,'rule',30,20,?)", (WAIT_SKU, name, guess_category(name), "Tạo ảnh bằng AI, giao sau khi thanh toán.", now - 20 * D)).lastrowid
+        name = "CapCut Pro 1 tháng, tài khoản riêng"
+        pid = c.execute("INSERT INTO products(sku, name, category, description, status, enabled, retail_mode, retail_fixed, agent_mode, warranty_days, max_qty, created_at) VALUES(?,?,?,?,'active',1,'fixed',130000,'rule',30,20,?)", (WAIT_SKU, name, guess_category(name), "Tài khoản dùng một mình, giao sau khi thanh toán.", now - 20 * D)).lastrowid
         iid = c.execute("INSERT INTO supplier_items(supplier_id, code, ext_id, title, cost, prev_cost, stock, present, first_seen, last_seen, need, use) VALUES(?,'OK-CHOVI','OK-CHOVI',?,95000,95000,40,1,?,?,'',1)", (sid, name, now, now)).lastrowid
         c.execute("INSERT INTO product_sources(product_id, item_id, priority) VALUES(?,?,1)", (pid, iid))
 

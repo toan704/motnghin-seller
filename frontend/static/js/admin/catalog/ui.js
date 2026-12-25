@@ -63,7 +63,8 @@
     if (el.classList.contains('cbx')) { const bw = btn.offsetWidth; el.style.minWidth = Math.max(bw, 160) + 'px'; el.style.width = 'max-content'; el.style.maxWidth = Math.min(innerWidth - 16, Math.max(bw, 360)) + 'px'; }
     const place = () => {
       if (!btn.isConnected) return;
-      const r = btn.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, vw = innerWidth, vh = innerHeight;
+      const r = btn.getBoundingClientRect(), w = el.offsetWidth, vw = innerWidth, vh = innerHeight, mn = el.querySelector('.cp-menu'), room = Math.max(vh - 12 - r.bottom, r.top - 12); let h = el.offsetHeight;
+      if (mn && h > room) { mn.style.maxHeight = Math.max(120, room - (h - mn.offsetHeight)) + 'px'; mn.style.overflowY = 'auto'; h = el.offsetHeight; }
       let x = Math.min(Math.max(8, el.classList.contains('cbx') && r.left + w <= vw - 8 ? r.left : r.right - w), vw - w - 8), y = r.bottom + 4; if (vw <= 767 && !el.classList.contains('cp-menu-pop')) { el.style.width = (vw - 16) + 'px'; x = 8; } if (y + h > vh - 8) y = Math.max(8, r.top - h - 4);
       el.style.left = x + 'px'; el.style.top = y + 'px';
     };

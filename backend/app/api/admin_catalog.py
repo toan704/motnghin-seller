@@ -15,7 +15,7 @@ from app.core.errors import BizError
 from app.core.events import bus
 from app.core.text import strip_accents
 from app.services import guard, pricing, srcspec
-from app.services.catalog import ROUTES, catalog, guess_category, merge_key, pretty_title, route, show_mode
+from app.services.catalog import ROUTES, TRIAL_SKU, can_see, catalog, guess_category, merge_key, pretty_title, route, sellable, show_mode
 from app.services.supplier_sync import LIVE, sync_supplier
 
 router = APIRouter()
@@ -101,6 +101,8 @@ def _row(r: Dict[str, Any], p: Dict[str, Any], t: int) -> Dict[str, Any]:
             else ({"item": first["item_id"], "sid": first["supplier_id"], "name": first["sup_name"], "cost": first["cost"], "d": 0} if first else None)
         ),
         "sold": int(r.get("sold") or 0),
+        "trial": int(str(r["sku"]).startswith(TRIAL_SKU)),
+        "seen": int(sellable(r) and can_see(r, None)),
         "risk": sum(1 for s in r["sources"] if s["enabled"] and s["present"] and s["sup_enabled"] and s["guard"]["fl"]),
         "trust": act["trust"] if act else None,
         "loss": 1 if act is None and any(_reason(s, price) == "loss" for s in r["sources"]) else 0,
@@ -201,6 +203,7 @@ async def cat_product(pid: int, r: Request):
             "max_cost": int(x.get("max_cost") or 0),
             "act": guard.cfg()["src_act"],
             "show": show_mode(x),
+            "sold_day": db.one("SELECT COALESCE(SUM(delivered),0) n FROM orders WHERE product_id=? AND channel<>'warranty' AND date(created_at,'unixepoch','localtime')=date('now','localtime')", (pid,))["n"],
             "rule": _rule_info(x, p),
             "price_rule": x.get("price_rule") or "",
             "sources": srcs,

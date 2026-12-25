@@ -188,8 +188,12 @@ def test_reconnect_and_offline(za):
     assert (t["last_text"], t["unread"]) == ("Lúc web tắt", 1)
     c.post(f"{B}/accounts/{a['id']}/connect")
     _until(lambda: c.get(B + "/state").json()["accounts"][0]["status"] == "on")
-    hub.on_event({"ev": "status", "uid": "900", "status": "taken"})
-    assert "Zalo Web" in c.get(B + "/state").json()["accounts"][0]["error"]
+
+    def taken():  # lúc vừa nối lại, tin báo "đã nối" có thể tới muộn hơn nên báo lại tới khi nhận
+        hub.on_event({"ev": "status", "uid": "900", "status": "taken"})
+        return "Zalo Web" in c.get(B + "/state").json()["accounts"][0]["error"]
+
+    _until(taken)
     assert c.delete(f"{B}/accounts/{a['id']}").status_code == 200
     assert not c.get(B + "/state").json()["accounts"] and db.one("SELECT COUNT(*) n FROM zalo_msgs")["n"] >= 2  # gỡ tài khoản vẫn giữ tin
 

@@ -16,6 +16,7 @@ from app.services.warranty import (
     claim_seen,
     create_claim,
     eligible_orders,
+    for_guest,
     my_claims,
     support_orders,
 )
@@ -47,7 +48,7 @@ async def war_create(r: Request):
     c = create_claim(
         u, str(d.get("order", "")), str(d.get("kind", "")), to_int(d.get("qty"), 1), str(d.get("reason", ""))
     )
-    return {"ok": True, "claim": c}
+    return {"ok": True, "claim": for_guest(c)}
 
 
 @router.post("/api/warranty/{cid}/seen")
@@ -69,7 +70,7 @@ async def create_warranty(code: str, r: Request):
     u = need_user(r)
     d = await body(r)
     c = create_claim(u, code, str(d.get("kind", "")), to_int(d.get("qty"), 1), str(d.get("reason", "")))
-    return {"ok": True, "claim": c}
+    return {"ok": True, "claim": for_guest(c)}
 
 
 @router.post("/api/warranty/{cid}/say")
@@ -79,7 +80,7 @@ async def war_say(cid: int, r: Request):
     d = await body(r)
     return {
         "ok": True,
-        "claim": claim_say(
+        "claim": for_guest(claim_say(
             cid,
             "user",
             str(d.get("text", "")),
@@ -87,7 +88,7 @@ async def war_say(cid: int, r: Request):
             atts=_ids(d.get("atts")),
             reply_to=to_int(d.get("reply"), 0),
             first=bool(d.get("first")),
-        ),
+        )),
     }
 
 
@@ -95,7 +96,7 @@ async def war_say(cid: int, r: Request):
 async def war_cancel(cid: int, r: Request):
     u = need_user(r)
     limit(r, "warx", 8, 60)
-    return {"ok": True, "claim": cancel_claim(cid, u)}
+    return {"ok": True, "claim": for_guest(cancel_claim(cid, u))}
 
 
 def _ids(v: Any) -> list:

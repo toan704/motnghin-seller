@@ -278,7 +278,7 @@ def public_product(r: Dict[str, Any]) -> Dict[str, Any]:
         "max_qty": r["max_qty"],
         "need": r.get("need") or 0,
         "warranty_days": r["warranty_days"],
-        "sold": sold_show(r),
+        "sold": int(r.get("sold") or 0),  # chỉ đếm đơn thật (D-056, D-246)
     }
 
 

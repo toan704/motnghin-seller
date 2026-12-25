@@ -15,7 +15,10 @@ def create() -> bool:
     if db.one("SELECT 1 FROM share_members") or db.one("SELECT 1 FROM team_events"):
         return False
     now, t = db.now(), date.fromtimestamp(db.now())
-    m = [db.ex("INSERT INTO share_members(name, part, created_at) VALUES(?,1,?)", (n, now)) for n in ("Minh Toàn", "Hoàng Anh", "Thu Trang", "Đức Huy")]
+    us = db.q("SELECT id FROM users WHERE blocked=0 ORDER BY role='admin' DESC, id LIMIT 4")
+    if len(us) < 4:
+        return False
+    m = [share.member_add(u["id"]) for u in us]
     day = lambda n: (t + timedelta(days=n)).isoformat()  # noqa: E731
     ev = [
         ("meet", [], -14, "20:00", "Chốt giá bán tháng này"), ("busy", [1], -9, "", ""), ("busy", [3], -5, "", "Về quê"), ("free", [0, 2], -5, "", ""), ("free", [0, 1, 2, 3], -2, "", ""),

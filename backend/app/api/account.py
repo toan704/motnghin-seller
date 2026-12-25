@@ -58,7 +58,8 @@ async def my_profile(r: Request):
         "SELECT username, phone, balance, created_at, last_login, last_seen, login_count, pass_changed FROM users WHERE id=?",
         (u["id"],),
     )
-    return {"ok": True, "profile": {**row, **user_stats(u["id"])}}
+    last = db.q("SELECT code, product_name, qty, total, status, created_at FROM orders WHERE user_id=? ORDER BY id DESC LIMIT 5", (u["id"],))
+    return {"ok": True, "profile": {**row, **user_stats(u["id"]), "recent": last}}
 
 
 @router.post("/api/auth/register")

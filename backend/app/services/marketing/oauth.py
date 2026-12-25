@@ -66,7 +66,7 @@ def _secret() -> str:
     return security.unseal(r.get("google_client_secret_enc") or "") or ""
 
 
-def start(label: str, quota: Any, from_name: str) -> Dict[str, Any]:
+def start(label: str, quota: Any, from_name: str, hint: str = "") -> Dict[str, Any]:
     c = config()
     if not c["ready"]:
         raise BizError(400, "Chưa cấu hình Google. Nhập mã khách hàng và mã bí mật trước")
@@ -75,7 +75,7 @@ def start(label: str, quota: Any, from_name: str) -> Dict[str, Any]:
         STATES.pop(k, None)
     st = secrets.token_urlsafe(24)
     STATES[st] = {"exp": now + 600, "label": str(label or "")[:60], "quota": quota, "from_name": str(from_name or "")[:60]}
-    q = {"client_id": c["client_id"], "redirect_uri": c["redirect_uri"], "response_type": "code", "scope": SCOPE, "access_type": "offline", "prompt": "consent", "state": st}
+    q = {"client_id": c["client_id"], "redirect_uri": c["redirect_uri"], "response_type": "code", "scope": SCOPE, "access_type": "offline", "prompt": "consent", "state": st, **({"login_hint": hint} if hint else {})}
     return {"url": AUTH_URL + "?" + urllib.parse.urlencode(q), "redirect_uri": c["redirect_uri"]}
 
 
@@ -99,6 +99,8 @@ def finish(code: str, state: str) -> Dict[str, Any]:
     if not rt:
         raise BizError(400, "Google không trả mã làm mới. Vào myaccount.google.com/permissions gỡ quyền của ứng dụng rồi kết nối lại")
     cr = {"username": email, "host": "smtp.gmail.com", "port": 587, "security": "starttls", "refresh_token": rt}
+    if old and senders._creds(old).get("password"):
+        cr["password"] = senders._creds(old)["password"]
     sealed = security.seal(json.dumps(cr))
     try:
         quota = int(st["quota"]) if st["quota"] not in (None, "") else 400
@@ -128,7 +130,7 @@ def access_token(cr: Dict[str, Any]) -> str:
     except BizError as e:
         raise SendError("conn", e.message) from e
     if t.get("error") == "invalid_grant":
-        raise SendError("auth", "Google đã thu hồi quyền, cần đăng nhập Google lại")
+        raise SendError("auth", "Google đã hết hạn đăng nhập, hãy đăng nhập lại. Nếu tuần nào cũng bị, vào Google Cloud bấm Publish app hoặc dùng mật khẩu ứng dụng")
     if t.get("error") or not t.get("access_token"):
         raise SendError("temp", "Chưa làm mới được token Google, sẽ thử lại")
     _TOK[k] = (t["access_token"], time.time() + int(t.get("expires_in", 3000)))

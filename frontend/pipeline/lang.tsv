@@ -4123,3 +4123,168 @@ Mẫu này là mã HTML nguyên trang.	This template is a full HTML page.	เท
 Email, SĐT khôi phục	Recovery email, phone	อีเมลและเบอร์กู้คืน
 ¤ / ¤ hôm nay	¤ / ¤ today	¤ / ¤ วันนี้
 Cài đặt Marketing	Marketing settings	ตั้งค่าการตลาด
+Tìm tài khoản để thêm	Search accounts to add	ค้นหาบัญชีเพื่อเพิ่ม
+Tìm tài khoản của ¤	Search the account of ¤	ค้นหาบัญชีของ ¤
+Trong nhóm	In the group	ในกลุ่ม
+Tìm thấy	Found	พบ
+Quản trị chưa vào nhóm	Admins not in the group	ผู้ดูแลที่ยังไม่อยู่ในกลุ่ม
+Chưa gắn tài khoản	No account linked	ยังไม่เชื่อมบัญชี
+Gắn tài khoản	Link account	เชื่อมบัญชี
+Gắn tài khoản cho ¤	Link an account for ¤	เชื่อมบัญชีให้ ¤
+Đã gắn tài khoản	Account linked	เชื่อมบัญชีแล้ว
+Đã thêm vào nhóm	Added to the group	เพิ่มเข้ากลุ่มแล้ว
+Không có tài khoản nào khớp.	No matching accounts.	ไม่พบบัญชีที่ตรงกัน
+Phần chia, nơi nhận tin	Share, notifications	ส่วนแบ่งและช่องทางรับข้อความ
+Chọn một tài khoản trong hệ thống	Choose an account in the system	เลือกบัญชีในระบบ
+Tài khoản này đã ở trong nhóm	This account is already in the group	บัญชีนี้อยู่ในกลุ่มแล้ว
+Chưa có ai.	No one yet.	ยังไม่มีใคร
+Giá bán trừ giá nhập của nguồn này	Selling price minus this supplier's cost	ราคาขายลบต้นทุนของแหล่งนี้
+Giá nhập lên xuống trong 30 ngày	Cost changes over 30 days	ต้นทุนขึ้นลงใน 30 วัน
+Lấy giá nhập cộng phần lãi trong quy tắc chung. Giá nhập đổi thì giá bán tự đổi theo	Cost plus the margin in the shared rule. When cost changes, the price follows	ต้นทุนบวกกำไรตามกฎรวม ต้นทุนเปลี่ยน ราคาขายเปลี่ยนตาม
+Mua từ nguồn đứng đầu danh sách, hết hàng mới sang nguồn kế tiếp	Buy from the first supplier in the list, move to the next when it runs out	ซื้อจากแหล่งแรกในรายการ หมดแล้วจึงไปแหล่งถัดไป
+Mỗi đơn tự chọn nguồn có giá nhập thấp nhất đang còn hàng	Each order picks the in-stock supplier with the lowest cost	แต่ละคำสั่งซื้อเลือกแหล่งที่ต้นทุนต่ำสุดและมีของ
+Mỗi đơn tự chọn nguồn giao đủ nhiều nhất và ít phải bảo hành nhất	Each order picks the supplier that delivers most reliably with the fewest claims	แต่ละคำสั่งซื้อเลือกแหล่งที่ส่งครบที่สุดและเคลมน้อยที่สุด
+Một lần mua khách lấy được nhiều nhất bao nhiêu tài khoản	The most accounts a customer can buy at once	ซื้อได้สูงสุดกี่บัญชีต่อครั้ง
+Nguồn tăng giá quá mức này thì hệ thống bỏ qua nguồn đó, không tự mua	If a supplier goes above this, it is skipped and nothing is bought	ถ้าแหล่งขึ้นราคาเกินนี้ ระบบจะข้ามและไม่ซื้อ
+Sản phẩm này có phần trăm lãi của riêng nó, không theo quy tắc chung. Giá nhập đổi thì giá bán vẫn tự đổi	This product has its own margin instead of the shared rule. The price still follows cost	สินค้านี้มีเปอร์เซ็นต์กำไรของตัวเอง ไม่ใช้กฎรวม ราคายังเปลี่ยนตามต้นทุน
+Số tài khoản nguồn báo còn	Accounts this supplier says are left	จำนวนบัญชีที่แหล่งแจ้งว่าเหลือ
+Số đơn nguồn giao đủ trên tổng số đơn đã mua từ nguồn này	Orders delivered in full out of all orders bought here	จำนวนที่ส่งครบจากที่ซื้อทั้งหมดกับแหล่งนี้
+Số đơn phải đổi hoặc hoàn vì tài khoản lỗi	Orders replaced or refunded because the account failed	จำนวนที่ต้องเปลี่ยนหรือคืนเงินเพราะบัญชีเสีย
+Trong số ngày này khách được đổi mới hoặc hoàn tiền khi tài khoản lỗi	Within these days a faulty account is replaced or refunded	ภายในจำนวนวันนี้ บัญชีเสียเปลี่ยนใหม่หรือคืนเงินได้
+Tự gõ một giá bán và giữ nguyên, giá nhập tăng hay giảm cũng không đổi	Type a price and keep it, whatever the cost does	พิมพ์ราคาเองและคงไว้ ไม่ว่าต้นทุนจะขึ้นหรือลง
+hôm nay chưa có đơn	no orders today	วันนี้ยังไม่มีคำสั่งซื้อ
+hôm nay ¤	¤ today	วันนี้ ¤
+Đếm từ đơn đã giao. Khách thấy đúng số này ở trang sản phẩm	Counted from delivered orders. Customers see this same number	นับจากคำสั่งซื้อที่ส่งแล้ว ลูกค้าเห็นตัวเลขเดียวกัน
+Bật thì khách thấy sản phẩm, tắt thì ẩn	On shows it to customers, off hides it	เปิดเพื่อให้ลูกค้าเห็น ปิดเพื่อซ่อน
+Các khoản nhóm đã tiêu: quảng cáo, máy chủ, công cụ	What the group spent: ads, servers, tools	เงินที่กลุ่มใช้ไป: โฆษณา เซิร์ฟเวอร์ เครื่องมือ
+Danh sách email được nhập cùng một lần	Emails imported together	อีเมลที่นำเข้าพร้อมกัน
+Doanh thu chia cho số khách đã mua trong kỳ	Revenue divided by buyers in this period	รายได้หารจำนวนลูกค้าที่ซื้อในช่วงนี้
+Doanh thu trừ mọi khoản tiền nhập, bảo hành, thưởng nạp và đã chi	Revenue minus cost, warranty, top-up bonus and spending	รายได้ลบต้นทุน การรับประกัน โบนัสเติมเงิน และรายจ่าย
+Dãy số riêng của mỗi tài khoản Telegram. Có số này thì lịch họp gửi thẳng vào Telegram	A number unique to each Telegram account. With it, meetings go straight to Telegram	ตัวเลขเฉพาะของแต่ละบัญชี Telegram มีเลขนี้แล้วนัดประชุมจะส่งตรงไป Telegram
+Email dùng lấy lại Gmail này khi quên mật khẩu	Email used to recover this Gmail	อีเมลสำหรับกู้คืน Gmail นี้เมื่อลืมรหัสผ่าน
+Giá bán trừ giá nhập của nguồn đang dùng, tính cho một tài khoản	Selling price minus the current supplier's cost, per account	ราคาขายลบต้นทุนของแหล่งที่ใช้อยู่ ต่อหนึ่งบัญชี
+Giá khách trả cho một tài khoản	What the customer pays per account	ราคาที่ลูกค้าจ่ายต่อหนึ่งบัญชี
+Giá nhập cao nhất trừ thấp nhất trong thời gian đang xem	Highest cost minus lowest in this period	ต้นทุนสูงสุดลบต่ำสุดในช่วงที่ดู
+Gmail này đã gửi đủ số thư của hôm nay, mai tự gửi tiếp	This Gmail reached today's limit and resumes tomorrow	Gmail นี้ส่งครบโควตาวันนี้แล้ว พรุ่งนี้ส่งต่อเอง
+Google cho Gmail thường gửi nhiều nhất 500 thư trong 24 giờ	Google allows a regular Gmail 500 emails per 24 hours	Google ให้ Gmail ทั่วไปส่งได้สูงสุด 500 ฉบับใน 24 ชั่วโมง
+Khách đã quay lại mua ít nhất một lần nữa	Customers who came back to buy again	ลูกค้าที่กลับมาซื้ออีกอย่างน้อยหนึ่งครั้ง
+Mã bí mật đi kèm Client ID, chỉ hiện một lần lúc tạo	Secret paired with the Client ID, shown once when created	รหัสลับคู่กับ Client ID แสดงครั้งเดียวตอนสร้าง
+Mã của mặt hàng bên nguồn, dùng để đặt đúng hàng	The supplier's item code, used to order the right item	รหัสสินค้าของแหล่ง ใช้สั่งให้ถูกตัว
+Mã ứng dụng lấy trong Google Cloud, kết thúc bằng apps.googleusercontent.com	App ID from Google Cloud, ending in apps.googleusercontent.com	รหัสแอปจาก Google Cloud ลงท้ายด้วย apps.googleusercontent.com
+Mật khẩu riêng gồm 16 chữ do Google cấp cho web này. Không phải mật khẩu đăng nhập Gmail	A 16-letter password Google issues for this site. Not the Gmail password	รหัสผ่าน 16 ตัวที่ Google ออกให้เว็บนี้ ไม่ใช่รหัสผ่าน Gmail
+Mỗi Gmail gửi bao nhiêu thư trong một giờ	How many emails each Gmail sends per hour	แต่ละ Gmail ส่งกี่ฉบับต่อชั่วโมง
+Mỗi người 1 phần là chia đều. Đặt 2 là nhận gấp đôi người có 1 phần	One share each is an even split. Two shares get double	คนละ 1 ส่วนคือแบ่งเท่ากัน ตั้ง 2 จะได้สองเท่า
+Người vừa nhận thư phải chờ bao lâu mới được gửi thư khác	How long before emailing the same person again	ต้องเว้นนานเท่าใดก่อนส่งถึงคนเดิมอีก
+Phần lãi của người này theo số phần đã đặt	This person's profit based on their shares	กำไรของคนนี้ตามจำนวนส่วน
+Phần trăm lãi trên doanh thu trong kỳ đang xem	Profit as a percentage of revenue in this period	เปอร์เซ็นต์กำไรต่อรายได้ในช่วงที่ดู
+Phần trăm lãi trên giá bán. Bán 100.000đ lãi 30.000đ là 30%	Profit as a percentage of price. Selling at 100.000đ with 30.000đ profit is 30%	เปอร์เซ็นต์กำไรต่อราคาขาย ขาย 100.000đ กำไร 30.000đ คือ 30%
+Số hàng nguồn báo qua kết nối tự động	Stock the supplier reports automatically	จำนวนสินค้าที่แหล่งแจ้งอัตโนมัติ
+Số hàng tất cả nguồn báo qua kết nối tự động	Stock all suppliers report automatically	จำนวนสินค้าที่ทุกแหล่งแจ้งอัตโนมัติ
+Số khách có ít nhất một đơn trong kỳ	Customers with at least one order in this period	ลูกค้าที่มีคำสั่งซื้ออย่างน้อยหนึ่งรายการในช่วงนี้
+Số lượng đang hiện ở trang sản phẩm	Quantity shown on the product page	จำนวนที่แสดงในหน้าสินค้า
+Số lần nguồn đổi giá trong thời gian đang xem	Times the supplier changed price in this period	จำนวนครั้งที่แหล่งเปลี่ยนราคาในช่วงนี้
+Số nhỏ được mua trước	Lower numbers are bought first	เลขน้อยซื้อก่อน
+Số tiền thực tế lệch bao nhiêu so với sổ, bằng 0 là khớp	Difference from the book, 0 means it matches	ยอดจริงต่างจากบัญชีเท่าใด 0 คือตรงกัน
+Số tài khoản các nguồn đang báo còn	Accounts suppliers say are left	จำนวนบัญชีที่แหล่งต่างๆ แจ้งว่าเหลือ
+Số tài khoản đăng ký trong kỳ	Accounts registered in this period	จำนวนบัญชีที่สมัครในช่วงนี้
+Số điện thoại dùng lấy lại Gmail này khi quên mật khẩu	Phone number used to recover this Gmail	เบอร์โทรสำหรับกู้คืน Gmail นี้เมื่อลืมรหัสผ่าน
+Số đơn phải đổi hoặc hoàn chia cho tổng số đơn	Orders replaced or refunded divided by all orders	จำนวนที่เปลี่ยนหรือคืนเงินหารด้วยคำสั่งซื้อทั้งหมด
+Sự cố kéo dài bao lâu từ lúc bắt đầu tới lúc nối lại được	How long the outage lasted	ปัญหากินเวลานานเท่าใดจนเชื่อมต่อได้อีก
+Thời gian máy chủ của nguồn phản hồi, càng thấp càng nhanh	Supplier server response time, lower is faster	เวลาตอบสนองของเซิร์ฟเวอร์แหล่ง ยิ่งต่ำยิ่งเร็ว
+Tiền còn trong ví của bạn bên nguồn, hết là không mua được hàng nữa	Money left in your wallet at the supplier. At zero you cannot buy	เงินที่เหลือในกระเป๋าของคุณกับแหล่ง หมดแล้วซื้อไม่ได้
+Tiền khách trả trừ tiền nhập hàng, đã trừ phần hoàn	What customers paid minus cost, refunds excluded	เงินที่ลูกค้าจ่ายลบต้นทุน หักเงินคืนแล้ว
+Tiền khách đã trả cho đơn hàng, đã trừ phần hoàn	What customers paid, refunds excluded	เงินที่ลูกค้าจ่าย หักเงินคืนแล้ว
+Tiền người này bỏ vào trong đợt, tất toán thì nhận lại đủ	Money this person put in, returned in full at settlement	เงินที่คนนี้ลงในรอบ ได้คืนครบเมื่อปิดยอด
+Tiền nhập của tài khoản đã đổi mới cho khách khi bị lỗi	Cost of replacement accounts	ต้นทุนของบัญชีที่เปลี่ยนให้ลูกค้าเมื่อเสีย
+Tiền phải trả cho nguồn để lấy một tài khoản	What you pay the supplier per account	เงินที่จ่ายให้แหล่งต่อหนึ่งบัญชี
+Tiền tặng thêm khi khách nạp ví, tính vào chi phí	Bonus added when customers top up, counted as cost	โบนัสเมื่อลูกค้าเติมเงิน นับเป็นค่าใช้จ่าย
+Tiền tặng thêm khi nạp ví	Bonus added on top-up	โบนัสเมื่อเติมเงิน
+Tiền đã góp cộng phần lãi	Contribution plus profit share	เงินลงบวกส่วนกำไร
+Tiền đã trả cho nguồn để có hàng giao cho đơn này	What was paid to suppliers for this order	เงินที่จ่ายให้แหล่งสำหรับคำสั่งซื้อนี้
+Tiền đã trả cho nguồn để lấy hàng của các đơn trong đợt	What was paid to suppliers for orders in this round	เงินที่จ่ายให้แหล่งสำหรับคำสั่งซื้อในรอบนี้
+Trung bình bao lâu nguồn đổi giá một lần	Average time between price changes	เฉลี่ยนานเท่าใดแหล่งเปลี่ยนราคาหนึ่งครั้ง
+Tổng lãi từ mọi đơn của khách này	Total profit from this customer's orders	กำไรรวมจากทุกคำสั่งซื้อของลูกค้ารายนี้
+Tổng tiền đã trả cho nguồn để lấy hàng giao khách	Total paid to suppliers for delivered goods	เงินรวมที่จ่ายให้แหล่งเพื่อส่งสินค้าให้ลูกค้า
+Tỷ lệ bảo hành	Claim rate	อัตราการเคลม
+Với sức bán hiện tại, tiền trong ví nguồn còn dùng được bao nhiêu ngày	Days the supplier wallet lasts at the current pace	ด้วยยอดขายปัจจุบัน เงินในกระเป๋าแหล่งใช้ได้อีกกี่วัน
+Điểm từ 0 đến 100 của nguồn, tính từ tỷ lệ giao đủ và tỷ lệ phải bảo hành trong 30 ngày	Supplier score from 0 to 100, from full deliveries and claims in 30 days	คะแนนแหล่ง 0 ถึง 100 จากอัตราส่งครบและอัตราเคลมใน 30 วัน
+Đơn của đợt đã chia mà sau đó bị hoàn, trừ sang đợt này	Refunds on orders already shared, taken from this round	คำสั่งซื้อที่แบ่งไปแล้วแต่ถูกคืนเงิน หักในรอบนี้
+Đặt tên cho danh sách vừa nhập để sau này lọc và gửi riêng	Name this list so you can filter and send to it later	ตั้งชื่อรายการนี้เพื่อกรองและส่งแยกภายหลัง
+Dán email vào đây, mỗi dòng một địa chỉ. Kèm được tên: Nguyễn An <an@gmail.com>. Kéo thả file CSV, Excel cũng được, cột Tên tự nhận.	Paste emails here, one per line. Names work too: An Nguyen <an@gmail.com>. You can drop a CSV or Excel file, the Name column is detected.	วางอีเมลที่นี่ บรรทัดละหนึ่งที่อยู่ ใส่ชื่อได้: An Nguyen <an@gmail.com> ลากไฟล์ CSV หรือ Excel มาวางได้ คอลัมน์ชื่อจะรู้จักเอง
+Lịch sử thư	Email history	ประวัติอีเมล
+Số thư người này gửi lại cho mình	Replies from this person	จำนวนอีเมลที่คนนี้ตอบกลับ
+Số thư đã gửi tới địa chỉ này	Emails sent to this address	จำนวนอีเมลที่ส่งถึงที่อยู่นี้
+Sửa người nhận	Edit recipient	แก้ไขผู้รับ
+Sửa tên	Edit name	แก้ไขชื่อ
+Trên web	On the site	บนเว็บ
+Vào kho	Added	เพิ่มเมื่อ
+Đã gửi thư tới địa chỉ này nên chỉ sửa được tên	Already emailed, so only the name can change	ส่งอีเมลถึงที่อยู่นี้แล้ว จึงแก้ได้เฉพาะชื่อ
+Bấm đồng ý trong cửa sổ Google. Cần khai ứng dụng Google một lần cho cả web	Approve in the Google window. Needs a one-time Google app setup for the site	กดยินยอมในหน้าต่าง Google ต้องตั้งค่าแอป Google หนึ่งครั้งสำหรับทั้งเว็บ
+Bật Xác minh hai bước cho Gmail này, rồi	Turn on 2-Step Verification for this Gmail, then	เปิดการยืนยันสองขั้นตอนของ Gmail นี้ แล้ว
+tạo mật khẩu ứng dụng	create an app password	สร้างรหัสผ่านแอป
+và dán vào đây.	and paste it here.	แล้ววางที่นี่
+Chưa có Gmail nào được nối	No Gmail is connected yet	ยังไม่มี Gmail ที่เชื่อมต่อ
+Chỉ lưu	Save only	บันทึกอย่างเดียว
+Nối	Connect	เชื่อมต่อ
+Nối lại	Reconnect	เชื่อมต่อใหม่
+Sửa và nối	Edit and connect	แก้ไขและเชื่อมต่อ
+Đã nối bằng Google	Connected with Google	เชื่อมต่อด้วย Google แล้ว
+Các Gmail này chưa nối	These Gmail accounts are not connected	Gmail เหล่านี้ยังไม่เชื่อมต่อ
+Cất thông tin tài khoản, chưa gửi hay nhận thư	Keep the account details, no sending or receiving yet	เก็บข้อมูลบัญชี ยังไม่ส่งหรือรับอีเมล
+Cất tài khoản và nối để gửi, nhận, phản hồi thư, làm một lần trong một chỗ.	Store the account and connect it to send, receive and reply, all in one place.	เก็บบัญชีและเชื่อมต่อเพื่อส่ง รับ และตอบอีเมล ทำครั้งเดียวในที่เดียว
+Dán cả danh sách hoặc chọn file CSV, Excel	Paste a list or choose a CSV or Excel file	วางทั้งรายการหรือเลือกไฟล์ CSV, Excel
+Dán cả danh sách hoặc chọn file, hệ thống tự xếp đúng cột. Dòng nào có mật khẩu ứng dụng thì nối luôn.	Paste a list or choose a file, columns are detected. Rows with an app password connect right away.	วางทั้งรายการหรือเลือกไฟล์ ระบบจัดคอลัมน์ให้เอง แถวที่มีรหัสผ่านแอปจะเชื่อมต่อทันที
+Khai ứng dụng Google	Set up Google app	ตั้งค่าแอป Google
+Sửa ứng dụng Google	Edit Google app	แก้ไขแอป Google
+Web chưa khai ứng dụng Google.	The Google app is not set up yet.	ยังไม่ได้ตั้งค่าแอป Google
+Bấm Lưu và nối, chọn đúng Gmail này trong cửa sổ Google rồi bấm Cho phép.	Press Save and connect, choose this Gmail in the Google window, then Allow.	กดบันทึกและเชื่อมต่อ เลือก Gmail นี้ในหน้าต่าง Google แล้วกดอนุญาต
+Gmail vẫn nằm trong kho, lúc nào cần thì mở ra nối.	The Gmail stays stored. Connect it whenever you need.	Gmail ยังเก็บอยู่ เชื่อมต่อเมื่อใดก็ได้
+Lưu và nối	Save and connect	บันทึกและเชื่อมต่อ
+Nhập nhiều	Add many	เพิ่มหลายรายการ
+Nhập nhiều Gmail	Add many Gmail accounts	เพิ่มหลาย Gmail
+Nối một lần dùng mãi, chỉ phải tạo lại khi đổi mật khẩu Gmail. Ổn định nhất	Connect once and keep it. Only recreate it after changing the Gmail password. Most stable	เชื่อมต่อครั้งเดียวใช้ได้ตลอด สร้างใหม่เฉพาะเมื่อเปลี่ยนรหัสผ่าน Gmail เสถียรที่สุด
+Nối để gửi, nhận và phản hồi thư	Connect to send, receive and reply	เชื่อมต่อเพื่อส่ง รับ และตอบอีเมล
+Sửa và nối Gmail	Edit and connect Gmail	แก้ไขและเชื่อมต่อ Gmail
+Tên hiện khi gửi	Sender name	ชื่อผู้ส่ง
+Tên người nhận sẽ thấy	The name recipients see	ชื่อที่ผู้รับจะเห็น
+16 chữ, dạng abcd efgh ijkl mnop	16 letters, like abcd efgh ijkl mnop	16 ตัว เช่น abcd efgh ijkl mnop
+Đã lưu và nối xong	Saved and connected	บันทึกและเชื่อมต่อแล้ว
+Đã lưu ứng dụng Google	Google app saved	บันทึกแอป Google แล้ว
+Đã lưu, nhưng chưa nối được	Saved, but could not connect	บันทึกแล้ว แต่ยังเชื่อมต่อไม่ได้
+Ở mục Audience bấm Publish app. Để ở chế độ Testing thì Google bắt đăng nhập lại sau 7 ngày.	Under Audience press Publish app. In Testing mode Google asks you to sign in again after 7 days.	ในเมนู Audience กด Publish app หากอยู่ในโหมด Testing Google จะให้เข้าสู่ระบบใหม่ทุก 7 วัน
+Google đã hết hạn đăng nhập, hãy đăng nhập lại. Nếu tuần nào cũng bị, vào Google Cloud bấm Publish app hoặc dùng mật khẩu ứng dụng	The Google sign-in expired, sign in again. If it happens weekly, press Publish app in Google Cloud or use an app password	การเข้าสู่ระบบ Google หมดอายุ โปรดเข้าสู่ระบบใหม่ หากเกิดทุกสัปดาห์ ให้กด Publish app ใน Google Cloud หรือใช้รหัสผ่านแอป
+Chưa nạp	No top-ups yet	ยังไม่เคยเติม
+Tiền trong ví, dùng mua hàng ngay được	Wallet balance, ready to spend	เงินในกระเป๋า ใช้ซื้อได้ทันที
+Tổng tiền các đơn đã mua, đã trừ phần được hoàn	Total spent on orders, refunds excluded	ยอดรวมคำสั่งซื้อ หักเงินคืนแล้ว
+Tổng tiền đã chuyển vào ví, chưa tính tiền thưởng	Total added to the wallet, bonus not included	ยอดรวมที่เติมเข้ากระเป๋า ไม่รวมโบนัส
+Xem tất cả đơn	View all orders	ดูคำสั่งซื้อทั้งหมด
+Đã dùng	Spent	ใช้ไปแล้ว
+Đã được thưởng ¤	¤ bonus received	ได้รับโบนัส ¤
+Đơn hàng gần đây	Recent orders	คำสั่งซื้อล่าสุด
+Bật mà khách chưa thấy	On but not visible yet	เปิดแล้วแต่ลูกค้ายังไม่เห็น
+Hàng của bộ dữ liệu thử, khách thật không thấy. Xóa ở Cấu hình, Nhật ký, Dữ liệu thử	Test data, hidden from real customers. Remove it in Settings, Log, Test data	ข้อมูลทดสอบ ลูกค้าจริงไม่เห็น ลบได้ที่ตั้งค่า บันทึก ข้อมูลทดสอบ
+Khách chưa thấy sản phẩm này. Gắn một nguồn vào là tự hiện	Customers cannot see this yet. Attach a supplier and it appears	ลูกค้ายังไม่เห็นสินค้านี้ ผูกแหล่งแล้วจะแสดงเอง
+¤ hàng thử đang ẩn	¤ test items hidden	ซ่อนสินค้าทดสอบ ¤ รายการ
+Gmail này chưa nối	This Gmail is not connected	Gmail นี้ยังไม่เชื่อมต่อ
+Gmail này chưa nối nên chưa gửi được	This Gmail is not connected, so it cannot send	Gmail นี้ยังไม่เชื่อมต่อ จึงส่งไม่ได้
+Ba ngày nữa	In three days	อีกสามวัน
+Một tuần nữa	In a week	อีกหนึ่งสัปดาห์
+Giao cho	Assign to	มอบให้
+Giao	Assign	มอบหมาย
+Chọn người làm	Choose who does it	เลือกผู้รับผิดชอบ
+Cả nhóm	Everyone	ทั้งกลุ่ม
+Cần làm	To do	ต้องทำ
+Quá hạn ¤	Overdue ¤	เลยกำหนด ¤
+Hạn xong	Due date	กำหนดเสร็จ
+Không còn việc nào.	Nothing left to do.	ไม่มีงานค้าง
+Không hạn	No due date	ไม่มีกำหนด
+Xem việc của	Show tasks of	ดูงานของ
+Xóa việc này?	Delete this task?	ลบงานนี้?
+Đã giao và báo cho người làm	Assigned and notified	มอบหมายและแจ้งแล้ว
+xong ¤	done ¤	เสร็จ ¤
+Việc mới	New task	งานใหม่
+Hội thoại này nằm trên Zalo ¤	This chat is on Zalo ¤	แชทนี้อยู่ใน Zalo ¤
+Nhập tin, gửi từ Zalo ¤	Type a message, sent from Zalo ¤	พิมพ์ข้อความ ส่งจาก Zalo ¤
+Khách Zalo	Zalo customer	ลูกค้า Zalo
+Tài khoản Zalo đang xem	Zalo account in view	บัญชี Zalo ที่ดูอยู่
+Không giao được	Not delivered	ส่งไม่สำเร็จ

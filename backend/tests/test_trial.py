@@ -50,11 +50,11 @@ def test_trial(client):  # noqa: F811
     # bộ thử cũ có đơn giao một phần: tidy() đổi thành thất bại, hoàn đủ, sổ ví vẫn khớp
     x = db.one("SELECT * FROM orders WHERE code=?", (o["code"],))
     with db.tx() as c:
-        c.execute("UPDATE orders SET status='partial', delivered=2, refund=108000 WHERE id=?", (x["id"],))
-        db.wallet_change(c, x["user_id"], 108000, "refund", x["code"], "Hoàn 2 sản phẩm còn thiếu")
+        c.execute("UPDATE orders SET status='partial', delivered=2, refund=48000 WHERE id=?", (x["id"],))
+        db.wallet_change(c, x["user_id"], 48000, "refund", x["code"], "Hoàn 2 sản phẩm còn thiếu")
     assert trial_data.tidy() == 1 and trial_data.tidy() == 0
     y = db.one("SELECT status, refund, delivered FROM orders WHERE id=?", (x["id"],))
-    assert (y["status"], y["refund"], y["delivered"]) == ("failed", 4 * 54000, 0)
+    assert (y["status"], y["refund"], y["delivered"]) == ("failed", 4 * 24000, 0)
     assert buy("THU-04")["order"]["status"] == "failed"
     assert buy("THU-08")["code"] == "out_of_stock"
     assert buy("THU-05")["code"] == "need_email"

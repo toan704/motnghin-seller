@@ -429,7 +429,7 @@ def test_groups_and_times(mk):
     assert [y["name"] for y in h] == [T[1]["name"], T[0]["name"]] and h[0]["sender"] == "s1@gmail.com"
     assert "Không còn" in _start(c, 1, 400, times=[3])["error"] and _start(c, 1, 400, times=[])["error"]
     csv = c.get(B + "/contacts/export?tab=sent&times=2").content.decode("utf-8-sig").splitlines()
-    assert len(csv) == 4 and csv[0].startswith("Email,Lô,Tình trạng,Số lần gửi")
+    assert len(csv) == 4 and csv[0].startswith("Email,Tên,Lô,Tình trạng,Số lần gửi")
 
 
 def test_schedule_and_hours(mk):

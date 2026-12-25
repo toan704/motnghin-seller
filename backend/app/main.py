@@ -127,6 +127,13 @@ async def _startup() -> None:
     from app.services.catalog import tidy_products
 
     tidy_products()
+    from app.services import starter
+
+    starter.ensure()
+    starter.mails()
+    from app.services import team
+
+    team.adopt_admins()
     if _is_dev_box():
         app.state.trial = asyncio.create_task(_trial())  # giữ tham chiếu để tác vụ không bị thu gom giữa chừng
     from app.services import supwallet

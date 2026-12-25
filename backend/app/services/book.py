@@ -115,6 +115,9 @@ def view(no: int = 0) -> Dict[str, Any]:
         pics.setdefault(x["book_id"], []).append(x["id"])
     for x in d["rows"]:
         x["pics"] = pics.get(x["id"], []) if x["id"] else []
+    pic = {m["id"]: m["pic"] for m in share.people()}
+    for m in d["members"]:
+        m["pic"] = pic.get(m["id"], "")
     return {"round": {"no": r["no"], "start": r["start_at"], "end": r["end_at"], "last": bool(r["end_at"]) and r["no"] == cur["no"] - 1, "first": not r["end_at"] and r["no"] == 1, **d}, "rounds": rounds}
 
 
@@ -230,4 +233,4 @@ def reopen(actor: str, no: int) -> Dict[str, Any]:
 
 
 def _tell(title: str, text: str) -> None:
-    notify("team_fund", f"<b>{title}</b>\n{text}", people=db.q("SELECT id, name, email, tg FROM share_members WHERE active=1"))
+    notify("team_fund", f"<b>{title}</b>\n{text}", people=share.people(True))

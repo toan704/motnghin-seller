@@ -3,6 +3,7 @@
 import base64
 import csv
 import io
+import re
 from typing import Any, Dict, List
 
 from app.core.errors import BizError
@@ -21,13 +22,21 @@ def _decode(b: bytes) -> str:
     return b.decode("utf-8", "replace")
 
 
-def _table(table: List[List[str]]) -> List[str]:
-    """Mỗi dòng một email. Ô có @ mà không đúng dạng thì vẫn giữ để báo số dòng sai."""
-    out = []
-    for r in table:
-        cells = [str(x or "") for x in r]
+NAMED = re.compile(r"\s*\"?'?([^<>\"@\d]{2,60}?)\"?'?\s*[<(]\s*$")  # "Nguyễn An <an@x.vn>"
+NAME_HEAD = re.compile(r"(họ( và|,)? tên|ho( va)? ten|tên.*|ten( khach.*| nguoi.*)?|name|full ?name|người nhận|khách( hàng)?)", re.I)
+
+
+def _table(table: List[List[str]]) -> List[Dict[str, str]]:
+    """Mỗi dòng một email, kèm tên nếu bảng có cột tên. Ô có @ mà không đúng dạng thì vẫn giữ để báo số dòng sai."""
+    out: List[Dict[str, str]] = []
+    col = -1
+    for n, r in enumerate(table):
+        cells = [str(x or "").strip() for x in r]
+        if n == 0 and not any("@" in c for c in cells):
+            col = next((i for i, c in enumerate(cells) if NAME_HEAD.fullmatch(c)), -1)
         found = dedup.extract_emails(" ".join(cells))
-        out += found or [c.strip() for c in cells if "@" in c][:1]
+        name = cells[col] if len(found) == 1 and 0 <= col < len(cells) and "@" not in cells[col] else ""
+        out += [{"email": e, "name": name} for e in found] or [{"email": c, "name": ""} for c in cells if "@" in c][:1]
     return out
 
 
@@ -52,11 +61,12 @@ def _xlsx(raw: bytes) -> List[List[str]]:
         raise BizError(400, "Không đọc được file Excel này") from e
 
 
-def _text(text: str) -> List[str]:
+def _text(text: str) -> List[Dict[str, str]]:
     out = []
     for w in dedup.deobfuscate(text).replace(",", "\n").replace(";", "\n").splitlines():
         found = dedup.extract_emails(w)
-        out += found or ([w.strip()] if "@" in w else [])
+        m = NAMED.match(w[: w.lower().find(found[0])]) if len(found) == 1 else None
+        out += [{"email": e, "name": m.group(1).strip() if m else ""} for e in found] or ([{"email": w.strip(), "name": ""}] if "@" in w else [])
     return out
 
 
@@ -94,16 +104,16 @@ def dump(rows: List[List[Any]], kind: str) -> bytes:
     return b2.getvalue()
 
 
-def emails(d: Dict[str, Any]) -> List[str]:
+def people(d: Dict[str, Any]) -> List[Dict[str, str]]:
     """Mọi địa chỉ trong chữ dán vào hoặc trong file, còn cả dòng trùng và dòng sai để báo số."""
     return _table(read_file(d)) if d.get("filename") else _text(str(d.get("text") or "")[:MAX_BYTES])
 
 
 def run(d: Dict[str, Any], actor: str) -> Dict[str, Any]:
     name = str(d.get("filename") or "").strip()[:200]
-    rows = emails(d)
+    rows = people(d)
     if not rows:
         raise BizError(400, "Không thấy địa chỉ email nào")
     if len(rows) > MAX_ROWS:
         raise BizError(400, "Tối đa 200.000 email mỗi lần nhập")
-    return dedup.import_rows([{"email": e} for e in rows], source_type="manual_csv" if name else "manual_text", source_name=name, actor=actor, lot_id=lots.get_or_make(d.get("lot"), actor))
+    return dedup.import_rows(rows, source_type="manual_csv" if name else "manual_text", source_name=name, actor=actor, lot_id=lots.get_or_make(d.get("lot"), actor))

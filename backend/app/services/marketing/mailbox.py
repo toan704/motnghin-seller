@@ -216,6 +216,8 @@ def _put(aid: int, h: Dict[str, Any], b: Dict[str, Any], k: Dict[str, Any], out:
             db.ex("UPDATE OR IGNORE box_msgs SET mid=? WHERE acc_id=? AND mid=?", (mid, aid, h["was"]))
         return 0
     who, name = (h["to"][1], h["to"][0]) if out else (h["addr"], h["name"])
+    if not out and name and "@" not in name:  # khách phản hồi thì biết tên họ, ghi vào Kho email nếu còn trống
+        db.ex("UPDATE contacts SET name=? WHERE email=? AND name=''", (re.sub(r"\s+", " ", name).strip()[:80], who))
     new, quote, text = _split(b["html"], b["text"])
     if out and db.one("SELECT 1 FROM box_msgs WHERE thread_id=? AND self=1 AND text=? AND ABS(at-?)<600", (k["thread"], text, h["at"])):
         return 0
@@ -270,13 +272,19 @@ def _imap(row: Dict[str, Any]) -> Any:
     c = senders._creds(row)
     m = imaplib.IMAP4_SSL("imap.gmail.com", 993, timeout=25)
     try:
-        if c.get("refresh_token"):
+        ok = False
+        if c.get("password"):
+            try:
+                m.login(c["username"], c["password"])
+                ok = True
+            except imaplib.IMAP4.error:
+                if not c.get("refresh_token"):
+                    raise
+        if not ok:
             from app.services.marketing import oauth
 
             tok = oauth.access_token(c)
             m.authenticate("XOAUTH2", lambda _: f"user={c['username']}\x01auth=Bearer {tok}\x01\x01".encode())
-        else:
-            m.login(c["username"], c["password"])
     except Exception:
         _bye(m)
         raise

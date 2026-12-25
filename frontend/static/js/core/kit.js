@@ -136,5 +136,5 @@
 
 document.addEventListener('click', e => {
   const t = e.target && e.target.closest && e.target.closest('[data-tap-ok]'); if (!t) return;
-  const c = t.querySelector('.switch, input.cb'); if (c && !c.contains(e.target) && e.target !== c) c.click();
+  const c = t.querySelector('.switch, input.cb'); const lb = e.target.closest('label'); if (c && !c.contains(e.target) && e.target !== c && !(lb && lb.control === c)) c.click();
 }, true);

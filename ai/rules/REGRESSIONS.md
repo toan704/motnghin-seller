@@ -218,3 +218,6 @@ Triệu chứng: `.sp-os` cao 220px làm hàng thứ 4 bị cắt, phía dưới
 | 25/12 | Danh sách chọn lệch mép ô, chữ phía sau lộ qua nền | bề rộng cứng 236px, nền trong 78%, lề trong mỗi nơi một số | `CP.pop` lấy rộng theo ô bấm, nền đặc; sweep `popover-khop-o-bam` |
 | 25/12 | Bấm Bỏ chọn mà ô tick vẫn sáng | bảng vá theo HTML, thuộc tính `checked` do người bấm không đổi theo | vẽ xong đặt lại `checked` từ dữ liệu |
 | 25/12 | Thanh công cụ soạn mẫu đè lên chữ trong thư | thanh nổi đặt theo vị trí khối | gắn cố định phía trên thư |
+
+| 2026-12-25 | Danh sách chọn dài đè lên ô bấm ở màn hình thấp | popup không giới hạn theo khoảng trống hai phía | `ai/kit/pop_check.py` đo khoảng cách ở mọi ô chọn 390 và 1440 | `CP.pop` giới hạn chiều cao danh sách theo phía rộng hơn |
+| 2026-12-25 | Bấm vào hàng lô hoặc mép ô tích mà ô không tích | `data-tap-ok` trên `<label>`: mã chung bấm hộ một lần, nhãn tự bấm lần nữa nên hủy nhau | `grep -rn 'label[^>]*data-tap-ok' frontend/static/js`; `ai/kit/ops_check.py` bấm thử cả label lẫn div | `kit.js` bỏ qua khi `label.control` chính là ô đó |

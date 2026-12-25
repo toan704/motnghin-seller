@@ -50,11 +50,44 @@ async def team_meet_del(eid: int, r: Request):
     return {"ok": True}
 
 
+@router.get("/api/admin/team/tasks")
+async def team_tasks(r: Request):
+    need_admin(r)
+    return {"ok": True, "tasks": team.tasks()}
+
+
+@router.post("/api/admin/team/tasks")
+async def team_task_put(r: Request):
+    a = need_admin(r)
+    d = await body(r)
+    team.task_save(d, a["username"])
+    db.audit(a["username"], "team.task", str(d.get("title") or "")[:80], "")
+    _tell("task")
+    return {"ok": True, "tasks": team.tasks()}
+
+
+@router.post("/api/admin/team/tasks/{tid}/done")
+async def team_task_done(tid: int, r: Request):
+    a = need_admin(r)
+    team.task_done(tid, bool((await body(r)).get("on")), a["username"])
+    _tell("task")
+    return {"ok": True, "tasks": team.tasks()}
+
+
+@router.delete("/api/admin/team/tasks/{tid}")
+async def team_task_del(tid: int, r: Request):
+    need_admin(r)
+    team.task_del(tid)
+    _tell("task")
+    return {"ok": True, "tasks": team.tasks()}
+
+
 @router.post("/api/admin/team/ping")
 async def team_ping(r: Request):
     """Gửi thử tới email và Telegram riêng của một người."""
     need_admin(r)
-    m = db.one("SELECT name, email, tg FROM share_members WHERE id=?", (to_int((await body(r)).get("id"), 0),))
+    mid = to_int((await body(r)).get("id"), 0)
+    m = next((x for x in share.people() if x["id"] == mid), None)
     if not m or not (m["email"] or m["tg"]):
         raise BizError(400, "Người này chưa có email hay Telegram")
     out, tg = [], db.get_section("telegram")
@@ -71,15 +104,27 @@ async def team_ping(r: Request):
     return {"ok": True, "sent": [{"to": a, "ok": b, "err": c[:120]} for a, b, c in out]}
 
 
+@router.get("/api/admin/team/accounts")
+async def team_accounts(r: Request):
+    need_admin(r)
+    return {"ok": True, "rows": share.accounts(r.query_params.get("q") or "")}
+
+
 @router.post("/api/admin/team/member")
 async def team_member(r: Request):
-    need_admin(r)
+    """Có `user` là thêm hoặc gắn một tài khoản hệ thống; không có là sửa cách chia và nơi nhận tin."""
+    a = need_admin(r)
     d = await body(r)
+    if d.get("user") is not None:
+        mid = share.member_add(to_int(d["user"], 0), to_int(d.get("id"), 0))
+        db.audit(a["username"], "team.join", db.one("SELECT name FROM share_members WHERE id=?", (mid,))["name"], "")
+        _tell("event")
+        return {"ok": True, "id": mid}
     try:
         part = float(str(d["part"]).replace(",", ".")) if d.get("part") not in (None, "") else None
     except ValueError:
         part = 0
-    share.member_save(to_int(d.get("id"), 0), str(d.get("name") or ""), part, None if d.get("email") is None else str(d["email"]), None if d.get("tg") is None else str(d["tg"]))
+    share.member_set(to_int(d.get("id"), 0), part, None if d.get("email") is None else str(d["email"]), None if d.get("tg") is None else str(d["tg"]))
     _tell("event")
     return {"ok": True}
 

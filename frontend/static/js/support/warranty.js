@@ -102,7 +102,7 @@
     const df = DD['spF' + sfx()]; if (df) { const lab = Object.keys(F).map(k => ({ value: k, label: F[k] + (cnt[k] ? ' ' + cnt[k] : '') })); if (JSON.stringify(lab) !== JSON.stringify(df.options)) { df.options = lab; ddRender('spF' + sfx()); } }
     const gs = [...new Set(claims().map(grpOf))].sort((x, y) => x.localeCompare(y, 'vi')), dg = DD['spG' + sfx()];
     if (dg) { const lab = [{ value: '', label: 'Mọi sản phẩm' }].concat(gs.map(g => ({ value: g, label: g }))); if (JSON.stringify(lab) !== JSON.stringify(dg.options)) { dg.options = lab; ddRender('spG' + sfx()); } } const gw = document.getElementById('spG' + sfx()); const gr = document.getElementById('spG' + sfx()); if (gr) gr.style.display = gs.length > 1 && claims().length > 5 ? '' : 'none';
-    kit.patch(L, l.length ? l.map(c => { const lm = [...c.msgs].reverse().find(m => m.from !== 'sys') || { text: '', from: 'user', atts: [] }, u = unreadOf(c), mine = lm.from === 'admin' ? a : !a, pre = mine ? '' : (a ? '' : 'Hỗ trợ: '), tone = isOpenSt(c) ? (u > 0 || (!a && c.last === 'admin') ? 'go' : 'wait') : (c.status === 'done' ? 'ok' : c.status === 'rejected' ? 'bad' : 'off');
+    kit.patch(L, l.length ? l.map(c => { const lm = [...c.msgs].reverse().find(m => m.from !== 'sys') || { text: '', from: 'user', atts: [] }, u = unreadOf(c), mine = lm.from === 'admin' ? a : !a, pre = mine ? (a && lm.by ? esc(lm.by.name) + ': ' : '') : (a ? '' : 'Hỗ trợ: '), tone = isOpenSt(c) ? (u > 0 || (!a && c.last === 'admin') ? 'go' : 'wait') : (c.status === 'done' ? 'ok' : c.status === 'rejected' ? 'bad' : 'off');
       return `<button id="si${c.id}${sfx()}" class="sp-i ${SP.sel === c.id ? 'on' : ''} ${u > 0 ? 'un' : ''} ${isOpenSt(c) ? '' : 'rg-' + tone}" data-id="${c.id}" onclick="supSel(${c.id})"><span class="sp-lg">${plg(c.product_name, 28)}</span><span class="sp-ib2"><span class="sp-i1"><b class="ellip">${esc(c.product_name)}${c.qty > 1 ? ' x' + c.qty : ''}</b><span class="sp-tm tnum">${stamp(lastAt(c))}</span></span><span class="sp-i3"><span class="sp-pv">${pre ? `<span>${pre}</span>` : ''}${esc(lm.text) || (lm.atts && lm.atts.length ? 'Tệp đính kèm' : esc(c.order))}</span>${u > 0 ? `<i class="sp-un tnum">${u}</i>` : ''}</span><span class="sp-i2b"><span class="ellip sp-cu">${a ? ic('user', 11) + esc(cu(c)) : esc(c.order)}</span><span class="sp-i4">${chipOf(c)}</span></span></span></button>`; }).join('') + (all.length > lim ? kit.more('supMore()') : '')
       : kit.empty('msg', claims().length ? 'Không có kết quả' : (a ? 'Chưa có yêu cầu hỗ trợ' : 'Bạn chưa có yêu cầu hỗ trợ'), 'sp-e'), softL);
     const nb = document.getElementById('spNewBtnU'); if (nb) nb.disabled = !!WAR.blocked;
@@ -152,7 +152,7 @@
       ${m.text ? `<div class="sp-t">${link(m.text)}</div>` : ''}
       ${imgs.length ? `<div class="sp-imgs n${Math.min(imgs.length, 3)}">${imgs.map(x => `<button class="sp-img" onclick="supView(${x.id})" aria-label="Xem ảnh"><img loading="lazy" src="/api/support/file/${x.id}" alt="${esc(x.name)}"></button>`).join('')}</div>` : ''}
       ${files.map(x => `<a class="sp-file" href="/api/support/file/${x.id}?dl=1" download="${esc(x.name)}">${ic('file-text', 15)}<span class="ellip">${esc(x.name)}</span><small class="tnum muted">${bytes(x.size)}</small>${ic('download', 13)}</a>`).join('')}
-    </div>${m.id && !m.tmp ? `<button class="sp-rb" onclick="supReply(${m.id})" aria-label="Phản hồi" data-tip="Phản hồi">${ic('reply', 15)}</button>` : ''}<div class="sp-mm"><span class="tnum">${hm(m.at)}</span>${rd ? `<span>${rd}</span>` : ''}</div></div>`;
+    </div>${m.id && !m.tmp ? `<button class="sp-rb" onclick="supReply(${m.id})" aria-label="Phản hồi" data-tip="Phản hồi">${ic('reply', 15)}</button>` : ''}<div class="sp-mm"><span class="tnum">${hm(m.at)}</span>${m.by ? `<span class="sp-by" data-noi18n>${gav(m.by.pic || '', 16, m.by.name)}${esc(m.by.name)}</span>` : ''}${rd ? `<span>${rd}</span>` : ''}</div></div>`;
   }
   function orderCard(c) {
     const a = adm(), now = Date.now() / 1000, d = c.until && c.until > now ? daysLeft(c.until) : 0;
@@ -363,7 +363,7 @@
   window.supSay = async function () {
     const c = byId(SP.sel); if (!c || SP.busy) return; const D = draft(c.id), text = (D.text || '').trim(), ok = D.files.filter(f => f.st === 'ok');
     if (D.files.some(f => f.st === 'up')) return; if (!text && !ok.length) return;
-    SP.busy = true; const b = document.getElementById('spSend'), rep = D.reply, tmp = ok.length ? null : { id: 't' + Date.now(), from: adm() ? 'admin' : 'user', text, at: Math.floor(Date.now() / 1000), atts: [], reply: rep, tmp: 1 };
+    SP.busy = true; const b = document.getElementById('spSend'), rep = D.reply, tmp = ok.length ? null : { id: 't' + Date.now(), from: adm() ? 'admin' : 'user', text, at: Math.floor(Date.now() / 1000), atts: [], reply: rep, tmp: 1, ...(adm() && window.ME ? { by: { id: ME.username, name: ME.name || ME.username, pic: ME.picture || '' } } : {}) };
     const clear = () => { D.text = ''; D.files = []; D.reply = null; const t = document.getElementById('spIn'); if (t && SP.sel === c.id) { t.value = ''; autosize(t); paintReply(); paintTray(); sendState(); if (!mob()) t.focus(); } };
     if (tmp) { c.msgs.push(tmp); clear(); paintMsgs(c, true); } else if (b) b.disabled = true;
     try {

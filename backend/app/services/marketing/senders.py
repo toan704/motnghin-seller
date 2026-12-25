@@ -69,6 +69,7 @@ def view(r: Dict[str, Any]) -> Dict[str, Any]:
         "remail": k.get("remail", ""),
         "rphone": k.get("rphone", ""),
         "label": "" if r["label"] == em else r["label"],
+        "link": [k for k, on in (("app", c.get("password")), ("google", c.get("refresh_token"))) if on],
         "status": r["status"],
         "daily_quota": r["daily_quota"],
         "cap": cap,
@@ -213,9 +214,9 @@ def save(d: Dict[str, Any], sid: int = 0) -> Dict[str, Any]:
         raise BizError(400, "Chỉ dùng được tài khoản có đuôi @gmail.com")
     if any(r["id"] != sid and _creds(r).get("username") == c["username"] for r in all_rows()):
         raise BizError(409, "Gmail này đã có trong kho")
-    if d.get("password") == "" and old and old.get("provider") != "gmail_oauth":
+    if d.get("password") == "" and old:
         c.pop("password", None)
-    elif d.get("password") and old.get("provider") != "gmail_oauth":
+    elif d.get("password"):
         c["password"] = re.sub(r"[\s-]+", "", str(d["password"]))
         if not re.fullmatch(r"[a-z]{16}", c["password"], re.I):
             raise BizError(400, "Mật khẩu ứng dụng gồm đúng 16 chữ cái do Google cấp")
@@ -244,7 +245,7 @@ def set_status(sid: int, status: str) -> Dict[str, Any]:
     if status not in ("active", "paused"):
         raise BizError(400, "Trạng thái không đúng")
     if get(sid)["status"] == "stored":
-        raise BizError(400, "Gmail này chưa có mật khẩu ứng dụng nên chưa gửi được")
+        raise BizError(400, "Gmail này chưa nối nên chưa gửi được")
     db.ex("UPDATE sender_accounts SET status=?, fail_streak=0, last_error=CASE WHEN ?='active' THEN '' ELSE last_error END WHERE id=?", (status, status, sid))
     return view(get(sid))
 
@@ -287,16 +288,22 @@ def _open(c: Dict[str, Any]) -> smtplib.SMTP:
     else:
         s = smtplib.SMTP(c["host"], int(c["port"]), timeout=20)
         s.starttls(context=ctx)
-    if c.get("refresh_token"):
-        from app.services.marketing import oauth
+    if c.get("password"):  # mật khẩu ứng dụng không có hạn nên dùng trước; hỏng mới tới đăng nhập Google (D-249)
+        try:
+            s.login(c["username"], c["password"])
+            return s
+        except smtplib.SMTPAuthenticationError:
+            if not c.get("refresh_token"):
+                raise
+            s.close()
+            return _open({k: v for k, v in c.items() if k != "password"})
+    from app.services.marketing import oauth
 
-        tok = oauth.access_token(c)
-        s.ehlo()
-        code, resp = s.docmd("AUTH", "XOAUTH2 " + base64.b64encode(f"user={c['username']}\x01auth=Bearer {tok}\x01\x01".encode()).decode())
-        if code != 235:
-            raise smtplib.SMTPAuthenticationError(code, resp)
-    else:
-        s.login(c["username"], c["password"])
+    tok = oauth.access_token(c)
+    s.ehlo()
+    code, resp = s.docmd("AUTH", "XOAUTH2 " + base64.b64encode(f"user={c['username']}\x01auth=Bearer {tok}\x01\x01".encode()).decode())
+    if code != 235:
+        raise smtplib.SMTPAuthenticationError(code, resp)
     return s
 
 
@@ -340,7 +347,7 @@ def probe(row: Dict[str, Any]) -> Optional[SendError]:
 def test(sid: int) -> Dict[str, Any]:
     r = get(sid)
     if r["status"] == "stored":
-        return {"ok": False, "error": "Chưa có mật khẩu ứng dụng"}
+        return {"ok": False, "error": "Gmail này chưa nối"}
     err = probe(r)
     if err:
         mark_error(sid, err)
