@@ -71,10 +71,11 @@ def test_partner_guards(client):  # noqa: F811
     c, x = _user(client, "t_guard"), TestClient(server.app)
     assert x.get("/api/v1/balance").json()["code"] == "no_key"
     assert x.get("/api/v1/balance", headers={"X-API-Key": "mn_sai"}).status_code == 401
+    c2 = _user(client, "t_guard2")
     ro = _key(c, buy=False)
     assert x.get("/api/v1/balance", headers=ro).status_code == 200
     assert x.post("/api/v1/orders", json={"product_id": 1, "ref": "z"}, headers=ro).json()["code"] == "read_only"
-    assert x.get("/api/v1/balance", headers=_key(c, ips="10.0.0.0/8")).json()["code"] == "ip_denied"
+    assert x.get("/api/v1/balance", headers=_key(c2, ips="10.0.0.0/8")).json()["code"] == "ip_denied"
     assert c.post("/api/me/keys", json={"ips": "abc"}).status_code == 400
     # khóa của bản API cũ không sống lại
     db.ex("INSERT INTO api_keys(user_id, name, prefix, key_hash, created_at) VALUES(1,'cu','mn_cu',?,1)", (security.hash_key("mn_cu_123"),))
@@ -87,9 +88,11 @@ def test_partner_guards(client):  # noqa: F811
     assert _user(client, "t_other").delete(f"/api/me/keys/{kid}").status_code == 404
     assert a.delete(f"/api/admin/api/keys/{kid}").status_code == 200
     assert x.get("/api/v1/balance", headers=ro).json()["code"] == "bad_key"
-    for _ in range(4):
-        _key(c)
+    old = _key(c)
     assert c.post("/api/me/keys", json={}).json()["code"] == "too_many_keys"
+    new = _key(c, replace=True)
+    assert x.get("/api/v1/balance", headers=old).json()["code"] == "bad_key" and x.get("/api/v1/balance", headers=new).status_code == 200
+    assert len(c.get("/api/me/keys").json()["keys"]) == 1
     live = _key(_user(client, "t_live"))
     a.put("/api/admin/api", json={"on": False})
     assert x.get("/api/v1/balance", headers=live).json()["code"] == "api_off"
@@ -141,3 +144,13 @@ def test_key_one_tap(client):  # noqa: F811
     assert d["ok"] and len(d["key"]) > 30 and len(d["keys"]) == 1 and d["keys"][0]["buy"] and not d["keys"][0]["ips"]
     r = client.get("/api/v1/balance", headers={"Authorization": "Bearer " + d["key"]}).json()
     assert r["ok"] and r["balance"] == 0
+
+
+def test_try_in_docs_with_session(client):  # noqa: F811
+    """Trang tài liệu gọi thử được ngay bằng phiên đăng nhập; không phiên thì từ chối, đang xem hộ khách thì cũng từ chối."""
+    c, h = _user(client, "t_try"), {"Authorization": "Bearer KHOA_CUA_BAN"}
+    assert c.get("/api/v1/balance", headers=h).json()["username"] .startswith("t_try")
+    assert c.get("/api/v1/balance").status_code == 401
+    assert TestClient(server.app).get("/api/v1/balance", headers=h).status_code == 401
+    c.cookies.set("mn_back", "x")
+    assert c.get("/api/v1/balance", headers=h).status_code == 403

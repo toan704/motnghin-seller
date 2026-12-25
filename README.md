@@ -6,6 +6,7 @@ Web bán tài khoản số: nhiều nguồn hàng, thanh toán bằng ví, có A
 
 1. Cài Python 3.10 trở lên.
 2. Bấm đúp `start_web.bat` (tự tạo `.env` và cài thư viện).
+   - Muốn dùng mục Zalo thì cài thêm Node.js bản LTS (nodejs.org). Lần nối Zalo đầu tiên web tự cài phần còn lại trong `backend/zalo`.
 3. Mở http://localhost:8090. Quản trị: http://localhost:8090/#/admin
 
 Tài khoản quản trị lấy từ `.env` (mặc định `admin` / `admin123`, cần đổi).
@@ -26,7 +27,7 @@ Lần khởi động đầu sau bản 22/12, web tự sao lưu rồi tạo một
 
 ## Chạy thật
 
-1. Sửa `.env`: `DEMO_MODE=0`, `ADMIN_PASS`, `PUBLIC_URL` bằng tên miền, `COOKIE_SECURE=1` khi có HTTPS.
+1. Sửa `.env`: `DEMO_MODE=0`, `ADMIN_PASS`, `PUBLIC_URL` bằng tên miền lúc cài (về sau đổi ở Cấu hình > Cửa hàng > Tên miền, không cần sửa tệp này), `COOKIE_SECURE=1` khi có HTTPS.
 2. Xóa dữ liệu thử ở Cấu hình > Nhật ký > Dữ liệu thử. Không xóa thư mục `data/`.
 3. Quản trị, Sản phẩm, Nguồn, Kết nối: bật Nas Nabi, nhập API key mới (đổi key trong bot nếu key cũ từng lộ). Hàng mới về mục Sản phẩm, Chờ duyệt.
 4. Cấu hình, Thanh toán: nhập tài khoản ngân hàng, tạo token webhook, bật cổng dùng (SePay, Casso, Auto Bank VCB, email biến động).
@@ -67,7 +68,7 @@ Bật, tắt, giới hạn lượt gọi, thu hồi khóa: Cấu hình > Bán h�
 ## Theo dõi nguồn hàng
 
 Kinh doanh > Nguồn hàng: đã nạp, đã mua, còn trong ví, đủ mấy ngày, lãi, khách chọn nguồn nào, tỷ lệ lỗi giao, bảo hành, uy tín, gợi ý nên ưu tiên hay nạp thêm. Bấm ô Còn trong ví để xem tiền nằm ở nguồn nào. Bấm một nguồn để xem số dư theo thời gian, từng lần nạp và mua, sản phẩm, khách, sự cố.
-Kinh doanh > Phân chia lợi nhuận: khai thành viên, kê chi phí (máy chủ, điện, rủi ro, phí, bảo hành), bấm Tất toán là chốt phần từng người và sang kỳ mới; kỳ cũ xem lại được mãi  
+Kinh doanh > Làm việc nhóm: Lịch (ai rảnh, ai bận, họp lúc nào) và Tiền chung (góp, chi, máy tự chia lại). Mỗi người nhận = tiền đã góp + phần của mình trong lãi bán hàng trừ khoản chi.
 
 - Sổ ví tự ghi: mỗi đơn mua là một dòng trừ; số dư ở nguồn tăng ngoài đơn là một lần nạp. Tiền nạp trước khi có sổ hiện thành một khoản, bấm "Ghi lần nạp cũ" để tách theo ngày.
 - Uy tín = tỷ lệ giao đủ trừ tỷ lệ bảo hành trong 30 ngày, cùng cách tính với màn Sản phẩm.

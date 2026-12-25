@@ -14,7 +14,7 @@ from app.integrations import mailer, suppliers
 from app.services import supwallet
 from app.services import guard, inbox
 from app.services.catalog import TRIAL_SKU, can_see, trial_user, ROUTES, catalog, route, sellable, sources
-from app.services.notify import alert, config_url, fmt_msg, notify
+from app.services.notify import alert, fmt_msg, notify
 
 
 def order_code(c: sqlite3.Connection) -> str:
@@ -66,6 +66,7 @@ def order_view(o: Dict[str, Any], admin: bool = False) -> Dict[str, Any]:
                 "user_id": o["user_id"],
                 "username": o.get("username"),
                 "full_name": o.get("full_name") or "",
+                "picture": o.get("picture") or "",
                 "cost_total": o["cost_total"],
                 "profit": o["total"] - o["refund"] - o["cost_total"],
                 "error": o["error"],

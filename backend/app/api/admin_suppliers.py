@@ -13,15 +13,16 @@ from app.core import security
 from app.core.errors import BizError
 from app.core.events import bus
 from app.integrations import suppliers
-from app.services import supwallet
+from app.services import srcspec, supwallet
 from app.services.analytics import part_rows, wallet_days
 from app.services.supplier_sync import LIVE, sync_supplier
 
 router = APIRouter()
 
 
-def _sup_view(s: Dict[str, Any], ps: Any = None) -> Dict[str, Any]:
+def _sup_view(s: Dict[str, Any], ps: Any = None, T: Any = None) -> Dict[str, Any]:
     s = dict(s)
+    s["tags"] = srcspec.view(s["name"], s.get("tags"), srcspec.tests() if T is None else T)
     s["key_set"] = bool(s.pop("api_key", ""))
     c = db.one(
         "SELECT COUNT(*) n, SUM(present) live, SUM(CASE WHEN present=1 AND stock>0 THEN 1 ELSE 0 END) instock FROM supplier_items WHERE supplier_id=?",
@@ -67,10 +68,10 @@ def _key_free(kind: str, key: str, sid: int = 0) -> None:
 @router.get("/api/admin/suppliers")
 async def adm_suppliers(r: Request):
     need_admin(r)
-    ps = part_stats("supplier_id")
+    ps, T = part_stats("supplier_id"), srcspec.tests()
     return {
         "ok": True,
-        "suppliers": [_sup_view(s, ps) for s in db.q("SELECT * FROM suppliers ORDER BY priority, id")],
+        "suppliers": [_sup_view(s, ps, T) for s in db.q("SELECT * FROM suppliers ORDER BY priority, id")],
         "kinds": suppliers.kinds(),
     }
 
@@ -82,10 +83,11 @@ async def adm_supplier_create(r: Request):
     if d.get("kind") not in suppliers.KINDS:
         raise BizError(400, "Chọn loại nguồn hàng")
     _key_free(d["kind"], str(d.get("api_key") or "").strip())
+    nm, more = srcspec.split(d.get("name") or suppliers.KINDS[d["kind"]].label)
     sid = db.ex(
-        "INSERT INTO suppliers(name, kind, base_url, api_key, enabled, priority, poll_sec, warn_balance, key_set_at, created_at, contact) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+        "INSERT INTO suppliers(name, kind, base_url, api_key, enabled, priority, poll_sec, warn_balance, key_set_at, created_at, contact, tags) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
         (
-            str(d.get("name") or suppliers.KINDS[d["kind"]].label)[:40],
+            nm[:40],
             d["kind"],
             str(d.get("base_url") or suppliers.KINDS[d["kind"]].default_url),
             security.seal(str(d.get("api_key") or "").strip()) if d.get("api_key") else "",
@@ -96,6 +98,7 @@ async def adm_supplier_create(r: Request):
             db.now() if d.get("api_key") else 0,
             db.now(),
             str(d.get("contact") or getattr(suppliers.KINDS[d["kind"]], "default_contact", ""))[:200],
+            json.dumps(srcspec.merge(d.get("tags"), more), ensure_ascii=False),
         ),
     )
     db.audit(a["username"], "supplier.create", str(sid), d["kind"])
@@ -109,6 +112,12 @@ async def adm_supplier_put(sid: int, r: Request):
     d = await body(r)
     if (db.one("SELECT kind FROM suppliers WHERE id=?", (sid,)) or {}).get("kind") == "local" and set(d) != {"logo"}:
         raise BizError(400, "Kho riêng luôn bật, không cấu hình")
+    if "name" in d:
+        d["name"], more = srcspec.split(d["name"])
+        d["name"] = d["name"][:40]
+        if more:
+            cur = json.loads((db.one("SELECT tags FROM suppliers WHERE id=?", (sid,)) or {}).get("tags") or "[]")
+            d["tags"] = srcspec.merge(d["tags"] if "tags" in d else cur, more)
     sets, args = ([], [])
     for k, fn in {
         "name": str,
@@ -118,6 +127,7 @@ async def adm_supplier_put(sid: int, r: Request):
         "poll_sec": int,
         "warn_balance": int,
         "contact": lambda x: str(x).strip()[:200],
+        "tags": lambda x: json.dumps(srcspec.clean(x), ensure_ascii=False),
         "logo": lambda x: str(x) if re.fullmatch(r"[a-z0-9-]{0,24}(:\d{1,2})?", str(x)) else "",
     }.items():
         if k in d:

@@ -42,7 +42,7 @@
     set('meta[property="og:title"]', 'property', 'og:title', t);
     set('meta[property="og:description"]', 'property', 'og:description', d);
     set('meta[property="og:type"]', 'property', 'og:type', 'website');
-    set('meta[property="og:image"]', 'property', 'og:image', location.origin + '/static/logo.png?v=48');
+    set('meta[property="og:image"]', 'property', 'og:image', SITE() + '/static/logo.png?v=48');
     set('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary');
   }
 

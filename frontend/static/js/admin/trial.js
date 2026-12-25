@@ -1,7 +1,7 @@
 'use strict';
 (function () {
   const CP = window.CP, esc = CP.esc, ic = CP.ic;
-  const WHO = [['tatca', 'Đủ mọi loại đơn, nạp tiền và yêu cầu hỗ trợ'], ['khachlon', 'Khách lớn, nhiều đơn'], ['nhieudon', 'Vài trăm đơn, để xem bảng dài (chỉ có trong bộ dữ liệu lớn)'], ['baohanh', 'Yêu cầu hỗ trợ dài, nhiều ảnh'], ['daily', 'Mua qua API'], ['moi', 'Chưa mua lần nào'], ['hetvi', 'Hết tiền trong ví'], ['lauroi', 'Hơn 30 ngày chưa quay lại'], ['bikhoa', 'Bị khóa, không đăng nhập được'], ['ten_rat_dai_de_thu_giao_dien', 'Tên rất dài']];
+  const WHO = [['tatca', 'Đủ mọi loại đơn, nạp tiền và yêu cầu hỗ trợ'], ['khachlon', 'Khách Kim cương, nhiều đơn'], ['nhieudon', 'Vài trăm đơn, để xem bảng dài (chỉ có trong bộ dữ liệu lớn)'], ['baohanh', 'Yêu cầu hỗ trợ dài, nhiều ảnh'], ['daily', 'Mua qua API'], ['moi', 'Chưa mua lần nào'], ['hetvi', 'Hết tiền trong ví'], ['lauroi', 'Hơn 30 ngày chưa quay lại'], ['bikhoa', 'Bị khóa, không đăng nhập được'], ['ten_rat_dai_de_thu_giao_dien', 'Tên rất dài']];
   const BUY = [['ChatGPT Plus 1 tháng', 'Giao đủ ngay'], ['Netflix Premium 1 tháng', 'Mua từ 2: giao một nửa, hoàn phần thiếu'], ['Spotify Premium 1 tháng', 'Nguồn từ chối, hoàn tiền ngay'], ['YouTube Premium 1 tháng', 'Đang xử lý khoảng 2 phút rồi xong'], ['Canva Pro 1 năm', 'Nguồn không phản hồi, tự thử lại sau 30 giây'], ['Gemini Advanced 1 tháng', 'Hết hàng, báo khi có hàng']];
   CP.trialPanel = async host => {
     let D = null, busy = false; host.innerHTML = CP.skel(5); try { D = await CP.api('GET', '/api/admin/sample'); } catch (e) { CP.fail(e); return; }

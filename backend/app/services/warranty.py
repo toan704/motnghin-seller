@@ -13,7 +13,7 @@ from app.integrations import mailer
 from app.services import inbox
 from app.services.analytics import risk_scan
 from app.services.catalog import catalog
-from app.services.notify import config_url, notify
+from app.services.notify import notify
 from app.services.orders import admin_refund, fulfill, log_order, order_code
 
 SUP_MIME = {

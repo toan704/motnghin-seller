@@ -153,6 +153,7 @@
     const h = s.h || []; if (h.length < 2) return '<svg class="cp-spk" width="64" height="20" viewBox="0 0 64 20" aria-hidden="true"><path d="M2 10h60"/></svg>'; const a = Math.min(...h), r = (Math.max(...h) - a) || 1;
     return `<svg class="cp-spk" width="64" height="20" viewBox="0 0 64 20" role="img" aria-label="Giá nhập 30 ngày từ ${CP.vnd(s.lo)} đến ${CP.vnd(s.hi)}" data-tip="${CP.vnd(s.lo)} đến ${CP.vnd(s.hi)}"><polyline points="${h.map((v, i) => (2 + i * 60 / (h.length - 1)).toFixed(1) + ',' + (17 - (v - a) / r * 14).toFixed(1)).join(' ')}"/></svg>`;
   };
+  CP.SHOWQ = [['wallet', 'Mua được ngay', 'wallet'], ['exact', 'Đúng tồn kho nguồn', 'package']];
   CP.WAYS = [['order', 'Theo thứ tự', 'list-ordered', 'Kéo thả để xếp'], ['cheap', 'Rẻ nhất', 'tag', 'Giá nhập thấp trước'], ['trust', 'Uy tín nhất', 'shield-check', 'Giao đủ, ít bảo hành']];
   CP.RISK = { cap: 'Vượt giá tối đa', jump: 'Giá tăng vọt', fail: 'Giao lỗi nhiều', war: 'Bảo hành nhiều' };
   CP.filt = n => ic('funnel', 16) + '<span>Lọc</span>' + (n ? `<span class="cp-n">${n}</span>` : '');

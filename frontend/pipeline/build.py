@@ -166,6 +166,7 @@ tail = """
 <script src="/static/js/core/tsort.js"></script>
 <script src="/static/js/core/vv.js"></script>
 <script src="/static/js/core/glass.js"></script>
+<script src="/static/js/core/cells.js"></script>
 <script src="/static/js/core/bridge.js"></script>
 <script src="/static/js/shop/shop.js"></script>
 <script src="/static/js/admin/admin.js"></script>
@@ -193,6 +194,9 @@ tail = """
 <script src="/static/js/support/warranty.js"></script>
 <script src="/static/js/shell/notifs.js"></script>
 <script src="/static/js/shop/cash.js"></script>
+<script src="/static/js/admin/team.js"></script>
+<script src="/static/js/admin/fund.js"></script>
+<script src="/static/js/admin/srcspec.js"></script>
 <script src="/static/js/admin/share.js"></script>
 <script src="/static/js/admin/biz.js"></script>
 <script src="/static/js/admin/catalog/format.js"></script>\n<script src="/static/js/admin/catalog/store.js"></script>\n<script src="/static/js/admin/catalog/ui.js"></script>\n<script src="/static/js/admin/catalog/history.js"></script>\n<script src="/static/js/admin/catalog/products.js"></script>\n<script src="/static/js/admin/catalog/crop.js"></script>\n<script src="/static/js/admin/catalog/editor.js"></script>\n<script src="/static/js/admin/catalog/editor_pick.js"></script>\n<script src="/static/js/admin/catalog/guard.js"></script>\n<script src="/static/js/admin/catalog/rules.js"></script>\n<script src="/static/js/admin/mailtpl.js"></script>\n<script src="/static/js/admin/audit.js"></script>\n<script src="/static/js/admin/catalog/sources.js"></script>\n<script src="/static/js/admin/catalog/main.js"></script>

@@ -801,7 +801,8 @@ Trang khách trên PC: bốn nút nằm góc phải trên trang Cửa hàng, có
 
 ## D-205 (24/12) Tài liệu API dùng Swagger UI chính thức (thay phần trang API của D-180, D-185, D-199)
 - Nhúng Swagger UI bản gốc ở `frontend/static/vendor/swagger` (Apache-2.0, giữ tệp LICENSE), trong shadow DOM. Chỉ chỉnh phông, lề, chỗ chạm; không vẽ lại màu và bố cục.
-- Khóa của bạn nằm dưới phần giới thiệu; tạo khóa xong tự điền vào Authorize. Rời trang thì quên khóa.
+- Đầu trang một hàng: tên trang bên trái, nút Tạo khóa API bên phải. Không ô Servers, không Authorize, không nhãn phiên bản. Mỗi tài khoản một khóa; có rồi thì nút thành Đổi khóa (khóa cũ ngừng ngay). Rời trang thì quên khóa.
+- Mở lệnh nào là gọi thử được ngay, chưa có khóa trong tay thì dùng phiên đăng nhập (`KHOA_CUA_BAN` là chữ giữ chỗ). Mua hàng phải hỏi lại vì trừ tiền thật.
 - Thêm hoặc đổi đường `/api/v1` thì sửa `spec()` trong `apidoc.js` và `lang.tsv`. Kiểm: `test_apidoc.py`, `owner_check.py`.
 
 ## D-206 (24/12) Không tự dời chỗ thành phần
@@ -819,3 +820,113 @@ Trang khách trên PC: bốn nút nằm góc phải trên trang Cửa hàng, có
 - Phần dính (tiêu đề bảng, thanh nút) luôn nền đặc, kể cả khi bật gương mờ; popup có bảng gần như đặc (98%), popup thường 95%. Kiểm: `opaque_check.py`.
 - Cùng một thông báo trong 6 giờ chỉ báo một lần. Nhật ký không lặp tên người và tên việc. Mặt hàng trùng tên sản phẩm thì ghi "Đã gắn". Khách ngoại tuyến thì để trống.
 - Điện thoại, tablet: kênh liên hệ hiện ở đầu trang Cửa hàng, cuộn xuống xem hàng thì thu vào để không che giá và nút mua.
+
+## D-210 (24/12) Nạp tiền gọn
+- Ô nhập số tiền 200px, cạnh đó là Thực nhận dạng chữ, nút chuyển khoản bên phải; không kéo ô và thanh ra hết bề ngang. Thẻ chọn tiền và thẻ ưu đãi luôn cao bằng nhau. Kiểm: `owner_check.py`.
+- Tab chỉ có một gạch chân. Kiểm: `tidy_check.py` mục bar.
+
+## D-211 (24/12) Logo nguồn mới (thay D-176)
+- 29 hình khối đặc hai sắc trắng tự vẽ (`srclogo.js` MK) trên 12 màu tươi `--sl0..11`. Hình cũ đã lưu tự đổi sang hình mới, màu giữ nguyên. Kho riêng dùng hình nhà kho màu xám.
+## D-212 (24/12) Hạng khách và avatar
+- Kim cương (gem), Vàng (crown), Bạc (medal), Chưa mua (user-plus); định nghĩa một chỗ ở `kit.RK`. Ngưỡng Vàng, Kim cương ở Cấu hình > Ví và thưởng.
+- Avatar: ảnh Google nếu có; không có thì hình người vẽ theo tên đăng nhập (10 nền, 6 kiểu tóc, 4 màu da), cùng một khách luôn ra cùng một hình.
+## D-213 (24/12) Ô chung trong bảng
+- `core/cells.js`: logo sản phẩm, avatar, Mua qua (Web, API, Đổi mới có icon và dấu hỏi), mã đơn đậm bốn số cuối. Không viết lại kiểu riêng ở từng bảng.
+## D-214 (24/12) Mỗi cài đặt một nơi
+- Bỏ mục Giá và nguồn khỏi Cấu hình: quy tắc giá bán, quy tắc mua hàng mở ở Sản phẩm > Quy tắc. Tìm ở Cấu hình vẫn ra và dẫn tới đó.
+- Số lượng hiển thị, mua từ nguồn nào: đặt trong trang sửa từng sản phẩm; chọn nhiều sản phẩm thì đặt cùng lúc ở nút Thiết lập.
+- Ngưỡng bảo hành của nguồn chỉ còn ở Quy tắc mua hàng, bỏ bản lặp ở Quy tắc lãi và bảo hành (Kinh doanh).
+## D-215 (24/12) Làm việc nhóm
+- Tab cuối của Kinh doanh, hai mục: Lịch và trao đổi, Phân chia lợi nhuận. Một danh sách người dùng chung. Năm loại lịch: Họp, Việc, Nghỉ, Bệnh, Rảnh. Tin ghim là ghi chú chung.
+- Chọn một ngày dùng `kit.day`, cùng bảng với bộ lọc thời gian. Không bắt gõ ngày.
+## D-216 (24/12) Vẽ lại đúng phần đổi
+- `kit.patch` so từng dòng, chỉ thay dòng khác. Chat, danh sách yêu cầu, bảng đơn, khách, giao dịch đều dùng. Cấm gán lại innerHTML cả khung khi chỉ thêm một dòng.
+- Kiểm cả nhóm D-211 đến D-216: `ops_check.py`, `test_team.py`.
+## D-217 (24/12) Thông báo khớp với tính năng
+- Danh sách sự kiện và kênh mặc định nằm một chỗ: `database.EVENTS`. Sự kiện nào cũng tới chuông (trước đây đơn lỗi, nguồn lỗi, rủi ro, bảo mật, hết hàng chỉ gửi Telegram).
+- Bảng chia bốn nhóm: Cần xử lý ngay; Bán hàng; Kho, giá, an toàn; Làm việc nhóm. Kênh chưa nối thì công tắc nhạt và có lối bấm sang nối. Giá nhập đổi không có pop-up.
+- Nhóm: giao việc, đổi lịch, sắp tới giờ, quá hạn, có người nghỉ, lịch buổi sáng, quỹ, tin nhắn. Ai khai email hoặc Chat ID Telegram thì nhận thẳng phần của mình. Mỗi lời nhắc gửi đúng một lần (`team_sent`).
+## D-218 (24/12) Quỹ thử nguồn
+- Góp, rút, mua thử (quỹ trả hoặc một người ứng), kết quả Đang thử, Ngon, Kém, Lừa. Lỗ chia theo số phần của những người cùng chịu tại lúc ghi. Tổng phần còn lại của mọi người luôn bằng tiền trong quỹ.
+- Bù lỗ từ lợi nhuận tạo chi phí Thử nguồn ở kỳ đang chạy. Xóa chi phí đó thì khoản lỗ quay lại quỹ.
+- Kiểm: `test_team.py`, `ops_check.py`.
+## D-219 (24/12) Tầng chồng lớp dùng biến
+- `--z-page` 30 (khung nội dung) < `--z-dock` 42 (nút liên hệ) < `--z-rail` 90 (thanh menu) < `--z-full` 95 (trang phủ kín, chat khi đang gõ) < `--z-drawer` 100 (popup) < 1200 trở lên (bảng thả, chuông, tin nổi). Không gõ số cứng cho phần tử `position: fixed` dưới 100.
+- Kiểm: `layer_check.py`, lint `tang-lop`.
+## D-220 (24/12) Video
+- Giọng nam có sẵn, xưng "sếp", ý chính tô cam và đọc chậm hơn, khoanh vùng kèm thẻ thông số. Một video tổng thể có mục lục, và một video cho mỗi mục, bấm tiêu đề trang là mở đúng phần đang xem.
+- Kiểm: `help_check.py`.
+## D-221 (24/12) Marketing đơn giản
+- Một màn, bốn tab: Gửi thư, Kho email, Mẫu thư, Tài khoản Gmail. Gửi là chọn số lượng, chọn mẫu, bấm Bắt đầu gửi. Không chiến dịch, không từng bước, không trường, khoa, khóa hay nhật ký nguồn.
+- Mặc định chỉ gửi cho người chưa nhận (D-226 thêm gửi lại theo nhóm). Lỗi tạm thì về kho để lượt sau gửi lại, hộp thư hỏng và người hủy nhận thì không gửi nữa. Mỗi lúc một lượt, mọi Gmail đang nối cùng gửi, mỗi Gmail 60 thư mỗi giờ.
+- Chỉ dùng Gmail. Sai mật khẩu ứng dụng thì báo ngay lúc thêm và không tự đăng nhập lại (thử sai nhiều lần Google khóa).
+- Khung, tab, bảng, thẻ dùng của Kinh doanh (`biz.css`); `marketing.css` chỉ có phần riêng. Điện thoại gom nút trên dòng vào nút ba chấm.
+- Kiểm: `test_marketing.py`, `sweep.py` bốn trang admin-marketing.
+## D-224 (24/12) Nguồn chuyên món gì
+- Sửa nguồn chỉ có một ô chữ Chuyên: `capcut, canva`. Không chip, không logo, không chấm điểm ở đây. Gõ tên `Kho A_capcut,canva` cũng tự tách. Mua thử thấy ngon trong Quỹ thử nguồn thì tự điền.
+- Trang Nguồn và Thêm nguồn mặc định sắp Đề xuất: còn hàng, chuyên món đó và đã thử ngon lên đầu, thử kém hoặc lừa xuống cuối. Cạnh tên nguồn hiện chữ nhạt các món chuyên.
+- Bảng nguồn trong trang sửa sản phẩm ghi tên nguồn trước, tên hàng chỉ hiện khi khác tên sản phẩm.
+- Kiểm: `spec_check.py`, `test_srcspec.py`.
+## D-222 (24/12) Nạp tiền
+- Ô nhập trọn hàng, giới hạn nạp ghi cùng dòng nhãn, chân thẻ là số thực nhận cạnh nút chuyển khoản; điện thoại nút trọn hàng.
+
+## D-230 (24/12) Tên miền đặt một chỗ
+- Cấu hình > Cửa hàng > Tên miền là nơi duy nhất. Mọi liên kết trong thư, Telegram, Marketing (`{{web}}`), mẫu trả lời (`{web}`), API, webhook, ảnh chia sẻ và liên kết sản phẩm (`#shop/<mã>`) dựng từ `site.base()` ở máy chủ và `SITE()` ở trình duyệt. Không viết cứng tên miền, không ghép từ `location.origin`.
+- Đổi tên miền thì chữ gõ tay có tên miền cũ (thông báo, chính sách, mẫu thư, mô tả, hướng dẫn) tự sửa theo. Không đụng email, tên miền con khác, địa chỉ nguồn hàng, khóa và thư đã gửi.
+- Ba nơi bên ngoài phải tự dán lại: dịch vụ báo biến động số dư, hai mục trong Google Cloud. Trang này liệt kê sẵn kèm nút sao chép.
+- Kiểm: `test_domain_change_everywhere`, `test_no_hardcoded_domain`.
+## D-231 (24/12) Làm việc nhóm tối giản (thay D-215, D-218 và phần chia của D-194)
+- Hai mục: Lịch và Tiền chung. Lịch chỉ có Rảnh, Bận, Họp; bấm một ngày rồi chọn cho từng người, lưu ngay. Không giao việc, không tin nhắn, không ghi chú ghim, không quỹ thử riêng, không bảng loại chi phí.
+- Tiền chung: ghi Góp hoặc Chi, máy tự chia. Mỗi người nhận = tiền đã góp + phần của mình trong (lãi bán hàng - khoản chi). Trả trước bằng tiền túi thì tính là đã góp. Chia xong lưu lại rồi bắt đầu từ 0.
+- Dữ liệu cũ (chi phí, quỹ thử, lịch nghỉ, việc) tự chuyển sang, bảng cũ giữ nguyên. Lịch nghỉ, bệnh, việc hiện là Bận.
+- Chỉ báo ba loại: lịch họp đổi, sắp họp, góp chi chia.
+- Kiểm: `test_team.py`, `test_share.py`, `ops_check.py`, `owner_check.py`.
+## D-225 (24/12) Mẫu thư sửa ngay trên thư
+- Thư là các khối (đầu thư, tựa, chữ, ảnh, bảng giá, nút, ghi chú, liên hệ, vạch, mã HTML), dựng ở `design.py`; trình soạn dùng đúng bản dựng đó (`edit=True`) nên thấy sao gửi vậy. Dáng phiếu báo giá, ghi "Báo giá", không giả hóa đơn đã thanh toán.
+- Dòng gắn sản phẩm lấy tên, giá, ảnh đang bán lúc gửi. Ảnh, icon, logo gửi kèm trong thư (cid), không phụ thuộc web. Icon thư là PNG ở `static/img/mail` (`i-*` icon, `s-*` mạng xã hội). Kênh liên hệ bật tắt riêng từng mẫu.
+- Kiểm: `test_marketing.py` (blocks, attach, social, live price).
+## D-226 (24/12) Lượt gửi, trạng thái, số lần gửi
+- Mỗi email ở đúng một trạng thái: Chưa gửi, Đang chờ gửi, Đã gửi, Không gửi được. Số lần gửi là cột số riêng, không trộn vào trạng thái. Bấm email xem mọi lần gửi.
+- Lập lượt: nhóm theo số lần đã gửi, số lượng, mẫu, giờ bắt đầu, khung giờ, tốc độ; mặc định bỏ người mới nhận trong 7 ngày và người đã nhận đúng mẫu đó. Khung Kiểm tra trước khi gửi nói rõ lọc còn bao nhiêu, bao giờ xong, thư có gì dễ vào thư rác.
+- Trần 500 thư mỗi 24 giờ cho Gmail thường (Google), tăng dần 50, 80, 120, 180, 260, 350, 450; Google chặn thì nghỉ 24 giờ. Từ 30 thư mà hỏng từ 8% thì tự tạm dừng. Đọc thư báo lỗi và thư xin hủy trong hộp Gmail gửi (IMAP, chỉ đọc) để loại địa chỉ.
+## D-227 (24/12) Kho Gmail như một bảng tài liệu
+- Mọi ô hiện thẳng, kể cả mật khẩu; sửa tại chỗ, rời ô là lưu; không giấu sau nút ba chấm. Chỉ quản trị thấy, trong cơ sở dữ liệu vẫn mã hóa. Tải CSV, Excel đúng thứ tự cột lúc nhập nên nhập ngược lại được ngay; mỗi lần tải ghi Nhật ký.
+- Dưới 1200px mỗi Gmail là một thẻ, đủ mọi ô.
+## D-228 (24/12) Lô email
+- Lúc nhập email ghi được Tên lô (ví dụ "Khoá K22 DTU"), không bắt buộc. Trùng tên (không phân biệt hoa thường) là cùng một lô. Email đã có sẵn trong kho chỉ được đánh dấu thêm, không nhân đôi; một email có thể ở nhiều lô.
+- Kho: tên lô hiện dưới địa chỉ email, lọc theo lô, các con số tình trạng tính theo lô đang lọc; đánh dấu lô cho email có sẵn bằng ô chọn. Xóa lô chỉ bỏ dấu, email vẫn còn.
+- Gửi thư: ô Lô email chọn một hoặc nhiều lô, chỉ hiện khi kho có lô. Kết quả từng lượt ghi tên lô, lô xóa rồi vẫn còn tên. Kiểm bằng `test_marketing.py::test_lots`.
+## D-229 (24/12) Hộp thư Zalo của đội
+- Quản trị nối nhiều tài khoản Zalo bằng mã QR; hộp thư gộp mọi tài khoản hoặc xem riêng từng tài khoản. Mọi tin lưu trong cơ sở dữ liệu của web, ảnh và tệp chép về `data/zalo`.
+- Ai được cho phép thì đăng nhập web bằng tài khoản của họ, chỉ thấy mục Zalo. Người phản hồi đầu tiên tự nhận hội thoại; đang có người gõ thì người khác thấy tên.
+- Tin gửi lỗi giữ nguyên trong khung kèm nút Gửi lại, không mất. Web tắt giữa lúc gửi thì báo lỗi chứ không tự gửi lại, tránh khách nhận hai lần.
+- Không gửi hàng loạt. Mỗi tài khoản tối đa 30 lần tìm số mỗi giờ, 20 lời mời kết bạn mỗi ngày.
+- Thư viện zca-js là bản không chính thức, ghim đúng phiên bản trong `backend/zalo/package-lock.json`. Khung, bong bóng, ô soạn dùng chung lớp `sp-*` với Hỗ trợ. Cảm xúc vẽ bằng icon của kit, không dùng emoji. Kiểm bằng `test_zalo.py` với bản giả `zca_fake.mjs`.
+## D-232 (24/12) Ảnh minh chứng cho khoản Chi
+- Cạnh ô Chi cho việc gì có nút ảnh: chọn nhiều ảnh, chụp từ điện thoại hoặc dán từ bộ nhớ tạm. Không bắt buộc. Khoản đã ghi thì thêm ảnh sau ngay trên dòng, bấm ảnh nhỏ để xem lớn.
+- Tối đa 6 ảnh mỗi khoản, máy tự thu nhỏ còn 1600px. Ảnh nằm ngoài `/uploads`, chỉ quản trị xem được, chia tiền xong vẫn xem lại được.
+- Kiểm: `test_proof_photos`.
+## D-233 (24/12) Video hướng dẫn kể một câu chuyện
+- Cả video chỉ có ba nguồn, đặt tên theo món: Canva Hà Nội, Canva Sài Gòn, CapCut Đà Nẵng; ba khách Lan, Nam, Hoa. Mỗi ví dụ dùng lại đúng các tên này, số tiền tròn dễ nhẩm. Không quay trên bộ dữ liệu lớn.
+## D-234 (24/12) Marketing: đợt gửi và kho email, làm trong trang
+- Tab đầu là danh sách Đợt gửi: tên, tình trạng, đã gửi trên tổng, lỗi, bắt đầu, kết thúc (đang chạy thì ghi Dự kiến). Tạm dừng và gửi tiếp ngay ở dòng. Không ghi ai tạo.
+- Nhiều đợt chạy cùng lúc. Nhịp gửi tính theo từng Gmail nên các đợt chia lượt nhau, không làm Gmail gửi nhanh hơn. Email đã vào đợt này thì đợt khác không lấy. Giờ dự kiến xong tính cả phần chia Gmail. Kiểm bằng `test_runs_in_parallel`, `test_forecast`.
+- Bấm một đợt là mở trang riêng (không popup): kết quả, từng email, và cài đặt của đợt đó (tên, giờ gửi, tốc độ, Gmail dùng). Đổi là lưu và áp dụng ngay. Mẫu thư, giờ hẹn chỉ đổi khi chưa gửi thư nào. Kiểm bằng `test_run_settings`.
+- Tạo đợt: chỉ hỏi lô, số lượng, nhóm, mẫu, lúc bắt đầu; phần còn lại nằm trong Tùy chọn thêm. Chọn lô thì số lượng tự điền.
+- Nhập email nằm sẵn bên trái Kho email, không popup; tên lô bỏ trống cũng được. Dưới đó là danh sách lô, bấm để lọc. Thay phần popup nhập và ô lọc Số lần gửi của D-226, D-228.
+## D-235 (25/12) Marketing: một ô gửi, Gmail tự chia, không lọc bằng dãy thẻ
+- Không trình bày kiểu dãy thẻ Tất cả, Đang gửi, Hẹn giờ, Tạm dừng, Đã xong. Trang Đợt gửi gồm: ô gửi (lô, mẫu, số lượng, nút Gửi), thẻ các đợt đang chạy, bảng đã xong, cột Gmail bên phải cho thấy từng Gmail đang làm gì. Lọc ở Kho email và Tài khoản Gmail dùng một ô chọn Tình trạng.
+- Một Gmail tại một lúc chỉ chạy một đợt. Gmail rảnh tự được giao; có đợt mới thì đợt giữ nhiều tự nhường cho đều; Gmail lỗi hay hết lượt tự được thay; không còn Gmail thì đợt chờ rồi tự chạy. Đợt chọn riêng Gmail thì được ưu tiên và không phải nhường. Kiểm bằng `test_runs_share_gmail`, `test_more_runs_than_gmail`.
+- Mỗi email nhận chỉ nằm trong một đợt đang chạy và chỉ một Gmail gửi tới. Lô vừa gửi xong hoặc đang chạy thì ô gửi báo rõ.
+- Thay phần chia lượt chung Gmail và trang Tạo đợt riêng của quyết định trước.
+## D-236 (25/12) Thư mời xem trang, không nút Mua ngay
+- Thư mời bằng một dòng chữ: "Xem chi tiết và tham khảo thêm tại motnghin.vn", cả dòng bấm được. Không mặc định nút Mua ngay; ai cần nút thì tự đổi trong thanh công cụ của khối đó. Mẫu cũ còn chữ mặc định thì tự đổi, chữ người soạn tự viết thì giữ.
+- Tựa thư có logo sản phẩm (lấy từ sản phẩm hoặc tải lên). Khối Liên hệ luôn có câu "Cần hỗ trợ thêm, liên hệ qua" và tên cạnh từng icon. Kiểm bằng `test_letter_invites`.
+## D-237 (25/12) Hộp thư là một thẻ của Marketing, nối thẳng với đợt gửi và kho email
+- Thẻ thứ hai trong Marketing, không có mục riêng ở thanh bên; số chưa đọc nằm ở Marketing và ở thẻ. Bố cục quen như Gmail: mục thư bên trái, danh sách, mở thư ngay trong trang, ô phản hồi luôn ở đáy. Dưới 1150px mục thư thu vào ô chọn. Mỗi cuộc thư có địa chỉ riêng (`#admin/marketing/thu/<id>`): F5 vẫn mở, nút quay lại về đúng nơi đã bấm.
+- Phản hồi hiện ở mọi nơi có email đó và bấm là mở để phản hồi: thẻ đợt gửi, bảng Đã xong, số Phản hồi trong trang đợt, tình trạng Có phản hồi trong Kho email, lịch sử của một email. Trong thư bấm ngược lại được đợt gửi và lô.
+- Mục Cần phản hồi là khách viết sau cùng. Phản hồi xong tự rời mục, gửi lỗi thì vẫn còn.
+- Chỉ lấy thư của khách: thư nối với thư hệ thống đã gửi (`campaign_logs.msgid`) hoặc từ người đã nhận thư. Thư riêng khác không tải nội dung, không lưu. Gmail mở chỉ đọc; đã đọc, gắn sao, lưu trữ, xóa chỉ nằm ở web.
+- Phản hồi đi đúng từ Gmail đã nhận, đúng luồng, tính vào hạn mức ngày. Thư lỗi giữ lại kèm Gửi lại, web không tự gửi lại. Câu mẫu dùng chung với Zalo.
+- Lượng lớn: lọc theo đợt, lô, Gmail; tìm không dấu qua FTS5; chọn cả danh sách đang lọc; đọc 8 Gmail một lúc, Gmail có gửi hoặc có khách trong 3 ngày đọc mỗi phút, còn lại 15 phút; nhiều thư tới cùng lúc gộp một thông báo.
+- HTML của khách chạy trong khung sandbox không script. Kiểm bằng `test_mailbox.py` và sweep `admin-mail`, `admin-mail-open`.

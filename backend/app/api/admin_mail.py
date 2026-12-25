@@ -107,11 +107,7 @@ async def adm_mail_tpl_put(r: Request):
     d = await body(r)
     c = mailer.cfg()
     if "site" in d:
-        raw = str(d["site"] or "").strip()
-        url = site.clean(raw)
-        if raw and not url:
-            raise BizError(400, "Địa chỉ web chưa đúng, ví dụ https://tencuahang.vn")
-        db.put_section("site", {**db.get_section("site"), "url": url})
+        domain.save(d["site"])
         db.audit(a["username"], "settings.update", "site")
         return {"ok": True, "site": site.status()}
     if "common" in d:

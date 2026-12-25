@@ -1,23 +1,16 @@
 'use strict';
 (function () {
   const TREE = [
-    ['shop', 'Cửa hàng', 'bag', 'shop', [['home', 'Trang khách', ['Banner đầu trang', 'Thông báo trang chủ']], ['look', 'Giao diện', ['Gương mờ']], ['contact', 'Liên hệ', []], ['plat', 'Nền tảng', ['Nền tảng']], ['stk', 'Sticker', ['Sticker bảo hành']], ['open', 'Đăng nhập, bảo trì', ['Bảo trì', 'Đăng nhập bằng Google']]]],
+    ['shop', 'Cửa hàng', 'bag', 'shop', [['home', 'Trang khách', ['Banner đầu trang', 'Thông báo trang chủ']], ['look', 'Giao diện', ['Gương mờ']], ['contact', 'Liên hệ', []], ['plat', 'Nền tảng', ['Nền tảng']], ['stk', 'Sticker', ['Sticker bảo hành']], ['open', 'Đăng nhập, bảo trì', ['Bảo trì', 'Đăng nhập bằng Google']], ['dom', 'Tên miền', []]]],
     ['bank', 'Thanh toán', 'bank', 'bank', []],
     ['wallet', 'Ví và thưởng', 'gift', 'wallet', []],
-    ['ops', 'Bán hàng', 'shopping-cart', 'ops', [['qty', 'Số lượng', ['Số lượng hiển thị', 'Khi khách mua quá khả năng của ví nhập hàng', 'Khách hết hàng']], ['give', 'Giao tài khoản', ['Hiển thị tài khoản giao cho khách']], ['api', 'API', []]]],
-    ['buy', 'Giá và nguồn', 'truck', '', [['sell', 'Giá bán', null], ['guard', 'Mua hàng', null]]],
+    ['ops', 'Bán hàng', 'shopping-cart', 'ops', [['qty', 'Khi thiếu hàng', ['Khi khách mua quá khả năng của ví nhập hàng', 'Khách hết hàng']], ['give', 'Giao tài khoản', ['Hiển thị tài khoản giao cho khách']], ['api', 'API', []]]],
     ['tg', 'Thông báo', 'bell', 'tg', [['ch', 'Kênh gửi', ['Kênh gửi']], ['ev', 'Sự kiện', ['Sự kiện và nơi nhận']], ['mail', 'Mẫu thư', []], ['cost', 'Giá nhập', ['Cảnh báo giá nhập']]]],
     ['audit', 'Nhật ký', 'history', '', [['log', 'Thao tác', ['Nhật ký thao tác']], ['bak', 'Sao lưu', ['Sao lưu dữ liệu']], ['trial', 'Dữ liệu thử', []]]]
   ];
   CFG_TABS = TREE.map(t => t.slice(0, 4));
   const kids = k => (TREE.find(t => t[0] === k) || [])[4] || [], subs = {};
   const cur = k => { const l = kids(k); return l.find(s => s[0] === subs[k]) || l[0]; };
-  PANES.buy = () => '<div class="cfg-live" id="cfgLive"></div>';
-  let flush = null, liveK = '';
-  async function live() {
-    const h = document.getElementById('cfgLive'), s = cur('buy'); if (!h || S.cfgTab !== 'buy') return; if (h.dataset.k === s[0]) return; h.dataset.k = s[0]; h.className = 'cfg-live gd-b';
-    if (s[0] === 'sell') CP.rulesPanel(h, () => CP.syncAll(true)); else { liveK = s[0]; flush = await CP.guardPanel(h, { saved: () => { toast('Đã áp dụng'); CP.syncAll(true); } }); }
-  }
   function nav() {
     const n = document.getElementById('cfgNav'); if (!n) return;
     if (!n.querySelector('.cf-t')) n.innerHTML = `<div class="adm-tabs cf-t" role="tablist" aria-label="Mục cấu hình">${TREE.map(([k, l, i, sct]) => `<button type="button" role="tab" class="adm-tab" data-k="${k}" data-s="${sct}" onclick="cfgGo('${k}')">${ic(i, 17)}<span>${l}</span></button>`).join('')}</div><div class="cf-s" role="tablist" aria-label="Mục con"></div>`;
@@ -31,9 +24,9 @@
     pn.dataset.sub = s ? s[0] : ''; if (s && s[2]) pn.querySelectorAll('.sec').forEach(x => { const h = x.querySelector('.sec-h > span'); x.hidden = !(h && s[2].includes(viText(h).trim())); });
     const ml = S.cfgTab === 'tg' && s[0] === 'mail', h = document.getElementById('mlLive'); if (ml && !h) { pn.insertAdjacentHTML('beforeend', '<div class="cfg-live gd-b" id="mlLive"></div>'); CP.mailPanel(document.getElementById('mlLive')); } else if (h) h.hidden = !ml;
     const cn = S.cfgTab === 'shop' && s[0] === 'contact', ch = document.getElementById('ctLive'); if (cn && !ch) { pn.insertAdjacentHTML('beforeend', '<div class="cfg-live gd-b" id="ctLive"></div>'); CP.contactPanel(document.getElementById('ctLive')); } else if (ch) ch.hidden = !cn;
+    const dm = S.cfgTab === 'shop' && s[0] === 'dom', dh = document.getElementById('dmLive'); if (dm && !dh) { pn.insertAdjacentHTML('beforeend', '<div class="cfg-live gd-b" id="dmLive"></div>'); CP.domainPanel(document.getElementById('dmLive')); } else if (dh) dh.hidden = !dm;
     const tr = S.cfgTab === 'audit' && s[0] === 'trial', th = document.getElementById('trLive'); if (tr && !th) { pn.insertAdjacentHTML('beforeend', '<div class="cfg-live gd-b" id="trLive"></div>'); CP.trialPanel(document.getElementById('trLive')); } else if (th) th.hidden = !tr;
     const ap = S.cfgTab === 'ops' && s[0] === 'api', ah = document.getElementById('apLive'); if (ap && !ah) { pn.insertAdjacentHTML('beforeend', '<div class="cfg-live gd-b" id="apLive"></div>'); CP.apiPanel(document.getElementById('apLive')); } else if (ah) ah.hidden = !ap;
-    live();
   }
   window.cfgPick = pick;
   function head() {
@@ -45,14 +38,15 @@
   function index() {
     if (IDX) return IDX; IDX = []; const box = document.createElement('template');
     TREE.forEach(([k, l, , , ch]) => {
-      if (k === 'tg') ['Mẫu thư gửi khách', 'Lời chào trong thư', 'Dòng cuối thư', 'Icon Zalo trong thư', 'Địa chỉ web trong thư', 'Mẫu thư nạp tiền', 'Mẫu thư đơn hàng'].forEach(t => IDX.push({ k, s: 'mail', t, g: 'Mẫu thư' }));
+      if (k === 'tg') ['Mẫu thư gửi khách', 'Lời chào trong thư', 'Dòng cuối thư', 'Icon Zalo trong thư', 'Mẫu thư nạp tiền', 'Mẫu thư đơn hàng'].forEach(t => IDX.push({ k, s: 'mail', t, g: 'Mẫu thư' }));
       if (k === 'audit') ['Dữ liệu thử', 'Dữ liệu mẫu', 'Xóa dữ liệu thử'].forEach(t => IDX.push({ k, s: 'trial', t, g: 'Dữ liệu thử' }));
       if (k === 'ops') ['API', 'Khóa API', 'Giới hạn lượt gọi API'].forEach(t => IDX.push({ k, s: 'api', t, g: 'API' }));
       if (k === 'shop') ['Kênh liên hệ', 'Zalo', 'Nhóm Zalo', 'Telegram', 'Facebook', 'Messenger', 'Nút liên hệ góc phải'].forEach(t => IDX.push({ k, s: 'contact', t, g: 'Liên hệ' }));
-      if (k === 'buy') { [['Quy tắc giá bán', 'sell'], ['Làm tròn giá bán', 'sell'], ['Lãi tối thiểu', 'sell'], ['Mua từ nguồn nào trước', 'guard'], ['Khi nguồn vượt giới hạn', 'guard'], ['Giá nhập tăng quá', 'guard']].forEach(([t, s]) => IDX.push({ k, s, t, g: l })); return; }
+      if (k === 'shop') ['Tên miền', 'Đổi tên miền', 'Địa chỉ web', 'Domain'].forEach(t => IDX.push({ k, s: 'dom', t, g: 'Tên miền' }));
       try { box.innerHTML = PANES[k](); } catch (e) { return; }
       box.content.querySelectorAll('.sec').forEach(sc => { const h = ((sc.querySelector('.sec-h > span') || {}).textContent || '').trim(), s = (ch.find(c => c[2] && c[2].includes(h)) || [])[0]; if (h) IDX.push({ k, s, t: h, g: l }); sc.querySelectorAll('.fg > label, .ol, .ev-r > span:first-child, .ch-t').forEach(x => { const t = x.textContent.trim(); if (t && t !== 'Sự kiện') IDX.push({ k, s, t, g: h || l }); }); });
     });
+    [['Quy tắc giá bán', 'sell'], ['Làm tròn giá bán', 'sell'], ['Lãi tối thiểu', 'sell'], ['Khi nguồn vượt giới hạn', 'guard'], ['Giá nhập tăng quá', 'guard'], ['Số lượng hiển thị', ''], ['Mua từ nguồn nào', ''], ['Bảo hành từng sản phẩm', '']].forEach(([t, s]) => IDX.push({ k: 'buy', s, t, g: 'Sản phẩm' }));
     return IDX;
   }
   function find(v) {
@@ -63,8 +57,8 @@
   const _r = renderCfg; renderCfg = window.renderCfg = function () { if (!TREE.some(t => t[0] === S.cfgTab)) S.cfgTab = 'shop'; head(); _r.apply(this, arguments); nav(); pick(); IDX = null; };
   const _g = cfgGo;
   window.cfgGo = cfgGo = function (k, s) {
-    if (k === 'price') { k = 'buy'; s = 'sell'; } if (k === 'sup') { go('admin', 'products'); CP.setView && CP.setView('sources'); return; }
-    if (flush && liveK) { flush(); flush = null; liveK = ''; } if (s) subs[k] = s; _g(k); nav(); pick(); if (typeof cfgDirty === 'function') cfgDirty(); const m = document.getElementById('cfgMain'); if (m) m.scrollTop = 0;
+    if (k === 'price') { k = 'buy'; s = 'sell'; } if (k === 'buy') { go('admin', 'products'); if (s) setTimeout(() => s === 'sell' ? CP.rules() : CP.guard(), 60); return; } if (k === 'sup') { go('admin', 'products'); CP.setView && CP.setView('sources'); return; }
+    if (s) subs[k] = s; _g(k); nav(); pick(); if (typeof cfgDirty === 'function') cfgDirty(); const m = document.getElementById('cfgMain'); if (m) m.scrollTop = 0;
   };
   S.cfgTab = 'shop';
 })();

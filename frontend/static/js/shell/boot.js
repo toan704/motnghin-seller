@@ -37,21 +37,23 @@ async function boot() {
   await Promise.all(P);
   initDD(); (function () { const sv = LS.get('rs_sort', ''), ct = LS.get('rs_cat', ''); if (sv && DD.shopSort && DD.shopSort.options.some(o => o.value === sv)) ddSet('shopSort', sv); if (DD.shopSort) { const f = DD.shopSort.onChange; DD.shopSort.onChange = v => { LS.set('rs_sort', v); f && f(v); }; } if (ct && (PUB.shop && (PUB.shop.categories || []).includes(ct) || (window.CATS || []).includes(ct))) S.cat = ct; })(); renderPresets(); bindCfg(); applyShop(); applyMe(); updateSupChips();
   const h = (location.hash || '').replace('#', '').split('/'); let tab = h[0] || 'shop', adm = h[1];
-  if (!['shop', 'history', 'admin', 'topup', 'account', 'support', 'api'].includes(tab)) tab = 'shop';
-  if ((tab === 'admin' && !isAdmin()) || (tab === 'api' && !PUB.api)) tab = 'shop'; if ((tab === 'history' || tab === 'topup' || tab === 'account' || tab === 'support') && !ME) tab = 'shop';
-  go(tab, adm || 'dash'); renderShop(); renderBuy();
+  if (!['shop', 'history', 'admin', 'topup', 'account', 'support', 'api', 'zalo'].includes(tab)) tab = 'shop';
+  if ((tab === 'admin' && !isAdmin()) || (tab === 'api' && !PUB.api)) tab = 'shop'; if ((tab === 'history' || tab === 'topup' || tab === 'account' || tab === 'support' || tab === 'zalo') && !ME) tab = 'shop';
+  go(tab, tab === 'shop' ? 'dash' : adm || 'dash'); renderShop(); renderBuy();
   if (ME && ME.role !== 'admin' && !LOAD.mine) setTimeout(() => { if (ME && !LOAD.mine) loadMine().then(() => { if (S.tab === 'history') renderHist(); }).catch(() => { }); }, 500);
   await splashFinishBoot();
-  setTimeout(showNotice, 600);
+  if (tab === 'shop' && +adm) shopLink(+adm); else setTimeout(showNotice, 600);
   connectStream(); setInterval(() => { NOW = Date.now(); }, 30000);
 }
-window.addEventListener('hashchange', () => { const h = (location.hash || '').replace('#', '').split('/'); if (h[0] && (h[0] !== S.tab || (h[1] && h[1] !== S.adm))) go(h[0], h[1]); });
+function shopLink(id) { if (shopOf(id)) openBuy(id); else toast('Sản phẩm này tạm ngừng bán', 1); }
+window.addEventListener('hashchange', () => { const h = (location.hash || '').replace('#', '').split('/'); if (h[0] === 'shop' && +h[1]) { if (S.tab !== 'shop') go('shop'); shopLink(+h[1]); return; } if (h[0] && (h[0] !== S.tab || (h[1] && h[1] !== S.adm))) go(h[0], h[1]); });
 boot();
 (function () {
   var t = null;
   function fit() {
     document.querySelectorAll('.utabs,.biz-sub,#adm-cfg .cfg-nav').forEach(function (c) {
-      if (c.scrollWidth <= c.clientWidth + 1) return; var on = c.querySelector('.on,[aria-selected="true"]'); if (!on) return;
+      var on = c.querySelector('.on,[aria-selected="true"]'); if (!on || c._on === on.textContent && c._w === c.clientWidth) return; c._on = on.textContent; c._w = c.clientWidth;
+      if (c.scrollWidth <= c.clientWidth + 1) return;
       var want = on.offsetLeft - (c.clientWidth - on.offsetWidth) / 2; if (Math.abs(c.scrollLeft - want) > 2) c.scrollLeft = Math.max(0, want);
     });
   }

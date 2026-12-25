@@ -95,6 +95,18 @@ async def bank_poll_loop() -> None:
         await asyncio.sleep(5 if pending else 15)
 
 
+async def team_loop() -> None:
+    from app.services import team
+
+    await asyncio.sleep(10)
+    while True:
+        try:
+            team.tick()
+        except Exception:
+            pass
+        await asyncio.sleep(30)
+
+
 async def backup_loop() -> None:
     await asyncio.sleep(60)
     while True:
@@ -108,6 +120,12 @@ async def backup_loop() -> None:
         await asyncio.sleep(3600)
 
 
+async def marketing_loop() -> None:
+    from app.services.marketing import queue
+
+    await queue.loop()
+
+
 def start() -> None:
-    for fn in (backup_loop, sync_loop, jobs_loop, bank_poll_loop):
+    for fn in (backup_loop, sync_loop, jobs_loop, bank_poll_loop, team_loop, marketing_loop):
         asyncio.create_task(fn())

@@ -26,6 +26,7 @@
       ['Đã hỗ trợ trước đó', 'Đơn {ma} đã được hỗ trợ một lần. {ten} cho biết lỗi lần này khác lần trước ở điểm nào nhé.'],
     ]],
     ['Hướng dẫn', [
+      ['Gửi địa chỉ web', '{ten} vào {web} để xem đơn và gửi yêu cầu nhé.'],
       ['Đăng nhập lại', '{ten} thử đăng nhập bằng tab ẩn danh, dán đúng tài khoản và mật khẩu, không thừa khoảng trắng.'],
       ['Tắt VPN', '{ten} tắt VPN hoặc đổi mạng rồi đăng nhập lại nhé.'],
       ['Chờ 15 phút', 'Tài khoản bị khóa tạm do đăng nhập nhiều lần. {ten} chờ 15 phút rồi thử lại nhé.'],
@@ -54,7 +55,7 @@
   window.SUP_TPL = T;
   window.supTplFill = function (s, c) {
     s = window.T ? window.T(s) : s; const nm = (c && (c.name || '').split(' ').slice(-1)[0]) || (window.LANG && LANG() !== 'vi' ? (LANG() === 'th' ? 'คุณลูกค้า' : 'dear customer') : 'bạn');
-    const r = s.replace(/\{ten\}/g, nm).replace(/\{ma\}/g, (c && c.order) || '').replace(/\{ext\}/g, (c && c.adm && c.adm.ext) || (c && c.order) || '').replace(/\{tk\}/g, (c && c.ctx && c.ctx.acc) || '').replace(/\{sp\}/g, (c && c.product_name) || 'Sản phẩm');
+    const r = s.replace(/\{ten\}/g, nm).replace(/\{ma\}/g, (c && c.order) || '').replace(/\{ext\}/g, (c && c.adm && c.adm.ext) || (c && c.order) || '').replace(/\{tk\}/g, (c && c.ctx && c.ctx.acc) || '').replace(/\{web\}/g, SITE()).replace(/\{sp\}/g, (c && c.product_name) || 'Sản phẩm');
     return r.charAt(0).toUpperCase() + r.slice(1).replace(/([.?] )bạn/g, '$1Bạn');
   };
 })();

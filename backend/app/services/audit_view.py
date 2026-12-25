@@ -6,7 +6,7 @@ from typing import Any, Dict, List
 
 from app.core import database as db
 
-SEC = {"contacts": "Kênh liên hệ", "risk": "An toàn mua hàng", "pricing": "Giá bán", "shop": "Cửa hàng", "bank": "Thanh toán", "wallet": "Ví và thưởng", "ops": "Bán hàng", "telegram": "Telegram", "mail": "Email", "splash": "Màn hình chào", "acct": "Giao tài khoản", "stk": "Sticker", "google": "Đăng nhập Google", "agent": "API", "promo": "Khuyến mãi", "site": "Địa chỉ web", "guard": "Quy tắc mua hàng", "audit": "Nhật ký"}
+SEC = {"contacts": "Kênh liên hệ", "risk": "An toàn mua hàng", "pricing": "Giá bán", "shop": "Cửa hàng", "bank": "Thanh toán", "wallet": "Ví và thưởng", "ops": "Bán hàng", "telegram": "Telegram", "mail": "Email", "splash": "Màn hình chào", "acct": "Giao tài khoản", "stk": "Sticker", "google": "Đăng nhập Google", "agent": "API", "promo": "Khuyến mãi", "site": "Tên miền", "guard": "Quy tắc mua hàng", "audit": "Nhật ký"}
 FIELD = {"name": "tên", "description": "mô tả", "warranty_days": "bảo hành", "enabled": "bật bán", "on": "bật bán", "off": "tắt bán", "image": "ảnh", "icon": "biểu tượng", "max_qty": "số tối đa", "max_cost": "giá nhập tối đa", "route": "cách chọn nguồn", "retail_mode": "cách tính giá", "retail_pct": "phần trăm lãi", "retail_fixed": "giá cố định", "price_rule": "quy tắc giá", "sources": "nguồn", "blocked": "khóa", "note": "ghi chú", "phone": "điện thoại", "full_name": "tên", "email": "email", "url": "địa chỉ", "key": "khóa API", "priority": "ưu tiên", "warn_below": "mức báo ví", "contact": "liên hệ", "category": "danh mục", "badges": "nhãn"}
 
 
@@ -66,7 +66,13 @@ def rows(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             obj, info = ", ".join(SEC.get(x, x) for x in (tg or dt).split(",") if x), ""
         elif act == "audit.keep":
             obj, info = ("Mãi mãi" if tg == "0" else f"{tg} ngày"), ""
-        elif act in ("share.close", "share.cost"):
+        elif act.startswith("team."):
+            obj, info = {"meet": "Họp", "task": "Việc", "off": "Nghỉ", "sick": "Bệnh", "free": "Rảnh"}.get(tg, "Lịch nhóm" if tg.isdigit() or not tg else tg), f"{dt[8:]}/{dt[5:7]}" if len(dt) == 10 else ""
+        elif act.startswith("fund.") and act != "fund.del":
+            obj, info = {"in": "Góp tiền", "out": "Trả lại tiền", "": "Kỳ đang chạy"}.get(tg, tg), f"{int(dt):,}đ".replace(",", ".") if dt.isdigit() else dt
+        elif act == "fund.del":
+            obj = "Quỹ thử nguồn"
+        elif act.startswith("book.") or act in ("share.close", "share.cost"):
             info = f"{int(dt):,}đ".replace(",", ".") if re.fullmatch(r"-?\d+", dt) else dt
         elif act == "contacts.update":
             obj, info = "Trang khách", dt

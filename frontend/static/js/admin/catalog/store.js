@@ -1,5 +1,4 @@
 'use strict';
-/* Kho dữ liệu của hai màn: tải có ETag, đẩy thay đổi qua luồng sự kiện, chỉ báo dòng nào đổi để vá đúng dòng đó. */
 (function () {
   const CP = window.CP;
   const ST = CP.store = { p: [], i: [], sups: [], cats: [], byP: new Map(), byI: new Map(), bySup: new Map(), tagP: '', tagI: '', loadedP: false, loadedI: false, subs: new Set() };
@@ -37,7 +36,7 @@
       const d = await get('/api/admin/cat/items', force ? '' : ST.tagI); if (!d) return false;
       const sm = new Map(d.suppliers.map(s => [s.id, s])), old = ST.byI, changed = [], nm = new Map();
       for (const i of d.items) {
-        const s = sm.get(i.sid); i._s = s ? s.name : ''; i._n = CP.norm(i.t + ' ' + i.c + ' ' + i._s + ' ' + i.pn); i._sig = sigI(i);
+        const s = sm.get(i.sid); i._s = s ? s.name : ''; i._pf = SPEC.k(i.t); i._n = CP.norm(i.t + ' ' + i.c + ' ' + i._s + ' ' + i.pn); i._sig = sigI(i);
         const o = old.get(i.id); if (ST.loadedI && (!o || o._sig !== i._sig)) changed.push(i.id); nm.set(i.id, i);
       }
       ST.i = d.items; ST.byI = nm; ST.sups = d.suppliers; ST.bySup = sm; ST.tagI = d._tag; ST.loadedI = true;

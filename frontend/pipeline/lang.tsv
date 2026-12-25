@@ -2876,3 +2876,1119 @@ Mã lỗi để bot xử lý	Error code for your bot	รหัสข้อผิ
 Cất khóa ngay, rời trang là không xem lại được. Khóa này đã điền sẵn vào Authorize.	Save the key now, it is not shown again after you leave. It is already filled in Authorize.	เก็บคีย์ทันที ออกจากหน้าแล้วดูอีกไม่ได้ คีย์นี้ใส่ใน Authorize ให้แล้ว
 Chưa tải được tài liệu API, thử lại sau ít giây	Could not load the API docs, try again in a few seconds	โหลดเอกสาร API ไม่ได้ ลองใหม่ในอีกไม่กี่วินาที
 Mở sản phẩm ¤	Open product ¤	เปิดสินค้า ¤
+Đổi khóa	Replace key	เปลี่ยนคีย์
+Đổi khóa?	Replace the key?	เปลี่ยนคีย์ใช่ไหม
+Xem sản phẩm, mua hàng, nạp ví từ web hoặc bot của bạn.	View products, buy and top up from your own website or bot.	ดูสินค้า ซื้อ และเติมเงินจากเว็บหรือบอทของคุณ
+Khóa cũ ngừng ngay, web hoặc bot đang nối phải dán khóa mới.	The old key stops right away, connected websites or bots need the new one.	คีย์เก่าหยุดทันที เว็บหรือบอทที่เชื่อมอยู่ต้องใส่คีย์ใหม่
+Web hoặc bot đang dùng khóa này sẽ ngừng kết nối ngay.	Websites or bots using this key stop right away.	เว็บหรือบอทที่ใช้คีย์นี้จะหยุดทันที
+Mua thật?	Buy for real?	ซื้อจริงใช่ไหม
+Lệnh này trừ tiền trong ví và giao tài khoản thật.	This charges your wallet and delivers real accounts.	คำสั่งนี้หักเงินในกระเป๋าและส่งบัญชีจริง
+Tài khoản đã có khóa. Đổi khóa thì khóa cũ ngừng ngay	This account already has a key. Replacing it stops the old one	บัญชีนี้มีคีย์แล้ว หากเปลี่ยน คีย์เก่าจะหยุดทันที
+Đăng nhập để gọi thử, hoặc thay KHOA_CUA_BAN bằng khóa của bạn	Sign in to try it, or replace KHOA_CUA_BAN with your key	เข้าสู่ระบบเพื่อลอง หรือแทน KHOA_CUA_BAN ด้วยคีย์ของคุณ
+Kim cương	Diamond	เพชร
+Vàng	Gold	ทอง
+Bạc	Silver	เงิน
+Vàng, đã mua từ	Gold, spent from	ทอง ซื้อสะสมตั้งแต่
+Kim cương, đã mua từ	Diamond, spent from	เพชร ซื้อสะสมตั้งแต่
+¤ khách Kim cương mang về hơn nửa số tiền	¤ Diamond customers bring in more than half the revenue	ลูกค้าเพชร ¤ รายสร้างรายได้เกินครึ่ง
+Khách Kim cương, nhiều đơn	Diamond customer, many orders	ลูกค้าเพชร มีหลายคำสั่งซื้อ
+Phân hạng theo tổng tiền đã mua. Mức Vàng và Kim cương chỉnh ở Cấu hình, Ví và thưởng.	Ranked by total spend. Set the Gold and Diamond levels in Settings, Wallet and bonus.	จัดระดับตามยอดซื้อสะสม ตั้งเกณฑ์ทองและเพชรได้ที่ ตั้งค่า, กระเป๋าเงินและโบนัส
+Web: khách tự mua trên trang. API: web hoặc bot của khách gọi sang mua. Đổi mới: đơn giao lại khi bảo hành, khách không trả thêm tiền.	Web: the customer bought on this site. API: the customer's own site or bot placed the order. Replacement: re-delivered under warranty at no extra charge.	เว็บ: ลูกค้าซื้อเองบนหน้าเว็บ API: เว็บหรือบอทของลูกค้าสั่งซื้อเข้ามา เปลี่ยนใหม่: ส่งใหม่ตามประกัน ลูกค้าไม่ต้องจ่ายเพิ่ม
+Giải thích cột Mua qua	About the Bought via column	คำอธิบายคอลัมน์ช่องทางซื้อ
+Khi thiếu hàng	When stock is short	เมื่อสินค้าไม่พอ
+Mua được ngay	Available now	ซื้อได้ทันที
+Đúng tồn kho nguồn	Exact source stock	ตามสต็อกจริงของแหล่ง
+Mua được ngay: chỉ hiện số mà tiền trong ví nguồn đủ mua. Đúng tồn kho: hiện hết số nguồn hàng đang có, thiếu tiền ví nguồn thì đơn chờ bạn nạp.	Available now: shows only what the source wallet can pay for. Exact stock: shows everything the source has; if the wallet runs short, the order waits for your top-up.	ซื้อได้ทันที: แสดงเฉพาะจำนวนที่เงินในกระเป๋าแหล่งพอซื้อ ตามสต็อกจริง: แสดงทั้งหมดที่แหล่งมี ถ้าเงินไม่พอ คำสั่งซื้อจะรอคุณเติมเงิน
+Thiết lập	Set up	ตั้งค่า
+Bảo hành từng sản phẩm	Warranty per product	ประกันรายสินค้า
+Làm việc nhóm	Teamwork	งานทีม
+Lịch và trao đổi	Calendar and chat	ปฏิทินและแชท
+Thêm lịch	Add event	เพิ่มนัด
+Sửa lịch	Edit event	แก้ไขนัด
+Trao đổi	Chat	พูดคุย
+Thêm người vào nhóm	Add a teammate	เพิ่มคนในทีม
+Thêm người	Add person	เพิ่มคน
+Nhắn cho nhóm	Message the team	ส่งข้อความถึงทีม
+Bạn là ai	Who are you	คุณคือใคร
+Chọn bạn là ai trước khi gửi	Choose who you are before sending	เลือกว่าคุณคือใครก่อนส่ง
+Chọn bạn là ai trong nhóm	Choose who you are in the team	เลือกว่าคุณคือใครในทีม
+Chưa có tin nào. Ghim tin quan trọng để làm ghi chú chung.	No messages yet. Pin important ones as shared notes.	ยังไม่มีข้อความ ปักหมุดข้อความสำคัญเป็นโน้ตร่วม
+Thêm người trong nhóm để xếp lịch và trao đổi.	Add teammates to plan and chat.	เพิ่มคนในทีมเพื่อจัดตารางและพูดคุย
+Họp	Meeting	ประชุม
+Việc	Task	งาน
+Nghỉ	Day off	ลาหยุด
+Bệnh	Sick	ลาป่วย
+Rảnh	Free	ว่าง
+Họp nhóm	Team meeting	ประชุมทีม
+Đi làm	Working	ทำงาน
+Nghỉ tới ¤	Off until ¤	หยุดถึง ¤
+Bệnh tới ¤	Sick until ¤	ป่วยถึง ¤
+Rảnh tới ¤	Free until ¤	ว่างถึง ¤
+Họp tới ¤	Meeting until ¤	ประชุมถึง ¤
+Việc tới ¤	Task until ¤	งานถึง ¤
+Tháng ¤ chưa nghỉ	No days off in month ¤	เดือน ¤ ยังไม่หยุด
+Tháng ¤: nghỉ ¤ ngày	Month ¤: ¤ off	เดือน ¤: หยุด ¤ วัน
+Tháng ¤: bệnh ¤ ngày	Month ¤: ¤ sick	เดือน ¤: ป่วย ¤ วัน
+Tháng ¤: rảnh ¤ ngày	Month ¤: ¤ free	เดือน ¤: ว่าง ¤ วัน
+Tháng ¤: nghỉ ¤, bệnh ¤ ngày	Month ¤: ¤ off, ¤ sick	เดือน ¤: หยุด ¤ ป่วย ¤ วัน
+Tháng ¤: nghỉ ¤, rảnh ¤ ngày	Month ¤: ¤ off, ¤ free	เดือน ¤: หยุด ¤ ว่าง ¤ วัน
+Tháng ¤: bệnh ¤, rảnh ¤ ngày	Month ¤: ¤ sick, ¤ free	เดือน ¤: ป่วย ¤ ว่าง ¤ วัน
+Tháng ¤: nghỉ ¤, bệnh ¤, rảnh ¤ ngày	Month ¤: ¤ off, ¤ sick, ¤ free	เดือน ¤: หยุด ¤ ป่วย ¤ ว่าง ¤ วัน
+7 ngày tới	Next 7 days	7 วันข้างหน้า
+Hôm nay, ¤	Today, ¤	วันนี้, ¤
+Xem lịch cả nhóm	Show the whole team	ดูตารางทั้งทีม
+Chỉ xem lịch của ¤	Show only ¤	ดูเฉพาะของ ¤
+¤ lịch	¤ events	¤ นัด
+Đã xong	Done	เสร็จแล้ว
+Đã xong ¤	Done: ¤	เสร็จแล้ว: ¤
+Ghim	Pin	ปักหมุด
+Bỏ ghim	Unpin	เลิกปักหมุด
+Ghim làm ghi chú	Pin as a note	ปักเป็นโน้ต
+Xóa tin	Delete message	ลบข้อความ
+Xóa tin này?	Delete this message?	ลบข้อความนี้?
+Cả nhóm sẽ không còn thấy tin này.	No one in the team will see it any more.	ทุกคนในทีมจะไม่เห็นข้อความนี้อีก
+Ai	Who	ใคร
+Không chọn ai là cả nhóm	Leave empty for the whole team	ไม่เลือกหมายถึงทั้งทีม
+Từ ngày	From	ตั้งแต่วันที่
+Đến ngày	To	ถึงวันที่
+Giờ	Time	เวลา
+Nội dung họp	Meeting topic	หัวข้อประชุม
+Ví dụ: chốt giá Tết	E.g. set holiday prices	เช่น สรุปราคาช่วงเทศกาล
+Việc cần làm	Task to do	งานที่ต้องทำ
+Ví dụ: nhập thêm CapCut	E.g. restock CapCut	เช่น เติมสต็อก CapCut
+Ví dụ: rảnh buổi tối	E.g. free in the evening	เช่น ว่างช่วงเย็น
+Loại lịch	Event type	ประเภทนัด
+Chọn loại lịch	Choose an event type	เลือกประเภทนัด
+Chọn người	Choose someone	เลือกคน
+Nhập việc cần làm	Enter the task	กรอกงานที่ต้องทำ
+Nhập giờ theo dạng 09:30	Enter the time like 09:30	กรอกเวลาแบบ 09:30
+Chọn ngày trên lịch	Pick a date on the calendar	เลือกวันจากปฏิทิน
+Lịch dài tối đa một năm	An event can last one year at most	นัดยาวได้ไม่เกินหนึ่งปี
+Lịch này đã bị xóa	This event was deleted	นัดนี้ถูกลบแล้ว
+Đã rời nhóm	Left the team	ออกจากทีมแล้ว
+Ngày mai	Tomorrow	พรุ่งนี้
+Đầu tuần sau	Start of next week	ต้นสัปดาห์หน้า
+Đầu tháng sau	Start of next month	ต้นเดือนหน้า
+Đầu tháng này	Start of this month	ต้นเดือนนี้
+Đầu tháng trước	Start of last month	ต้นเดือนก่อน
+Đầu năm	Start of the year	ต้นปี
+Đầu tuần này	Start of this week	ต้นสัปดาห์นี้
+Thứ hai, ¤	Monday, ¤	วันจันทร์, ¤
+Thứ ba, ¤	Tuesday, ¤	วันอังคาร, ¤
+Thứ tư, ¤	Wednesday, ¤	วันพุธ, ¤
+Thứ năm, ¤	Thursday, ¤	วันพฤหัสบดี, ¤
+Thứ sáu, ¤	Friday, ¤	วันศุกร์, ¤
+Thứ bảy, ¤	Saturday, ¤	วันเสาร์, ¤
+Chủ nhật, ¤	Sunday, ¤	วันอาทิตย์, ¤
+Quỹ thử nguồn	Source test fund	กองทุนทดลองแหล่ง
+Thêm người trong nhóm trước, rồi ghi tiền góp và các lần mua thử.	Add teammates first, then record contributions and test purchases.	เพิ่มคนในทีมก่อน แล้วบันทึกเงินลงขันและการซื้อทดลอง
+Còn trong quỹ	Left in the fund	เหลือในกองทุน
+¤ người góp	¤ contributors	ผู้ลงขัน ¤ คน
+Đã chi để thử	Spent on tests	ใช้ทดลองไป
+¤ lần, ¤ ngon, ¤ lừa	¤ tests, ¤ good, ¤ scams	¤ ครั้ง ดี ¤ โกง ¤
+Chưa thử nguồn nào	No source tested yet	ยังไม่ได้ทดลองแหล่งใด
+Thu lại được	Recovered	ได้คืน
+bán lại hoặc nguồn hoàn	resold or refunded	ขายต่อหรือแหล่งคืนเงิน
+Đang lời	In profit	กำไรอยู่
+Lỗ chưa bù	Uncovered loss	ขาดทุนที่ยังไม่ชดเชย
+đã bù ¤ từ lợi nhuận	¤ covered from profit	ชดเชยจากกำไรแล้ว ¤
+chia theo số phần	split by shares	แบ่งตามจำนวนส่วน
+Mua thử	Test purchases	ซื้อทดลอง
+Lọc kết quả	Filter by result	กรองผลลัพธ์
+Ghi lần thử	Record a test	บันทึกการทดลอง
+Ngon	Good	ดี
+Kém	Weak	แย่
+Lừa	Scam	โกง
+quỹ trả	paid by fund	กองทุนจ่าย
+¤ ứng	¤ advanced	¤ สำรองจ่าย
+thu lại ¤	¤ back	ได้คืน ¤
+chưa thu lại	nothing back yet	ยังไม่ได้คืน
+Không có lần thử nào như vậy.	No tests match.	ไม่มีการทดลองแบบนี้
+Mua vài tài khoản ở nguồn mới rồi ghi lại đây. Vài lần là biết nguồn nào nên nhập nhiều.	Buy a few accounts from a new source and record it here. A few tests show which source to buy more from.	ซื้อบัญชีจากแหล่งใหม่สักสองสามบัญชีแล้วบันทึกไว้ที่นี่ ไม่กี่ครั้งก็รู้ว่าแหล่งไหนควรซื้อเพิ่ม
+Phần của từng người	Each person's share	ส่วนของแต่ละคน
+Góp tiền	Contribute	ลงขัน
+Đã góp	Contributed	ลงขันแล้ว
+Phần lỗ	Loss share	ส่วนขาดทุน
+đã rời nhóm	left the team	ออกจากทีมแล้ว
+¤ cần góp thêm ¤	¤ needs to add ¤	¤ ต้องลงเพิ่ม ¤
+Trả lại tiền	Return money	คืนเงิน
+Bù lỗ từ lợi nhuận	Cover loss from profit	ชดเชยจากกำไร
+Tiền ra vào quỹ	Fund movements	เงินเข้าออกกองทุน
+¤ góp	¤ contributed	¤ ลงขัน
+¤ nhận lại	¤ got back	¤ ได้รับคืน
+Bù từ lợi nhuận kỳ ¤	Covered from period ¤ profit	ชดเชยจากกำไรงวด ¤
+Chưa có ai góp tiền.	No contributions yet.	ยังไม่มีใครลงขัน
+Xóa dòng này	Delete this line	ลบรายการนี้
+Xóa dòng này?	Delete this line?	ลบรายการนี้?
+Quỹ và phần của từng người tính lại ngay.	The fund and everyone's share are recalculated right away.	กองทุนและส่วนของแต่ละคนจะคำนวณใหม่ทันที
+Bù ¤ từ lợi nhuận?	Cover ¤ from profit?	ชดเชย ¤ จากกำไร?
+Khoản này thành chi phí Thử nguồn của kỳ đang chạy ở mục Phân chia lợi nhuận. Quỹ được trả lại đủ, không ai phải chịu lỗ riêng.	This becomes a Source testing cost of the current profit period. The fund is made whole and no one bears the loss alone.	ยอดนี้จะเป็นค่าใช้จ่ายทดลองแหล่งของงวดปัจจุบัน กองทุนได้คืนครบ ไม่มีใครต้องรับขาดทุนเอง
+Bù lỗ	Cover	ชดเชย
+Đã đưa vào chi phí kỳ này	Added to this period's costs	เพิ่มในค่าใช้จ่ายงวดนี้แล้ว
+Thử nguồn	Source testing	ทดลองแหล่ง
+Lỗ thử nguồn	Source testing loss	ขาดทุนจากการทดลองแหล่ง
+Góp tiền vào quỹ	Contribute to the fund	ลงขันเข้ากองทุน
+Trả lại tiền cho thành viên	Return money to a member	คืนเงินให้สมาชิก
+Ai góp	Who contributes	ใครลงขัน
+Trả cho ai	Return to	คืนให้ใคร
+Sửa lần thử	Edit test	แก้ไขการทดลอง
+Ghi lần mua thử	Record a test purchase	บันทึกการซื้อทดลอง
+Tên bot hoặc cửa hàng	Bot or store name	ชื่อบอทหรือร้าน
+Mua món gì	What was bought	ซื้ออะไร
+Ngày mua	Purchase date	วันที่ซื้อ
+Ai trả tiền	Who paid	ใครจ่าย
+Quỹ trả	Fund paid	กองทุนจ่าย
+Ai cùng chịu lời lỗ	Who shares the result	ใครร่วมรับกำไรขาดทุน
+Nhận xét	Notes	ความเห็น
+Giao nhanh không, dùng được mấy ngày, bảo hành ra sao	Delivery speed, how many days it worked, warranty	ส่งเร็วไหม ใช้ได้กี่วัน ประกันเป็นอย่างไร
+Nhập tên nguồn	Enter the source name	กรอกชื่อแหล่ง
+Chọn kết quả	Choose a result	เลือกผลลัพธ์
+Chọn người ứng tiền	Choose who advanced the money	เลือกผู้สำรองจ่าย
+Thêm thành viên trước khi ghi lần thử	Add members before recording a test	เพิ่มสมาชิกก่อนบันทึกการทดลอง
+Không có khoản lỗ nào cần bù	There is no loss to cover	ไม่มีขาดทุนที่ต้องชดเชย
+Khoản này đã nằm trong kỳ tất toán nên không xóa được	This is in a closed period and cannot be deleted	รายการนี้อยู่ในงวดที่ปิดแล้ว ลบไม่ได้
+Người này chỉ còn ¤ trong quỹ	This person only has ¤ left in the fund	คนนี้เหลือในกองทุนเพียง ¤
+Số phần khi chia lợi nhuận	Shares of profit	จำนวนส่วนในการแบ่งกำไร
+Email nhận việc	Email for tasks	อีเมลรับงาน
+Chat ID Telegram	Telegram chat ID	Chat ID Telegram
+Có email hoặc Telegram thì người này nhận thẳng việc được giao, giờ họp và lời nhắc của mình. Muốn biết Chat ID: nhắn bất kỳ cho @userinfobot trên Telegram. Người đó cần bấm Bắt đầu với bot của bạn trước.	With an email or Telegram, this person gets their own tasks, meeting times and reminders directly. To find a chat ID, message @userinfobot on Telegram. They must press Start on your bot first.	ถ้ามีอีเมลหรือ Telegram คนนี้จะได้รับงาน เวลาประชุม และการเตือนโดยตรง หา Chat ID ได้โดยส่งข้อความถึง @userinfobot และต้องกด Start กับบอทของคุณก่อน
+Thêm email, Telegram để nhận việc	Add email or Telegram to get tasks	เพิ่มอีเมลหรือ Telegram เพื่อรับงาน
+Nhận thông báo qua email	Notified by email	รับแจ้งเตือนทางอีเมล
+Nhận thông báo qua Telegram	Notified by Telegram	รับแจ้งเตือนทาง Telegram
+Nhận thông báo qua email, Telegram	Notified by email and Telegram	รับแจ้งเตือนทางอีเมลและ Telegram
+Cho rời nhóm?	Remove from the team?	ให้ออกจากทีม?
+Lịch và các kỳ cũ vẫn giữ tên người này.	The calendar and past periods keep this name.	ปฏิทินและงวดเก่ายังเก็บชื่อนี้ไว้
+Người này chưa có email hay Telegram	This person has no email or Telegram	คนนี้ยังไม่มีอีเมลหรือ Telegram
+Đã gửi ¤	Sent to ¤	ส่งถึง ¤ แล้ว
+Email chưa đúng	Email is not valid	อีเมลไม่ถูกต้อง
+Chat ID Telegram là dãy số, ví dụ 123456789	A Telegram chat ID is a number, e.g. 123456789	Chat ID Telegram เป็นตัวเลข เช่น 123456789
+Cần xử lý ngay	Needs action now	ต้องจัดการทันที
+Kho, giá, an toàn	Stock, prices, safety	สต็อก ราคา ความปลอดภัย
+Đơn lỗi hoặc cần kiểm tra	Failed or unclear orders	คำสั่งซื้อผิดพลาดหรือต้องตรวจ
+Tiền vào chưa khớp	Unmatched payments	เงินเข้าที่ยังไม่จับคู่
+Lỗi kết nối ngân hàng	Bank connection error	เชื่อมต่อธนาคารผิดพลาด
+Đăng nhập, chỉnh ví, mật khẩu	Sign-ins, wallet and password changes	เข้าสู่ระบบ ปรับกระเป๋า รหัสผ่าน
+Giao việc, lịch họp, đổi lịch, báo xong	Tasks, meetings, changes, completions	มอบงาน นัดประชุม เปลี่ยนนัด งานเสร็จ
+Sắp tới giờ họp, giờ làm	Upcoming meetings and tasks	ใกล้เวลาประชุมหรืองาน
+Việc quá hạn	Overdue tasks	งานเลยกำหนด
+Có người nghỉ, bệnh	Someone is off or sick	มีคนลาหยุดหรือป่วย
+Lịch trong ngày, gửi buổi sáng	Daily agenda, sent in the morning	ตารางประจำวัน ส่งตอนเช้า
+Quỹ thử nguồn: góp tiền, kết quả thử	Test fund: contributions, results	กองทุนทดลอง: ลงขัน ผลลัพธ์
+Tin nhắn nhóm	Team messages	ข้อความทีม
+Chưa nối	Not connected	ยังไม่เชื่อมต่อ
+Nhắc việc nhóm	Team reminders	เตือนงานทีม
+Báo trước giờ	Remind before	เตือนล่วงหน้า
+Gửi lịch trong ngày lúc	Send daily agenda at	ส่งตารางประจำวันเวลา
+Âm thanh	Sound	เสียง
+Kêu khi có pop-up	Play sound with pop-ups	เล่นเสียงเมื่อมีป๊อปอัป
+Nguồn và kho	Sources and stock	แหล่งและสต็อก
+Bảo mật	Security	ความปลอดภัย
+Bật ô nào thì gửi qua kênh đó. Dòng có hình phong thư: bấm vào để sửa mẫu thư gửi khách. Làm việc nhóm: ai có email hoặc Telegram riêng thì nhận thẳng phần của mình, khai ở Kinh doanh, Làm việc nhóm.	Turn on a box to send through that channel. Rows with an envelope: click to edit the customer email. Teamwork: people with their own email or Telegram get their part directly; set it in Business, Teamwork.	เปิดช่องไหนก็ส่งทางนั้น แถวที่มีซองจดหมาย กดเพื่อแก้เทมเพลตอีเมลลูกค้า งานทีม: คนที่มีอีเมลหรือ Telegram จะได้รับส่วนของตัวเอง ตั้งค่าที่ ธุรกิจ, งานทีม
+Giao việc	New task	มอบงาน
+Lịch họp mới	New meeting	นัดประชุมใหม่
+Đổi lịch	Schedule changed	เปลี่ยนนัด
+Đã xong việc	Task done	งานเสร็จแล้ว
+Sắp họp	Meeting soon	ใกล้ประชุม
+Sắp tới giờ làm	Task coming up	ใกล้ถึงเวลางาน
+Lịch hôm nay ¤	Today's agenda ¤	ตารางวันนี้ ¤
+Mua thử ở ¤	Test purchase at ¤	ซื้อทดลองที่ ¤
+Xếp lịch nhóm	Team schedule	จัดตารางทีม
+Xóa lịch nhóm	Delete team event	ลบนัดทีม
+Ghi quỹ thử nguồn	Record test fund	บันทึกกองทุนทดลอง
+Bù lỗ thử nguồn	Cover testing loss	ชดเชยขาดทุนทดลอง
+Xóa dòng quỹ	Delete fund line	ลบรายการกองทุน
+Đổi số lượng hiển thị	Change shown quantity	เปลี่ยนจำนวนที่แสดง
+Đổi cách chọn nguồn	Change source choice	เปลี่ยนวิธีเลือกแหล่ง
+Kho email	Email list	รายชื่ออีเมล
+Tài khoản Gmail	Gmail accounts	บัญชี Gmail
+Chưa gửi	Not sent	ยังไม่ส่ง
+Sẵn sàng gửi	Ready to send	พร้อมส่ง
+Nhập thêm để gửi	Add more to send	เพิ่มอีเมลเพื่อส่ง
+Không gửi lại	Never sent twice	ไม่ส่งซ้ำ
+Không gửi được	Cannot send	ส่งไม่ได้
+Hỏng hoặc hủy nhận	Invalid or unsubscribed	ใช้ไม่ได้หรือยกเลิกรับ
+Hôm nay còn gửi	Left to send today	วันนี้ส่งได้อีก
+Chưa có Gmail	No Gmail yet	ยังไม่มี Gmail
+Gửi lượt mới	New send	ส่งรอบใหม่
+Bắt đầu gửi	Start sending	เริ่มส่ง
+Nhập số lượng muốn gửi.	Enter how many to send.	ใส่จำนวนที่ต้องการส่ง
+Chưa có tài khoản Gmail để gửi.	No Gmail account to send from yet.	ยังไม่มีบัญชี Gmail สำหรับส่ง
+Thêm Gmail	Add Gmail	เพิ่ม Gmail
+Không có Gmail nào gửi được lúc này.	No Gmail can send right now.	ตอนนี้ไม่มี Gmail ที่ส่งได้
+Kho đã gửi hết.	The whole list has been sent.	ส่งครบทั้งรายชื่อแล้ว
+Kho chưa có email.	The list is empty.	ยังไม่มีอีเมลในรายชื่อ
+Kho chưa có email	The list is empty	ยังไม่มีอีเมลในรายชื่อ
+Đã gửi hết kho	Everything has been sent	ส่งครบแล้ว
+Nhập email	Import emails	นำเข้าอีเมล
+Chưa có mẫu thư.	No template yet.	ยังไม่มีแม่แบบ
+Chưa có mẫu thư	No template yet	ยังไม่มีแม่แบบ
+Soạn mẫu	Write one	เขียนแม่แบบ
+Sửa mẫu	Edit template	แก้ไขแม่แบบ
+Kho chỉ còn ¤ email, sẽ gửi hết số đó.	Only ¤ emails left, all of them will be sent.	เหลือเพียง ¤ อีเมล จะส่งทั้งหมด
+Gửi xong sau khoảng ¤, chia đều cho ¤ Gmail.	Done in about ¤, split across ¤ Gmail accounts.	เสร็จในประมาณ ¤ แบ่งส่งผ่าน ¤ Gmail
+Kho chỉ còn ¤ email, sẽ gửi hết số đó. Gửi xong sau khoảng ¤, chia đều cho ¤ Gmail.	Only ¤ emails left, all of them will be sent. Done in about ¤, split across ¤ Gmail accounts.	เหลือเพียง ¤ อีเมล จะส่งทั้งหมด เสร็จในประมาณ ¤ แบ่งส่งผ่าน ¤ Gmail
+Hôm nay gửi được ¤, phần còn lại tự gửi tiếp trong ¤ ngày.	¤ can go out today, the rest continues over ¤ days.	วันนี้ส่งได้ ¤ ที่เหลือส่งต่ออัตโนมัติใน ¤ วัน
+Web đang chạy trên máy này nên người nhận chưa mở được liên kết trong thư. Gửi thật thì chạy trên địa chỉ web công khai.	The site runs on this computer, so recipients cannot open links in the email yet. For real sends, run it on a public web address.	เว็บกำลังทำงานบนเครื่องนี้ ผู้รับจึงยังเปิดลิงก์ในอีเมลไม่ได้ เมื่อส่งจริงให้ใช้ที่อยู่เว็บสาธารณะ
+Các lượt đã gửi	Past sends	รอบที่ส่งแล้ว
+Chưa có lượt nào. Gửi xong, kết quả từng lượt hiện ở đây.	Nothing sent yet. Results of each send appear here.	ยังไม่มีการส่ง ผลของแต่ละรอบจะแสดงที่นี่
+Đã dừng	Stopped	หยุดแล้ว
+Đang chờ gửi	Waiting to send	รอส่ง
+Không gửi	Not sent	ไม่ได้ส่ง
+Gửi tiếp	Resume	ส่งต่อ
+Dừng hẳn	Stop	หยุดเลย
+Email chưa gửi đã trả về kho.	Unsent emails are back in the list.	อีเมลที่ยังไม่ส่งกลับเข้ารายชื่อแล้ว
+Hết hạn mức hôm nay thì tự gửi tiếp, còn khoảng ¤ ngày.	Continues by itself after today's limit, about ¤ days left.	ครบโควตาวันนี้แล้วจะส่งต่อเอง เหลือประมาณ ¤ วัน
+Xong khoảng ¤ hôm nay.	Done around ¤ today.	เสร็จประมาณ ¤ วันนี้
+Xong khoảng ¤.	Done around ¤.	เสร็จประมาณ ¤
+Đang chờ tài khoản Gmail: tất cả đang lỗi, tạm dừng hoặc hết hạn mức hôm nay. Có tài khoản dùng được là tự chạy tiếp.	Waiting for a Gmail account: all are failing, paused or at today's limit. Sending continues as soon as one is usable.	กำลังรอบัญชี Gmail: ทั้งหมดขัดข้อง หยุดอยู่ หรือครบโควตาวันนี้ จะส่งต่อเองเมื่อมีบัญชีพร้อมใช้
+Gửi cho ¤ email?	Send to ¤ emails?	ส่งถึง ¤ อีเมลไหม
+Mẫu thư ¤. Thư đã gửi đi thì không thu lại được.	Template: ¤. Sent emails cannot be recalled.	แม่แบบ ¤ อีเมลที่ส่งแล้วเรียกคืนไม่ได้
+Đã bắt đầu gửi	Sending started	เริ่มส่งแล้ว
+Dừng hẳn lượt này?	Stop this send?	หยุดรอบนี้ไหม
+Email chưa gửi trả về kho. Email đã gửi giữ nguyên kết quả.	Unsent emails go back to the list. Sent ones keep their result.	อีเมลที่ยังไม่ส่งกลับเข้ารายชื่อ ที่ส่งแล้วคงผลเดิม
+Đã tạm dừng	Paused	หยุดชั่วคราวแล้ว
+Đang gửi tiếp	Resumed	กำลังส่งต่อ
+Không có email nào	No emails	ไม่มีอีเมล
+Lúc	Time	เวลา
+Tìm email	Find an email	ค้นหาอีเมล
+Nhập lúc	Added	เพิ่มเมื่อ
+Gửi lúc	Sent at	ส่งเมื่อ
+Lần trước lỗi	Failed last time	ครั้งก่อนผิดพลาด
+Đã hủy nhận thư	Unsubscribed	ยกเลิกรับอีเมลแล้ว
+Hộp thư không tồn tại	Mailbox does not exist	ไม่มีกล่องจดหมายนี้
+Sai địa chỉ	Invalid address	ที่อยู่ไม่ถูกต้อง
+Chọn cả ¤	Select all ¤	เลือกทั้งหมด ¤
+Không tìm thấy email nào	No email found	ไม่พบอีเมล
+Dán danh sách hoặc chọn file CSV, Excel.	Paste a list or choose a CSV or Excel file.	วางรายชื่อหรือเลือกไฟล์ CSV, Excel
+Chưa gửi email nào	Nothing sent yet	ยังไม่ได้ส่งอีเมล
+Không có email hỏng	No bad emails	ไม่มีอีเมลเสีย
+Xóa email này?	Delete this email?	ลบอีเมลนี้ไหม
+Xóa ¤ email?	Delete ¤ emails?	ลบ ¤ อีเมลไหม
+Nhập lại các email này thì sẽ được gửi lại từ đầu.	If you import them again, they will be sent again.	หากนำเข้าอีกครั้งจะถูกส่งใหม่ตั้งแต่ต้น
+Email bị xóa khỏi kho.	They are removed from the list.	อีเมลจะถูกลบออกจากรายชื่อ
+Đã xóa ¤ email	Deleted ¤ emails	ลบ ¤ อีเมลแล้ว
+Đã xóa ¤, giữ ¤ đang chờ gửi hoặc đã hủy nhận	Deleted ¤, kept ¤ waiting or unsubscribed	ลบ ¤ เก็บ ¤ ที่รอส่งหรือยกเลิกรับไว้
+Sửa email	Edit email	แก้ไขอีเมล
+Địa chỉ email	Email address	ที่อยู่อีเมล
+Nhập email vào kho	Import emails	นำเข้าอีเมล
+Dán danh sách, mỗi dòng một email hoặc cách nhau bằng dấu phẩy	Paste a list, one email per line or separated by commas	วางรายชื่อ หนึ่งอีเมลต่อบรรทัดหรือคั่นด้วยจุลภาค
+Hoặc chọn file CSV, Excel	Or choose a CSV or Excel file	หรือเลือกไฟล์ CSV, Excel
+Email trùng và sai địa chỉ tự được bỏ qua. Chỉ nhập người đã đồng ý nhận thư, bị báo thư rác nhiều thì Google khóa Gmail gửi.	Duplicates and invalid addresses are skipped. Only import people who agreed to receive email, since too many spam reports make Google lock the Gmail.	ข้ามอีเมลซ้ำและที่อยู่ผิดให้อัตโนมัติ นำเข้าเฉพาะผู้ที่ยินยอมรับอีเมล หากถูกรายงานสแปมมาก Google จะล็อก Gmail
+Đã thêm ¤ email	Added ¤ emails	เพิ่ม ¤ อีเมลแล้ว
+Đã thêm ¤ email, bỏ qua ¤	Added ¤ emails, skipped ¤	เพิ่ม ¤ อีเมล ข้าม ¤
+¤ trùng	¤ duplicates	ซ้ำ ¤
+¤ sai địa chỉ	¤ invalid	ที่อยู่ผิด ¤
+Các mẫu thư	Email templates	แม่แบบอีเมล
+Mẫu mới	New template	แม่แบบใหม่
+Tên mẫu	Template name	ชื่อแม่แบบ
+Gõ như viết thư bình thường. Cách một dòng trống là sang đoạn mới.	Type as in a normal email. A blank line starts a new paragraph.	พิมพ์เหมือนอีเมลปกติ เว้นหนึ่งบรรทัดเพื่อขึ้นย่อหน้าใหม่
+Gõ {{web}} để chèn địa chỉ web. Dòng hủy nhận thư tự gắn ở cuối.	Type {{web}} to insert your web address. The unsubscribe line is added at the end.	พิมพ์ {{web}} เพื่อแทรกที่อยู่เว็บ บรรทัดยกเลิกรับจะเพิ่มท้ายอีเมลให้เอง
+Lưu mẫu	Save template	บันทึกแม่แบบ
+Xóa mẫu này?	Delete this template?	ลบแม่แบบนี้ไหม
+Gửi tới	Send to	ส่งถึง
+email của bạn	your email	อีเมลของคุณ
+Gửi đúng nội dung đang soạn, chưa cần lưu. Tính vào hạn mức hôm nay.	Sends what you are writing, no need to save. Counts toward today's limit.	ส่งเนื้อหาที่กำลังเขียนโดยไม่ต้องบันทึก นับรวมในโควตาวันนี้
+Đã gửi thử, mở hộp thư để xem	Test sent, check your inbox	ส่งทดสอบแล้ว เปิดกล่องจดหมายเพื่อดู
+Đang hoạt động	Working	ใช้งานได้
+Chưa nối được	Not connected	เชื่อมต่อไม่ได้
+Hết hạn mức hôm nay	At today's limit	ครบโควตาวันนี้
+Cách nối	Connection	วิธีเชื่อมต่อ
+Gửi gần nhất	Last sent	ส่งล่าสุด
+Kiểm tra tất cả	Check all	ตรวจสอบทั้งหมด
+Dùng lại	Use again	ใช้อีกครั้ง
+Chưa có tài khoản Gmail	No Gmail account yet	ยังไม่มีบัญชี Gmail
+Thêm một hay nhiều Gmail cùng lúc. Càng nhiều Gmail, mỗi ngày gửi được càng nhiều.	Add one or many at once. More Gmail accounts mean more emails per day.	เพิ่มได้ครั้งละหนึ่งหรือหลายบัญชี ยิ่งมีมากยิ่งส่งได้มากต่อวัน
+Kết nối tốt	Connected	เชื่อมต่อปกติ
+Cả ¤ Gmail đều tốt	All ¤ Gmail accounts work	Gmail ทั้ง ¤ บัญชีใช้งานได้
+¤ trên ¤ Gmail chưa nối được	¤ of ¤ Gmail accounts not connected	¤ จาก ¤ Gmail เชื่อมต่อไม่ได้
+Đã dùng lại	Back in use	กลับมาใช้แล้ว
+Xóa Gmail này?	Remove this Gmail?	ลบ Gmail นี้ไหม
+Tên người gửi hiện trong thư	Sender name shown in the email	ชื่อผู้ส่งที่แสดงในอีเมล
+Tên shop	Shop name	ชื่อร้าน
+Số thư tối đa mỗi ngày	Maximum emails per day	จำนวนอีเมลสูงสุดต่อวัน
+Mỗi dòng một Gmail: địa chỉ rồi mật khẩu ứng dụng	One Gmail per line: address, then app password	หนึ่ง Gmail ต่อบรรทัด: ที่อยู่ แล้วตามด้วยรหัสผ่านแอป
+Mật khẩu ứng dụng gồm 16 chữ cái. Bật xác minh 2 bước cho Gmail, rồi tạo tại	An app password has 16 letters. Turn on 2-step verification for Gmail, then create one at	รหัสผ่านแอปมี 16 ตัวอักษร เปิดการยืนยันสองขั้นตอนใน Gmail แล้วสร้างที่
+Gmail thường gửi tối đa 500 thư mỗi ngày, để 400 cho an toàn.	Regular Gmail sends up to 500 emails a day, keep it at 400 to be safe.	Gmail ทั่วไปส่งได้สูงสุด 500 ฉบับต่อวัน ตั้งไว้ 400 เพื่อความปลอดภัย
+Thêm và kiểm tra	Add and check	เพิ่มและตรวจสอบ
+Đã nối Gmail	Gmail connected	เชื่อมต่อ Gmail แล้ว
+Đã nối ¤ Gmail	¤ Gmail accounts connected	เชื่อมต่อ ¤ Gmail แล้ว
+Và ¤ dòng khác	And ¤ more lines	และอีก ¤ บรรทัด
+Tên gợi nhớ	Nickname	ชื่อเรียก
+Mật khẩu ứng dụng mới	New app password	รหัสผ่านแอปใหม่
+Để trống nếu giữ nguyên	Leave empty to keep it	เว้นว่างไว้หากไม่เปลี่ยน
+Nối Gmail bằng một lần đăng nhập, không cần mật khẩu ứng dụng. Chỉ khai một lần cho cả web.	Connect Gmail with one sign-in, no app password needed. Set this up once for the whole site.	เชื่อมต่อ Gmail ด้วยการลงชื่อเข้าใช้ครั้งเดียว ไม่ต้องใช้รหัสผ่านแอป ตั้งค่าครั้งเดียวสำหรับทั้งเว็บ
+Mở	Open	เปิด
+, bật Gmail API, tạo OAuth client loại Web.	, turn on the Gmail API and create a Web OAuth client.	 เปิด Gmail API แล้วสร้าง OAuth client แบบ Web
+Dán địa chỉ này vào mục Authorized redirect URIs.	Paste this address into Authorized redirect URIs.	วางที่อยู่นี้ในช่อง Authorized redirect URIs
+Chép Client ID và Client secret vào đây.	Copy the Client ID and Client secret here.	คัดลอก Client ID และ Client secret มาที่นี่
+Còn thiếu Client ID hoặc Client secret	Client ID or Client secret is missing	ยังขาด Client ID หรือ Client secret
+Đã lưu, bấm Đăng nhập Google để nối Gmail	Saved. Press Google sign-in to connect a Gmail	บันทึกแล้ว กดลงชื่อเข้าใช้ Google เพื่อเชื่อมต่อ Gmail
+Trình duyệt đang chặn cửa sổ đăng nhập, hãy cho phép rồi bấm lại	Your browser blocked the sign-in window. Allow it and try again	เบราว์เซอร์บล็อกหน้าต่างลงชื่อเข้าใช้ โปรดอนุญาตแล้วกดอีกครั้ง
+File lớn hơn 15 MB	The file is larger than 15 MB	ไฟล์ใหญ่กว่า 15 MB
+Không đọc được file	Could not read the file	อ่านไฟล์ไม่ได้
+Sai email hoặc mật khẩu ứng dụng, cần đăng nhập lại	Wrong email or app password	อีเมลหรือรหัสผ่านแอปไม่ถูกต้อง
+Sai email hoặc mật khẩu ứng dụng	Wrong email or app password	อีเมลหรือรหัสผ่านแอปไม่ถูกต้อง
+Mật khẩu ứng dụng gồm đúng 16 chữ cái do Google cấp, không phải mật khẩu đăng nhập Gmail	An app password is exactly 16 letters from Google, not your Gmail password	รหัสผ่านแอปคือ 16 ตัวอักษรจาก Google ไม่ใช่รหัสผ่าน Gmail
+Chỉ dùng được tài khoản có đuôi @gmail.com	Only @gmail.com accounts can be used	ใช้ได้เฉพาะบัญชี @gmail.com
+Nhập địa chỉ email của tài khoản gửi	Enter the Gmail address	ใส่ที่อยู่ Gmail
+Hộp thư không tồn tại hoặc từ chối nhận	The mailbox does not exist or refused the email	ไม่มีกล่องจดหมายนี้หรือปฏิเสธอีเมล
+Mất kết nối tới máy chủ gửi thư	Lost connection to the mail server	ขาดการเชื่อมต่อกับเซิร์ฟเวอร์อีเมล
+Nhà cung cấp báo hết hạn mức gửi trong ngày	Gmail says today's sending limit is reached	Gmail แจ้งว่าครบโควตาส่งของวันนี้แล้ว
+¤, đã thử ¤ lần	¤, tried ¤ times	¤ ลองแล้ว ¤ ครั้ง
+Đã dừng trước khi gửi	Stopped before sending	หยุดก่อนส่ง
+Không thấy địa chỉ email nào	No email address found	ไม่พบที่อยู่อีเมล
+Địa chỉ email không đúng	The email address is not valid	ที่อยู่อีเมลไม่ถูกต้อง
+Email này đã có trong kho	This email is already in the list	อีเมลนี้มีในรายชื่อแล้ว
+Nhập tiêu đề thư	Enter a subject	ใส่หัวข้ออีเมล
+Nhập nội dung thư	Enter the content	ใส่เนื้อหาอีเมล
+Địa chỉ nhận thử không đúng	The test address is not valid	ที่อยู่สำหรับทดสอบไม่ถูกต้อง
+Chưa có tài khoản Gmail nào gửi được	No Gmail account can send yet	ยังไม่มีบัญชี Gmail ที่ส่งได้
+Lượt gửi đang chạy dùng mẫu này, xong rồi mới xóa được	A running send uses this template, delete it afterwards	รอบที่กำลังส่งใช้แม่แบบนี้ ลบได้หลังส่งเสร็จ
+Bắt đầu lúc	Started	เริ่มเมื่อ
+Xong lúc	Finished	เสร็จเมื่อ
+¤ giờ ¤ phút	¤ hours ¤ minutes	¤ ชั่วโมง ¤ นาที
+Đề xuất	Recommended	แนะนำ
+Món	Item	รายการ
+Mọi món	All items	ทุกรายการ
+Lọc theo món	Filter by item	กรองตามรายการ
+Chuyên	Specialty	ความถนัด
+Tìm nguồn hoặc món, ví dụ canva	Find a source or item, e.g. canva	ค้นหาแหล่งหรือรายการ เช่น canva
+Tìm nguồn hoặc món	Find a source or item	ค้นหาแหล่งหรือรายการ
+Không có nguồn phù hợp	No matching source	ไม่พบแหล่งที่ตรงกัน
+Nguồn chuyên món này	Source specializes in it	แหล่งที่ถนัดรายการนี้
+Đã thử, ngon	Tested, good	ทดลองแล้ว ดี
+Đã thử, kém	Tested, weak	ทดลองแล้ว ไม่ดี
+Đã thử, lừa	Tested, scam	ทดลองแล้ว โกง
+Chuyên môn	Specialty	ความถนัด
+Lọc theo chuyên môn	Filter by specialty	กรองตามความถนัด
+Chuyên ¤, đã thử ngon	¤ specialist, tested good	ถนัด ¤ ทดลองแล้วดี
+Đang thử ¤	Testing ¤	กำลังทดลอง ¤
+Chuyên ¤	¤ specialist	ถนัด ¤
+Tên miền	Domain	โดเมน
+Đổi tên miền	Change domain	เปลี่ยนโดเมน
+Đang lấy theo địa chỉ bạn mở	Using the address you opened	ใช้ที่อยู่ที่คุณเปิดอยู่
+Chưa có tên miền thật, khách bấm liên kết sẽ không mở được	No real domain yet, customers cannot open the links	ยังไม่มีโดเมนจริง ลูกค้าจะเปิดลิงก์ไม่ได้
+Tự đổi theo	Updated automatically	เปลี่ยนตามอัตโนมัติ
+Dán lại ở trang ngoài khi đổi tên miền	Paste again on outside sites after changing domain	วางใหม่ที่เว็บภายนอกเมื่อเปลี่ยนโดเมน
+Trang bán hàng	Storefront	หน้าร้าน
+Liên kết sản phẩm	Product link	ลิงก์สินค้า
+Nút trong thư gửi khách	Buttons in customer emails	ปุ่มในอีเมลถึงลูกค้า
+Thư Marketing	Marketing emails	อีเมลการตลาด
+Thông báo Telegram, Gmail	Telegram and Gmail alerts	แจ้งเตือน Telegram และ Gmail
+Báo tiền vào	Incoming payment alert	แจ้งเงินเข้า
+Dịch vụ báo biến động số dư	Balance alert service	บริการแจ้งยอดเงินเข้าออก
+Gmail của Marketing	Marketing Gmail	Gmail สำหรับการตลาด
+Google Cloud, Authorized JavaScript origins	Google Cloud, Authorized JavaScript origins	Google Cloud, Authorized JavaScript origins
+Google Cloud, Authorized redirect URIs	Google Cloud, Authorized redirect URIs	Google Cloud, Authorized redirect URIs
+Đã đổi tên miền	Domain changed	เปลี่ยนโดเมนแล้ว
+Đã sửa tên miền cũ trong ¤ nội dung	Replaced the old domain in ¤ items	แก้โดเมนเก่าใน ¤ รายการแล้ว
+Chưa có tên miền thật	No real domain yet	ยังไม่มีโดเมนจริง
+Không mở được. Kiểm tra bản ghi DNS và chứng chỉ HTTPS	Cannot open. Check the DNS record and HTTPS certificate	เปิดไม่ได้ ตรวจสอบ DNS และใบรับรอง HTTPS
+Tên miền đã trỏ đúng về web này	The domain points to this website	โดเมนชี้มาที่เว็บนี้ถูกต้อง
+Tên miền đang chuyển hướng sang địa chỉ khác	The domain redirects to another address	โดเมนกำลังเปลี่ยนเส้นทางไปที่อยู่อื่น
+Tên miền đang trỏ sang web khác	The domain points to another website	โดเมนชี้ไปที่เว็บอื่น
+Tên miền chưa đúng, ví dụ motnghin.cv	Invalid domain, for example motnghin.cv	โดเมนไม่ถูกต้อง เช่น motnghin.cv
+Sao chép liên kết	Copy link	คัดลอกลิงก์
+Sản phẩm này tạm ngừng bán	This product is not on sale right now	สินค้านี้หยุดขายชั่วคราว
+Gửi địa chỉ web	Send web address	ส่งที่อยู่เว็บ
+{ten} vào {web} để xem đơn và gửi yêu cầu nhé.	{ten}, open {web} to view your order and send a request.	{ten} เปิด {web} เพื่อดูคำสั่งซื้อและส่งคำขอได้เลย
+Tiền chung	Shared money	เงินกองกลาง
+Người trong nhóm	Group members	คนในกลุ่ม
+Bận	Busy	ไม่ว่าง
+Cả nhóm rảnh	Everyone is free	ทุกคนว่าง
+Mấy giờ	What time	กี่โมง
+Họp về việc gì	What is it about	ประชุมเรื่องอะไร
+Giờ họp	Meeting time	เวลาประชุม
+Nhập giờ họp	Enter the meeting time	กรอกเวลาประชุม
+Hủy buổi họp	Cancel meeting	ยกเลิกประชุม
+Đã hủy buổi họp	Meeting cancelled	ยกเลิกประชุมแล้ว
+Đã báo cả nhóm	Everyone was notified	แจ้งทุกคนแล้ว
+Tên người mới	New member name	ชื่อสมาชิกใหม่
+Email nhận lịch họp	Email for meeting alerts	อีเมลรับแจ้งประชุม
+Khoản đã góp vẫn được tính khi chia tiền.	Their contributions still count when splitting.	เงินที่ลงไว้ยังนับตอนแบ่งเงิน
+Cho ¤ rời nhóm?	Remove ¤ from the group?	ให้ ¤ ออกจากกลุ่ม?
+Cho ¤ rời nhóm	Remove ¤ from the group	ให้ ¤ ออกจากกลุ่ม
+Góp	Put in	ลงเงิน
+Chi	Spend	จ่าย
+Góp và chi	Money in and out	ลงเงินและจ่าย
+Chia lại	Split	แบ่งคืน
+Lần ¤, chia ngày ¤	Split ¤, on ¤	ครั้งที่ ¤ แบ่งวันที่ ¤
+Lần ¤	Split ¤	ครั้งที่ ¤
+Đã chi	Spent	จ่ายแล้ว
+Lãi bán hàng	Sales profit	กำไรจากการขาย
+Tự tính từ ¤	Calculated since ¤	คำนวณตั้งแต่ ¤
+Còn để chia	Left to split	เหลือให้แบ่ง
+Góp ¤	Put in ¤	ลง ¤
+Góp thêm	Owes	ต้องลงเพิ่ม
+Chia tiền	Split money	แบ่งเงิน
+Đã chia tiền	Money split	แบ่งเงินแล้ว
+Chia ¤?	Split ¤?	แบ่ง ¤?
+Đã chia	Past splits	แบ่งไปแล้ว
+Sổ được lưu lại rồi bắt đầu lại từ 0.	The book is saved, then starts again from 0.	บันทึกสมุดไว้แล้วเริ่มใหม่จาก 0
+Về hiện tại	Back to now	กลับปัจจุบัน
+Mở lại lần chia này?	Reopen this split?	เปิดการแบ่งครั้งนี้อีกครั้ง?
+Các khoản ghi sau đó được gộp về.	Entries made after it are merged back.	รายการหลังจากนั้นจะรวมกลับมา
+Đã mở lại	Reopened	เปิดใหม่แล้ว
+Bấm Người trong nhóm để thêm tên.	Use Group members to add names.	กดคนในกลุ่มเพื่อเพิ่มชื่อ
+Chi cho việc gì	What for	จ่ายค่าอะไร
+Ghi chi cho việc gì	Write what it was for	ระบุว่าจ่ายค่าอะไร
+Chọn người góp	Choose who put it in	เลือกคนลงเงิน
+Chưa ghi khoản nào.	Nothing recorded yet.	ยังไม่มีรายการ
+Xóa khoản này	Delete this entry	ลบรายการนี้
+Xóa khoản này?	Delete this entry?	ลบรายการนี้?
+Đã ghi	Recorded	บันทึกแล้ว
+¤ rút	¤ took out	¤ ถอน
+, ¤ trả trước	, paid first by ¤	, ¤ จ่ายก่อน
+Lịch họp mới, đổi, hủy	Meeting added, changed or cancelled	เพิ่ม เปลี่ยน หรือยกเลิกประชุม
+Sắp tới giờ họp	Meeting starts soon	ใกล้ถึงเวลาประชุม
+Góp, chi, chia tiền	Money in, out and split	ลงเงิน จ่าย และแบ่งเงิน
+Góp tiền chung	Put money in	ลงเงินกองกลาง
+Chi tiền chung	Spent shared money	จ่ายเงินกองกลาง
+Xóa khoản góp, chi	Deleted a money entry	ลบรายการเงิน
+Chia tiền chung	Split shared money	แบ่งเงินกองกลาง
+Mở lại lần chia	Reopened a split	เปิดการแบ่งอีกครั้ง
+Đổi lịch họp	Meeting changed	เปลี่ยนเวลาประชุม
+Hủy họp	Meeting cancelled	ยกเลิกประชุม
+Nhập giờ theo dạng 20:00	Enter the time like 20:00	กรอกเวลาแบบ 20:00
+Số liệu vừa thay đổi, xem lại rồi chia	The numbers just changed, check again before splitting	ตัวเลขเพิ่งเปลี่ยน ตรวจอีกครั้งก่อนแบ่ง
+Cả ngày	All day	ทั้งวัน
+Số phần khi chia	Shares when splitting	จำนวนส่วนตอนแบ่ง
+Góp ¤, ¤ phần	Put in ¤, ¤ shares	ลง ¤, ¤ ส่วน
+Lịch	Calendar	ปฏิทิน
+Mục	Sections	หมวด
+¤, ¤ buổi họp, ¤ người rảnh, ¤ người bận	¤, ¤ meetings, ¤ free, ¤ busy	¤ ประชุม ¤ ครั้ง ว่าง ¤ คน ไม่ว่าง ¤ คน
+Tựa trong thư	Heading in the email	หัวข้อในอีเมล
+Bảng giá	Price list	รายการราคา
+Nút mở tới	Button opens	ปุ่มเปิดไปที่
+Lưu ý nhỏ dưới nút	Small note below the button	หมายเหตุเล็กใต้ปุ่ม
+Nội dung dòng ¤	Line ¤ text	ข้อความบรรทัด ¤
+Giá hoặc ghi chú	Price or note	ราคาหรือหมายเหตุ
+Giá dòng ¤	Line ¤ price	ราคาบรรทัด ¤
+Giá cũ dòng ¤	Line ¤ old price	ราคาเดิมบรรทัด ¤
+Tự chọn theo sản phẩm	Automatic, by product	อัตโนมัติตามสินค้า
+Nhân bản	Duplicate	ทำสำเนา
+Giá lấy theo web lúc gửi	Price is taken from the shop when sending	ใช้ราคาจากเว็บตอนส่ง
+Đang dùng mã HTML bạn dán, các ô bên dưới không áp dụng.	Using your pasted HTML. The fields below do not apply.	กำลังใช้ HTML ที่วาง ช่องด้านล่างจะไม่มีผล
+Một hai câu là đủ. Dán mã HTML vào đây nếu muốn dùng thư tự thiết kế.	One or two sentences is enough. Paste HTML here to use your own design.	หนึ่งถึงสองประโยคก็พอ วาง HTML ที่นี่หากต้องการใช้ดีไซน์ของคุณเอง
+Sản phẩm này đã có trong bảng giá	This product is already in the price list	สินค้านี้อยู่ในรายการราคาแล้ว
+Chưa có sản phẩm nào đang bán	No products on sale yet	ยังไม่มีสินค้าที่ขายอยู่
+Tối đa 12 dòng	12 lines at most	สูงสุด 12 บรรทัด
+Bỏ dòng	Remove line	ลบบรรทัด
+Chỉ cất giữ	Stored only	เก็บไว้เท่านั้น
+Khôi phục	Recovery	กู้คืน
+Ứng dụng	App	แอป
+Tìm Gmail	Search Gmail	ค้นหา Gmail
+Sao chép mật khẩu Gmail	Copy Gmail password	คัดลอกรหัสผ่าน Gmail
+Sao chép email khôi phục	Copy recovery email	คัดลอกอีเมลกู้คืน
+Sao chép số khôi phục	Copy recovery phone	คัดลอกเบอร์กู้คืน
+Gõ vào từng ô, hoặc dán cả danh sách từ Excel hay ghi chú, hệ thống tự xếp đúng cột. Chỉ bắt buộc ô Gmail; có mật khẩu ứng dụng thì gửi thư được ngay.	Type into the cells, or paste a whole list from Excel or notes and it is sorted into columns. Only Gmail is required; add an app password to send right away.	พิมพ์ในแต่ละช่อง หรือวางทั้งรายการจาก Excel หรือโน้ต ระบบจะจัดคอลัมน์ให้ ต้องกรอกเฉพาะ Gmail หากมีรหัสผ่านแอปจะส่งได้ทันที
+Email khôi phục	Recovery email	อีเมลกู้คืน
+SĐT khôi phục	Recovery phone	เบอร์กู้คืน
+Thêm Gmail vào kho	Add Gmail to the vault	เพิ่ม Gmail เข้าคลัง
+Lưu vào kho	Save to vault	บันทึกเข้าคลัง
+Lấy mật khẩu ứng dụng	Get an app password	รับรหัสผ่านแอป
+Mật khẩu ứng dụng gồm đúng 16 chữ cái do Google cấp	An app password is exactly 16 letters issued by Google	รหัสผ่านแอปต้องเป็นตัวอักษร 16 ตัวที่ Google ออกให้
+Email khôi phục không đúng	Recovery email is not valid	อีเมลกู้คืนไม่ถูกต้อง
+Số điện thoại khôi phục không đúng	Recovery phone is not valid	เบอร์กู้คืนไม่ถูกต้อง
+Đã lưu ¤, còn ¤ dòng cần sửa	Saved ¤, ¤ lines need fixing	บันทึก ¤ แล้ว เหลือ ¤ บรรทัดต้องแก้ไข
+Đã lưu ¤ Gmail	Saved ¤ Gmail accounts	บันทึก Gmail ¤ บัญชีแล้ว
+Đã lưu ¤ Gmail, ¤ chưa nối được	Saved ¤ Gmail accounts, ¤ not connected	บันทึก Gmail ¤ บัญชี เชื่อมต่อไม่ได้ ¤
+Mật khẩu Gmail	Gmail password	รหัสผ่าน Gmail
+Đã lưu, gõ để thay	Saved, type to replace	บันทึกแล้ว พิมพ์เพื่อเปลี่ยน
+¤. Mật khẩu và thông tin khôi phục đã lưu cũng bị xóa.	¤. The saved password and recovery details are deleted too.	¤ รหัสผ่านและข้อมูลกู้คืนที่บันทึกไว้จะถูกลบด้วย
+Mật khẩu và thông tin khôi phục đã lưu cũng bị xóa, không lấy lại được.	Saved passwords and recovery details are deleted too and cannot be restored.	รหัสผ่านและข้อมูลกู้คืนที่บันทึกไว้จะถูกลบและกู้คืนไม่ได้
+Đặt hạn mức, tên người gửi	Set limit and sender name	ตั้งโควตาและชื่อผู้ส่ง
+Đặt cho ¤ Gmail	Set for ¤ Gmail accounts	ตั้งค่าให้ Gmail ¤ บัญชี
+Xóa ¤ Gmail?	Delete ¤ Gmail accounts?	ลบ Gmail ¤ บัญชีหรือไม่
+Đã đổi ¤ Gmail	Updated ¤ Gmail accounts	อัปเดต Gmail ¤ บัญชีแล้ว
+Đã xóa ¤ Gmail	Deleted ¤ Gmail accounts	ลบ Gmail ¤ บัญชีแล้ว
+Đã tạm dừng ¤ Gmail	Paused ¤ Gmail accounts	หยุด Gmail ¤ บัญชีชั่วคราวแล้ว
+Đã dùng lại ¤ Gmail	Resumed ¤ Gmail accounts	เปิดใช้ Gmail ¤ บัญชีอีกครั้งแล้ว
+Ô nào để trống thì giữ nguyên.	Empty fields stay unchanged.	ช่องที่เว้นว่างจะคงเดิม
+Chưa nhập gì để đổi	Nothing entered to change	ยังไม่ได้กรอกสิ่งที่จะเปลี่ยน
+Không có Gmail nào khớp	No matching Gmail	ไม่พบ Gmail ที่ตรงกัน
+Kho Gmail đang trống	The Gmail vault is empty	คลัง Gmail ว่างอยู่
+Cất Gmail, mật khẩu, email và số khôi phục vào một chỗ. Có mật khẩu ứng dụng là gửi thư được ngay.	Keep Gmail accounts, passwords, recovery emails and phones in one place. Add an app password to send right away.	เก็บ Gmail รหัสผ่าน อีเมลและเบอร์กู้คืนไว้ที่เดียว มีรหัสผ่านแอปก็ส่งได้ทันที
+Chép mật khẩu	Copy password	คัดลอกรหัสผ่าน
+Chép mật khẩu ứng dụng	Copy app password	คัดลอกรหัสผ่านแอป
+Chép email khôi phục	Copy recovery email	คัดลอกอีเมลกู้คืน
+Chép số khôi phục	Copy recovery phone	คัดลอกเบอร์กู้คืน
+Đã chép mật khẩu	Password copied	คัดลอกรหัสผ่านแล้ว
+Đã chép mật khẩu ứng dụng	App password copied	คัดลอกรหัสผ่านแอปแล้ว
+Trình duyệt không cho sao chép	The browser blocked copying	เบราว์เซอร์ไม่อนุญาตให้คัดลอก
+Chưa có Gmail nào có mật khẩu ứng dụng	No Gmail has an app password yet	ยังไม่มี Gmail ที่มีรหัสผ่านแอป
+Các Gmail này chưa có mật khẩu ứng dụng	These Gmail accounts have no app password	Gmail เหล่านี้ยังไม่มีรหัสผ่านแอป
+Gmail này chưa có mật khẩu ứng dụng nên chưa gửi được	This Gmail has no app password, so it cannot send yet	Gmail นี้ยังไม่มีรหัสผ่านแอปจึงยังส่งไม่ได้
+Liên kết của nút phải bắt đầu bằng https://	The button link must start with https://	ลิงก์ของปุ่มต้องขึ้นต้นด้วย https://
+Nhập ít nhất một Gmail	Enter at least one Gmail	กรอก Gmail อย่างน้อยหนึ่งบัญชี
+Chưa lưu mật khẩu này	This password is not saved	ยังไม่ได้บันทึกรหัสผ่านนี้
+Địa chỉ Gmail không đúng	Gmail address is not valid	ที่อยู่ Gmail ไม่ถูกต้อง
+Tối đa ¤ Gmail mỗi lần	¤ Gmail accounts at a time at most	สูงสุดครั้งละ ¤ บัญชี
+Hạn mức ngày phải là số	The daily limit must be a number	โควตารายวันต้องเป็นตัวเลข
+Tài khoản học lập trình	Coding study accounts	บัญชีสำหรับเรียนเขียนโปรแกรม
+Giới thiệu shop	About the shop	แนะนำร้าน
+Chưa có lượt nào	Nothing running	ยังไม่มีรอบส่ง
+Chưa gửi lần nào	Never sent	ยังไม่เคยส่ง
+Gửi cho nhóm	Send to group	ส่งให้กลุ่ม
+Đã gửi 1 lần	Sent once	ส่งแล้ว 1 ครั้ง
+Đã gửi 2 lần	Sent twice	ส่งแล้ว 2 ครั้ง
+Từ 3 lần	3 times or more	3 ครั้งขึ้นไป
+Gửi ngay	Send now	ส่งทันที
+Hẹn giờ	Schedule	ตั้งเวลา
+Chỉ gửi trong giờ	Only send between	ส่งเฉพาะช่วงเวลา
+Tốc độ mỗi Gmail	Speed per Gmail	ความเร็วต่อ Gmail
+¤ thư mỗi giờ	¤ emails per hour	¤ ฉบับต่อชั่วโมง
+¤ thư mỗi giờ, mỗi Gmail	¤ emails per hour, per Gmail	¤ ฉบับต่อชั่วโมงต่อ Gmail
+¤h đến ¤h	¤:00 to ¤:00	¤:00 ถึง ¤:00
+Cả ngày đêm	Day and night	ทั้งวันทั้งคืน
+Tăng dần số thư mỗi ngày	Ramp up daily volume	เพิ่มจำนวนทีละน้อยทุกวัน
+Gmail mới gửi 50 thư ngày đầu rồi tăng dần tới hạn mức	A new Gmail sends 50 on day one, then grows to its limit	Gmail ใหม่ส่ง 50 ฉบับวันแรกแล้วเพิ่มจนถึงโควตา
+Kiểm tra trước khi gửi	Check before sending	ตรวจก่อนส่ง
+¤ email nhận được thư, không ai bị trùng.	¤ emails will qualify, no duplicates.	¤ อีเมลพร้อมรับ ไม่มีรายการซ้ำ
+¤ email nhận được thư, không ai bị trùng. Sẽ gửi hết số đó.	¤ emails will qualify, no duplicates. All of them will be sent.	¤ อีเมลพร้อมรับ ไม่มีรายการซ้ำ จะส่งทั้งหมด
+¤ email nhận được thư, đã bỏ qua ¤ người mới nhận gần đây.	¤ emails will qualify, ¤ contacted recently were skipped.	¤ อีเมลพร้อมรับ ข้าม ¤ คนที่เพิ่งได้รับ
+¤ email nhận được thư, đã bỏ qua ¤ người mới nhận gần đây. Sẽ gửi hết số đó.	¤ emails will qualify, ¤ contacted recently were skipped. All will be sent.	¤ อีเมลพร้อมรับ ข้าม ¤ คนที่เพิ่งได้รับ จะส่งทั้งหมด
+¤ email nhận được thư, đã bỏ qua ¤ người đã nhận mẫu này.	¤ emails will qualify, ¤ who already got this template were skipped.	¤ อีเมลพร้อมรับ ข้าม ¤ คนที่ได้รับเทมเพลตนี้แล้ว
+¤ email nhận được thư, đã bỏ qua ¤ người đã nhận mẫu này. Sẽ gửi hết số đó.	¤ emails will qualify, ¤ who already got this template were skipped. All will be sent.	¤ อีเมลพร้อมรับ ข้าม ¤ คนที่ได้รับเทมเพลตนี้แล้ว จะส่งทั้งหมด
+¤ email nhận được thư, đã bỏ qua ¤ người mới nhận gần đây, ¤ người đã nhận mẫu này.	¤ emails will qualify; skipped ¤ contacted recently and ¤ who already got this template.	¤ อีเมลพร้อมรับ ข้าม ¤ คนที่เพิ่งได้รับ และ ¤ คนที่ได้รับเทมเพลตนี้แล้ว
+¤ email nhận được thư, đã bỏ qua ¤ người mới nhận gần đây, ¤ người đã nhận mẫu này. Sẽ gửi hết số đó.	¤ emails will qualify; skipped ¤ contacted recently and ¤ who already got this template. All will be sent.	¤ อีเมลพร้อมรับ ข้าม ¤ คนที่เพิ่งได้รับ และ ¤ คนที่ได้รับเทมเพลตนี้แล้ว จะส่งทั้งหมด
+¤ Gmail, hôm nay còn gửi được ¤ thư.	¤ Gmail accounts, ¤ emails left today.	¤ Gmail วันนี้ส่งได้อีก ¤ ฉบับ
+Web đang chạy trên máy này nên người nhận chưa mở được nút mua. Gửi thật thì chạy trên địa chỉ web công khai.	The site runs on this computer, so recipients cannot open the buy button yet. Use a public web address for real sends.	เว็บทำงานบนเครื่องนี้ ผู้รับจึงยังเปิดปุ่มซื้อไม่ได้ ควรใช้ที่อยู่เว็บสาธารณะเมื่อส่งจริง
+Nhóm nhận	Group	กลุ่มผู้รับ
+Cách lần gửi trước	Gap since last email	ห่างจากครั้งก่อน
+Ít nhất ¤ ngày	At least ¤ days	อย่างน้อย ¤ วัน
+Không cần nghỉ	No gap needed	ไม่ต้องเว้น
+Bỏ qua người đã nhận mẫu này	Skip people who already got this template	ข้ามคนที่ได้รับเทมเพลตนี้แล้ว
+Gửi ¤ thư, xong khoảng ¤.	Send ¤ emails, done around ¤.	ส่ง ¤ ฉบับ เสร็จประมาณ ¤
+Chọn ít nhất một nhóm nhận thư.	Choose at least one group.	เลือกอย่างน้อยหนึ่งกลุ่ม
+Không còn ai sau khi lọc trùng.	Nobody left after removing duplicates.	ไม่เหลือใครหลังกรองรายการซ้ำ
+Nhóm này chưa có email nào.	This group has no emails.	กลุ่มนี้ยังไม่มีอีเมล
+Chọn giờ hẹn ở tương lai.	Pick a time in the future.	เลือกเวลาในอนาคต
+Hẹn giờ gửi	Schedule sending	ตั้งเวลาส่ง
+Hẹn gửi cho ¤ email?	Schedule for ¤ emails?	ตั้งเวลาส่งให้ ¤ อีเมลหรือไม่
+Mẫu thư ¤. Bắt đầu lúc ¤.	Template ¤. Starts at ¤.	เทมเพลต ¤ เริ่มเวลา ¤
+Đã hẹn giờ	Scheduled	ตั้งเวลาแล้ว
+Tự bắt đầu lúc ¤.	Starts by itself at ¤.	เริ่มเองเวลา ¤
+Ngoài giờ gửi, ¤ tự gửi tiếp.	Outside sending hours, resumes at ¤.	นอกเวลาส่ง จะส่งต่อเวลา ¤
+Thư kế tiếp sau ¤ giây.	Next email in ¤ seconds.	ฉบับถัดไปในอีก ¤ วินาที
+Đang chuẩn bị thư kế tiếp.	Preparing the next email.	กำลังเตรียมฉบับถัดไป
+Đang gửi tới	Sending to	กำลังส่งถึง
+Giờ gửi	Sending hours	ช่วงเวลาส่ง
+Tốc độ	Speed	ความเร็ว
+Xong khoảng	Done around	เสร็จประมาณ
+Từng email	Each email	รายอีเมล
+Chờ gửi lại	Will retry	รอส่งใหม่
+Số lần gửi	Times sent	จำนวนครั้งที่ส่ง
+Mọi số lần gửi	Any number of times	ทุกจำนวนครั้ง
+Chưa lần nào	Never	ยังไม่เคย
+Tải danh sách	Download list	ดาวน์โหลดรายการ
+Tải cả kho	Download all	ดาวน์โหลดทั้งหมด
+Lần cuối	Last sent	ครั้งล่าสุด
+Mẫu gần nhất	Latest template	เทมเพลตล่าสุด
+Không có email nào đang chờ	No emails waiting	ไม่มีอีเมลที่รอ
+Lần trước lỗi: ¤	Failed last time: ¤	ครั้งก่อนผิดพลาด: ¤
+Nhập vào kho lúc ¤	Added at ¤	เพิ่มเมื่อ ¤
+Số lần đã gửi của các email này cũng mất, nhập lại sẽ tính từ đầu.	Their send counts are lost too and start over if imported again.	จำนวนครั้งที่ส่งจะหายไปด้วย และนับใหม่หากนำเข้าอีกครั้ง
+Thêm vào thư	Add to the email	เพิ่มในอีเมล
+Tựa	Heading	หัวข้อ
+Chữ	Text	ข้อความ
+Nút	Button	ปุ่ม
+Vạch	Line	เส้นคั่น
+Đầu thư	Header	ส่วนหัว
+Mã HTML	HTML code	โค้ด HTML
+Màu nút	Button color	สีปุ่ม
+Đỏ	Red	แดง
+Bấm thẳng vào chữ, ảnh hay dòng giá trên thư để sửa.	Click any text, image or price line in the email to edit it.	คลิกข้อความ รูป หรือบรรทัดราคาในอีเมลเพื่อแก้ไข
+Thư, bấm vào để sửa	Email, click to edit	อีเมล คลิกเพื่อแก้ไข
+Nhân bản mẫu	Duplicate template	ทำสำเนาเทมเพลต
+Xóa mẫu	Delete template	ลบเทมเพลต
+Sửa khối	Edit block	แก้ไขบล็อก
+Ảnh đại diện	Avatar	รูปโปรไฟล์
+Không dùng ảnh	No image	ไม่ใช้รูป
+Dùng logo shop	Use shop logo	ใช้โลโก้ร้าน
+Ảnh của sản phẩm	Product image	รูปสินค้า
+Ảnh sản phẩm	Product image	รูปสินค้า
+Ảnh mở tới	Image opens	รูปเปิดไปที่
+Đưa lên	Move up	เลื่อนขึ้น
+Đưa xuống	Move down	เลื่อนลง
+Đưa dòng lên	Move line up	เลื่อนบรรทัดขึ้น
+Đưa dòng xuống	Move line down	เลื่อนบรรทัดลง
+Nhân bản khối	Duplicate block	ทำสำเนาบล็อก
+Xóa khối	Delete block	ลบบล็อก
+Canh trái	Align left	ชิดซ้าย
+Canh giữa	Center	กึ่งกลาง
+Bỏ dòng này	Remove this line	ลบบรรทัดนี้
+Ảnh hoặc icon của dòng	Line image or icon	รูปหรือไอคอนของบรรทัด
+Không dùng icon	No icon	ไม่ใช้ไอคอน
+Sửa mã HTML	Edit HTML	แก้ไข HTML
+Để trống thì tự mở đúng sản phẩm trong bảng giá, không có sản phẩm thì mở cửa hàng.	Leave empty to open the product in the price list, or the shop if there is none.	เว้นว่างเพื่อเปิดสินค้าในรายการราคา หรือหน้าร้านหากไม่มีสินค้า
+Dán mã HTML của bạn	Paste your HTML	วางโค้ด HTML ของคุณ
+Dán cả trang HTML thì thư dùng nguyên trang đó. Dán một đoạn thì đoạn đó thành một khối trong thư. Dòng hủy nhận thư luôn tự có.	Paste a full HTML page to use it as is, or a snippet to add it as a block. The unsubscribe line is always included.	วางทั้งหน้า HTML เพื่อใช้ตามนั้น หรือวางบางส่วนเพื่อเพิ่มเป็นบล็อก บรรทัดยกเลิกรับจะมีเสมอ
+Dùng mã này	Use this code	ใช้โค้ดนี้
+Không đọc được ảnh này	Could not read this image	อ่านรูปนี้ไม่ได้
+Tối đa 30 khối	30 blocks at most	สูงสุด 30 บล็อก
+Chưa có mã HTML	No HTML yet	ยังไม่มีโค้ด HTML
+Tiêu đề dài hơn 60 chữ, điện thoại sẽ cắt bớt	Subject is over 60 characters, phones will cut it	หัวข้อยาวเกิน 60 ตัวอักษร มือถือจะตัด
+Tiêu đề viết hoa nhiều, dễ bị xếp vào thư rác	Too many capitals in the subject, likely to be marked as spam	หัวข้อใช้ตัวพิมพ์ใหญ่มาก เสี่ยงเข้าสแปม
+Nhiều dấu chấm than, dễ bị xếp vào thư rác	Too many exclamation marks, likely to be marked as spam	เครื่องหมายอัศเจรีย์มาก เสี่ยงเข้าสแปม
+Có câu kiểu thư rác (trúng thưởng, khẩn cấp, cam kết 100%), nên viết lại	Contains spam-like phrases, rewrite them	มีข้อความแบบสแปม ควรเขียนใหม่
+Thư gần như chỉ có ảnh, thêm vài câu chữ	The email is almost only images, add some text	อีเมลแทบมีแต่รูป ควรเพิ่มข้อความ
+Có liên kết rút gọn, hộp thư hay chặn loại này	Contains short links, often blocked	มีลิงก์ย่อ มักถูกบล็อก
+Có liên kết http, nên đổi sang https	Contains http links, switch to https	มีลิงก์ http ควรเปลี่ยนเป็น https
+Thư nặng hơn 100 KB, Gmail sẽ cắt phần cuối	The email is over 100 KB, Gmail will clip it	อีเมลใหญ่กว่า 100 KB Gmail จะตัดส่วนท้าย
+Chỉ lưu trữ	Stored only	เก็บไว้เท่านั้น
+Google tạm chặn	Paused by Google	Google ระงับชั่วคราว
+Gửi lại lúc ¤	Resumes at ¤	ส่งต่อเวลา ¤
+Hôm nay ¤ / ¤ thư	Today ¤ / ¤ emails	วันนี้ ¤ / ¤ ฉบับ
+Hạn mức	Limit	โควตา
+Chép	Copy	คัดลอก
+Chép Gmail	Copy Gmail	คัดลอก Gmail
+Chép Mật khẩu	Copy password	คัดลอกรหัสผ่าน
+Chép Mật khẩu ứng dụng	Copy app password	คัดลอกรหัสผ่านแอป
+Chép Email khôi phục	Copy recovery email	คัดลอกอีเมลกู้คืน
+Chép SĐT khôi phục	Copy recovery phone	คัดลอกเบอร์กู้คืน
+Chép Ghi chú	Copy note	คัดลอกหมายเหตุ
+Gmail của ¤	Gmail of ¤	Gmail ของ ¤
+Mật khẩu ứng dụng của ¤	App password of ¤	รหัสผ่านแอปของ ¤
+Email khôi phục của ¤	Recovery email of ¤	อีเมลกู้คืนของ ¤
+SĐT khôi phục của ¤	Recovery phone of ¤	เบอร์กู้คืนของ ¤
+Ghi chú của ¤	Note of ¤	หมายเหตุของ ¤
+Chọn file	Choose file	เลือกไฟล์
+File không có dòng nào	The file has no rows	ไฟล์ไม่มีข้อมูล
+Gõ từng ô, dán cả danh sách hoặc chọn file CSV, Excel, hệ thống tự xếp đúng cột. Chỉ bắt buộc ô Gmail; có mật khẩu ứng dụng thì gửi thư được ngay.	Type in cells, paste a list, or choose a CSV or Excel file; columns are matched for you. Only Gmail is required; add an app password to send right away.	พิมพ์ในช่อง วางรายการ หรือเลือกไฟล์ CSV, Excel ระบบจะจัดคอลัมน์ให้ ต้องกรอกเฉพาะ Gmail มีรหัสผ่านแอปก็ส่งได้ทันที
+Google chỉ cho Gmail thường gửi 500 thư mỗi ngày, nhập từ 1 đến 500	Google allows 500 emails a day for a regular Gmail, enter 1 to 500	Google ให้ Gmail ทั่วไปส่งได้ 500 ฉบับต่อวัน กรอก 1 ถึง 500
+Kho không còn email nào hợp với nhóm đã chọn	No emails left for the chosen group	ไม่เหลืออีเมลสำหรับกลุ่มที่เลือก
+Tự tạm dừng vì ¤ trên ¤ hộp thư bị hỏng. Nên lọc lại danh sách trước khi gửi tiếp.	Paused because ¤ of ¤ mailboxes are dead. Clean the list before continuing.	หยุดเองเพราะ ¤ จาก ¤ กล่องจดหมายใช้ไม่ได้ ควรกรองรายการก่อนส่งต่อ
+Bật tắt kênh liên hệ	Turn contact channels on or off	เปิดปิดช่องทางติดต่อ
+Chưa có kênh liên hệ nào, thêm ở Cấu hình	No contact channels yet, add them in Settings	ยังไม่มีช่องทางติดต่อ เพิ่มได้ในการตั้งค่า
+Chờ trả lời	Waiting	รอตอบ
+Của tôi	Mine	ของฉัน
+Chưa ai nhận	Unassigned	ยังไม่มีคนรับ
+Thích	Like	ถูกใจ
+Giận	Angry	โกรธ
+Đợi ¤ phút	Waiting ¤ min	รอ ¤ นาที
+Đợi ¤ giờ	Waiting ¤ h	รอ ¤ ชม.
+Đợi ¤ ngày	Waiting ¤ d	รอ ¤ วัน
+Tìm tên, số, tin nhắn	Search name, number, message	ค้นหาชื่อ เบอร์ ข้อความ
+Tìm người, danh bạ	Find people, contacts	ค้นหาคน รายชื่อ
+Lọc hội thoại	Filter chats	กรองแชต
+Tài khoản Zalo	Zalo accounts	บัญชี Zalo
+Gộp mọi tài khoản	All accounts	ทุกบัญชี
+Tài khoản và người phản hồi	Accounts and agents	บัญชีและผู้ตอบ
+Đang cài phần Zalo lần đầu, mất khoảng một phút.	Installing the Zalo module for the first time, about a minute.	กำลังติดตั้งส่วน Zalo ครั้งแรก ประมาณหนึ่งนาที
+Đang nhập	Typing	กำลังพิมพ์
+Bạn:	You:	คุณ:
+Không tìm thấy hội thoại nào	No chats found	ไม่พบแชต
+Chưa có hội thoại nào	No chats yet	ยังไม่มีแชต
+Không có khách nào đang chờ	Nobody is waiting	ไม่มีลูกค้ารออยู่
+Bạn chưa nhận hội thoại nào	You have no chats assigned	คุณยังไม่ได้รับแชตใด
+Mọi hội thoại đều có người nhận	Every chat is assigned	ทุกแชตมีคนรับแล้ว
+Chưa có hội thoại nào xong	No finished chats	ยังไม่มีแชตที่เสร็จ
+Chưa nối tài khoản Zalo nào	No Zalo account connected	ยังไม่ได้เชื่อมบัญชี Zalo
+Chọn một hội thoại	Pick a chat	เลือกแชต
+Quét mã QR bằng Zalo trên điện thoại, tin nhắn tự về đây cho cả đội cùng phản hồi.	Scan a QR code with Zalo on your phone and messages arrive here for the whole team.	สแกน QR ด้วย Zalo บนมือถือ ข้อความจะมาที่นี่ให้ทั้งทีมช่วยตอบ
+Quản trị chưa nối tài khoản Zalo.	The admin has not connected a Zalo account yet.	ผู้ดูแลยังไม่ได้เชื่อมบัญชี Zalo
+Ai rảnh thì phản hồi, người phản hồi đầu tiên tự nhận hội thoại.	Anyone free can reply; the first to reply takes the chat.	ใครว่างก็ตอบได้ คนที่ตอบก่อนจะรับแชตนั้น
+Nối Zalo	Connect Zalo	เชื่อม Zalo
+Nhập tin nhắn	Type a message	พิมพ์ข้อความ
+Nội dung tin nhắn	Message	ข้อความ
+Gửi ảnh, tệp	Send photos, files	ส่งรูป ไฟล์
+Nhãn dán	Sticker	สติกเกอร์
+Nhãn dán ¤	Sticker ¤	สติกเกอร์ ¤
+Enter để gửi, Shift và Enter để xuống dòng	Enter to send, Shift+Enter for a new line	Enter เพื่อส่ง Shift+Enter เพื่อขึ้นบรรทัดใหม่
+Người phụ trách	Assignee	ผู้รับผิดชอบ
+¤ thành viên	¤ members	สมาชิก ¤ คน
+Đánh dấu xong	Mark done	ทำเครื่องหมายว่าเสร็จ
+Tin nhắn đã thu hồi	Message recalled	ข้อความถูกเรียกคืน
+Ảnh trong tin nhắn	Photo in message	รูปในข้อความ
+Ảnh không còn trên Zalo	Photo is no longer on Zalo	รูปไม่มีบน Zalo แล้ว
+Danh thiếp	Contact card	นามบัตร
+Danh thiếp Zalo	Zalo contact card	นามบัตร Zalo
+Tin nhắn này chỉ xem được trên Zalo	This message can only be viewed in Zalo	ข้อความนี้ดูได้เฉพาะใน Zalo
+Chưa gửi được	Not sent	ส่งไม่ได้
+Thao tác với tin nhắn	Message actions	จัดการข้อความ
+Phản hồi, cảm xúc, thu hồi	Reply, react, recall	ตอบ แสดงความรู้สึก เรียกคืน
+Từ điện thoại	From phone	จากมือถือ
+Chưa có tin nhắn nào. Gửi lời chào đầu tiên.	No messages yet. Say hello first.	ยังไม่มีข้อความ เริ่มทักทายได้เลย
+Đang tải tin nhắn	Loading messages	กำลังโหลดข้อความ
+Tối đa 10 tệp mỗi lần	Up to 10 files at a time	ครั้งละไม่เกิน 10 ไฟล์
+¤ lớn hơn 30 MB	¤ is larger than 30 MB	¤ ใหญ่กว่า 30 MB
+Phản hồi tin của bạn	Replying to yourself	ตอบข้อความของคุณ
+đang phản hồi khách này	is replying to this customer	กำลังตอบลูกค้านี้
+Khách đang nhập	Customer is typing	ลูกค้ากำลังพิมพ์
+Kết bạn	Add friend	เพิ่มเพื่อน
+Đã là bạn	Friends	เป็นเพื่อนแล้ว
+Đang xin kết bạn	Friend requests	คำขอเป็นเพื่อน
+Chưa kết bạn	Not friends	ยังไม่เป็นเพื่อน
+Đồng ý kết bạn	Accept request	รับเป็นเพื่อน
+Lấy tin cũ	Load older	โหลดข้อความเก่า
+Ghi chú nội bộ	Internal note	บันทึกภายใน
+Khách không thấy ghi chú này	The customer cannot see this note	ลูกค้าไม่เห็นบันทึกนี้
+Khách trên web	Web customer	ลูกค้าบนเว็บ
+Ví ¤	Wallet ¤	กระเป๋า ¤
+Tự khớp theo số điện thoại.	Matched by phone number.	จับคู่ตามเบอร์โทร
+Chưa có đơn nào.	No orders yet.	ยังไม่มีคำสั่งซื้อ
+Chưa gắn khách. Gõ tên đăng nhập, email hoặc số điện thoại.	Not linked. Enter a username, email or phone.	ยังไม่เชื่อมลูกค้า พิมพ์ชื่อผู้ใช้ อีเมล หรือเบอร์
+Đổi sang khách khác	Link another customer	เปลี่ยนเป็นลูกค้าอื่น
+Đã xong, khách nhắn tiếp thì tự mở lại	Done. It reopens when the customer writes again	เสร็จแล้ว จะเปิดใหม่เมื่อลูกค้าทักมา
+Đã mở lại	Reopened	เปิดอีกครั้งแล้ว
+Đã kết bạn	Now friends	เป็นเพื่อนแล้ว
+Đã lấy ¤ tin gần nhất	Loaded ¤ recent messages	โหลดข้อความล่าสุด ¤ รายการ
+Không có tin cũ hơn	No older messages	ไม่มีข้อความเก่ากว่านี้
+Chép nội dung	Copy text	คัดลอกข้อความ
+Thu hồi tin này?	Recall this message?	เรียกคืนข้อความนี้หรือไม่
+Khách cũng không còn thấy tin nhắn.	The customer will no longer see it either.	ลูกค้าจะไม่เห็นข้อความนี้ด้วย
+Tìm nhãn dán	Search stickers	ค้นหาสติกเกอร์
+Không có nhãn dán nào	No stickers	ไม่มีสติกเกอร์
+Lưu câu hay dùng để phản hồi nhanh.	Save common answers to reply faster.	บันทึกคำตอบที่ใช้บ่อยเพื่อตอบเร็วขึ้น
+Thêm mẫu	Add reply	เพิ่มข้อความ
+Sửa tin nhắn mẫu	Edit saved reply	แก้ไขข้อความสำเร็จรูป
+Thêm tin nhắn mẫu	Add saved reply	เพิ่มข้อความสำเร็จรูป
+Chào khách	Greeting	ทักทายลูกค้า
+Chào {ten}, shop hỗ trợ gì cho bạn ạ?	Hi {ten}, how can we help?	สวัสดี {ten} มีอะไรให้ช่วยไหม
+Gõ {ten} ở chỗ muốn hiện tên khách.	Type {ten} where the customer name should appear.	พิมพ์ {ten} ตรงที่ต้องการให้แสดงชื่อลูกค้า
+Gửi lời mời kết bạn	Send friend request	ส่งคำขอเป็นเพื่อน
+Lời nhắn tới	Message to	ข้อความถึง
+Gửi lời mời	Send request	ส่งคำขอ
+Đã gửi lời mời	Request sent	ส่งคำขอแล้ว
+Chưa có tài khoản Zalo nào đang nối	No connected Zalo account	ไม่มีบัญชี Zalo ที่เชื่อมอยู่
+Số điện thoại hoặc tên bạn bè	Phone number or friend name	เบอร์โทรหรือชื่อเพื่อน
+Tìm số	Find number	ค้นหาเบอร์
+Bạn bè	Friends	เพื่อน
+Không có ai khớp	Nobody matches	ไม่พบใคร
+Gõ đủ số điện thoại rồi bấm Tìm số.	Enter the full phone number, then press Find number.	พิมพ์เบอร์ให้ครบแล้วกดค้นหาเบอร์
+Nối tài khoản Zalo	Connect a Zalo account	เชื่อมบัญชี Zalo
+Mở Zalo trên điện thoại, bấm biểu tượng quét mã ở góc trên.	Open Zalo on your phone and tap the scan icon at the top.	เปิด Zalo บนมือถือ แตะไอคอนสแกนด้านบน
+Quét mã này rồi bấm Đăng nhập trên điện thoại.	Scan this code, then tap Log in on the phone.	สแกนรหัสนี้แล้วกดเข้าสู่ระบบบนมือถือ
+Đây là cách nối không chính thức của Zalo. Gửi hàng loạt hay kết bạn dồn dập có thể bị khóa tài khoản, nên dùng số của shop, không dùng số chính của bạn. Nối xong thì đừng mở Zalo Web cùng tài khoản.	This connection is not official. Mass messaging or adding many friends can get the account locked, so use a shop number, not your main one. Do not open Zalo Web with the same account afterwards.	การเชื่อมนี้ไม่เป็นทางการ การส่งจำนวนมากหรือเพิ่มเพื่อนถี่อาจทำให้บัญชีถูกล็อก ควรใช้เบอร์ของร้าน ไม่ใช่เบอร์หลัก และอย่าเปิด Zalo Web ด้วยบัญชีเดียวกัน
+Mã QR đăng nhập Zalo	Zalo login QR code	QR เข้าสู่ระบบ Zalo
+Bấm Đăng nhập trên điện thoại	Tap Log in on the phone	กดเข้าสู่ระบบบนมือถือ
+Bạn đã từ chối trên điện thoại	You declined on the phone	คุณปฏิเสธบนมือถือ
+Đang cài phần Zalo lần đầu, khoảng một phút	Installing the Zalo module, about a minute	กำลังติดตั้งส่วน Zalo ประมาณหนึ่งนาที
+Đang lấy mã QR	Getting the QR code	กำลังสร้าง QR
+Đã nối Zalo, đang lấy danh bạ và tin gần đây	Zalo connected, loading contacts and recent messages	เชื่อม Zalo แล้ว กำลังโหลดรายชื่อและข้อความล่าสุด
+Zalo của đội	Team Zalo	Zalo ของทีม
+Người phản hồi	Agents	ผู้ตอบ
+Đang nối	Connected	เชื่อมอยู่
+Đang nối lại	Reconnecting	กำลังเชื่อมใหม่
+Đang khởi động	Starting	กำลังเริ่ม
+Bị ngắt	Disconnected	ถูกตัดการเชื่อมต่อ
+Hết phiên	Session expired	เซสชันหมดอายุ
+Tên gọi trong đội	Team label	ชื่อที่ใช้ในทีม
+Lấy lại danh bạ và tin gần đây	Reload contacts and recent messages	โหลดรายชื่อและข้อความล่าสุดใหม่
+Quét lại mã	Scan again	สแกนใหม่
+Gỡ tài khoản	Remove account	นำบัญชีออก
+Nối thêm tài khoản	Connect another account	เชื่อมบัญชีเพิ่ม
+Cho người khác cùng phản hồi khách	Let others reply to customers	ให้คนอื่นช่วยตอบลูกค้า
+Tên đăng nhập, email hoặc số điện thoại	Username, email or phone	ชื่อผู้ใช้ อีเมล หรือเบอร์โทร
+Người này đăng nhập web bằng tài khoản của họ và chỉ thấy mục Zalo, không vào được phần quản trị.	They sign in with their own web account and only see Zalo, not the admin area.	เข้าสู่เว็บด้วยบัญชีของตนเองและเห็นเฉพาะ Zalo ไม่เห็นส่วนผู้ดูแล
+Đang được phản hồi	Can reply	ตอบได้
+Cho phản hồi	Allow	อนุญาต
+Thu quyền	Revoke	ถอนสิทธิ์
+Không tìm thấy ai	Nobody found	ไม่พบใคร
+Đã đổi tên	Renamed	เปลี่ยนชื่อแล้ว
+Đã cho phản hồi	Allowed	อนุญาตแล้ว
+Đã thu quyền	Revoked	ถอนสิทธิ์แล้ว
+Gỡ tài khoản này?	Remove this account?	นำบัญชีนี้ออกหรือไม่
+Web ngừng nhận tin của tài khoản. Tin nhắn đã lưu vẫn giữ, nối lại là hiện đủ.	The site stops receiving its messages. Saved messages are kept and return when you reconnect.	เว็บจะหยุดรับข้อความของบัญชีนี้ ข้อความที่บันทึกยังอยู่ เชื่อมใหม่ก็เห็นครบ
+Đã gỡ	Removed	นำออกแล้ว
+Đang lấy lại	Reloading	กำลังโหลดใหม่
+[Hình ảnh]	[Photo]	[รูปภาพ]
+[Nhãn dán]	[Sticker]	[สติกเกอร์]
+Muốn kết bạn	Wants to be friends	ต้องการเป็นเพื่อน
+Mỗi tài khoản chỉ nên tìm 30 số mỗi giờ, thử lại sau	Limit 30 number lookups per hour per account, try later	ค้นหาได้ 30 เบอร์ต่อชั่วโมงต่อบัญชี ลองใหม่ภายหลัง
+Mỗi tài khoản chỉ nên gửi 20 lời mời kết bạn mỗi ngày, mai gửi tiếp	Limit 20 friend requests per day per account, continue tomorrow	ส่งคำขอเป็นเพื่อนได้ 20 ครั้งต่อวันต่อบัญชี ทำต่อพรุ่งนี้
+Phần Zalo khởi động lâu quá, thử lại	The Zalo module took too long to start, try again	ส่วน Zalo เริ่มช้าเกินไป ลองใหม่
+Quét mã QR để đăng nhập lại	Scan the QR code to log in again	สแกน QR เพื่อเข้าสู่ระบบใหม่
+Tài khoản ¤ đang mất kết nối, chưa gửi được	Account ¤ is offline, cannot send	บัญชี ¤ ขาดการเชื่อมต่อ ยังส่งไม่ได้
+¤ trống hoặc lớn hơn 30 MB	¤ is empty or larger than 30 MB	¤ ว่างเปล่าหรือใหญ่กว่า 30 MB
+Zalo không nhận loại tệp ¤	Zalo does not accept ¤ files	Zalo ไม่รับไฟล์ ¤
+Nhập nội dung tin nhắn	Enter a message	พิมพ์ข้อความ
+Chỉ thu hồi được tin của mình	You can only recall your own messages	เรียกคืนได้เฉพาะข้อความของตน
+Số điện thoại không đúng	Invalid phone number	เบอร์โทรไม่ถูกต้อง
+Số này không dùng Zalo hoặc đã chặn tìm kiếm	This number is not on Zalo or blocks search	เบอร์นี้ไม่ใช้ Zalo หรือปิดการค้นหา
+Nhập nội dung mẫu	Enter the reply text	พิมพ์เนื้อหา
+Máy chưa có Node.js. Cài bản LTS ở nodejs.org rồi bấm Thử lại	Node.js is missing. Install the LTS version from nodejs.org, then press Retry	ยังไม่มี Node.js ติดตั้งรุ่น LTS จาก nodejs.org แล้วกดลองใหม่
+Node.js ¤ đã cũ, cần bản 18 trở lên	Node.js ¤ is too old, version 18 or later is needed	Node.js ¤ เก่าเกินไป ต้องใช้รุ่น 18 ขึ้นไป
+Không cài được thư viện Zalo: ¤	Could not install the Zalo library: ¤	ติดตั้งไลบรารี Zalo ไม่ได้: ¤
+Phần Zalo vừa tắt, đang bật lại	The Zalo module stopped, restarting	ส่วน Zalo หยุด กำลังเริ่มใหม่
+Phần Zalo tắt liên tục, bấm Thử lại	The Zalo module keeps stopping, press Retry	ส่วน Zalo หยุดบ่อย กดลองใหม่
+Phần Zalo chưa chạy	The Zalo module is not running	ส่วน Zalo ยังไม่ทำงาน
+Zalo phản hồi chậm, thử lại	Zalo is slow to respond, try again	Zalo ตอบช้า ลองใหม่
+Zalo từ chối thao tác này	Zalo refused this action	Zalo ปฏิเสธการทำรายการนี้
+Mất kết nối, đang tự nối lại	Connection lost, reconnecting	การเชื่อมต่อหลุด กำลังเชื่อมใหม่
+Zalo Web đang mở ở nơi khác nên phiên này bị đóng. Đóng Zalo Web đó rồi bấm Kết nối	Zalo Web was opened elsewhere, so this session closed. Close it, then press Connect	มีการเปิด Zalo Web ที่อื่น เซสชันนี้จึงปิด ปิดที่นั่นแล้วกดเชื่อมต่อ
+Phiên đăng nhập hết hạn, quét lại mã QR	Session expired, scan the QR code again	เซสชันหมดอายุ สแกน QR ใหม่
+Web tắt giữa lúc gửi, xem trên Zalo trước khi gửi lại	The site stopped while sending, check Zalo before retrying	เว็บหยุดระหว่างส่ง ตรวจใน Zalo ก่อนส่งซ้ำ
+Người này chưa được phản hồi Zalo	This person cannot reply on Zalo yet	คนนี้ยังไม่มีสิทธิ์ตอบ Zalo
+Không tìm thấy khách này trên web	Customer not found on the site	ไม่พบลูกค้านี้บนเว็บ
+Không tìm thấy người này	Person not found	ไม่พบคนนี้
+Tài khoản Zalo này chưa kết nối	This Zalo account is not connected	บัญชี Zalo นี้ยังไม่เชื่อมต่อ
+Lỗi không rõ	Unknown error	ข้อผิดพลาดไม่ทราบสาเหตุ
+¤ lô	¤ batches	¤ ล็อต
+Mọi lô	All batches	ทุกล็อต
+Lô email	Email batch	ล็อตอีเมล
+Tìm lô	Find batch	ค้นหาล็อต
+Chưa thuộc lô nào	Not in a batch	ไม่อยู่ในล็อตใด
+Lô đã chọn không có email nào thuộc nhóm này.	The selected batch has no emails in this group.	ล็อตที่เลือกไม่มีอีเมลในกลุ่มนี้
+Sửa lô	Edit batch	แก้ไขล็อต
+Đánh dấu lô	Add to batch	ใส่ล็อต
+Đánh dấu	Add	ใส่
+Đánh dấu lô cho ¤ email	Add ¤ emails to a batch	ใส่ล็อตให้ ¤ อีเมล
+Tên lô	Batch name	ชื่อล็อต
+Ví dụ: K22 DTU	Example: K22 DTU	เช่น K22 DTU
+Lô đã có	Existing	ล็อตที่มี
+Gỡ lô	Remove from batch	เอาออกจากล็อต
+Đã đánh dấu ¤ email	Added ¤ emails to the batch	ใส่ล็อตแล้ว ¤ อีเมล
+Các email này đã ở trong lô đó	These emails are already in that batch	อีเมลเหล่านี้อยู่ในล็อตนั้นแล้ว
+Đã gỡ ¤ email khỏi lô	Removed ¤ emails from the batch	เอา ¤ อีเมลออกจากล็อตแล้ว
+Xóa lô	Delete batch	ลบล็อต
+Xóa lô này?	Delete this batch?	ลบล็อตนี้หรือไม่
+¤ email vẫn ở trong kho, chỉ bỏ dấu lô.	The ¤ emails stay in the list; only the batch label is removed.	¤ อีเมลยังอยู่ในคลัง ลบเฉพาะชื่อล็อต
+Đã xóa lô	Batch deleted	ลบล็อตแล้ว
+Để sau này lọc kho và chọn gửi riêng lô này. Không bắt buộc.	Lets you filter and send to this batch later. Optional.	ใช้กรองและส่งเฉพาะล็อตนี้ภายหลัง ไม่บังคับ
+Đã thêm ¤ email, đánh dấu lô cho ¤ email có sẵn	Added ¤ emails, labelled ¤ existing ones	เพิ่ม ¤ อีเมล ใส่ล็อตให้ที่มีอยู่ ¤ อีเมล
+Đã thêm ¤ email, đánh dấu lô cho ¤ email có sẵn, bỏ qua ¤	Added ¤ emails, labelled ¤ existing ones, skipped ¤	เพิ่ม ¤ อีเมล ใส่ล็อตให้ที่มีอยู่ ¤ อีเมล ข้าม ¤
+Nhập tên lô	Enter a batch name	ใส่ชื่อล็อต
+Đã có lô tên này	A batch with this name exists	มีล็อตชื่อนี้แล้ว
+Không tìm thấy lô	Batch not found	ไม่พบล็อต
+Lô đã chọn không còn, tải lại trang rồi chọn lại	The selected batch is gone, reload and choose again	ล็อตที่เลือกไม่มีแล้ว โหลดหน้าใหม่แล้วเลือกอีกครั้ง
+Lô ¤. Mẫu thư ¤. Thư đã gửi đi thì không thu lại được.	Batch ¤. Template ¤. Sent emails cannot be recalled.	ล็อต ¤ เทมเพลต ¤ อีเมลที่ส่งแล้วเรียกคืนไม่ได้
+Lô ¤. Mẫu thư ¤. Bắt đầu lúc ¤.	Batch ¤. Template ¤. Starts at ¤.	ล็อต ¤ เทมเพลต ¤ เริ่มเวลา ¤
+Tim	Love	รัก
+Thêm ảnh minh chứng	Add proof photo	เพิ่มรูปหลักฐาน
+Xem ảnh minh chứng	View proof photo	ดูรูปหลักฐาน
+Xem ¤ ảnh minh chứng	View ¤ proof photos	ดูรูปหลักฐาน ¤ รูป
+Ảnh minh chứng	Proof photo	รูปหลักฐาน
+Ảnh minh chứng ¤	Proof photo ¤	รูปหลักฐาน ¤
+Chọn ảnh minh chứng	Choose proof photos	เลือกรูปหลักฐาน
+Bỏ ảnh ¤	Remove photo ¤	เอารูป ¤ ออก
+Xóa ảnh này	Delete this photo	ลบรูปนี้
+Thêm ảnh	Add photo	เพิ่มรูป
+Đã ghi kèm ảnh	Recorded with photo	บันทึกพร้อมรูปแล้ว
+Đã thêm ảnh	Photo added	เพิ่มรูปแล้ว
+Đã xóa ảnh	Photo deleted	ลบรูปแล้ว
+Chưa gửi được ảnh	Could not upload the photo	อัปโหลดรูปไม่สำเร็จ
+Chỉ nhận ảnh	Images only	รับเฉพาะรูปภาพ
+Mỗi khoản tối đa 6 ảnh	Up to 6 photos per entry	สูงสุด 6 รูปต่อรายการ
+Ảnh quá lớn, tối đa 5 MB	Photo too large, 5 MB max	รูปใหญ่เกินไป สูงสุด 5 MB
+Bấm lần nữa để xóa ảnh này	Press again to delete this photo	กดอีกครั้งเพื่อลบรูปนี้
+Xóa ảnh minh chứng	Deleted proof photo	ลบรูปหลักฐาน
+Lần này đã chia xong nên không sửa được ảnh	Already split, photos cannot be changed	แบ่งไปแล้ว แก้รูปไม่ได้
+Đổi mới cho khách	Swapped for customer	เปลี่ยนใหม่ให้ลูกค้า
+Hoàn tiền cho khách	Refunded customer	คืนเงินให้ลูกค้า
+Đóng yêu cầu hỗ trợ	Closed support request	ปิดคำขอช่วยเหลือ
+Sửa email trong kho	Edited contact	แก้ไขอีเมลในคลัง
+Xóa email trong kho	Deleted contacts	ลบอีเมลในคลัง
+Xuất kho email	Exported contacts	ส่งออกคลังอีเมล
+Xóa lô email	Deleted email batch	ลบชุดอีเมล
+Đánh dấu lô email	Marked email batch	ทำเครื่องหมายชุดอีเมล
+Đổi tên lô email	Renamed email batch	เปลี่ยนชื่อชุดอีเมล
+Cấu hình nối Gmail	Gmail connection settings	ตั้งค่าเชื่อม Gmail
+Sửa Gmail gửi thư	Edited sending Gmail	แก้ไข Gmail ที่ใช้ส่ง
+Thêm Gmail gửi thư	Added sending Gmail	เพิ่ม Gmail ที่ใช้ส่ง
+Sửa nhiều Gmail gửi thư	Edited sending Gmails	แก้ไข Gmail หลายบัญชี
+Xóa Gmail gửi thư	Deleted sending Gmail	ลบ Gmail ที่ใช้ส่ง
+Xuất danh sách Gmail	Exported Gmail list	ส่งออกรายการ Gmail
+Chỉnh tăng dần số thư	Changed warm-up	ปรับการเพิ่มจำนวนอีเมล
+Bắt đầu gửi thư	Started sending	เริ่มส่งอีเมล
+Tạm dừng gửi thư	Paused sending	พักการส่งอีเมล
+Gửi thư tiếp	Resumed sending	ส่งอีเมลต่อ
+Hủy lượt gửi thư	Cancelled sending	ยกเลิกรอบส่ง
+Tự dừng gửi thư	Sending stopped by guard	หยุดส่งอัตโนมัติ
+Lượt gửi thư	Sending run	รอบการส่งอีเมล
+Đọc thư trả về	Read returned mail	อ่านอีเมลตีกลับ
+Gỡ tài khoản Zalo	Removed Zalo account	ลบบัญชี Zalo
+Quyền dùng Zalo	Zalo access	สิทธิ์ใช้ Zalo
+Gắn khách với Zalo	Linked customer to Zalo	ผูกลูกค้ากับ Zalo
+Thu hồi tin Zalo	Unsent Zalo message	ถอนข้อความ Zalo
+Kết bạn Zalo	Zalo friend request	เพิ่มเพื่อน Zalo
+Sự kiện Zalo	Zalo event	เหตุการณ์ Zalo
+Kết nối Zalo	Connected Zalo	เชื่อมต่อ Zalo
+Ngắt kết nối Zalo	Disconnected Zalo	ตัดการเชื่อมต่อ Zalo
+Đồng bộ Zalo	Synced Zalo	ซิงค์ Zalo
+Đợt gửi	Sends	รอบส่ง
+Tìm đợt gửi	Search sends	ค้นหารอบส่ง
+Tạo đợt gửi	New send	สร้างรอบส่ง
+Gửi hôm nay	Sent today	ส่งวันนี้
+Còn gửi được ¤	¤ left today	ส่งได้อีก ¤
+Email chưa gửi	Not sent yet	อีเมลที่ยังไม่ส่ง
+Trên tổng ¤ email	Of ¤ emails	จากทั้งหมด ¤ อีเมล
+Gmail gửi được	Gmail ready	Gmail ที่ส่งได้
+Trên tổng ¤ Gmail	Of ¤ Gmail accounts	จากทั้งหมด ¤ Gmail
+Thuộc ¤ đợt	In ¤ sends	ใน ¤ รอบ
+Không có đợt nào chạy	Nothing is running	ไม่มีรอบที่กำลังส่ง
+Không có đợt nào	No sends	ไม่มีรอบส่ง
+Chưa có đợt gửi nào	No sends yet	ยังไม่มีรอบส่ง
+Chọn lô email, chọn mẫu thư rồi gửi. Chạy nhiều đợt cùng lúc được.	Pick a batch and a template, then send. Several sends can run at once.	เลือกล็อตและเทมเพลตแล้วส่ง ทำหลายรอบพร้อมกันได้
+Dự kiến	Est.	คาดว่า
+Dự kiến xong	Est. finish	คาดว่าเสร็จ
+Tạo đợt giống vậy	Duplicate	สร้างรอบแบบเดียวกัน
+Ngoài giờ gửi, ¤ gửi tiếp	Outside hours, resumes ¤	นอกเวลาส่ง เริ่มต่อ ¤
+Đang chờ Gmail	Waiting for Gmail	กำลังรอ Gmail
+Đang chờ Gmail: các tài khoản của đợt này đang lỗi, tạm dừng hoặc hết hạn mức hôm nay. Dùng được là tự gửi tiếp.	Waiting for Gmail: this send's accounts have errors, are paused or hit today's limit. It resumes on its own.	กำลังรอ Gmail บัญชีของรอบนี้มีปัญหา หยุดพัก หรือครบโควตาวันนี้ ใช้ได้เมื่อไรจะส่งต่อเอง
+Mẫu thư của đợt này không còn. Chọn mẫu khác hoặc dừng đợt.	This send's template is gone. Choose another or stop the send.	เทมเพลตของรอบนี้ไม่มีแล้ว เลือกใหม่หรือหยุดรอบนี้
+Tên đợt	Send name	ชื่อรอบ
+Gmail dùng để gửi	Gmail accounts to use	Gmail ที่ใช้ส่ง
+Mọi Gmail	All Gmail accounts	ทุก Gmail
+¤ Gmail	¤ Gmail accounts	¤ Gmail
+Tùy chọn thêm	More options	ตัวเลือกเพิ่มเติม
+¤h đến ¤h, ¤ thư mỗi giờ, mọi Gmail	¤:00 to ¤:00, ¤ emails per hour, all Gmail	¤:00 ถึง ¤:00, ¤ ฉบับต่อชั่วโมง, ทุก Gmail
+¤h đến ¤h, ¤ thư mỗi giờ, ¤	¤:00 to ¤:00, ¤ emails per hour, ¤	¤:00 ถึง ¤:00, ¤ ฉบับต่อชั่วโมง, ¤
+Cả ngày đêm, ¤ thư mỗi giờ, mọi Gmail	Day and night, ¤ emails per hour, all Gmail	ทั้งวันทั้งคืน, ¤ ฉบับต่อชั่วโมง, ทุก Gmail
+Cả ngày đêm, ¤ thư mỗi giờ, ¤	Day and night, ¤ emails per hour, ¤	ทั้งวันทั้งคืน, ¤ ฉบับต่อชั่วโมง, ¤
+¤ Gmail, hôm nay còn gửi được ¤ thư, chia với ¤ đợt đang chạy.	¤ Gmail accounts, ¤ emails left today, shared with ¤ running sends.	¤ Gmail วันนี้ส่งได้อีก ¤ ฉบับ แบ่งกับ ¤ รอบที่กำลังส่ง
+Về danh sách đợt gửi	Back to sends	กลับไปรายการรอบส่ง
+Cài đặt đợt này	Settings for this send	ตั้งค่ารอบนี้
+Đổi là áp dụng ngay cho những thư chưa gửi.	Changes apply right away to emails not sent yet.	เปลี่ยนแล้วมีผลทันทีกับอีเมลที่ยังไม่ส่ง
+Dừng hẳn đợt này?	Stop this send for good?	หยุดรอบนี้ถาวรหรือไม่
+Đợt này đã xong	This send is finished	รอบนี้เสร็จแล้ว
+Đợt này không còn chạy	This send is no longer running	รอบนี้ไม่ได้ส่งแล้ว
+Đợt này không tạm dừng	This send is not paused	รอบนี้ไม่ได้หยุดพัก
+Đợt này đã xong, chỉ đổi được tên	This send is finished, only the name can change	รอบนี้เสร็จแล้ว เปลี่ยนได้เฉพาะชื่อ
+Đợt này đã gửi một phần nên không đổi được mẫu thư	Part of this send went out, so the template cannot change	รอบนี้ส่งไปบางส่วนแล้ว เปลี่ยนเทมเพลตไม่ได้
+Đợt này đã bắt đầu gửi	This send has started	รอบนี้เริ่มส่งแล้ว
+Có Gmail đã chọn không còn, chọn lại	A selected Gmail is gone, choose again	Gmail ที่เลือกบางบัญชีไม่มีแล้ว เลือกใหม่
+Nhập tên đợt gửi	Enter a name	ใส่ชื่อรอบ
+Các lô đã nhập	Your batches	ล็อตที่นำเข้า
+Tất cả email	All emails	อีเมลทั้งหมด
+Chưa ghi tên lô	No batch name	ไม่มีชื่อล็อต
+¤ email, đã gửi ¤	¤ emails, ¤ sent	¤ อีเมล ส่งแล้ว ¤
+Gửi lô này	Send to batch	ส่งล็อตนี้
+Danh sách email	Email list	รายการอีเมล
+Dán email vào đây, hoặc kéo thả file CSV, Excel	Paste emails here, or drop a CSV or Excel file	วางอีเมลที่นี่ หรือลากไฟล์ CSV, Excel มาวาง
+Bỏ file	Remove file	เอาไฟล์ออก
+Dán email vào ô Nhập email rồi bấm Thêm vào kho.	Paste emails into the import box, then press Add emails.	วางอีเมลในช่องนำเข้าแล้วกดเพิ่มเข้าคลัง
+Tự gửi lúc ¤	Sends at ¤	ส่งเองเวลา ¤
+Email chưa gửi đã trả về kho	Unsent emails are back in the list	อีเมลที่ยังไม่ส่งกลับเข้าคลังแล้ว
+¤ Gmail đang gửi	¤ Gmail sending	Gmail กำลังส่ง ¤
+¤ Gmail đang gửi, xong khoảng ¤	¤ Gmail sending, done around ¤	Gmail กำลังส่ง ¤ เสร็จราว ¤
+Đang chờ Gmail rảnh	Waiting for a free Gmail	รอ Gmail ว่าง
+Đang chờ Gmail rảnh: các Gmail đang chạy đợt khác, xong việc là tự gửi tiếp.	Waiting for a free Gmail: they are busy with other sends. This one continues on its own.	รอ Gmail ว่าง ขณะนี้ทำรอบอื่นอยู่ เสร็จแล้วจะส่งต่อเอง
+trên ¤ email	of ¤ emails	จาก ¤ อีเมล
+Đã dừng giữa chừng	Stopped early	หยุดกลางคัน
+Gửi đợt giống vậy	Send again like this	ส่งรอบแบบเดียวกัน
+Đang rảnh	Free	ว่าง
+Hết lượt hôm nay	Done for today	ครบโควตาวันนี้
+Đã gửi trên hạn mức hôm nay	Sent out of today's limit	ส่งแล้วจากโควตาวันนี้
+Gmail gửi thư	Sending Gmail	Gmail ที่ใช้ส่ง
+Quản lý	Manage	จัดการ
+Xem cả ¤ Gmail	See all ¤ Gmail accounts	ดู Gmail ทั้ง ¤ บัญชี
+Chưa có Gmail nào. Thêm Gmail có mật khẩu ứng dụng là gửi được ngay.	No Gmail yet. Add one with an app password to start sending.	ยังไม่มี Gmail เพิ่มบัญชีที่มีรหัสผ่านแอปก็ส่งได้เลย
+¤ đang gửi, ¤ rảnh. Hôm nay còn gửi được ¤ thư.	¤ sending, ¤ free. ¤ emails left today.	กำลังส่ง ¤ ว่าง ¤ วันนี้ส่งได้อีก ¤ ฉบับ
+¤ rảnh. Hôm nay còn gửi được ¤ thư.	¤ free. ¤ emails left today.	ว่าง ¤ วันนี้ส่งได้อีก ¤ ฉบับ
+¤ đang gửi, ¤ rảnh, ¤ hết lượt. Hôm nay còn gửi được ¤ thư.	¤ sending, ¤ free, ¤ done for today. ¤ emails left today.	กำลังส่ง ¤ ว่าง ¤ ครบโควตา ¤ วันนี้ส่งได้อีก ¤ ฉบับ
+¤ rảnh, ¤ hết lượt. Hôm nay còn gửi được ¤ thư.	¤ free, ¤ done for today. ¤ emails left today.	ว่าง ¤ ครบโควตา ¤ วันนี้ส่งได้อีก ¤ ฉบับ
+¤ đang gửi, ¤ rảnh, ¤ không dùng được. Hôm nay còn gửi được ¤ thư.	¤ sending, ¤ free, ¤ unavailable. ¤ emails left today.	กำลังส่ง ¤ ว่าง ¤ ใช้ไม่ได้ ¤ วันนี้ส่งได้อีก ¤ ฉบับ
+¤ rảnh, ¤ không dùng được. Hôm nay còn gửi được ¤ thư.	¤ free, ¤ unavailable. ¤ emails left today.	ว่าง ¤ ใช้ไม่ได้ ¤ วันนี้ส่งได้อีก ¤ ฉบับ
+¤ đang gửi, ¤ rảnh, ¤ hết lượt, ¤ không dùng được. Hôm nay còn gửi được ¤ thư.	¤ sending, ¤ free, ¤ done for today, ¤ unavailable. ¤ emails left today.	กำลังส่ง ¤ ว่าง ¤ ครบโควตา ¤ ใช้ไม่ได้ ¤ วันนี้ส่งได้อีก ¤ ฉบับ
+¤ rảnh, ¤ hết lượt, ¤ không dùng được. Hôm nay còn gửi được ¤ thư.	¤ free, ¤ done for today, ¤ unavailable. ¤ emails left today.	ว่าง ¤ ครบโควตา ¤ ใช้ไม่ได้ ¤ วันนี้ส่งได้อีก ¤ ฉบับ
+Lô này đã gửi hết hoặc đang nằm trong đợt khác.	This batch is fully sent or already in another send.	ล็อตนี้ส่งครบแล้วหรืออยู่ในรอบอื่น
+Mọi email đã gửi hết hoặc đang nằm trong đợt khác.	Every email is sent or already in another send.	อีเมลทั้งหมดส่งแล้วหรืออยู่ในรอบอื่น
+Tới giờ thì Gmail nào rảnh sẽ gửi, xong khoảng ¤. Mỗi người chỉ nhận một thư.	Free Gmail accounts will send at that time, done around ¤. Each person gets one email.	ถึงเวลาแล้ว Gmail ที่ว่างจะส่ง เสร็จราว ¤ แต่ละคนได้รับฉบับเดียว
+¤ Gmail đang rảnh sẽ gửi, xong khoảng ¤. Mỗi người chỉ nhận một thư.	¤ free Gmail accounts will send, done around ¤. Each person gets one email.	Gmail ที่ว่าง ¤ บัญชีจะส่ง เสร็จราว ¤ แต่ละคนได้รับฉบับเดียว
+Các Gmail đang bận, hệ thống tự chia lại cho đợt này, xong khoảng ¤. Mỗi người chỉ nhận một thư.	All Gmail accounts are busy, they will be shared with this send automatically, done around ¤. Each person gets one email.	Gmail ไม่ว่าง ระบบจะแบ่งให้รอบนี้เอง เสร็จราว ¤ แต่ละคนได้รับฉบับเดียว
+Còn ¤ email gửi được. Nhập số lượng muốn gửi.	¤ emails can be sent. Enter how many.	ส่งได้อีก ¤ อีเมล ใส่จำนวนที่ต้องการ
+Chỉ còn ¤ email gửi được, sẽ gửi hết số đó.	Only ¤ emails can be sent; all of them will go.	เหลือส่งได้ ¤ อีเมล จะส่งทั้งหมด
+Bỏ qua ¤ người mới nhận gần đây hoặc đã nhận mẫu này.	Skips ¤ people contacted recently or who already got this template.	ข้าม ¤ คนที่เพิ่งได้รับหรือได้รับเทมเพลตนี้แล้ว
+Web đang chạy trên máy này nên người nhận chưa mở được liên kết trong thư.	The site runs on this computer, so recipients cannot open the links yet.	เว็บทำงานบนเครื่องนี้ ผู้รับจึงยังเปิดลิงก์ในอีเมลไม่ได้
+Xem thư	Preview	ดูตัวอย่าง
+Thu gọn	Collapse	ย่อ
+Hẹn giờ, chọn Gmail và tùy chọn khác	Schedule, choose Gmail and more	ตั้งเวลา เลือก Gmail และตัวเลือกอื่น
+Tự chia Gmail rảnh	Automatic	แบ่ง Gmail ที่ว่างให้เอง
+Gmail gửi đợt này	Gmail for this send	Gmail ของรอบนี้
+¤ thư	¤ emails	¤ ฉบับ
+Mọi email	All emails	ทุกอีเมล
+Mời xem	Invite	เชิญชม
+Logo sản phẩm	Product logo	โลโก้สินค้า
+Logo của sản phẩm	Product logo	โลโก้ของสินค้า
+Không dùng logo	No logo	ไม่ใช้โลโก้
+Đổi sang dòng chữ	Show as text	เปลี่ยนเป็นข้อความ
+Đổi sang nút	Show as button	เปลี่ยนเป็นปุ่ม
+Mở tới	Opens	เปิดไปที่
+Màu nhấn	Accent colour	สีเน้น
+Hộp thư	Mailbox	กล่องจดหมาย
+Mục thư	Folders	โฟลเดอร์
+Soạn thư	Compose	เขียนอีเมล
+Tìm trong thư	Search mail	ค้นหาอีเมล
+Hộp thư đến	Inbox	กล่องขาเข้า
+Có gắn sao	Starred	ติดดาว
+Thùng rác	Trash	ถังขยะ
+Gmail nhận	Received by	Gmail ที่รับ
+Cập nhật lúc ¤	Updated ¤	อัปเดตเมื่อ ¤
+Chưa có thư nào	No mail yet	ยังไม่มีอีเมล
+Khách phản hồi thư đã gửi thì thư hiện ở đây trong khoảng một phút.	When a customer replies to your email, it shows up here within about a minute.	เมื่อลูกค้าตอบอีเมลที่ส่งไป จะแสดงที่นี่ภายในประมาณหนึ่งนาที
+Chưa gắn sao thư nào	No starred mail	ยังไม่มีอีเมลติดดาว
+Chưa gửi thư nào từ đây	Nothing sent from here yet	ยังไม่ได้ส่งอีเมลจากที่นี่
+Chưa lưu trữ thư nào	Nothing archived	ยังไม่มีอีเมลที่เก็บถาวร
+Thùng rác trống	Trash is empty	ถังขยะว่าง
+¤ Gmail chưa đọc được thư	¤ Gmail accounts can't be read	อ่านอีเมลไม่ได้ ¤ Gmail
+Xem Gmail	View Gmail	ดู Gmail
+Gmail không cho đăng nhập đọc thư, kiểm tra lại mật khẩu ứng dụng	Gmail refused the sign-in, check the app password	Gmail ไม่ให้เข้าสู่ระบบ โปรดตรวจรหัสผ่านแอป
+Gmail này đang tắt IMAP hoặc bị Google chặn, mở Gmail đó kiểm tra	IMAP is off or Google blocked this account, open that Gmail to check	Gmail นี้ปิด IMAP หรือถูก Google บล็อก โปรดเปิด Gmail ตรวจสอบ
+Chưa nối được Gmail để đọc thư, sẽ tự thử lại	Can't reach Gmail right now, it will retry	ยังเชื่อมต่อ Gmail ไม่ได้ จะลองใหม่เอง
+Chọn thư	Select	เลือกอีเมล
+Gắn sao	Star	ติดดาว
+Bỏ sao	Remove star	เอาดาวออก
+từ	from	จาก
+Bản nháp	Draft	ฉบับร่าง
+Xóa hẳn	Delete forever	ลบถาวร
+Đưa về hộp thư đến	Move to inbox	ย้ายไปกล่องขาเข้า
+Đánh dấu đã đọc	Mark as read	ทำเครื่องหมายว่าอ่านแล้ว
+Đánh dấu chưa đọc	Mark as unread	ทำเครื่องหมายว่ายังไม่อ่าน
+¤ trên ¤	¤ of ¤	¤ จาก ¤
+Thư mới hơn	Newer	ใหม่กว่า
+Thư cũ hơn	Older	เก่ากว่า
+Không tìm thấy thư nào	No mail found	ไม่พบอีเมล
+Thêm Gmail gửi thư trong Marketing, thư khách phản hồi sẽ hiện ở đây.	Add a sending Gmail in Marketing and customer replies will show up here.	เพิ่ม Gmail สำหรับส่งในการตลาด แล้วอีเมลตอบกลับจะแสดงที่นี่
+Mở Gmail gửi	Open sending Gmail	เปิด Gmail ที่ใช้ส่ง
+Chuyển tiếp	Forward	ส่งต่อ
+Thư trước đó	Earlier message	ข้อความก่อนหน้า
+Lô	List	ชุด
+Đã hủy nhận thư quảng cáo	Unsubscribed from promotions	ยกเลิกรับอีเมลโฆษณา
+Gmail nhận thư này đã gỡ hoặc chưa có mật khẩu ứng dụng nên không phản hồi được.	The Gmail that received this was removed or has no app password, so you can't reply.	Gmail ที่รับอีเมลนี้ถูกลบหรือไม่มีรหัสผ่านแอป จึงตอบกลับไม่ได้
+Tổng tệp đính kèm lớn hơn 25 MB, Gmail không nhận	Attachments are over 25 MB, Gmail won't accept them	ไฟล์แนบรวมเกิน 25 MB Gmail ไม่รับ
+Chưa có Gmail nào để gửi	No Gmail to send from	ยังไม่มี Gmail สำหรับส่ง
+Gửi từ	From	ส่งจาก
+Chuyển tiếp thư	Forward email	ส่งต่ออีเมล
+Thư của	The email from	อีเมลของ
+được gửi kèm bên dưới.	is included below.	จะแนบไว้ด้านล่าง
+và ¤ tệp được gửi kèm bên dưới.	and ¤ files are included below.	และไฟล์ ¤ รายการจะแนบไว้ด้านล่าง
+Đã lưu trữ	Archived	เก็บถาวรแล้ว
+Lưu trữ	Archive	เก็บถาวร
+Đã chuyển vào thùng rác	Moved to trash	ย้ายไปถังขยะแล้ว
+Đã đưa về hộp thư đến	Moved to inbox	ย้ายไปกล่องขาเข้าแล้ว
+Đã xóa hẳn	Deleted forever	ลบถาวรแล้ว
+Xóa hẳn ¤ thư?	Delete ¤ emails forever?	ลบอีเมล ¤ ฉบับถาวรหรือไม่
+Xóa hẳn thư này?	Delete this email forever?	ลบอีเมลนี้ถาวรหรือไม่
+Thư chỉ mất ở đây, bản gốc trong Gmail vẫn còn.	It is only removed here, the original stays in Gmail.	ลบเฉพาะที่นี่ ต้นฉบับใน Gmail ยังอยู่
+Thư mới, ¤: ¤	New mail, ¤: ¤	อีเมลใหม่ ¤: ¤
+Đính kèm tệp	Attach files	แนบไฟล์
+Làm mới	Refresh	รีเฟรช
+Phản hồi thư khách	Replied to customer	ตอบอีเมลลูกค้า
+Gửi thư từ hộp thư	Sent from mailbox	ส่งจากกล่องจดหมาย
+Xóa hẳn thư	Deleted mail forever	ลบอีเมลถาวร
+Đọc hộp thư	Read mailbox	อ่านกล่องจดหมาย
+Cần phản hồi	Needs reply	ต้องตอบ
+Đã phản hồi hết	All caught up	ตอบครบแล้ว
+Không còn khách nào đang chờ.	No customer is waiting.	ไม่มีลูกค้ารออยู่
+Mọi đợt gửi	All sends	ทุกรอบส่ง
+Tìm tên, email, nội dung	Search name, email, text	ค้นหาชื่อ อีเมล ข้อความ
+Thêm Gmail để gửi thư, thư khách phản hồi sẽ hiện ở đây.	Add a Gmail to send from and customer replies will show up here.	เพิ่ม Gmail สำหรับส่ง แล้วอีเมลตอบกลับจะแสดงที่นี่
+Thư gửi tới	Sent to	ส่งถึง
+Câu mẫu	Saved replies	ข้อความสำเร็จรูป
+Sửa câu mẫu	Edit saved reply	แก้ไขข้อความสำเร็จรูป
+Thêm câu mẫu	Add saved reply	เพิ่มข้อความสำเร็จรูป
+Xóa ¤ thư?	Delete ¤ emails?	ลบอีเมล ¤ ฉบับหรือไม่
+Lưu trữ ¤ thư?	Archive ¤ emails?	เก็บถาวรอีเมล ¤ ฉบับหรือไม่
+Đưa ¤ thư về hộp thư đến?	Move ¤ emails to inbox?	ย้ายอีเมล ¤ ฉบับไปกล่องขาเข้าหรือไม่
+Áp dụng cho mọi thư đang lọc, kể cả thư chưa hiện trên màn hình.	Applies to every filtered email, including ones not on screen.	มีผลกับอีเมลทั้งหมดที่กรองไว้ รวมถึงที่ยังไม่แสดงบนหน้าจอ
+Đưa về	Move	ย้าย
+¤ thư mới	¤ new emails	อีเมลใหม่ ¤ ฉบับ
+¤ phản hồi	¤ replies	ตอบกลับ ¤
+Xem ¤ phản hồi	View ¤ replies	ดูการตอบกลับ ¤ รายการ
+Khách phản hồi	Customer replied	ลูกค้าตอบกลับ
+Đã phản hồi lại	You replied	ตอบแล้ว
+Có phản hồi	Replied	มีการตอบกลับ
+Chưa có khách nào phản hồi	No replies yet	ยังไม่มีลูกค้าตอบกลับ
+Thư đã gửi	Sent emails	อีเมลที่ส่งแล้ว

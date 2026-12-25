@@ -9,7 +9,32 @@ from typing import Any, Dict, Iterator, List, Optional
 from app.core import config
 
 SCHEMA = "\nCREATE TABLE IF NOT EXISTS users (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  username TEXT UNIQUE NOT NULL,\n  pass_hash TEXT NOT NULL,\n  phone TEXT DEFAULT '',\n  role TEXT NOT NULL DEFAULT 'user',\n  grp TEXT NOT NULL DEFAULT 'retail',\n  balance INTEGER NOT NULL DEFAULT 0,\n  blocked INTEGER NOT NULL DEFAULT 0,\n  agent_request INTEGER NOT NULL DEFAULT 0,\n  note TEXT DEFAULT '',\n  created_at INTEGER NOT NULL,\n  last_seen INTEGER DEFAULT 0\n);\nCREATE TABLE IF NOT EXISTS sessions (\n  token TEXT PRIMARY KEY,\n  user_id INTEGER NOT NULL,\n  created_at INTEGER NOT NULL,\n  expires_at INTEGER NOT NULL,\n  ip TEXT DEFAULT ''\n);\nCREATE TABLE IF NOT EXISTS api_keys (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  user_id INTEGER NOT NULL,\n  name TEXT DEFAULT '',\n  prefix TEXT NOT NULL,\n  key_hash TEXT UNIQUE NOT NULL,\n  created_at INTEGER NOT NULL,\n  last_used INTEGER DEFAULT 0,\n  calls INTEGER DEFAULT 0,\n  revoked INTEGER NOT NULL DEFAULT 0\n);\nCREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT NOT NULL);\nCREATE TABLE IF NOT EXISTS product_guides (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  product_id INTEGER NOT NULL,\n  kind TEXT NOT NULL,\n  title TEXT NOT NULL DEFAULT '',\n  body TEXT NOT NULL DEFAULT '',\n  url TEXT NOT NULL DEFAULT '',\n  name TEXT NOT NULL DEFAULT '',\n  path TEXT NOT NULL DEFAULT '',\n  mime TEXT NOT NULL DEFAULT '',\n  size INTEGER NOT NULL DEFAULT 0,\n  buyers INTEGER NOT NULL DEFAULT 0,\n  sort INTEGER NOT NULL DEFAULT 0,\n  created_at INTEGER NOT NULL\n);\nCREATE INDEX IF NOT EXISTS ix_guides_product ON product_guides(product_id, sort);\nCREATE TABLE IF NOT EXISTS suppliers (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT NOT NULL,\n  kind TEXT NOT NULL,\n  base_url TEXT DEFAULT '',\n  api_key TEXT DEFAULT '',\n  enabled INTEGER NOT NULL DEFAULT 1,\n  priority INTEGER NOT NULL DEFAULT 10,\n  poll_sec INTEGER NOT NULL DEFAULT 30,\n  warn_balance INTEGER NOT NULL DEFAULT 1000000,\n  balance INTEGER DEFAULT 0,\n  status TEXT DEFAULT 'new',\n  latency_ms INTEGER DEFAULT 0,\n  last_sync INTEGER DEFAULT 0,\n  last_error TEXT DEFAULT '',\n  fail_count INTEGER DEFAULT 0,\n  key_set_at INTEGER DEFAULT 0,\n  created_at INTEGER NOT NULL\n);\nCREATE TABLE IF NOT EXISTS supplier_items (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  supplier_id INTEGER NOT NULL,\n  code TEXT NOT NULL,\n  ext_id TEXT DEFAULT '',\n  title TEXT NOT NULL,\n  cost INTEGER NOT NULL DEFAULT 0,\n  prev_cost INTEGER NOT NULL DEFAULT 0,\n  cost_changed_at INTEGER DEFAULT 0,\n  stock INTEGER NOT NULL DEFAULT 0,\n  present INTEGER NOT NULL DEFAULT 1,\n  first_seen INTEGER NOT NULL,\n  last_seen INTEGER NOT NULL,\n  UNIQUE(supplier_id, code)\n);\nCREATE TABLE IF NOT EXISTS products (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  sku TEXT UNIQUE NOT NULL,\n  name TEXT NOT NULL,\n  category TEXT NOT NULL DEFAULT 'Khác',\n  description TEXT DEFAULT '',\n  status TEXT NOT NULL DEFAULT 'review',\n  enabled INTEGER NOT NULL DEFAULT 0,\n  retail_mode TEXT NOT NULL DEFAULT 'rule',\n  retail_pct REAL,\n  retail_fixed INTEGER,\n  agent_mode TEXT NOT NULL DEFAULT 'rule',\n  agent_pct REAL,\n  agent_fixed INTEGER,\n  warranty_days INTEGER NOT NULL DEFAULT 0,\n  max_qty INTEGER NOT NULL DEFAULT 20,\n  sort INTEGER NOT NULL DEFAULT 0,\n  sold INTEGER NOT NULL DEFAULT 0,\n  created_at INTEGER NOT NULL\n);\nCREATE TABLE IF NOT EXISTS product_sources (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  product_id INTEGER NOT NULL,\n  item_id INTEGER NOT NULL UNIQUE,\n  priority INTEGER NOT NULL DEFAULT 10,\n  enabled INTEGER NOT NULL DEFAULT 1\n);\nCREATE TABLE IF NOT EXISTS orders (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  code TEXT UNIQUE NOT NULL,\n  user_id INTEGER NOT NULL,\n  product_id INTEGER NOT NULL,\n  product_name TEXT NOT NULL,\n  qty INTEGER NOT NULL,\n  delivered INTEGER NOT NULL DEFAULT 0,\n  unit_price INTEGER NOT NULL,\n  total INTEGER NOT NULL,\n  cost_total INTEGER NOT NULL DEFAULT 0,\n  refund INTEGER NOT NULL DEFAULT 0,\n  status TEXT NOT NULL,\n  channel TEXT NOT NULL DEFAULT 'web',\n  grp TEXT NOT NULL DEFAULT 'retail',\n  client_ref TEXT,\n  error TEXT DEFAULT '',\n  accounts TEXT NOT NULL DEFAULT '[]',\n  warranty_until INTEGER DEFAULT 0,\n  created_at INTEGER NOT NULL,\n  updated_at INTEGER NOT NULL,\n  UNIQUE(user_id, client_ref)\n);\nCREATE INDEX IF NOT EXISTS ix_orders_created ON orders(created_at);\nCREATE INDEX IF NOT EXISTS ix_orders_user ON orders(user_id, created_at);\nCREATE TABLE IF NOT EXISTS order_parts (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  order_id INTEGER NOT NULL,\n  supplier_id INTEGER NOT NULL,\n  item_id INTEGER NOT NULL,\n  ref TEXT NOT NULL,\n  qty INTEGER NOT NULL,\n  unit_cost INTEGER NOT NULL,\n  ext_code TEXT DEFAULT '',\n  status TEXT NOT NULL,\n  attempts INTEGER NOT NULL DEFAULT 0,\n  error TEXT DEFAULT '',\n  created_at INTEGER NOT NULL\n);\nCREATE TABLE IF NOT EXISTS order_events (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  order_id INTEGER NOT NULL,\n  at REAL NOT NULL,\n  level TEXT NOT NULL DEFAULT 'info',\n  msg TEXT NOT NULL\n);\nCREATE TABLE IF NOT EXISTS wallet_tx (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  user_id INTEGER NOT NULL,\n  amount INTEGER NOT NULL,\n  balance_after INTEGER NOT NULL,\n  kind TEXT NOT NULL,\n  ref TEXT DEFAULT '',\n  note TEXT DEFAULT '',\n  actor TEXT DEFAULT '',\n  created_at INTEGER NOT NULL\n);\nCREATE INDEX IF NOT EXISTS ix_wallet_user ON wallet_tx(user_id, created_at);\nCREATE TABLE IF NOT EXISTS warranty_claims (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  order_id INTEGER NOT NULL,\n  user_id INTEGER NOT NULL,\n  kind TEXT NOT NULL,\n  qty INTEGER NOT NULL DEFAULT 1,\n  reason TEXT DEFAULT '',\n  status TEXT NOT NULL DEFAULT 'pending',\n  resolution TEXT DEFAULT '',\n  amount INTEGER NOT NULL DEFAULT 0,\n  new_code TEXT DEFAULT '',\n  admin_note TEXT DEFAULT '',\n  actor TEXT DEFAULT '',\n  created_at INTEGER NOT NULL,\n  resolved_at INTEGER DEFAULT 0\n);\nCREATE TABLE IF NOT EXISTS restock_waits (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  user_id INTEGER NOT NULL,\n  product_id INTEGER NOT NULL,\n  qty INTEGER NOT NULL DEFAULT 1,\n  created_at INTEGER NOT NULL,\n  notified_at INTEGER NOT NULL DEFAULT 0,\n  UNIQUE(user_id, product_id)\n);\nCREATE INDEX IF NOT EXISTS ix_waits_prod ON restock_waits(product_id, notified_at);\nCREATE TABLE IF NOT EXISTS claim_msgs (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  claim_id INTEGER NOT NULL,\n  sender TEXT NOT NULL,\n  text TEXT NOT NULL,\n  created_at INTEGER NOT NULL,\n  atts TEXT NOT NULL DEFAULT '[]',\n  reply_to INTEGER NOT NULL DEFAULT 0\n);\nCREATE TABLE IF NOT EXISTS claim_files (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  claim_id INTEGER NOT NULL,\n  who TEXT NOT NULL,\n  name TEXT NOT NULL,\n  mime TEXT NOT NULL,\n  size INTEGER NOT NULL,\n  stored TEXT NOT NULL,\n  msg_id INTEGER NOT NULL DEFAULT 0,\n  created_at INTEGER NOT NULL\n);\nCREATE INDEX IF NOT EXISTS ix_cfile_claim ON claim_files(claim_id);\nCREATE TABLE IF NOT EXISTS notifs (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  user_id INTEGER NOT NULL,\n  grp TEXT NOT NULL DEFAULT '',\n  title TEXT NOT NULL,\n  body TEXT NOT NULL DEFAULT '',\n  link TEXT NOT NULL DEFAULT '',\n  ref TEXT NOT NULL DEFAULT '',\n  created_at INTEGER NOT NULL,\n  read_at INTEGER NOT NULL DEFAULT 0\n);\nCREATE INDEX IF NOT EXISTS ix_notif_user ON notifs(user_id, id);\nCREATE INDEX IF NOT EXISTS ix_cmsg_claim ON claim_msgs(claim_id, id);\nCREATE INDEX IF NOT EXISTS ix_war_order ON warranty_claims(order_id);\nCREATE INDEX IF NOT EXISTS ix_war_status ON warranty_claims(status, created_at);\nCREATE TABLE IF NOT EXISTS topups (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  code TEXT UNIQUE NOT NULL,\n  user_id INTEGER NOT NULL,\n  amount INTEGER NOT NULL,\n  bonus INTEGER NOT NULL DEFAULT 0,\n  credited INTEGER NOT NULL DEFAULT 0,\n  status TEXT NOT NULL DEFAULT 'pending',\n  tx_ref TEXT DEFAULT '',\n  created_at INTEGER NOT NULL,\n  paid_at INTEGER DEFAULT 0\n);\nCREATE TABLE IF NOT EXISTS bank_tx (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  tx_id TEXT UNIQUE NOT NULL,\n  gate TEXT NOT NULL,\n  amount INTEGER NOT NULL,\n  content TEXT DEFAULT '',\n  status TEXT NOT NULL DEFAULT 'unmatched',\n  ref TEXT DEFAULT '',\n  created_at INTEGER NOT NULL\n);\nCREATE TABLE IF NOT EXISTS warranties (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  code TEXT UNIQUE NOT NULL,\n  order_id INTEGER NOT NULL,\n  user_id INTEGER NOT NULL,\n  reason TEXT NOT NULL,\n  detail TEXT DEFAULT '',\n  status TEXT NOT NULL DEFAULT 'new',\n  reply TEXT DEFAULT '',\n  created_at INTEGER NOT NULL,\n  updated_at INTEGER NOT NULL\n);\nCREATE TABLE IF NOT EXISTS audit (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  actor TEXT NOT NULL,\n  action TEXT NOT NULL,\n  target TEXT DEFAULT '',\n  detail TEXT DEFAULT '',\n  created_at INTEGER NOT NULL\n);\nCREATE INDEX IF NOT EXISTS ix_parts_order ON order_parts(order_id);\nCREATE INDEX IF NOT EXISTS ix_parts_status ON order_parts(status);\nCREATE INDEX IF NOT EXISTS ix_events_order ON order_events(order_id);\nCREATE INDEX IF NOT EXISTS ix_topups_status ON topups(status, created_at);\nCREATE INDEX IF NOT EXISTS ix_topups_user ON topups(user_id, id);\nCREATE INDEX IF NOT EXISTS ix_bank_status ON bank_tx(status);\nCREATE INDEX IF NOT EXISTS ix_bank_created ON bank_tx(created_at);\nCREATE INDEX IF NOT EXISTS ix_orders_status ON orders(status, updated_at);\nCREATE INDEX IF NOT EXISTS ix_orders_product ON orders(product_id);\nCREATE INDEX IF NOT EXISTS ix_claims_user ON warranty_claims(user_id, created_at);\nCREATE INDEX IF NOT EXISTS ix_audit_created ON audit(created_at);\nCREATE INDEX IF NOT EXISTS ix_users_created ON users(created_at);\nCREATE INDEX IF NOT EXISTS ix_wallet_kind ON wallet_tx(kind, created_at);\nCREATE INDEX IF NOT EXISTS ix_sessions_user ON sessions(user_id);\nCREATE INDEX IF NOT EXISTS ix_sources_product ON product_sources(product_id);\nCREATE TABLE IF NOT EXISTS login_log (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  user_id INTEGER NOT NULL,\n  at INTEGER NOT NULL,\n  ip TEXT NOT NULL DEFAULT '',\n  ua TEXT NOT NULL DEFAULT '',\n  device TEXT NOT NULL DEFAULT '',\n  os TEXT NOT NULL DEFAULT '',\n  browser TEXT NOT NULL DEFAULT '',\n  country TEXT NOT NULL DEFAULT '',\n  region TEXT NOT NULL DEFAULT '',\n  city TEXT NOT NULL DEFAULT ''\n);\nCREATE INDEX IF NOT EXISTS ix_loginlog_user ON login_log(user_id, at);\nCREATE TABLE IF NOT EXISTS cost_log (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  item_id INTEGER NOT NULL,\n  supplier_id INTEGER NOT NULL,\n  old_cost INTEGER NOT NULL,\n  new_cost INTEGER NOT NULL,\n  at INTEGER NOT NULL\n);\nCREATE INDEX IF NOT EXISTS ix_costlog_at ON cost_log(at);\nCREATE INDEX IF NOT EXISTS ix_costlog_item ON cost_log(item_id);\nCREATE TABLE IF NOT EXISTS sup_incidents (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  supplier_id INTEGER NOT NULL,\n  started_at INTEGER NOT NULL,\n  ended_at INTEGER NOT NULL DEFAULT 0,\n  kind TEXT NOT NULL DEFAULT 'down',\n  message TEXT DEFAULT '',\n  fails INTEGER NOT NULL DEFAULT 1\n);\nCREATE INDEX IF NOT EXISTS ix_inc_sup ON sup_incidents(supplier_id, started_at);\n\nCREATE TABLE IF NOT EXISTS sup_ledger (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  supplier_id INTEGER NOT NULL,\n  kind TEXT NOT NULL,\n  amount INTEGER NOT NULL,\n  balance_after INTEGER NOT NULL DEFAULT 0,\n  at INTEGER NOT NULL,\n  note TEXT NOT NULL DEFAULT '',\n  order_id INTEGER NOT NULL DEFAULT 0,\n  part_id INTEGER NOT NULL DEFAULT 0,\n  auto INTEGER NOT NULL DEFAULT 1\n);\nCREATE INDEX IF NOT EXISTS ix_sl_sup ON sup_ledger(supplier_id, at, id);\nCREATE INDEX IF NOT EXISTS ix_sl_part ON sup_ledger(part_id);\n\nCREATE TABLE IF NOT EXISTS local_items (\n  supplier_id INTEGER NOT NULL,\n  code TEXT NOT NULL,\n  title TEXT NOT NULL,\n  cost INTEGER NOT NULL DEFAULT 0,\n  PRIMARY KEY(supplier_id, code)\n);\nCREATE TABLE IF NOT EXISTS local_stock (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  supplier_id INTEGER NOT NULL,\n  code TEXT NOT NULL,\n  line TEXT NOT NULL,\n  sold_ref TEXT DEFAULT NULL,\n  created_at INTEGER NOT NULL\n);\nCREATE INDEX IF NOT EXISTS ix_local_stock ON local_stock(supplier_id, code, sold_ref);"
-WEB_EVENTS = ("warranty", "order", "topup", "newuser", "cost", "expired", "bank")
+# Sự kiện báo cho quản trị: (Telegram, email, chuông, nổi trên màn hình); None là kênh đó không dùng (D-217)
+EVENTS: Dict[str, tuple] = {
+    "fail": (True, True, True, True),
+    "short": (True, True, True, True),
+    "unmatched": (True, False, True, True),
+    "warranty": (True, False, True, True),
+    "supplier": (True, True, True, True),
+    "bank": (True, True, True, True),
+    "order": (False, False, True, True),
+    "topup": (True, False, True, True),
+    "newuser": (False, False, True, True),
+    "expired": (False, False, True, False),
+    "stock": (False, False, True, False),
+    "cost": (True, False, True, None),
+    "risk": (True, False, True, True),
+    "security": (True, False, True, False),
+    "team_new": (True, True, True, True),
+    "team_soon": (True, True, True, True),
+    "team_fund": (True, False, True, False),
+}
+WEB_EVENTS = tuple(EVENTS)
+
+
+def _ch(i: int) -> Dict[str, bool]:
+    return {k: bool(v[i]) for k, v in EVENTS.items()}
+
 
 DEFAULT_SETTINGS: Dict[str, Any] = {
     "site": {"url": "", "auto": ""},
@@ -113,15 +138,7 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
         "tpl": {},
         "tpl_common": {},
         "owner": "",
-        "owner_events": {
-            "order": False,
-            "fail": True,
-            "short": True,
-            "supplier": True,
-            "warranty": False,
-            "risk": False,
-            "topup": False,
-        },
+        "owner_events": _ch(1),
     },
     "risk": {
         "min_margin": 8,
@@ -154,29 +171,15 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
         "notif_popup": True,
         "notif_sound": True,
         "notif_volume": 60,
-        "web_events": dict.fromkeys(WEB_EVENTS, True),
-        "pop_events": dict.fromkeys(WEB_EVENTS, True),
+        "web_events": _ch(2),
+        "pop_events": _ch(3),
+        "team_before": 30,
     },
     "telegram": {
         "on": False,
         "token": "",
         "chat_id": "",
-        "events": {
-            "order": False,
-            "fail": True,
-            "short": True,
-            "risk": True,
-            "supplier": True,
-            "stock": False,
-            "cost": True,
-            "warranty": True,
-            "topup": True,
-            "agent": True,
-            "newuser": False,
-            "security": True,
-            "bank": True,
-            "expired": False,
-        },
+        "events": _ch(0),
     },
 }
 SECRET_FIELDS = {"bank": ["webhook_token", "vcb_pass", "omo_key"], "telegram": ["token"], "mail": ["pass"]}
@@ -277,6 +280,7 @@ def init() -> None:
         ("orders", "hold_plan", "TEXT NOT NULL DEFAULT ''"),
         ("order_parts", "checked_at", "INTEGER NOT NULL DEFAULT 0"),
         ("cost_log", "pull", "INTEGER NOT NULL DEFAULT 0"),
+        ("suppliers", "tags", "TEXT NOT NULL DEFAULT '[]'"),
         ("local_stock", "origin", "TEXT NOT NULL DEFAULT ''"),
         ("local_stock", "cost", "INTEGER NOT NULL DEFAULT 0"),
     ):
@@ -326,6 +330,8 @@ def init() -> None:
         c.execute("ALTER TABLE products ADD COLUMN accent TEXT NOT NULL DEFAULT ''")
     if "price_rule" not in cols:
         c.execute("ALTER TABLE products ADD COLUMN price_rule TEXT NOT NULL DEFAULT ''")
+    if "show_mode" not in cols:
+        c.execute("ALTER TABLE products ADD COLUMN show_mode TEXT NOT NULL DEFAULT ''")
     if "max_cost" not in cols:
         c.execute("ALTER TABLE products ADD COLUMN max_cost INTEGER NOT NULL DEFAULT 0")
     if "route" not in cols:
@@ -338,6 +344,9 @@ def init() -> None:
     c.commit()
     c.close()
     migrate_notice()
+    from app.services.marketing import schema as _mk
+
+    _mk.ensure()
 
 
 def _d(r: Optional[sqlite3.Row]) -> Optional[Dict[str, Any]]:

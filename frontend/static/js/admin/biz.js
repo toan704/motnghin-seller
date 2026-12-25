@@ -3,7 +3,7 @@
   if (!ADM.some(x => x[0] === 'biz')) { const i = ADM.findIndex(x => x[0] === 'tx'); ADM.splice(i < 0 ? ADM.length : i + 1, 0, ['biz', 'Kinh doanh', 'trend']); }
   if (!RANGE_TABS.includes('biz')) RANGE_TABS.push('biz');
   let R = null, RC = {}, view = 'ov', met = 'rev', q = '', F = { prod: '', user: '' }, sortBy = { prod: 'profit', user: 'rev', sup: 'cost' };
-  const TABS = [['ov', 'Tổng quan'], ['prod', 'Sản phẩm'], ['user', 'Khách hàng'], ['sup', 'Nguồn hàng'], ['cash', 'Dòng tiền'], ['share', 'Phân chia lợi nhuận']];
+  const TABS = [['ov', 'Tổng quan'], ['prod', 'Sản phẩm'], ['user', 'Khách hàng'], ['sup', 'Nguồn hàng'], ['cash', 'Dòng tiền'], ['share', 'Làm việc nhóm']];
   const OLD = { trend: 'ov', issue: 'ov', inc: 'sup', src: 'sup', hist: 'sup', price: 'prod', bonus: 'cash', aud: 'user' };
   const $1 = s => document.querySelector('#adm-biz ' + s), pct = v => v == null ? '—' : fmtPct(v), n0 = v => fmtN(v || 0);
   const sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v)), tone = v => v < 0 ? 'bad' : v > 0 ? 'ok' : '';
@@ -74,21 +74,21 @@
   }
   const prod = () => { const n = k => R.products.filter(PF[k]).length; return `<div class="bz-bar">${find('Tìm sản phẩm')}${chips('prod', [['', 'Tất cả', R.products.length], ['loss', 'Đang lỗ', n('loss')], ['thin', 'Lãi mỏng', n('thin')], ['claim', 'Bảo hành cao', n('claim')], ['out', 'Hết hàng', n('out')], ['dead', 'Chưa bán được', n('dead')]])}</div><div id="bzT">${prodRows()}</div>`; };
 
-  const T = [['big', 'Khách lớn'], ['mid', 'Khách khá'], ['small', 'Khách nhỏ'], ['new', 'Chưa mua']];
+  const T = Object.entries(kit.RK).map(([k, r]) => [k, r[1]]);
   const tier = u => { if (!u.life) return 'new'; const w = CFG.wallet || {}; return u.life >= (w.custBig || 5e6) ? 'big' : u.life >= (w.custMid || 1e6) ? 'mid' : 'small'; };
-  const tag = u => { const k = tier(u); return k === 'big' || k === 'mid' ? `<em class="bz-tr ${k}">${k === 'big' ? 'Khách lớn' : 'Khách khá'}</em>` : ''; };
+  const tag = u => { const k = tier(u); return k === 'new' ? '' : kit.rank(k); };
   const UF = { '': () => true, big: u => tier(u) === 'big', mid: u => tier(u) === 'mid', small: u => tier(u) === 'small', new: u => tier(u) === 'new', cold: u => u.life > 0 && Date.now() / 1000 - u.last > 30 * 86400, flag: u => u.flag };
   function userRows() {
-    const s = sortBy.user, l = R.users.filter(u => UF[F.user](u) && hit(u.username)).sort((a, b) => (b[s] || 0) - (a[s] || 0) || b.life - a.life);
+    const s = sortBy.user, l = R.users.filter(u => UF[F.user](u) && hit(u.name + ' ' + u.username)).sort((a, b) => (b[s] || 0) - (a[s] || 0) || b.life - a.life);
     return tb([{ t: 'Khách', c: 'nm' }, { t: 'Đơn', n: 1, h: 1, s: 'orders' }, { t: 'Mua trong kỳ', n: 1, s: 'rev', c: 'br' }, { t: 'Lãi mang về', n: 1, s: 'profit' }, { t: 'Tổng đã mua', n: 1, h: 1, s: 'life' }, { t: 'Còn trong ví', n: 1, h: 1, s: 'bal' }, { t: 'Mua gần nhất', c: 'st', s: 'last' }],
-      l.slice(0, 200).map(u => ({ a: `bzDrill('user',${u.id})`, v: [`<span class="bz-n"><span>${esc(u.username)}${tag(u)}${u.flag ? '<small class="bad">Bảo hành nhiều</small>' : ''}<small class="mo">${ago(u.last)}</small></span></span>`, u.orders || '—', u.rev ? fmt(u.rev) + line('user', u.id, u.rev) : '—', u.profit ? `<span class="${tone(u.profit)}">${sg(u.profit)}</span>` : '—', u.life ? fmt(u.life) : '—', u.bal ? fmt(u.bal) : '—', `<span class="${UF.cold(u) ? 'wa' : 'mu'}">${ago(u.last)}</span>`] })), 'Không có khách phù hợp.');
+      l.map(u => ({ a: `bzDrill('user',${u.id})`, v: [`<span class="bz-n">${gav(u.picture, 28, u.username)}<span>${esc(u.name || u.username)}${tag(u)}${u.flag ? '<small class="bad">Bảo hành nhiều</small>' : ''}<small class="mo">${ago(u.last)}</small></span></span>`, u.orders || '—', u.rev ? fmt(u.rev) + line('user', u.id, u.rev) : '—', u.profit ? `<span class="${tone(u.profit)}">${sg(u.profit)}</span>` : '—', u.life ? fmt(u.life) : '—', u.bal ? fmt(u.bal) : '—', `<span class="${UF.cold(u) ? 'wa' : 'mu'}">${ago(u.last)}</span>`] })), 'Không có khách phù hợp.');
   }
   function user() {
     const U = R.users, c = R.cust, G = T.map(t => { const l = U.filter(u => tier(u) === t[0]); return { k: t[0], n: t[1], q: l.length, rev: l.reduce((a, u) => a + u.life, 0) }; }), tr = G.reduce((a, g) => a + g.rev, 0) || 1, cell = (l, v, h) => `<div><small>${l}</small><b class="tnum">${v}</b>${h ? `<small>${h}</small>` : ''}</div>`;
     const big = G[0], cn = U.filter(UF.cold).length;
-    return `<div class="bz-g us">${card('Ai nuôi cửa hàng', `<div class="bz-tg">${G.map(g => `<button type="button" onclick="bizPick('user','${g.k}')" class="${F.user === g.k ? 'on' : ''}"><span>${g.n}</span><b class="tnum">${g.q}</b><small class="tnum">${g.k === 'new' ? 'Chưa có đơn' : pct(100 * g.rev / tr) + ' tiền mua'}</small></button>`).join('')}</div>`, { sub: big.q && big.rev / tr > .5 ? `${big.q} khách lớn mang về hơn nửa số tiền` : 'Tính theo tổng đã mua từ trước đến nay' })}
+    return `<div class="bz-g us">${card('Ai nuôi cửa hàng', `<div class="bz-tg">${G.map(g => `<button type="button" onclick="bizPick('user','${g.k}')" class="${F.user === g.k ? 'on' : ''}">${kit.rank(g.k)}<b class="tnum">${g.q}</b><small class="tnum">${g.k === 'new' ? 'Chưa có đơn' : pct(100 * g.rev / tr) + ' tiền mua'}</small></button>`).join('')}</div>`, { sub: big.q && big.rev / tr > .5 ? `${big.q} khách Kim cương mang về hơn nửa số tiền` : 'Tính theo tổng đã mua từ trước đến nay' })}
       ${card('Trong kỳ này', `<div class="bz-ks">${cell('Khách mua', c.buyers, 'trên ' + c.total + ' khách')}${cell('Khách mới', c.new)}${cell('Mua từ hai lần', pct(c.repeat_rate))}${cell('Mỗi khách chi', fmt(c.arpu))}</div>`)}</div>
-      <div class="bz-bar">${find('Tìm khách')}${chips('user', [['', 'Tất cả', U.length], ['big', 'Khách lớn', G[0].q], ['mid', 'Khách khá', G[1].q], ['small', 'Khách nhỏ', G[2].q], ['cold', 'Hơn 30 ngày chưa quay lại', cn], ['flag', 'Bảo hành nhiều', U.filter(UF.flag).length], ['new', 'Chưa mua', G[3].q]])}</div><div id="bzT">${userRows()}</div>`;
+      <div class="bz-bar">${find('Tìm khách')}${chips('user', [['', 'Tất cả', U.length], ['big', kit.RK.big[1], G[0].q], ['mid', kit.RK.mid[1], G[1].q], ['small', kit.RK.small[1], G[2].q], ['cold', 'Hơn 30 ngày chưa quay lại', cn], ['flag', 'Bảo hành nhiều', U.filter(UF.flag).length], ['new', 'Chưa mua', G[3].q]])}</div><div id="bzT">${userRows()}</div>`;
   }
 
   function sup() {
@@ -105,7 +105,7 @@
     return `<div class="kpi-row ks5">${kit.tile('banknote', 'Đã nạp', fmt(nap), '', S.filter(s => s.wal.nap).length + ' nguồn', '', 'blue') + kit.tile('shopping-cart', 'Đã mua hàng', fmt(dung), '', nap ? pct(100 * dung / nap) + ' đã nạp' : 'Chưa mua', '', 'violet') + kit.tile('wallet', 'Còn trong ví', fmt(left), '', dy != null ? 'Đủ ' + days(dy) + ' ngày' + ic('chevR', 12) : 'Xem từng nguồn' + ic('chevR', 12), 'srcWallets()', 'amber') + kit.tile('truck', 'Tiền nhập trong kỳ', fmt(cost), '', n0(sum(s => s.orders)) + ' đơn', '', 'grey') + kit.tile('trend', 'Lãi trong kỳ', sg(pro), '', cost + pro ? pct(100 * pro / (cost + pro)) + ' doanh thu' : '', '', pro < 0 ? 'red' : 'green')}</div>`
       + (adv ? `<div class="sa">${adv}</div>` : '')
       + tb([{ t: 'Nguồn', c: 'nm' }, { t: 'Còn trong ví', n: 1, s: 'bal' }, { t: 'Đủ mua', n: 1, h: 1 }, { t: 'Nhập trong kỳ', n: 1, c: 'br', s: 'cost' }, { t: 'Lãi trong kỳ', n: 1, c: 'pf', s: 'profit' }, { t: 'Khách chọn', n: 1, h: 1, s: 'buyers' }, { t: 'Uy tín', n: 1, h: 1, s: 'trust' }],
-        L.map(s => { const z = st(s), o = own(s); return { a: `bzDrill('sup',${s.id})`, v: [`<span class="bz-n">${kit.src(s.id, 28, s)}<span>${esc(s.name)}${z ? `<em class="${z[0]}">${z[1]}</em>` : ''}</span></span>`, o ? '—' : fmt(s.balance), o || s.days == null ? '—' : `<span class="${s.days < 2 ? 'bad' : s.days < 7 ? 'wa' : ''}">${days(s.days)} ngày</span>`, s.cost ? fmt(s.cost) + line('sup', s.id, s.cost) : '—', s.orders ? `<span class="${tone(s.profit)}">${sg(s.profit)}</span>` : '—', s.orders ? pct(s.oshare) : '—', CP.trust(s.trust)] }; }), 'Chưa có nguồn nào phát sinh giao dịch.')
+        L.map(s => { const z = st(s), o = own(s); return { a: `bzDrill('sup',${s.id})`, v: [`<span class="bz-n">${kit.src(s.id, 28, s)}<span>${esc(s.name)}${SPEC.text((window.SUPS || []).find(x => x.id === s.id))}${z ? `<em class="${z[0]}">${z[1]}</em>` : ''}</span></span>`, o ? '—' : fmt(s.balance), o || s.days == null ? '—' : `<span class="${s.days < 2 ? 'bad' : s.days < 7 ? 'wa' : ''}">${days(s.days)} ngày</span>`, s.cost ? fmt(s.cost) + line('sup', s.id, s.cost) : '—', s.orders ? `<span class="${tone(s.profit)}">${sg(s.profit)}</span>` : '—', s.orders ? pct(s.oshare) : '—', CP.trust(s.trust)] }; }), 'Chưa có nguồn nào phát sinh giao dịch.')
       + (idle.length ? `<div class="si"><span>Chưa dùng</span>${idle.map(s => `<button type="button" onclick="bzDrill('sup',${s.id})">${kit.src(s.id, 20, s)}${esc(s.name)}</button>`).join('')}</div>` : '')
       + `<div class="bz-g s3">${card('Khách mua qua nguồn nào', sell.length ? donut(srcTones(sell).map(([s, c]) => [esc(s.name), s.orders, c]), n0(sell.reduce((a, s) => a + s.orders, 0)), 'đơn', n0) : none('Chưa có đơn trong kỳ.'), { c: 'dn' })}${card('Giá nhập tăng', ml(up, 'bad'), { sub: up.length ? 'Kiểm tra giá bán' : '' })}${card('Giá nhập giảm', ml(dn, 'ok'), { sub: dn.length ? 'Có thể hạ giá hút khách' : '' })}</div>`;
   }
@@ -124,7 +124,7 @@
     const tp = box.querySelector('.bz-tp'); box.onpointermove = box.onpointerdown = e => { const q = e.target.closest('.cg'); if (!q) return; const i = +q.dataset.i, x = d[i]; tp.hidden = false; tp.innerHTML = `<small>${lab(x.t)}</small><span>Nạp <b class="tnum">${fmt(x.topup)}</b></span><span>Nhập <b class="tnum">${fmt(x.cost)}</b></span>`; tp.style.transform = `translate(${Math.max(0, Math.min(W - tp.offsetWidth, l + g * (i + .5) - tp.offsetWidth / 2))}px,0)`; }; box.onpointerleave = () => { tp.hidden = true; };
   }
 
-  const V = { ov: [ov, ovMount], prod: [prod], user: [user], sup: [sup], cash: [cash, cashMount], share: [() => shareHtml(), () => shareMount()] };
+  const V = { ov: [ov, ovMount], prod: [prod], user: [user], sup: [sup], cash: [cash, cashMount], share: [() => teamHtml(), () => teamMount()] };
   function draw(anim) {
     const T1 = document.getElementById('bizTabs'), m = document.getElementById('bizMain'); if (!T1 || !m) return;
     T1.querySelectorAll('button').forEach(b => { const on = b.dataset.v === view; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); if (!R) { m.innerHTML = CP.skel(7); return; }
@@ -158,13 +158,12 @@
     const t = (k, l, i) => `<div class="opt-row line" data-biz="${k}" onclick="RC.${k}=!RC.${k};setSw(this.querySelector('.switch'),RC.${k})"><span class="ol">${ic(i, 14)}${l}</span><span class="switch ${c[k] ? 'on' : ''}" role="switch" tabindex="0"></span></div>`;
     $('#bizRuleB').innerHTML = `<div class="biz-rh">Lãi và bảo hành</div><div class="row2">${n('min_margin', 'Lãi tối thiểu sau thưởng, %')}</div>
       <div class="row2">${n('prod_rate', 'Sản phẩm, bảo hành tối đa, %')}${n('prod_min', 'Sản phẩm, số yêu cầu từ')}</div>
-      <div class="row2">${n('sup_rate', 'Nguồn hàng, bảo hành tối đa, %')}${n('sup_min', 'Nguồn hàng, số yêu cầu từ')}</div>
       <div class="row2">${n('user_claims', 'Khách, số yêu cầu từ')}${n('user_rate', 'Khách, bảo hành tối đa, %')}</div>
       <div class="biz-rh">Tự động</div>${t('auto_hide', 'Ẩn sản phẩm khi vượt ngưỡng', 'eye')}${t('auto_user', 'Khoá bảo hành của khách vượt ngưỡng', 'shield')}
 `;
     openModal('modalBizRule');
   };
-  window.bizSave = async () => { try { await API.put('/api/admin/settings', { risk: Object.fromEntries(Object.entries(window.RC).filter(([k]) => !k.startsWith('src_'))) }); closeModal('modalBizRule'); toast('Đã lưu'); await load(); } catch (e) { toast(e.message, 1); } };
+  window.bizSave = async () => { try { await API.put('/api/admin/settings', { risk: Object.fromEntries(Object.entries(window.RC).filter(([k]) => !/^(src|sup)_/.test(k))) }); closeModal('modalBizRule'); toast('Đã lưu'); await load(); } catch (e) { toast(e.message, 1); } };
 
   const _as = admShow;
   admShow = async function (s) { mount(); await _as.apply(this, arguments); if (s !== 'biz') return; if (R) draw(); await reload(); };

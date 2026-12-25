@@ -820,3 +820,77 @@ def test_biz_lines(client):
         assert p["rev"] == sum(x["rev"] for x in t["trend"]["rows"])
     o = adm.get("/api/admin/orders?from=0&to=4102444800").json()
     assert sum(o["line"]["n"]) == o["total"] and sum(o["line"]["rev"]) == o["revenue"]
+
+
+def test_domain_change_everywhere(client):
+    """Đổi tên miền ở Cấu hình thì liên kết dựng sẵn và chữ đã gõ tay đều đổi theo, email và tên miền khác giữ nguyên."""
+    from app.core import database as db
+    from app.core import site
+    from app.core.errors import BizError
+    from app.services import domain, mailtpl, notify
+    from app.services.marketing import render
+
+    old_site, old_shop = db.get_section("site"), db.get_section("shop")
+    t0 = render.templates()[0]
+    try:
+        domain.save("cu.vn")
+        db.put_section("shop", {**old_shop, "notice_body": "Vào https://www.cu.vn/#topup hoặc cu.vn. Thư a@cu.vn, kho.cu.vn, cu.vn.org, khaccu.vn"})
+        render.save_template({"name": t0["name"], "subject": t0["subject"], "data": {"blocks": [{"t": "text", "text": "Mua tại\ncu.vn hoặc https://cu.vn/#shop và {{web}} nhé"}]}}, t0["id"])
+        r = domain.save("https://moi.shop/")
+        assert r["fixed"] == 2 and r["site"]["now"] == "https://moi.shop"
+        assert db.get_section("shop")["notice_body"] == "Vào https://moi.shop/#topup hoặc moi.shop. Thư a@cu.vn, kho.cu.vn, cu.vn.org, khaccu.vn"
+        m = render.render(render.template(t0["id"]), render.values(None, "", {}))
+        assert "cu.vn" not in m["html"] and "moi.shop hoặc https://moi.shop/#shop và https://moi.shop nhé" in m["text"]
+        w = mailtpl.render("order", mailtpl.SAMPLE)
+        assert "https://moi.shop/#history" in w["text"] and notify._link("fail").endswith("https://moi.shop/#admin/orders")
+        assert all(x["u"].startswith("https://moi.shop") for x in (*r["own"], *r["ext"]))
+        with __import__("pytest").raises(BizError):
+            domain.save("khong hop le")
+        assert site.base() == "https://moi.shop"
+    finally:
+        db.put_section("site", old_site)
+        db.put_section("shop", old_shop)
+        render.save_template({"name": t0["name"], "subject": t0["subject"], "data": t0["data"]}, t0["id"])
+
+
+def test_no_hardcoded_domain():
+    """Tên miền chỉ lấy từ site.base() hoặc SITE(): không viết cứng, không ghép từ location.origin."""
+    import re
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    bad = []
+    for p in [*(root / "backend/app").rglob("*.py"), *(root / "frontend/static/js").rglob("*.js"), root / "frontend/static/index.html"]:
+        if "/lang/" in p.as_posix() or p.name in ("domain.py", "domain.js"):
+            continue
+        for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            if re.search(r"motnghin\.(cv|vn|com)", line) or ("location.origin" in line and not re.search(r"window\.SITE =|SITE\(\), location\.origin|e\.origin ===|postMessage|,location\.origin", line)):
+                bad.append(f"{p.name}:{i}")
+    assert not bad, bad
+
+
+def test_kit_members_exist():
+    """Bỏ một tệp giao diện mà nơi khác còn gọi kit.<tên> của nó thì màn hình trắng: mọi kit.<tên> phải có chỗ khai báo."""
+    import re
+    from pathlib import Path
+
+    js = Path(__file__).resolve().parents[2] / "frontend/static/js"
+    src = "\n".join(p.read_text(encoding="utf-8") for p in js.rglob("*.js") if "/lang/" not in p.as_posix())
+    made = set(re.findall(r"\bkit\.(\w+)\s*=[^=]", src)) | set(re.findall(r"^\s*(\w+)\s*[:(]", (js / "core/kit.js").read_text(encoding="utf-8"), re.M))
+    used = set(re.findall(r"\bkit\.(\w+)", src))
+    assert not used - made, used - made
+
+
+def test_audit_actions_have_names():
+    """Nhật ký không bao giờ hiện mã nội bộ kiểu warranty.approve."""
+    import re
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    js = "".join((root / "frontend/static/js/admin" / f).read_text(encoding="utf-8") for f in ("settings.js", "audit.js"))
+    names = set(re.findall(r"'([a-z]+\.[a-z_.]+)': '", js)) | set(re.findall(r"\b(login|logout|backup)\b: '", js))
+    used = set()
+    for p in (root / "backend/app").rglob("*.py"):
+        used |= set(re.findall(r'audit\([^,()]*(?:\[[^\]]*\])?,\s*"([a-z]+\.[a-z_.]*[a-z_])"', p.read_text(encoding="utf-8")))
+    used |= {"warranty." + a for a in ("approve", "refund", "partial", "reject", "close")}
+    assert not used - names, sorted(used - names)

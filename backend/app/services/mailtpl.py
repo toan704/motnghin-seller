@@ -18,27 +18,27 @@ GREEN, FONT = "#0b7a3b", "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Hel
 
 # kind: (sự kiện bật tắt, nhóm hiện trong Cấu hình, tên mẫu, hình con lười, trang mở khi bấm nút, biến dùng được)
 KINDS: Dict[str, Dict[str, Any]] = {
-    "welcome": {"ev": "welcome", "name": "Tạo tài khoản", "ic": "i-user", "img": "lv", "go": "shop", "vars": ["ten", "shop", "taikhoan"],
+    "welcome": {"ev": "welcome", "name": "Tạo tài khoản", "ic": "i-user", "img": "lv", "go": "shop", "vars": ["ten", "shop", "web", "taikhoan"],
                 "d": {"subject": "[Tài khoản] Tạo thành công", "title": "Tạo tài khoản thành công", "body": "Bạn nạp ví một lần, sau đó mua là nhận hàng ngay.", "btn": "Vào cửa hàng", "note": ""}},
-    "order": {"ev": "order", "name": "Đơn đã giao", "ic": "i-ok", "img": "ok", "go": "history", "vars": ["ten", "shop", "ma", "sanpham", "soluong", "tien"],
+    "order": {"ev": "order", "name": "Đơn đã giao", "ic": "i-ok", "img": "ok", "go": "history", "vars": ["ten", "shop", "web", "ma", "sanpham", "soluong", "tien"],
               "d": {"subject": "[Đơn hàng] {ma} đã giao", "title": "Đơn hàng đã giao", "body": "Thông tin đăng nhập nằm trong đơn hàng.", "btn": "Xem đơn hàng", "note": "Để an toàn, thư này không kèm mật khẩu."}},
-    "order_fail": {"ev": "order", "name": "Đơn không giao được", "ic": "i-back", "img": "sry", "go": "shop", "vars": ["ten", "shop", "ma", "sanpham", "soluong", "tien"],
+    "order_fail": {"ev": "order", "name": "Đơn không giao được", "ic": "i-back", "img": "sry", "go": "shop", "vars": ["ten", "shop", "web", "ma", "sanpham", "soluong", "tien"],
                    "d": {"subject": "[Hoàn tiền] {tien} vào ví, đơn {ma}", "title": "Đã hoàn tiền vào ví", "body": "Đơn {sanpham} chưa giao được. Tiền đã hoàn đủ vào ví của bạn.", "btn": "Chọn sản phẩm khác", "note": ""}},
-    "topup": {"ev": "topup", "name": "Nạp tiền", "ic": "i-wallet", "img": "thx", "go": "shop", "vars": ["ten", "shop", "tien", "thuong", "sodu", "ma"],
+    "topup": {"ev": "topup", "name": "Nạp tiền", "ic": "i-wallet", "img": "thx", "go": "shop", "vars": ["ten", "shop", "web", "tien", "thuong", "sodu", "ma"],
               "d": {"subject": "[Nạp tiền] +{tien} vào ví", "title": "Nạp tiền thành công", "body": "", "btn": "Mua hàng", "note": "Không phải bạn nạp? Hãy gửi yêu cầu hỗ trợ."}},
-    "restock": {"ev": "restock", "name": "Có hàng lại", "ic": "i-box", "img": "wow", "go": "shop", "vars": ["ten", "shop", "sanpham", "soluong"],
+    "restock": {"ev": "restock", "name": "Có hàng lại", "ic": "i-box", "img": "wow", "go": "shop", "vars": ["ten", "shop", "web", "sanpham", "soluong"],
                 "d": {"subject": "[Có hàng] {sanpham}", "title": "Đã có hàng trở lại", "body": "{sanpham} vừa có hàng, số lượng có hạn.", "btn": "Mua ngay", "note": ""}},
-    "w_reply": {"ev": "warranty", "name": "Phản hồi hỗ trợ", "ic": "i-msg", "img": "open", "go": "support", "vars": ["ten", "shop", "ma", "sanpham", "ghichu"],
+    "w_reply": {"ev": "warranty", "name": "Phản hồi hỗ trợ", "ic": "i-msg", "img": "open", "go": "support", "vars": ["ten", "shop", "web", "ma", "sanpham", "ghichu"],
                 "d": {"subject": "[Hỗ trợ] Phản hồi mới, đơn {ma}", "title": "Yêu cầu hỗ trợ có phản hồi mới", "body": "", "btn": "Xem phản hồi", "note": ""}},
-    "w_done": {"ev": "warranty", "name": "Hỗ trợ xong", "ic": "i-done", "img": "ok", "go": "support", "vars": ["ten", "shop", "ma", "sanpham", "ghichu"],
+    "w_done": {"ev": "warranty", "name": "Hỗ trợ xong", "ic": "i-done", "img": "ok", "go": "support", "vars": ["ten", "shop", "web", "ma", "sanpham", "ghichu"],
                "d": {"subject": "[Hỗ trợ] Đã xử lý, đơn {ma}", "title": "Yêu cầu hỗ trợ đã xử lý", "body": "Nếu vẫn gặp lỗi, bạn phản hồi trong yêu cầu này.", "btn": "Xem yêu cầu", "note": ""}},
-    "w_replace": {"ev": "warranty", "name": "Đổi sản phẩm mới", "ic": "i-swap", "img": "rp", "go": "history", "vars": ["ten", "shop", "ma", "sanpham", "madoi", "ghichu"],
+    "w_replace": {"ev": "warranty", "name": "Đổi sản phẩm mới", "ic": "i-swap", "img": "rp", "go": "history", "vars": ["ten", "shop", "web", "ma", "sanpham", "madoi", "ghichu"],
                   "d": {"subject": "[Bảo hành] Đã đổi mới, đơn {ma}", "title": "Đã đổi sản phẩm mới", "body": "{sanpham} mới nằm trong đơn {madoi}.", "btn": "Xem sản phẩm mới", "note": ""}},
-    "w_refund": {"ev": "warranty", "name": "Hoàn tiền bảo hành", "ic": "i-wallet", "img": "rf", "go": "topup", "vars": ["ten", "shop", "ma", "sanpham", "tien", "ghichu"],
+    "w_refund": {"ev": "warranty", "name": "Hoàn tiền bảo hành", "ic": "i-wallet", "img": "rf", "go": "topup", "vars": ["ten", "shop", "web", "ma", "sanpham", "tien", "ghichu"],
                  "d": {"subject": "[Hoàn tiền] {tien} vào ví, đơn {ma}", "title": "Đã hoàn tiền vào ví", "body": "Hoàn theo chính sách bảo hành.", "btn": "Xem ví", "note": ""}},
-    "w_reject": {"ev": "warranty", "name": "Chưa duyệt bảo hành", "ic": "i-no", "img": "rej", "go": "support", "vars": ["ten", "shop", "ma", "sanpham", "ghichu"],
+    "w_reject": {"ev": "warranty", "name": "Chưa duyệt bảo hành", "ic": "i-no", "img": "rej", "go": "support", "vars": ["ten", "shop", "web", "ma", "sanpham", "ghichu"],
                  "d": {"subject": "[Bảo hành] Chưa đủ điều kiện, đơn {ma}", "title": "Chưa đủ điều kiện bảo hành", "body": "Chúng tôi đã kiểm tra, yêu cầu này chưa thuộc phạm vi bảo hành.", "btn": "Phản hồi yêu cầu", "note": ""}},
-    "bulk": {"ev": "", "name": "Thư gửi hàng loạt", "ic": "i-news", "img": "lol", "go": "shop", "vars": ["ten", "shop"],
+    "bulk": {"ev": "", "name": "Thư gửi hàng loạt", "ic": "i-news", "img": "lol", "go": "shop", "vars": ["ten", "shop", "web"],
              "d": {"subject": "[Tin mới] {shop}", "title": "Tin mới từ {shop}", "body": "", "btn": "Vào cửa hàng", "note": "Không muốn nhận tin nữa, bạn trả lời thư này."}},
 }
 # Dòng hiện thành số lớn ở đầu thư, không lặp lại trong bảng
@@ -49,7 +49,7 @@ OWNER = {"ev": "", "name": "Báo cho bạn", "ic": "i-bell", "img": "", "go": "a
 KINDS_ALL["owner"] = OWNER
 # Nhãn đầu tiêu đề: nhìn hộp thư là biết loại thư, kể cả khi chủ shop tự sửa tiêu đề
 TAG = {"welcome": "Tài khoản", "order": "Đơn hàng", "order_fail": "Hoàn tiền", "topup": "Nạp tiền", "restock": "Có hàng", "w_reply": "Hỗ trợ", "w_done": "Hỗ trợ", "w_replace": "Bảo hành", "w_refund": "Hoàn tiền", "w_reject": "Bảo hành"}
-OWNER_TAG = {"order": "Đơn hàng", "topup": "Nạp tiền", "expired": "Nạp tiền", "bank": "Ngân hàng", "stock": "Kho hàng", "cost": "Giá nhập", "supplier": "Nguồn hàng", "warranty": "Hỗ trợ", "risk": "Rủi ro", "newuser": "Khách hàng", "security": "Bảo mật"}
+OWNER_TAG = {"order": "Đơn hàng", "topup": "Nạp tiền", "expired": "Nạp tiền", "bank": "Ngân hàng", "stock": "Kho hàng", "cost": "Giá nhập", "supplier": "Nguồn hàng", "warranty": "Hỗ trợ", "risk": "Rủi ro", "newuser": "Khách hàng", "security": "Bảo mật", "unmatched": "Tiền chưa khớp", "fail": "Đơn hàng", "short": "Đơn hàng", **dict.fromkeys(("team_new", "team_soon", "team_fund"), "Nhóm")}
 FIELDS = {"subject": 120, "title": 90, "body": 1200, "btn": 30, "note": 300}
 COMMON = {"hello": "Chào {ten}.", "about": "", "contact": False, "sticker": True}
 SAMPLE = {"ten": "Minh Anh", "ma": "MN2612221030", "sanpham": "CapCut Pro 30 ngày", "soluong": "1", "tien": "200.000đ", "thuong": "4.000đ", "sodu": "254.000đ", "taikhoan": "minhanh@gmail.com", "madoi": "MN2612221045", "ghichu": "Bạn thử đăng xuất rồi đăng nhập lại giúp chúng tôi nhé."}
@@ -127,7 +127,7 @@ def render(kind: str, data: Optional[Dict[str, Any]] = None, rows: Optional[List
     name = shop.get("name") or "motnghin"
     t = {**get(kind), **clean(over or {})}
     c = {**common(), **clean_common(over_common or {})}
-    v = {"shop": name, "ten": "bạn", **(data or {})}
+    v = {"shop": name, "ten": "bạn", "web": site.base(), **(data or {})}
     e = html.escape
     q = lambda u: html.escape(u, quote=True)  # noqa: E731
     imgs: Dict[str, Path] = {}

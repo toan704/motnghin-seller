@@ -10,7 +10,7 @@ def test_spec_matches_routes():
     js = (config.STATIC_DIR / "js/shop/apidoc.js").read_text("utf-8")
     body = js[js.index("      paths: {"):js.index("      components: {")]
     doc, path = set(), ""
-    for m in re.finditer(r"'(/[a-z/{}]+)': \{|\b(get|post): op\(", body):
+    for m in re.finditer(r"'/api/v1(/[a-z/{}]+)': \{|\b(get|post): op\(", body):
         if m.group(1):
             path = m.group(1)
         else:

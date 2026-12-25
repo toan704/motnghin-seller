@@ -1,175 +1,190 @@
 {
  "dash": {
   "title": "Hướng dẫn: Tổng quan",
-  "v": "ecd9d304",
+  "v": "18ca35a6",
   "parts": [
    {
     "k": "",
-    "t": "Tổng quan",
-    "s": 0.0
+    "t": "Xem số liệu",
+    "s": 0
+   },
+   {
+    "k": "",
+    "t": "Ví nguồn hết tiền",
+    "s": 27.2
    }
   ]
  },
  "biz": {
   "title": "Hướng dẫn: Kinh doanh",
-  "v": "82fe13eb",
+  "v": "dd7e59f1",
   "parts": [
    {
-    "k": "tq",
+    "k": "ov",
     "t": "Tổng quan",
-    "s": 0.0
+    "s": 0
    },
    {
     "k": "prod",
     "t": "Sản phẩm",
-    "s": 44.53
-   },
-   {
-    "k": "user",
-    "t": "Khách hàng",
-    "s": 63.8
+    "s": 14.97
    },
    {
     "k": "sup",
     "t": "Nguồn hàng",
-    "s": 85.77
+    "s": 25.8
    },
    {
     "k": "cash",
-    "t": "Dòng tiền",
-    "s": 111.87
+    "t": "Hai loại ví",
+    "s": 56.0
+   },
+   {
+    "k": "user",
+    "t": "Khách hàng",
+    "s": 91.97
    },
    {
     "k": "share",
-    "t": "Phân chia lợi nhuận",
-    "s": 127.67
+    "t": "Lịch nhóm",
+    "s": 117.5
+   },
+   {
+    "k": "money",
+    "t": "Tiền chung",
+    "s": 141.8
    }
   ]
  },
  "orders": {
   "title": "Hướng dẫn: Đơn hàng",
-  "v": "11ab69a6",
+  "v": "62d70de0",
   "parts": [
    {
     "k": "",
-    "t": "Đơn hàng",
-    "s": 0.0
+    "t": "Đơn bình thường",
+    "s": 0
+   },
+   {
+    "k": "",
+    "t": "Nguồn từ chối giao",
+    "s": 45.77
+   },
+   {
+    "k": "",
+    "t": "Ví nguồn hết tiền",
+    "s": 96.77
+   },
+   {
+    "k": "",
+    "t": "Nguồn im lặng",
+    "s": 153.43
    }
   ]
  },
  "tx": {
   "title": "Hướng dẫn: Giao dịch",
-  "v": "3f41e6c0",
+  "v": "c6c818fc",
   "parts": [
    {
     "k": "",
-    "t": "Giao dịch",
-    "s": 0.0
+    "t": "Tiền chưa khớp",
+    "s": 0
+   },
+   {
+    "k": "",
+    "t": "Khách nạp tiền",
+    "s": 35.13
    }
   ]
  },
  "users": {
   "title": "Hướng dẫn: Khách hàng",
-  "v": "1c2077dd",
+  "v": "7d4249cf",
   "parts": [
    {
     "k": "",
     "t": "Khách hàng",
-    "s": 0.0
+    "s": 0
    }
   ]
  },
  "sup": {
   "title": "Hướng dẫn: Hỗ trợ",
-  "v": "ea209ef8",
+  "v": "7998bdba",
   "parts": [
    {
     "k": "",
-    "t": "Đọc và lọc",
-    "s": 0.0
-   },
-   {
-    "k": "",
-    "t": "Trả lời, xử lý",
-    "s": 24.67
+    "t": "Khách báo lỗi",
+    "s": 0
    }
   ]
  },
  "products": {
   "title": "Hướng dẫn: Sản phẩm",
-  "v": "56cd944f",
+  "v": "0671b9f3",
   "parts": [
    {
     "k": "",
-    "t": "Danh sách",
-    "s": 0.0
-   },
-   {
-    "k": "",
-    "t": "Sửa sản phẩm",
-    "s": 24.0
+    "t": "Đang bán lỗ",
+    "s": 0
    },
    {
     "k": "rule",
-    "t": "Quy tắc giá",
-    "s": 56.9
+    "t": "Chọn mua của ai",
+    "s": 37.5
    }
   ]
  },
  "src": {
   "title": "Hướng dẫn: Nguồn",
-  "v": "d56d8aef",
+  "v": "ba7d52e3",
   "parts": [
    {
     "k": "",
-    "t": "Chọn hàng",
-    "s": 0.0
+    "t": "Thêm nguồn mới",
+    "s": 0
    },
    {
     "k": "",
-    "t": "Kết nối nguồn",
-    "s": 23.13
+    "t": "Ba nguồn đang dùng",
+    "s": 36.03
    }
   ]
  },
  "cfg": {
   "title": "Hướng dẫn: Cấu hình",
-  "v": "1ae1d219",
+  "v": "4eba62a4",
   "parts": [
    {
     "k": "shop",
-    "t": "Cửa hàng",
-    "s": 0.0
+    "t": "Cửa hàng, tên miền",
+    "s": 0
    },
    {
     "k": "bank",
     "t": "Thanh toán",
-    "s": 34.17
+    "s": 29.2
    },
    {
     "k": "wallet",
     "t": "Ví và thưởng",
-    "s": 53.7
-   },
-   {
-    "k": "rule",
-    "t": "Giá và nguồn",
-    "s": 76.43
+    "s": 41.87
    },
    {
     "k": "ops",
     "t": "Bán hàng",
-    "s": 106.43
+    "s": 49.33
    },
    {
     "k": "tg",
     "t": "Thông báo",
-    "s": 139.96
+    "s": 58.67
    },
    {
     "k": "audit",
-    "t": "Nhật ký",
-    "s": 166.0
+    "t": "Nhật ký, sao lưu",
+    "s": 74.07
    }
   ]
  }

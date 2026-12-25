@@ -14,8 +14,8 @@ from app.core import database as db
 from app.core.errors import BizError
 from app.core.events import bus
 from app.core.text import strip_accents
-from app.services import guard, pricing
-from app.services.catalog import ROUTES, catalog, guess_category, merge_key, pretty_title, route
+from app.services import guard, pricing, srcspec
+from app.services.catalog import ROUTES, catalog, guess_category, merge_key, pretty_title, route, show_mode
 from app.services.supplier_sync import LIVE, sync_supplier
 
 router = APIRouter()
@@ -200,6 +200,7 @@ async def cat_product(pid: int, r: Request):
             "routing_default": _RD.get(p.get("routing"), "order"),
             "max_cost": int(x.get("max_cost") or 0),
             "act": guard.cfg()["src_act"],
+            "show": show_mode(x),
             "rule": _rule_info(x, p),
             "price_rule": x.get("price_rule") or "",
             "sources": srcs,
@@ -326,9 +327,8 @@ async def cat_items(r: Request, resp: Response):
                 **_g(guard.info(i["id"], i["sid"], i["cost"], gc), hist.get(i["id"], [])),
             }
         )
-    sups = []
-    for s in db.q("SELECT id, name, kind, enabled, status, balance, last_sync, last_error, poll_sec FROM suppliers ORDER BY priority, id"):
-        sups.append(s)
+    T = srcspec.tests()
+    sups = [{**s, "tags": srcspec.view(s["name"], s["tags"], T)} for s in db.q("SELECT id, name, kind, enabled, status, balance, last_sync, last_error, poll_sec, tags FROM suppliers ORDER BY priority, id")]
     return {"ok": True, "ver": _ver(), "items": out, "suppliers": sups}
 
 

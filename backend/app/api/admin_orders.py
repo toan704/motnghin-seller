@@ -50,7 +50,7 @@ async def adm_orders(r: Request):
         tuple(args),
     )
     rows = db.q(
-        f"SELECT o.*, u.username, u.full_name {base} ORDER BY {sort} LIMIT ? OFFSET ?", tuple(args + [size, (page - 1) * size])
+        f"SELECT o.*, u.username, u.full_name, u.picture {base} ORDER BY {sort} LIMIT ? OFFSET ?", tuple(args + [size, (page - 1) * size])
     )
     src = {}
     if rows:

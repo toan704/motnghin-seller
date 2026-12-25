@@ -3,7 +3,7 @@ import contextlib
 import html
 import re
 import time
-from typing import Any, Dict
+from typing import Any, Dict, Sequence
 
 from app.core import site
 from app.core import database as db
@@ -13,6 +13,21 @@ from app.integrations.payments import payment_client
 from app.services import inbox, mailtpl
 
 _tg_last: Dict[str, float] = {}
+# Trang mở ra khi bấm liên kết trong tin Telegram
+_GO = {
+    **dict.fromkeys(("fail", "short", "order"), "admin/orders"),
+    **dict.fromkeys(("unmatched", "topup", "expired", "bank"), "admin/tx"),
+    **dict.fromkeys(("stock", "cost", "supplier", "risk"), "admin/products"),
+    "warranty": "support",
+    "newuser": "admin/users",
+}
+
+
+def _link(event: str) -> str:
+    b = site.base()
+    if not site.is_public(re.sub(r"^https?://", "", b)):
+        return ""
+    return f"\n\n{b}/#{'admin/biz' if event.startswith('team_') else _GO.get(event, 'admin/dash')}"
 
 
 def _tg_safe(text: str) -> str:
@@ -20,7 +35,8 @@ def _tg_safe(text: str) -> str:
     return t.replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>")
 
 
-def notify(event: str, text: str, cooldown: int = 0, subject: str = "", key: str = "") -> None:
+def notify(event: str, text: str, cooldown: int = 0, subject: str = "", key: str = "", people: Sequence[Dict[str, Any]] = ()) -> None:
+    """people: thành viên nhóm liên quan, ai có email hay Telegram riêng thì nhận thêm bản gửi thẳng."""
     k = key or event + text[:40]
     if cooldown and time.time() - _tg_last.get(k, 0) < cooldown:
         return
@@ -31,20 +47,21 @@ def notify(event: str, text: str, cooldown: int = 0, subject: str = "", key: str
     with contextlib.suppress(Exception):
         inbox.from_admin_event(event, text)
     tg, ml = (db.get_section("telegram"), db.get_section("mail"))
-    to_tg = bool(tg.get("on") and tg.get("token") and tg.get("chat_id") and (tg.get("events") or {}).get(event))
-    owner = (ml.get("owner") or "").strip()
-    to_mail = bool(
-        owner and mailer.EMAIL_RE.match(owner) and mailer.ready() and (ml.get("owner_events") or {}).get(event)
-    )
-    if not (to_tg or to_mail):
+    chats = {str(x).strip() for x in (tg.get("chat_id"), *(m.get("tg") for m in people)) if str(x or "").strip()}
+    mails = {str(x).strip().lower() for x in (ml.get("owner"), *(m.get("email") for m in people)) if mailer.EMAIL_RE.match(str(x or "").strip())}
+    if not (tg.get("on") and tg.get("token") and (tg.get("events") or {}).get(event)):
+        chats = set()
+    if not (mails and mailer.ready() and (ml.get("owner_events") or {}).get(event)):
+        mails = set()
+    if not (chats or mails):
         return
     try:
         loop = asyncio.get_running_loop()
     except RuntimeError:
         return
-    if to_tg:
-        loop.create_task(payment_client.send_telegram_message(tg["token"], tg["chat_id"], _tg_safe(text)))
-    if to_mail:
+    for c in chats:
+        loop.create_task(payment_client.send_telegram_message(tg["token"], c, _tg_safe(text + _link(event))))
+    if mails:
         plain = re.sub("</?b>", "", text)
         ls = [x for x in plain.split("\n") if x.strip()]
         sub = subject or (ls[0] + (f": {ls[1]}" if len(ls) > 1 else ""))[:90]
@@ -52,11 +69,8 @@ def notify(event: str, text: str, cooldown: int = 0, subject: str = "", key: str
         if tag and not sub.startswith("["):
             sub = f"[{tag}] {sub}"
         m = mailtpl.owner(sub, plain.split("\n"))
-        loop.create_task(mailer.send(owner, sub, m["html"], m["text"], images=m["images"]))
-
-
-def config_url() -> str:
-    return site.base()
+        for to in mails:
+            loop.create_task(mailer.send(to, sub, m["html"], m["text"], images=m["images"]))
 
 
 def fmt_msg(tpl: Any, default: str, **kw: Any) -> str:

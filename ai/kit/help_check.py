@@ -1,8 +1,10 @@
 """Bấm tiêu đề màn quản trị phải mở đúng video hướng dẫn (D-203).
 Đo: tiêu đề không đổi con trỏ, màu, gạch chân khi rê; popup hiện, video chạy, đúng đoạn của tab; đóng là dừng hẳn; không tràn khung ở PC, tablet, điện thoại.
 Chạy: BASE=http://127.0.0.1:8090 python3 ai/kit/help_check.py"""
+import json
 import os
 import sys
+from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
@@ -18,8 +20,16 @@ def ck(c, m):
         print("LOI", m)
 
 
-CASES = [("biz", "#adm-biz .card-hdr h2", "", "biz", 0), ("biz", "#adm-biz .card-hdr h2", "bizView('sup')", "biz", 3), ("orders", "#adm-orders h2", "", "orders", 0), ("tx", "#adm-tx h2", "", "tx", 0),
-         ("users", "#adm-users h2", "", "users", 0), ("products", "#cpV-p .cp-hdr h2", "", "products", 0), ("cfg", "#adm-cfg > .card > .card-hdr h2", "cfgGo('bank')", "cfg", 1), ("dash", "RAIL", "", "dash", 0), ("sup", "RAIL", "", "sup", 0)]
+IX = json.loads((Path(__file__).resolve().parents[2] / "backend/app/help/index.json").read_text(encoding="utf-8"))
+
+
+def at(tab, k):
+    """Thứ tự đoạn của một tab con, đọc từ mục lục video nên dựng lại video không phải sửa ở đây."""
+    return next((i for i, x in enumerate(IX[tab]["parts"]) if x["k"] == k), 0)
+
+
+CASES = [("biz", "#adm-biz .card-hdr h2", "", "biz", 0), ("biz", "#adm-biz .card-hdr h2", "bizView('sup')", "biz", at("biz", "sup")), ("orders", "#adm-orders h2", "", "orders", 0), ("tx", "#adm-tx h2", "", "tx", 0),
+         ("users", "#adm-users h2", "", "users", 0), ("products", "#cpV-p .cp-hdr h2", "", "products", 0), ("cfg", "#adm-cfg > .card > .card-hdr h2", "cfgGo('bank')", "cfg", at("cfg", "bank")), ("dash", "RAIL", "", "dash", 0), ("sup", "RAIL", "", "sup", 0)]
 STY = "e=>{const c=getComputedStyle(e);return [c.cursor,c.color,c.textDecorationLine,c.backgroundColor].join('|')}"
 
 with sync_playwright() as pw:

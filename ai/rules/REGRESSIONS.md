@@ -191,3 +191,23 @@ Triệu chứng: `.sp-os` cao 220px làm hàng thứ 4 bị cắt, phía dưới
 | 24/12 | Cụm sáng tối, chuông, ngôn ngữ, tài khoản bị dời xuống thanh bên | AI tự gom khi soát lỗi | owner_check đo vị trí; D-206 cấm tự dời |
 | 24/12 | Ví và Hỗ trợ của khách nhiều đơn chậm nửa giây, cả máy chủ phải đợi | vẽ 50 mã QR đã xong; mở 861 kết nối cho một lần gọi | test_fast.py |
 | 24/12 | "Hết nguồn mua được" báo đi báo lại | bộ nhớ chống lặp mất khi khởi động lại | test_same_notice_once_in_six_hours |
+| 24/12 | Gửi tin thì thẻ đơn mất rồi hiện lại | máy chủ trả yêu cầu thiếu phần ngày mua, tài khoản, lãi, lại vẽ lại cả khung | ops_check "gửi tin" đếm số phần tử bị gỡ phải bằng 0 |
+| 24/12 | Giao dịch cuộn không tự tải | nút tải không nằm trong danh sách tự bấm | ops_check "cuộn tới đâu"; mọi chỗ dùng kit.more |
+| 24/12 | Điện thoại: menu mở ra bị khung chat hỗ trợ che, bấm không được | menu và khung chat cùng z-index 30, cái vẽ sau thắng | `layer_check.py` soi 45 điểm trên mỗi lớp ở mọi trang; lint `tang-lop` |
+| 24/12 | Máy tính: bảng ngôn ngữ ở thanh bên bị cắt mất chữ | bảng rộng hơn chỗ còn lại, thanh bên ẩn phần tràn | `layer_check.py` mục ngôn ngữ |
+| 24/12 | Cửa hàng chưa có hàng vẫn hiện Danh mục trống và ô tìm | vẽ khung không xét số món | khối 77 trong `polish.css` |
+| 24/12 | Marketing: hai màn hiện chồng nhau, dải cam trống giữa bảng | phần tử có `hidden` nhưng CSS đặt `display: flex` nên vẫn hiện | bỏ hẳn hai màn; sweep bốn trang admin-marketing |
+| 24/12 | Marketing: nút cam kéo dài hết ngang | `.btn-primary` gốc rộng 100%, chỗ dùng không đặt lại | sweep mục no-giant-button-or-image |
+| 24/12 | Hộp hỏi "Bỏ thay đổi?" nằm dưới popup, bấm không được (mọi popup có soạn thảo) | hộp hỏi và popup cùng z-index 1000, popup vẽ sau thắng | `#modalMsg` 1010 trong `catalog.css` |
+| 24/12 | Test Marketing báo qua ở máy dựng nhưng hỏng trong dự án | chạy với bản giả lập của `test_core`, gọi thẳng fixture `_calm` | `test_marketing.py` chạy trên app thật |
+| 24/12 | Đơn đổi mới ghi lãi "+-6.500" màu xanh | ghép dấu cộng cho mọi số khác 0 | `kit.lai` dùng chung; `ops_check.py` "lãi âm" |
+| 24/12 | Dòng nguồn chữ đè nhau khi có hai nhãn hoặc tên dài | hàng cao cố định, nhãn không co, tên bị bóp từng chữ | mỗi dòng một nhãn, cao 60/96px; `spec_check.py` cuộn hết danh sách soi đè chữ |
+| 24/12 | Trang sửa sản phẩm ở 1440 tên nguồn bị bóp mỗi chữ một dòng | cột 30 ngày chiếm chỗ, tên hàng lặp tên sản phẩm | bỏ cột ở dưới 1600, ghi tên nguồn trước; `spec_check.py` cột tên từ 120px |
+| 24/12 | Popup Quy tắc giá chữ bị bóp thành cột dọc | luật cột của bảng nguồn viết rộng, trúng cả bảng khác | luật chỉ gắn vào `#edWy`; `spec_check.py` soi khối chữ bị bóp trong mọi popup |
+| 2026-12-24 | Điện thoại vuốt hàng tab sang trái phải bị giật về chỗ cũ | `boot.js` canh tab đang chọn vào giữa mỗi khi trang có thay đổi bất kỳ (số nhảy, thông báo), kể cả lúc đang vuốt | tìm mọi chỗ gán `scrollLeft` hay `scrollIntoView` trong MutationObserver | chỉ canh khi đổi tab hoặc đổi bề rộng; `swipe_check.py` |
+| 24/12 | Zalo trên điện thoại: nút thao tác tin nhắn thấy nhưng chạm không ăn | mở lại nút bị ẩn mà quên `pointer-events` | mở nút ẩn thì đặt cả `opacity` và `pointer-events`; bấm thử thật ở 390px, không chỉ nhìn ảnh |
+| 24/12 | Đếm số dòng đã đổi luôn ra 0 hoặc sai | `db.ex` trả `lastrowid`, không phải số dòng | cần số dòng thì dùng `db.tx()` và `rowcount` (`lots.run`); `test_lots` kiểm con số |
+| 24/12 | Nhật ký hiện mã nội bộ như `warranty.approve` thay vì tên việc | thêm việc mới ở máy chủ mà quên tên trong bảng `AUDIT_T` hoặc `X` của `audit.js` | mọi mã `db.audit` phải có tên tiếng Việt; `test_audit_actions_have_names` dò toàn bộ mã nguồn |
+| 25/12 | Thư đến lệch 7 tiếng, xếp sai thứ tự | ngày thư đuôi `-0000` được Python trả về không kèm múi giờ nên bị hiểu là giờ máy | không có múi giờ thì coi là UTC; `test_date` trong `test_mailbox.py` |
+| 25/12 | Tên có dấu trong phần trích thư hiện `=?utf-8?b?...` | dùng `formataddr` cho chữ hiển thị, hàm này chỉ dành cho đầu thư | chữ hiển thị tự ghép tên và địa chỉ; `test_reply_threads_and_phone` kiểm tên có dấu |
+| 25/12 | Xem phản hồi của một đợt mất 25 giây khi có 60.000 cuộc thư | chỉ mục một phần (`WHERE contact_id<>0`) không được dùng khi nối `b.contact_id=c.id`; câu truy vấn con chạy cho mọi dòng trước khi cắt 60 dòng | chỉ mục đầy đủ, chọn mã dòng trước rồi mới tính cột phụ; `test_lookup_uses_index` |

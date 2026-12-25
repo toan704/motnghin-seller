@@ -86,7 +86,7 @@
       t.dataset.sig = sig;
       const tl = items.map(e => `<button type="button" class="g-tile ${e.stock <= 0 ? 'out' : ''}" data-k="${e.pf.k}" onclick="gPick('${e.pf.k}')"><span class="g-tl">${logoHtml(e.pf, 30)}</span><span class="g-tx"><span class="g-tn">${esc(e.pf.n)}</span><span class="g-ts tnum">${e.min ? 'Từ ' + fmt(e.min) : e.n + ' gói'}</span></span></button>`);
       const pages = []; for (let i = 0; i < tl.length; i += 8) pages.push(tl.slice(i, i + 8).join(''));
-      t.innerHTML = hero(items) + `<div class="g-cats-h"><h2>Danh mục</h2></div><div class="g-cats-row"><div class="g-tiles">${pages.map(x => `<div class="g-page">${x}</div>`).join('')}</div></div>${pages.length > 1 ? `<div class="g-dots" aria-hidden="true">${pages.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}`;
+      t.innerHTML = hero(items) + (!items.length ? '' : `<div class="g-cats-h"><h2>Danh mục</h2></div><div class="g-cats-row"><div class="g-tiles">${pages.map(x => `<div class="g-page">${x}</div>`).join('')}</div></div>${pages.length > 1 ? `<div class="g-dots" aria-hidden="true">${pages.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}`);
       const sc = t.querySelector('.g-tiles'), dots = t.querySelectorAll('.g-dots i');
       if (dots.length) sc.addEventListener('scroll', () => { const i = Math.round(sc.scrollLeft / Math.max(1, sc.clientWidth)); dots.forEach((d, j) => d.classList.toggle('on', j === i)); }, { passive: true });
     }
@@ -114,6 +114,7 @@
       h.innerHTML = e ? `<button type="button" class="g-back" onclick="gBack()" aria-label="Quay lại danh mục">${ic('chevL', 16)}<span>Danh mục</span></button><div class="g-ph"><span class="g-hl">${logoHtml(e.pf, 30)}</span><h2>${esc(e.pf.n)}</h2></div>` : `<h2>Tất cả</h2>${cnt}`;
     }
     h.classList.toggle('is-plat', !!e);
+    h.hidden = !items.length; if (bar) bar.hidden = !items.length; g.classList.toggle('g-none', !items.length);
     if (e) { if (main.firstElementChild !== h) main.insertAdjacentElement('afterbegin', h); }
     else if (h.nextElementSibling !== g) g.insertAdjacentElement('beforebegin', h);
   }

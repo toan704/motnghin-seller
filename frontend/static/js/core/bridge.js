@@ -1,4 +1,5 @@
 'use strict';
+window.SITE = () => { const u = (window.PUB && PUB.public_url) || ''; return /^https?:\/\/(localhost|127\.)/.test(u) || !u ? location.origin : u.replace(/\/$/, ''); };
 
 const GETS = new Map();
 var API = {
@@ -27,7 +28,7 @@ var LOADED = {}, LOAD = { mine: false };
 
 const STMAP = { completed: 'DONE', processing: 'RUN', failed: 'FAIL', partial: 'PART', refunded: 'REF' };
 function aOrd(o) {
-  return { id: o.code, ts: ms(o.created_at), user: o.username || '', uname: o.full_name || '', pid: o.product_id, pname: o.product_name, qty: o.qty, delivered: o.delivered, price: o.unit_price, total: o.total, refund: o.refund || 0,
+  return { id: o.code, ts: ms(o.created_at), user: o.username || '', uname: o.full_name || '', upic: o.picture || '', pid: o.product_id, pname: o.product_name, qty: o.qty, delivered: o.delivered, price: o.unit_price, total: o.total, refund: o.refund || 0,
     costTotal: o.cost_total || 0, pay: 'PAID', st: STMAP[o.status] || 'DONE', via: o.channel || 'web', acc: o.accounts || [], email: o.email || '', err: o.error || '', ref: o.client_ref || '', src: (o.source || [''])[0] || '', srcs: (o.source || ['', []])[1] || [], raw: o };
 }
 function aShop(p) { return { orig: p.orig || 0, id: p.id, sku: p.sku, name: p.name, cat: p.category, price: p.price, retail: p.retail_price, stock: p.stock, maxq: p.max_qty, need: p.need || 0, sold: p.sold || 0, desc: p.description || '', img: p.image || '', badges: p.badges || [], accent: p.accent || '', icon: p.icon || '', guides: p.guides || [], war: p.warranty_days || 0 }; }
@@ -56,7 +57,7 @@ function cfgFromServer(s) {
     wallet: { minTopup: w.min_topup, maxTopup: w.max_topup, bonusDef: w.bonus_default, custMid: w.cust_mid == null ? 1000000 : w.cust_mid, custBig: w.cust_big == null ? 5000000 : w.cust_big, tiers: (w.tiers || []).map(x => ({ ...x })) },
     acct: (() => { const q = s.acct || {}; return { sep: q.sep || 'auto', c1: q.c1 || 'Tài khoản', c2: q.c2 || 'Mật khẩu', link: q.link !== false }; })(),
     splash: (() => { const q = s.splash || {}; return { on: q.on !== false, sec: (q.ms || 2000) / 1000, effect: q.effect || 'pop', boot: q.boot !== false, login: !!q.login, admin: !!q.admin }; })(),
-    ops: { show: op.show || 'wallet', short: op.short || 'wait', holdMin: op.hold_min || 120, shortMsg: op.short_msg || '', refundMsg: op.refund_msg || '', waitOn: op.wait_on !== false, nPopup: op.notif_popup !== false, nSound: op.notif_sound !== false, nVol: op.notif_volume == null ? 60 : op.notif_volume, webEv: Object.fromEntries(['warranty', 'order', 'topup', 'newuser', 'cost', 'expired', 'bank'].map(e => [e, (op.web_events || {})[e] !== false])), popEv: Object.fromEntries(['warranty', 'order', 'topup', 'newuser', 'cost', 'expired', 'bank'].map(e => [e, (op.pop_events || {})[e] !== false])) },
+    ops: { show: op.show || 'wallet', short: op.short || 'wait', holdMin: op.hold_min || 120, shortMsg: op.short_msg || '', refundMsg: op.refund_msg || '', waitOn: op.wait_on !== false, nPopup: op.notif_popup !== false, nSound: op.notif_sound !== false, nVol: op.notif_volume == null ? 60 : op.notif_volume, webEv: { ...(op.web_events || {}) }, popEv: { ...(op.pop_events || {}) }, tmBefore: op.team_before || 30},
     tg: { on: !!t.on, token: '', tokenSet: !!t.token_set, chat: t.chat_id || '', ev: { ...t.events }, mail: { on: !!ml.on, user: ml.user || '', pass: '', passSet: !!ml.pass_set, fromName: ml.from_name || '', owner: ml.owner || '', ev: { welcome: true, order: true, topup: true, warranty: true, restock: true, ...(ml.events || {}) }, oev: { ...(ml.owner_events || {}) } } }
   };
 }
@@ -69,7 +70,7 @@ function cfgToServer(c, only) {
   if (want('wallet')) out.wallet = { min_topup: +c.wallet.minTopup, max_topup: +c.wallet.maxTopup, bonus_default: +c.wallet.bonusDef, cust_mid: +c.wallet.custMid || 0, cust_big: +c.wallet.custBig || 0, tiers: c.wallet.tiers.map(t => ({ from: +t.from, pct: +t.pct })) };
   if (want('shop') && c.acct) out.acct = { sep: c.acct.sep, c1: c.acct.c1, c2: c.acct.c2, link: !!c.acct.link };
   if (want('shop') && c.splash) out.splash = { on: !!c.splash.on, ms: Math.max(300, Math.min(8000, Math.round((+c.splash.sec || 2) * 1000))), effect: c.splash.effect || 'pop', boot: !!c.splash.boot, login: !!c.splash.login, admin: !!c.splash.admin };
-  if (want('ops')) { const o = c.ops; out.ops = { show: o.show, short: o.short, hold_min: +o.holdMin || 120, short_msg: o.shortMsg, refund_msg: o.refundMsg, wait_on: !!o.waitOn, notif_popup: !!o.nPopup, notif_sound: !!o.nSound, notif_volume: Math.max(0, Math.min(100, +o.nVol || 0)), web_events: o.webEv || {}, pop_events: o.popEv || {} }; }
+  if (want('ops')) { const o = c.ops; out.ops = { show: o.show, short: o.short, hold_min: +o.holdMin || 120, short_msg: o.shortMsg, refund_msg: o.refundMsg, wait_on: !!o.waitOn, notif_popup: !!o.nPopup, notif_sound: !!o.nSound, notif_volume: Math.max(0, Math.min(100, +o.nVol || 0)), web_events: o.webEv || {}, pop_events: o.popEv || {}, team_before: +o.tmBefore || 30}; }
   if (want('tg')) { const m = c.tg.mail; out.telegram = { on: c.tg.on, token: c.tg.token, chat_id: c.tg.chat, events: c.tg.ev }; out.mail = { on: !!m.on, user: (m.user || '').trim(), pass: m.pass || '', from_name: (m.fromName || '').trim(), owner: (m.owner || '').trim(), events: { ...m.ev }, owner_events: { ...m.oev } }; }
   if (want('shop')) out.google = { client_id: (c.shop.gid || '').trim() };
   return out;
@@ -89,7 +90,7 @@ async function loadMe() {
 async function loadShop() { const d = await API.get('/api/products'); SHOP = d.products.map(aShop); }
 async function loadSettings() {
   const d = await API.get('/api/admin/settings'); RAW = d; BANKS = d.banks || [];
-  CFG = cfgFromServer(d.settings); DR = clone(CFG); CFG.pub = d.public_url; DR.pub = d.public_url;
+  CFG = cfgFromServer(d.settings); DR = clone(CFG); if (window.PUB) PUB.public_url = d.public_url;
   CATS = CFG.shop.categories; GLASS.set(CFG.shop.glassOn, CFG.shop.glass);
 }
 async function loadSuppliers() {
@@ -177,12 +178,10 @@ function connectStream() {
     else if (m.type === 'catalog') later('cat', async () => { if (S.tab === 'shop') { await loadShop().catch(() => { }); renderShop(); renderBuy(); } if (ME && ME.role === 'admin') { if (S.tab === 'admin') { if (S.adm === 'products') { window.CP && CP.kick(); } } loadSuppliers().then(updateSupChips).catch(() => { }); } });
     if (m.type === 'me' && m.what === 'topup' && typeof tpCur !== 'undefined' && tpCur && (!m.code || m.code === tpCur.code)) API.get('/api/topups/' + tpCur.code).then(r => { if (r.topup.status === 'paid' && typeof tpDone === 'function') tpDone(r); }).catch(() => { });
     if (m.type === 'me') later('me', async () => { await loadMe().catch(() => { }); applyMe(); renderBuy(); if (S.tab === 'history') { await loadMine().catch(() => { }); renderHist(); } if (S.tab === 'topup') { await loadMine().catch(() => { }); if (typeof tpHist === 'function') tpHist(); } }, 120);
-    if (m.type === 'admin' && ME && ME.role === 'admin') later('adm', admRun, 300);
+    if (m.type === 'mail') { if (window.mailLive) mailLive(m); return; }
+    if (m.type === 'zalo') { if (window.zaloLive) zaloLive(m); return; }
+    if (m.type === 'team' && window.teamLive) later('team', () => teamLive(m.what), 150);
+    if (m.type === 'admin' && ME && ME.role === 'admin') { later('adm', admRun, 300); if (window.ordLive) later('ordl', ordLive, 250); }
   };
 }
 
-window.gav = function (pic, z) {
-  z = z || 16; const fb = `<span class="sp-gav" style="width:${z}px;height:${z}px">${ic('user', Math.round(z * .62))}</span>`;
-  if (!pic) return fb;
-  return `<img class="sp-pav" src="${esc(pic)}" alt="" style="width:${z}px;height:${z}px" referrerpolicy="no-referrer" loading="lazy" onerror="this.outerHTML=window.gav('',${z})">`;
-};

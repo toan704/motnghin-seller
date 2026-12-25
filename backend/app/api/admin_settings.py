@@ -170,10 +170,9 @@ async def adm_settings_put(r: Request):
             continue
         new = {**cur[sec], **{k: v for k, v in val.items() if not k.endswith("_set")}}
         if sec == "site":
-            raw = str(val.get("url") or "").strip()
-            new = {"url": site.clean(raw), "auto": cur[sec].get("auto") or ""}
-            if raw and not new["url"]:
-                raise BizError(400, "Địa chỉ web chưa đúng, ví dụ https://tencuahang.vn")
+            domain.save(val.get("url"))
+            changed.append(sec)
+            continue
         if sec == "shop":
             for k_, n_ in (
                 ("about", 600),
@@ -255,8 +254,9 @@ async def adm_settings_put(r: Request):
             new["notif_popup"] = bool(new.get("notif_popup", True))
             for k_ in ("web_events", "pop_events"):
                 src = new.get(k_) if isinstance(new.get(k_), dict) else {}
-                new[k_] = {e: bool(src.get(e, True)) for e in db.WEB_EVENTS}
+                new[k_] = {e: bool(src.get(e, db.DEFAULT_SETTINGS["ops"][k_][e])) for e in db.WEB_EVENTS}
             new["notif_sound"] = bool(new.get("notif_sound", True))
+            new["team_before"] = max(5, min(1440, to_int(new.get("team_before"), 30)))
             new["notif_volume"] = max(0, min(100, to_int(new.get("notif_volume"), 60)))
             for k_ in ("own_tg", "own_mail", "own_to", "wait_mail"):
                 new.pop(k_, None)

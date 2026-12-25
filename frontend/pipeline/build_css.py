@@ -35,7 +35,7 @@ for ch in t:  # dấu } thừa trong CSS cũ sẽ đóng sớm lớp old, phải
 t = "".join(out) + "}" * depth
 if cut or depth:
     print(f"css cu: bo {cut} dau ngoac thua, them {depth} dau thieu")
-t = "@layer old{\n" + t + "\n}\n" + rd("kit.css") + "\n" + rd("catalog.css") + "\n" + rd("screens.css") + "\n" + rd("polish.css") + "\n" + rd("biz.css") + "\n" + rd("api.css")
+t = "@layer old{\n" + t + "\n}\n" + rd("kit.css") + "\n" + rd("catalog.css") + "\n" + rd("screens.css") + "\n" + rd("polish.css") + "\n" + rd("biz.css") + "\n" + rd("marketing.css") + "\n" + rd("zalo.css") + "\n" + rd("mailbox.css") + "\n" + rd("api.css")
 t = re.sub(r"font-size:\s*(10(?:\.\d+)?|11(?:\.\d+)?)px", "font-size:12px", t)
 t = re.sub(r"(?<![-\w])color:\s*var\(--brand\)", "color:var(--brand-hover)", t)  # chữ cam luôn dùng tông chữ, nền cam dùng --brand
 t = re.sub(r"font-size:\s*12\.5px", "font-size:13px", t)

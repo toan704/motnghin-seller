@@ -1,6 +1,8 @@
 @layer main{
 html.booting body { opacity: 0; }
 :root {
+  /* Tầng chồng lớp, thấp đến cao. Trang nội dung < thanh menu < trang phủ kín < popup < bảng nổi. */
+  --z-page: 30; --z-dock: 42; --z-rail: 90; --z-full: 95; --z-drawer: 100;
   --bg: #f8f7f6;
   --surface: #ffffff;
   --surface-soft: #fbfaf9;
@@ -532,7 +534,7 @@ tr.selected td { background: var(--brand-soft); }
   75% { transform: scale(1.48); opacity: 0; }
   100% { transform: scale(1.48); opacity: 0; }
 }
-.social-dock { position: fixed; right: 18px; bottom: 20px; z-index: 42; display: flex; flex-direction: column; align-items: flex-end; gap: 11px; pointer-events: none; }
+.social-dock { position: fixed; right: 18px; bottom: 20px; z-index: var(--z-dock); display: flex; flex-direction: column; align-items: flex-end; gap: 11px; pointer-events: none; }
 .social-fab-wrap { position: relative; display: inline-flex; align-items: center; pointer-events: auto; }
 .social-fab {
   position: relative; width: 44px; height: 44px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;

@@ -70,7 +70,7 @@ with sync_playwright() as p:
                 d = pg.evaluate(JS)
                 ok(f"{w} {who} {name}", not d, d)
             if who == "ad":
-                pg.evaluate("go('admin','cfg');cfgGo('buy','guard')")
+                pg.evaluate("go('admin','cfg');cfgGo('ops','qty')")
                 pg.wait_for_timeout(1500)
                 n = pg.evaluate("async()=>{let n=0;const m=document.querySelector('#cfgMain'),o=new MutationObserver(l=>{n+=l.filter(x=>x.target===m).length});o.observe(m,{childList:true});es.onmessage({data:'{\"type\":\"admin\"}'});es.onmessage({data:'{\"type\":\"catalog\"}'});await new Promise(r=>setTimeout(r,2500));o.disconnect();return n}")
                 ok(f"{w} du lieu moi khong ve lai Cau hinh", n == 0, n)
@@ -82,7 +82,7 @@ with sync_playwright() as p:
                 ok(f"{w} doi trang lan hai duoi 200ms", max(t) < 200, t)
                 pg.evaluate("go('admin','cfg');cfgGo('tg','ev')")
                 pg.wait_for_timeout(900)
-                pg.evaluate("document.querySelector('.ev-n').click()")
+                pg.evaluate("[...document.querySelectorAll('.ev-n')].find(e=>/Đơn mới/.test(e.innerText)).click()")
                 pg.wait_for_timeout(1500)
                 if w < 900:
                     pg.evaluate("document.querySelector('#mlPv').click()")
@@ -103,7 +103,7 @@ with sync_playwright() as p:
                 pg.wait_for_timeout(300)
                 if w > 900:
                     ok(f"{w} thanh ben phang", pg.evaluate("!document.querySelector('.rl-promo')&&[...document.querySelectorAll('#rail .rl')].every(e=>+getComputedStyle(e).fontWeight<=500)"))
-                    pg.evaluate("cfgGo('buy','guard')")
+                    pg.evaluate("cfgGo('ops','qty')")
                     pg.wait_for_timeout(500)
                     pg.fill("#cfgQ", "am luong")
                     pg.wait_for_timeout(300)

@@ -6,7 +6,7 @@
   F.q = ''; if (F.sort === 'name') F.sort = 'name_a';
   const save = () => { try { localStorage.setItem('cp_pf', JSON.stringify({ ...F, q: '' })); } catch (e) { } };
   let vl = null, view = [], sel = null, mounted = false;
-  const isMob = () => innerWidth <= 767, rowH = () => isMob() ? 88 : 50;
+  const isMob = () => innerWidth <= 767, rowH = () => isMob() ? 96 : innerWidth <= 1199 ? 60 : 50;
   const ST_IS = { out: p => p.state === 'out', selling: p => p.state === 'selling', nosrc: p => p.state === 'nosrc', off: p => p.state === 'off', loss: p => p.loss, risk: p => p.risk, chg: p => p.src && p.src.d, own: p => p.own };
   const nf = () => (F.st ? 1 : 0) + (F.cat ? 1 : 0) + (F.sup ? 1 : 0);
 
@@ -63,8 +63,8 @@
 
   function rowMenu(btn, id) {
     const p = ST.byP.get(id); if (!p) return;
-    CP.menuPop(btn, [{ a: 'edit', i: 'pencil', t: 'Sửa' }, { a: 'attach', i: 'plus', t: 'Thêm nguồn' }, { a: 'stock', i: 'key', t: 'Nhập tài khoản' }, '-', { a: 'del', i: 'trash', t: 'Xóa', danger: true }], a => {
-      if (a === 'edit') CP.editProduct(id); else if (a === 'attach') CP.editProduct(id, 'pick'); else if (a === 'stock') CP.editProduct(id, 'stock');
+    CP.menuPop(btn, [{ a: 'edit', i: 'pencil', t: 'Sửa' }, { a: 'attach', i: 'plus', t: 'Thêm nguồn' }, { a: 'stock', i: 'key', t: 'Nhập tài khoản' }, { a: 'link', i: 'link', t: 'Sao chép liên kết' }, '-', { a: 'del', i: 'trash', t: 'Xóa', danger: true }], a => {
+      if (a === 'edit') CP.editProduct(id); else if (a === 'attach') CP.editProduct(id, 'pick'); else if (a === 'stock') CP.editProduct(id, 'stock'); else if (a === 'link') copyTxt(SITE() + '/#shop/' + id);
       else if (a === 'del') confirmBox({ title: 'Xóa ' + p.name + '?', body: 'Sản phẩm đã có đơn sẽ được lưu trữ. Mặt hàng nguồn vẫn còn ở trang Nguồn.', ok: 'Xóa', danger: true, onOk: async () => { if (await CP.act(() => CP.api('DELETE', '/api/admin/products/' + id), 'Đã xóa sản phẩm')) CP.loadProducts(true); } });
     });
   }
@@ -79,7 +79,7 @@
     el.innerHTML = `<div class="card cp-card cp-pg"><div class="cp-hdr"><h2>Sản phẩm</h2><span class="ed-cnt" id="cpPCount"></span><div class="cp-search">${ic('search', 16)}<input id="cpPQ" type="text" placeholder="Tìm sản phẩm" aria-label="Tìm sản phẩm" autocomplete="off"></div><div class="cp-cbs" id="cpPCb"></div>
 <div class="cp-tools"><button type="button" class="btn btn-ghost" data-guard>${ic('shield-check', 16)}<span>Quy tắc</span></button><button type="button" class="btn ed-add" data-goto="sources">${ic('truck', 16)}<span>Nguồn</span></button></div></div>
 <div class="cp-grid"><div class="cp-gh" id="cpPHead"></div><div class="cp-gb" id="cpPBody"></div></div>
-<div class="cp-bulk" id="cpPBulk"><b id="cpPSel"></b><span class="cp-fill"></span><button type="button" class="btn btn-ghost" data-b="rule" aria-haspopup="menu">${ic('percent', 16)}<span class="cp-lbl">Giá bán</span></button><button type="button" class="btn btn-ghost" data-b="show">${ic('circle-play', 16)}<span class="cp-lbl">Bật bán</span></button><button type="button" class="btn btn-ghost" data-b="hide">${ic('circle-pause', 16)}<span class="cp-lbl">Tắt bán</span></button><button type="button" class="btn btn-ghost cp-tx-del" data-b="delete" aria-label="Xóa">${ic('trash', 16)}<span class="cp-lbl">Xóa</span></button><button type="button" class="cp-act" data-b="clear" aria-label="Bỏ chọn">${ic('x', 16)}</button></div></div>`;
+<div class="cp-bulk" id="cpPBulk"><b id="cpPSel"></b><span class="cp-fill"></span><button type="button" class="btn btn-ghost" data-b="rule" aria-haspopup="menu">${ic('percent', 16)}<span class="cp-lbl">Giá bán</span></button><button type="button" class="btn btn-ghost" data-b="set" aria-haspopup="menu">${ic('settings', 16)}<span class="cp-lbl">Thiết lập</span></button><button type="button" class="btn btn-ghost" data-b="show">${ic('circle-play', 16)}<span class="cp-lbl">Bật bán</span></button><button type="button" class="btn btn-ghost" data-b="hide">${ic('circle-pause', 16)}<span class="cp-lbl">Tắt bán</span></button><button type="button" class="btn btn-ghost cp-tx-del" data-b="delete" aria-label="Xóa">${ic('trash', 16)}<span class="cp-lbl">Xóa</span></button><button type="button" class="cp-act" data-b="clear" aria-label="Bỏ chọn">${ic('x', 16)}</button></div></div>`;
     mounted = true;
     $('#cpPQ').addEventListener('input', CP.debounce(e => { F.q = e.target.value; paint(); }, 120));
     el.addEventListener('click', e => {
@@ -89,7 +89,7 @@
       const cb = t.closest('[data-cb]'); if (cb) { const k = cb.dataset.cb; CP.comboPop(cb, combos().find(c => c.id === k), F[k], v => { F[k] = k === 'sup' ? +v : v; save(); paint(); }); return; }
       const hs = t.closest('[data-hist]'); if (hs) { CP.history(hs, +hs.dataset.hist); return; }
       if (so) { F.sort = CP.nextSort(F.sort, so.dataset.srt); save(); paint(); return; }
-      if (b) { const a = b.dataset.b; if (a === 'rule') { CP.api('GET', '/api/admin/cat/rules').then(D => CP.menuPop(b, [{ a: '', i: 'percent', t: 'Quy tắc chung' }, ...D.rules.map(r => ({ a: r.id, i: 'percent', t: r.name })), '-', { a: '+', i: 'plus', t: 'Thêm quy tắc' }], v => { if (v === '+') CP.ruleEdit('new', { ...D, products: D.products.map(p => sel.has(p.id) ? { ...p, rid: 'new', own: '' } : p) }, () => sel.clear()); else bulkAct('rule', v); })).catch(CP.fail); return; } if (a === 'clear') sel.clear(); else bulkAct(a === 'show' ? 'show' : a === 'hide' ? 'hide' : 'delete'); if (a === 'clear') paint(); return; }
+      if (b) { const a = b.dataset.b; if (a === 'set') { CP.menuPop(b, [...CP.SHOWQ.map(([k, t, i]) => ({ a: 'qty:' + k, i, t })), '-', ...CP.WAYS.map(([k, t, i]) => ({ a: 'route:' + k, i, t }))], v => bulkAct(...v.split(':'))); return; } if (a === 'rule') { CP.api('GET', '/api/admin/cat/rules').then(D => CP.menuPop(b, [{ a: '', i: 'percent', t: 'Quy tắc chung' }, ...D.rules.map(r => ({ a: r.id, i: 'percent', t: r.name })), '-', { a: '+', i: 'plus', t: 'Thêm quy tắc' }], v => { if (v === '+') CP.ruleEdit('new', { ...D, products: D.products.map(p => sel.has(p.id) ? { ...p, rid: 'new', own: '' } : p) }, () => sel.clear()); else bulkAct('rule', v); })).catch(CP.fail); return; } if (a === 'clear') sel.clear(); else bulkAct(a === 'show' ? 'show' : a === 'hide' ? 'hide' : 'delete'); if (a === 'clear') paint(); return; }
       if (t.id === 'cpPAll') { t.checked ? sel.add(view.map(p => p.id)) : sel.clear(); vl && vl.repaint(); return; }
       if (!r) return; const id = +r.dataset.id, p = ST.byP.get(id); if (!p) return;
       if (t.closest('[data-sel]')) { sel.toggle(id, e.shiftKey, view.map(x => x.id)); vl.repaint(); return; }

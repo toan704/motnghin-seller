@@ -1,0 +1,8 @@
+{
+  "name": "motnghin-zalo",
+  "private": true,
+  "type": "module",
+  "description": "Cầu nối Zalo cá nhân cho web, do phần Python tự chạy và tự cài",
+  "engines": { "node": ">=18" },
+  "dependencies": { "zca-js": "2.4.0" }
+}

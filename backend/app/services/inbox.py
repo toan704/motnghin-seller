@@ -12,17 +12,24 @@ SUPPORT = "support"
 
 ADMIN_GROUP = {
     "order": "order",
+    "fail": "order",
+    "short": "order",
     "topup": "wallet",
+    "unmatched": "wallet",
     "bank": "wallet",
     "expired": "wallet",
-    "short": "order",
     "warranty": "support",
     "newuser": "customer",
     "cost": "cost",
+    "supplier": "source",
+    "stock": "source",
+    "risk": "source",
+    "security": "sys",
+    **dict.fromkeys(("team_new", "team_soon", "team_fund"), "team"),
 }
-REPEAT = {"short", "bank", "risk"}
+REPEAT = {"short", "bank", "risk", "supplier", "stock"}
 USER_GROUP = {"welcome": "account", "order": "order", "topup": "wallet", "warranty": "support", "restock": "shop"}
-ADMIN_LINK = {"order": "orders", "wallet": "tx", "support": "sup", "customer": "users", "cost": "products"}
+ADMIN_LINK = {"order": "orders", "wallet": "tx", "support": "sup", "customer": "users", "cost": "products", "source": "sources", "sys": "log", "team": "team"}
 USER_LINK = {"order": "history", "wallet": "topup", "support": "support", "shop": "shop", "account": "account"}
 
 DEFAULT_PREFS: Dict[str, Any] = {

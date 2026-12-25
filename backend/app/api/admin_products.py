@@ -126,6 +126,7 @@ async def adm_product_put(pid: int, r: Request):
         "accent": str,
         "icon": str,
         "sold_mode": str,
+        "show_mode": str,
         "sold_base": int,
         "sold_min": int,
         "sold_max": int,
@@ -140,6 +141,8 @@ async def adm_product_put(pid: int, r: Request):
                 if not v or db.one("SELECT 1 FROM products WHERE sku=? AND id<>?", (v, pid)):
                     raise BizError(400, "SKU trống hoặc đã dùng")
             if k in ("retail_mode",) and v not in ("rule", "pct", "fixed"):
+                continue
+            if k == "show_mode" and v not in ("", "wallet", "exact"):
                 continue
             if k == "sold_mode" and v not in ("real", "sim"):
                 continue
@@ -352,6 +355,10 @@ async def adm_product_bulk(r: Request):
             db.ex("UPDATE products SET retail_mode='pct', retail_pct=? WHERE id=?", (float(val), pid))
         elif act == "rule":
             db.ex("UPDATE products SET retail_mode='rule', price_rule=? WHERE id=?", (rid, pid))
+        elif act == "qty" and val in ("wallet", "exact"):
+            db.ex("UPDATE products SET show_mode=? WHERE id=?", (val, pid))
+        elif act == "route" and val in ("order", "cheap", "trust"):
+            db.ex("UPDATE products SET route=? WHERE id=?", (val, pid))
         elif act == "delete":
             _drop_product(pid)
     db.audit(a["username"], f"product.bulk.{act}", ",".join(map(str, ids[:30])), f"{len(ids)}|" + ", ".join(nm))

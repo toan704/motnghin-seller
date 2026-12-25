@@ -38,7 +38,7 @@ def r_weight(f, text, cfg):
 @rule('support-words')
 def r_sup_words(f, text, cfg):
     """D-155: mot bo tu cho ho tro: yeu cau ho tro, gui yeu cau, phan hoi, dong yeu cau."""
-    if not f.endswith('.js') or f.endswith(('icons.js', 'app.js', 'i18n.js')) or '/lang/' in f: return
+    if not f.endswith('.js') or f.endswith(('icons.js', 'app.js', 'i18n.js', 'admin/team.js')) or '/lang/' in f: return
     for m in re.finditer(r"[Tt]ạo phiếu|[Mm]ở phiếu|phiếu hỗ trợ|đóng phiên|[Cc]uộc trò chuyện|[Tt]rao đổi|khiếu nại|[Tt]rả lời|[Nn]hắn (?:tin|lại|thêm|cho)", text):
         if 'không trả lời' in text[max(0, m.start() - 8):m.end()].lower(): continue
         yield line_of(text, m.start()), f'"{m.group(0)}": dung yeu cau ho tro / phan hoi (D-155).'
@@ -299,6 +299,16 @@ def popup_bp(f, text, cfg):
     for m in re.finditer(r'@media\s*\(max-width:\s*(\d+)px\)\s*\{[^{}]*(?:\{[^{}]*\}[^{}]*)*?\.(?:modal-bg|drawer-bg)[^{}]*align-items:\s*flex-end', text):
         if int(m.group(1)) > 600:
             yield line_of(text, m.start()), 'popup dang nam duoi o rong >600px: tablet phai canh giua'
+
+
+@rule('tang-lop')
+def r_tang_lop(f, text, cfg):
+    """D-219: phan tu position: fixed duoi tang popup phai dung bien --z-*, khong go so (loi menu bi chat che)."""
+    if not f.endswith('.css') or f.endswith('app.css'): return
+    for m in re.finditer(r'\{([^{}]*position:\s*fixed[^{}]*)\}', text):
+        z = re.search(r'z-index:\s*(\d+)', m.group(1))
+        if z and int(z.group(1)) < 100:
+            yield line_of(text, m.start()), 'position: fixed voi z-index %s: dung --z-page, --z-dock, --z-rail, --z-full' % z.group(1)
 
 
 @rule('icon-exists')

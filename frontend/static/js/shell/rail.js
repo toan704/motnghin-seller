@@ -20,7 +20,7 @@ function renderRail() {
   const adm = S.tab === 'admin';
   document.body.classList.toggle('m-admin', adm); document.body.classList.toggle('m-shop', !adm);
   const t = (typeof OV !== 'undefined' && OV) ? OV.todo || {} : {};
-  const badge = { orders: (t.failed || 0) + (t.processing || 0), products: t.sup_err || 0, tx: t.bank || 0, sup: window.supNav ? supNav() : 0 };
+  const badge = { orders: (t.failed || 0) + (t.processing || 0), products: t.sup_err || 0, tx: t.bank || 0, sup: window.supNav ? supNav() : 0, zalo: window.zaloNav ? zaloNav() : 0, marketing: window.mailNav ? mailNav() : 0 };
   const go_ = a => a.replace(/^go\(/, 'railPick(this,');
   const it = (on, ico, lbl, act, n, cls) => `<button class="rl ${on ? 'on' : ''} ${cls || ''}" onclick="${go_(act)}" aria-label="${lbl}">${ic(ico, 16)}<span class="rl-t">${lbl}</span>${n ? `<i class="rl-n tnum">${n}</i>` : ''}</button>`;
   const nm = ($('#brandName') || {}).textContent || 'motnghin';
@@ -32,12 +32,13 @@ function renderRail() {
   h += `${tt}${ME && window.nfBell ? nfBell('rl-mbell') : ''}<button class="rl-burger" onclick="railToggle()" aria-label="Menu" aria-expanded="${RAIL_OPEN}">${RAIL_OPEN ? ic('x', 20) : BURGER}</button></div><div class="rl-panel">`;
   h += '<nav class="rl-nav">';
   if (adm) {
-    const G = [['', ['dash', 'biz']], ['Bán hàng', ['orders', 'tx', 'users', 'sup']], ['Kho hàng', ['products']], ['Hệ thống', ['cfg']]], one = k => { const x = ADM.find(a => a[0] === k); return x ? it(S.adm === k, x[2], x[1], `go('admin','${k}')`, badge[k]) : ''; }, in_ = G.flatMap(g => g[1]);
+    const G = [['', ['dash', 'biz']], ['Bán hàng', ['orders', 'tx', 'users', 'marketing', 'sup', 'zalo']], ['Kho hàng', ['products']], ['Hệ thống', ['cfg']]], one = k => { const x = ADM.find(a => a[0] === k); return x ? it(S.adm === k, x[2], x[1], `go('admin','${k}')`, badge[k]) : ''; }, in_ = G.flatMap(g => g[1]);
     h += G.map(([t, l], i) => (t ? `<div class="rl-g">${t}</div>` : '') + l.map(one).join('') + (i === 2 ? ADM.filter(a => !in_.includes(a[0])).map(a => one(a[0])).join('') : '')).join('');
   } else {
     h += it(S.tab === 'shop', 'bag', 'Cửa hàng', "go('shop')");
     if (ME) h += it(S.tab === 'history', 'file', 'Lịch sử', "go('history')");
     if (ME && !isA) h += it(S.tab === 'support', 'headset', 'Hỗ trợ', "go('support')", window.supNav ? supNav() : 0);
+    if (ME && !isA && ME.zalo) h += it(S.tab === 'zalo', 'message-circle', 'Zalo', "go('zalo')", window.zaloNav ? zaloNav() : 0);
     if (ME) h += it(S.tab === 'topup', 'credit-card', 'Nạp tiền', "go('topup')");
     if (ME && PUB && PUB.api) h += it(S.tab === 'api', 'code', 'Tài liệu API', "go('api')");
     if (isA) h += it(false, 'shield', 'Quản trị', "go('admin',S.adm||'dash')", 0, 'rl-mob rl-adm');

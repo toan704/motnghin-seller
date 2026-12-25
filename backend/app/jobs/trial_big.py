@@ -9,6 +9,7 @@ from typing import Any, Dict, List
 
 from app.core import database as db
 from app.core import security
+from app.core.text import strip_accents
 from app.jobs import trial_data as td
 from app.services import supwallet
 from app.services.catalog import guess_category
@@ -16,6 +17,15 @@ from app.services.catalog import guess_category
 H, D = 3600, 86400
 MANY = "thu_nhieudon"
 # tên nguồn, số dư (nguồn đang dùng được tính lại theo sức mua), tình trạng, tỷ lệ lỗi giao, tỷ lệ bảo hành, lượng mua (0 là chưa dùng)
+_T = lambda p, r="", n="": {"p": p, "r": r, "note": n}
+SPECS = {
+    "Kho Sao Mai": [_T("capcut", "good", "Gói 30 ngày, giao trong 5 giây, đổi mới nhanh"), _T("canva", "good", "Pro 1 tháng, dùng chung 5 người")],
+    "Tổng Kho Hà Thành": [_T("canva", "good", "Pro 3 tháng ổn, gói 7 ngày hay hết"), _T("netflix")],
+    "An Phát Digital": [_T("capcut", "wait", "Đang dùng thử gói 7 ngày"), _T("chatgpt", "good", "Plus 1 tháng, chính chủ")],
+    "Key Nhanh 247": [_T("youtube", "good", "Gia đình 1 năm"), _T("spotify", "good")],
+    "Fast Sub": [_T("canva", "weak", "Rớt gói sau 9 ngày, đổi chậm")],
+    "Đại Lý Số Miền Nam": [_T("chatgpt"), _T("claude")],
+}
 SUPS = [
     ("Kho Sao Mai", 48250000, "ok", 0.01, 0.01, 10), ("Tổng Kho Hà Thành", 12700000, "ok", 0.03, 0.03, 9), ("An Phát Digital", 6340000, "ok", 0.02, 0.02, 8), ("Key Nhanh 247", 940000, "ok", 0.05, 0.04, 8),
     ("Bình Minh Account", 21500000, "ok", 0.02, 0.05, 7), ("Đại Lý Số Miền Nam", 3180000, "ok", 0.22, 0.06, 6), ("Premium House", 8800000, "ok", 0.04, 0.16, 6), ("Mây Xanh Store", 150000, "ok", 0.03, 0.02, 5),
@@ -27,12 +37,39 @@ APPS = ["ChatGPT Plus", "Claude Pro", "Gemini Advanced", "Canva Pro", "CapCut Pr
 TERMS = [("7 ngày", 0.35, 5), ("3 tháng", 2.7, 60), ("6 tháng", 5.0, 120)]
 HO = ["Nguyễn", "Trần", "Lê", "Phạm", "Hoàng", "Vũ", "Đặng", "Bùi", "Đỗ", "Ngô", "Dương", "Lý"]
 DEM = ["Văn", "Thị", "Minh", "Thu", "Quốc", "Ngọc", "Gia", "Thanh", "Đức", "Hải"]
+HOT = [16, 9, 6, 10, 15, 12, 5, 9, 7, 3, 3, 2, 2, 2, 2, 2]  # sức mua theo thứ tự APPS
+HOUR = [2, 1, 1, 1, 1, 1, 2, 4, 6, 8, 8, 8, 7, 6, 6, 7, 7, 7, 8, 11, 14, 15, 11, 6]  # khách mua đông buổi tối
+NOTES = ["", "", "", "", "Khách quen, hay mua buổi tối", "Khách giới thiệu từ nhóm Zalo", "Thích gói năm, nhớ báo trước khi hết hạn", "Mua cho công ty, cần giao nhanh", "Từng xin hoàn tiền hai lần, kiểm tra kỹ"]
+TALK = [
+    ("replace", "Tài khoản báo sai mật khẩu.", ["Shop ơi mình nhập đúng rồi mà vẫn báo sai mật khẩu ạ.", "Bạn thử chép lại từ mục Lịch sử, tránh dính dấu cách ở cuối giúp chúng tôi nhé.", "Mình chép lại vẫn không được.", "Chúng tôi đã kiểm tra và đổi tài khoản mới, bạn vào Lịch sử để lấy."]),
+    ("replace", "Bị đăng xuất sau vài phút.", ["Mình đang xem thì bị văng ra, vào lại được 5 phút lại văng.", "Bạn đang dùng trên mấy thiết bị?", "Mình dùng 1 cái laptop thôi.", "Tài khoản đã được làm mới, bạn đăng nhập lại giúp."]),
+    ("refund", "Đăng nhập được nhưng không có gói Pro.", ["Vào được nhưng vẫn là bản miễn phí, mình cần gấp nên xin hoàn tiền.", "Chúng tôi xin lỗi vì bất tiện, đang kiểm tra với bộ phận kho.", "Dạ nhanh giúp mình với."]),
+    ("replace", "Gói hết hạn sớm hơn mô tả.", ["Mình mua gói 3 tháng mà mới 5 tuần đã báo hết hạn.", "Bạn gửi giúp ảnh màn hình phần gói đăng ký nhé.", "Mình gửi rồi đó ạ."]),
+    ("replace", "Máy báo vượt quá số thiết bị.", ["Netflix báo quá số thiết bị, mình chưa xem được.", "Bạn chọn đúng hồ sơ có tên trong đơn, mỗi khách một hồ sơ riêng.", "À được rồi, cảm ơn shop."]),
+    ("replace", "Tôi không thấy mã kích hoạt.", ["Mã kích hoạt nằm ở đâu vậy ạ?", "Bạn mở đơn, bấm Hướng dẫn, mã nằm ở dòng thứ hai."]),
+]
 TEN = ["An", "Bình", "Chi", "Dũng", "Giang", "Hà", "Hương", "Khánh", "Lan", "Linh", "Long", "Mai", "Nam", "Nga", "Phong", "Quân", "Sơn", "Thảo", "Trang", "Tú", "Vy", "Yến"]
-ASK = ["Tài khoản báo sai mật khẩu.", "Đăng nhập được nhưng không có gói Pro.", "Bị đăng xuất sau vài phút.", "Gói hết hạn sớm hơn mô tả.", "Máy báo vượt quá số thiết bị.", "Tôi không thấy tài khoản trong đơn."]
 
 
 def exists() -> bool:
     return bool(db.one("SELECT 1 FROM users WHERE username=?", (MANY,)))
+
+
+def when(rnd: random.Random, now: int, ago: int) -> int:
+    """Giờ mua giống thật: càng gần đây càng đông, cuối tuần nhỉnh hơn, tối đông hơn sáng."""
+    while True:
+        back = ago * (1 - rnd.random() ** 0.62)
+        t = time.localtime(now - int(back * D))
+        if t.tm_wday not in (4, 5, 6) and rnd.random() < 0.18:
+            continue
+        ts = int(time.mktime((t.tm_year, t.tm_mon, t.tm_mday, rnd.choices(range(24), HOUR)[0], rnd.randint(0, 59), rnd.randint(0, 59), 0, 0, -1)))
+        if now - ago * D + 5 * H < ts < now - 420:
+            return ts
+
+
+def _login(full: str, i: int, rnd: random.Random) -> str:
+    w = strip_accents(full).lower().split()
+    return "thu_" + rnd.choice([w[-1] + w[0], w[1] + w[-1], w[-1] + "." + w[0], w[0] + w[1] + w[-1]]) + str(rnd.choice([i, 1990 + i % 17, f"{i:03d}"]))
 
 
 def _goods(c, now: int, rnd: random.Random):
@@ -40,8 +77,8 @@ def _goods(c, now: int, rnd: random.Random):
     sup: List[Dict[str, Any]] = []
     for i, (name, bal, st, fail, war, w) in enumerate(SUPS):
         sid = c.execute(
-            "INSERT INTO suppliers(name, kind, base_url, enabled, priority, poll_sec, warn_balance, balance, status, last_error, last_sync, latency_ms, created_at) VALUES(?,'trial',?,1,?,300,500000,?,?,?,?,?,?)",
-            (name, "down" if st == "err" else "", top + i + 1, bal, st, "Không kết nối được máy chủ nguồn" if st == "err" else "", now, rnd.randint(80, 900), now - rnd.randint(85, 110) * D),
+            "INSERT INTO suppliers(name, kind, base_url, enabled, priority, poll_sec, warn_balance, balance, status, last_error, last_sync, latency_ms, created_at, tags) VALUES(?,'trial',?,1,?,300,500000,?,?,?,?,?,?,?)",
+            (name, "down" if st == "err" else "", top + i + 1, bal, st, "Không kết nối được máy chủ nguồn" if st == "err" else "", now, rnd.randint(80, 900), now - rnd.randint(85, 110) * D, json.dumps(SPECS.get(name, []), ensure_ascii=False)),
         ).lastrowid
         sup.append({"id": sid, "fail": fail, "war": war, "w": w})
         for _ in range(rnd.randint(0, 9) if w else 0):
@@ -97,6 +134,7 @@ def create(users: int = 160, seed: int = 77) -> Dict[str, Any]:
 
     def order(c, b, ts: int, g: Dict[str, Any], qty: int, ch: str) -> None:
         s, iid, cost = rnd.choices(g["items"], [x[0]["w"] for x in g["items"]])[0]
+        b.last_buy = max(getattr(b, "last_buy", 0), ts)
         total = g["price"] * qty
         if b.bal < total:
             amt = max(b.step, 20000)
@@ -114,44 +152,65 @@ def create(users: int = 160, seed: int = 77) -> Dict[str, Any]:
         if not ok:
             b.tx(total, "refund", code, "Đơn không xử lý được", ts + 6)
         c.execute("INSERT INTO order_parts(order_id, supplier_id, item_id, ref, qty, unit_cost, ext_code, status, attempts, error, created_at) VALUES(?,?,?,?,?,?,?,?,1,?,?)", (oid, s["id"], iid, f"{code}-1", qty, cost, f"THU-{ts}-{rnd.randint(1000, 9999)}", "ok" if ok else "failed", "" if ok else rnd.choice(["Nguồn từ chối đơn", "Hết hàng ở nguồn", "Hết thời gian chờ"]), ts))
+        if ok and len(g["items"]) > 1 and rnd.random() < 0.05:  # nguồn đầu lỗi, tự chuyển nguồn khác vẫn giao đủ
+            x = next(z for z in g["items"] if z[1] != iid)
+            c.execute("INSERT INTO order_parts(order_id, supplier_id, item_id, ref, qty, unit_cost, ext_code, status, attempts, error, created_at) VALUES(?,?,?,?,?,?,'','failed',2,?,?)", (oid, x[0]["id"], x[1], f"{code}-0", qty, x[2], rnd.choice(["Hết hàng ở nguồn", "Hết thời gian chờ"]), ts))
+        if ch == "api":
+            c.execute("UPDATE orders SET client_ref=? WHERE id=?", (f"DH{10000 + oid}", oid))
         steps = [("info", f"Tạo đơn {qty} × {vnd(g['price'])} qua {'API' if ch == 'api' else 'web'}, trừ ví {vnd(total)}")] + ([("ok", f"Nhận {got} tài khoản"), ("ok", "Hoàn tất")] if ok else [("error", "Nguồn từ chối đơn"), ("warn", f"Hoàn {vnd(total)} vào ví khách"), ("error", "Đơn thất bại")])
         c.executemany("INSERT INTO order_events(order_id, at, level, msg) VALUES(?,?,?,?)", [(oid, ts + i * 1.4, lv, m) for i, (lv, m) in enumerate(steps)])
         if ok:
             c.execute("UPDATE products SET sold=sold+? WHERE id=?", (got, g["id"]))
         if ok and rnd.random() < s["war"] * (3 if b.many else 1):
-            at = min(now - 600, ts + rnd.randint(2, 90) * H)
+            at = ts + rnd.randint(1, 70) * H
+            if at > now - 1200:
+                return
             st = "pending" if now - at < 3 * D else rnd.choice(["done", "done", "done", "rejected", "cancelled"])
-            ask, end = rnd.choice(ASK), min(now - 60, at + rnd.randint(1, 20) * H)
-            note = {"done": "Đã hướng dẫn, tài khoản hoạt động bình thường.", "rejected": "Thông tin tài khoản đã bị thay đổi sau khi giao."}.get(st, "")
-            cid = c.execute("INSERT INTO warranty_claims(order_id, user_id, kind, qty, reason, status, resolution, admin_note, actor, created_at, resolved_at, user_seen, admin_seen) VALUES(?,?,'replace',1,?,?,?,?,?,?,?,?,?)", (oid, b.uid, ask, st, "solved" if st == "done" else "", note, "admin" if note else "", at, 0 if st == "pending" else end, now, 0 if st == "pending" else now)).lastrowid
-            say = [("user", ask, at), ("sys", "Chúng tôi đã tiếp nhận yêu cầu đổi sản phẩm mới. Thường có kết quả trong vài giờ đến 1 ngày làm việc, bạn theo dõi ngay tại đây.", at + 1)] + ([("admin", note, end)] if note else [("sys", "Yêu cầu đã được hủy.", end)] if st == "cancelled" else [])
+            want, ask, chat = rnd.choice(TALK)
+            end = min(now - 60, at + rnd.randint(1, 20) * H)
+            note = {"done": "Đã hướng dẫn, tài khoản hoạt động bình thường.", "rejected": "Thông tin tài khoản đã bị thay đổi sau khi giao nên không thuộc diện bảo hành."}.get(st, "")
+            cut = rnd.randint(1, len(chat)) if st == "pending" else 1 if st == "cancelled" else len(chat)
+            say, t = [("user", chat[0], at), ("sys", "Chúng tôi đã tiếp nhận yêu cầu. Thường có kết quả trong vài giờ đến 1 ngày làm việc, bạn theo dõi ngay tại đây.", at + 1)], at
+            for k, m in enumerate(chat[1:cut], 1):
+                t = min(now - 90, t + rnd.randint(4, 95) * 60)
+                say.append(("admin" if k % 2 else "user", m, t))
+            end = max(end, t + 60)
+            say += [("admin", note, end)] if st == "rejected" else [("sys", "Yêu cầu đã được hủy.", end)] if st == "cancelled" else []
+            seen = 0 if st == "pending" and say[-1][0] != "admin" else now
+            cid = c.execute("INSERT INTO warranty_claims(order_id, user_id, kind, qty, reason, status, resolution, admin_note, actor, created_at, resolved_at, user_seen, admin_seen) VALUES(?,?,?,1,?,?,?,?,?,?,?,?,?)", (oid, b.uid, want, ask, st, "solved" if st == "done" else "", note, "admin" if note else "", at, 0 if st == "pending" else end, now, seen)).lastrowid
             c.executemany("INSERT INTO claim_msgs(claim_id, sender, text, created_at) VALUES(?,?,?,?)", [(cid, *x) for x in say])
 
     orders0 = db.one("SELECT COUNT(*) n FROM orders")["n"]
     for i in range(users + 1):
         many = i == 0
-        name = MANY if many else f"thu_k{i:03d}"
-        full = "Khách Nhiều Đơn" if many else f"{rnd.choice(HO)} {rnd.choice(DEM)} {rnd.choice(TEN)}"
+        full = "Võ Thành Đạt" if many else f"{rnd.choice(HO)} {rnd.choice(DEM)} {rnd.choice(TEN)}"
+        name = MANY if many else _login(full, i, rnd)
+        shop = many or rnd.random() < 0.1  # khách mua để bán lại: số lượng lớn, phần nhiều gọi qua API
         ago = 88 if many else rnd.choice([3, 8, 15, 30, 45, 60, 75, 85])
         n = 420 if many else rnd.choice([0, 1, 2, 3, 5, 8, 12, 20, 35, 60, 90])
         last = now - rnd.randint(1, 50) * H
         # mỗi khách một lượt ghi ngắn, web vẫn dùng bình thường trong lúc nạp dữ liệu
         with db.tx() as c:
             uid = c.execute(
-                "INSERT INTO users(username, pass_hash, pass_plain, phone, role, balance, blocked, note, created_at, last_seen, last_login, login_count, last_ip, email, email_verified, mail_off, full_name) VALUES(?,?,?,?,'user',0,0,'Dữ liệu thử',?,?,?,?,?,?,1,1,?)",
-                (name, pw, seal, f"09{rnd.randint(10**7, 10**8 - 1)}", now - ago * D, last, last, rnd.randint(1, 90), "113.161.8.8", f"{name.replace('thu_', 'thu.')}@example.com", full),
+                "INSERT INTO users(username, pass_hash, pass_plain, phone, role, balance, blocked, note, created_at, last_seen, last_login, login_count, last_ip, email, email_verified, mail_off, full_name) VALUES(?,?,?,?,'user',0,0,?,?,?,?,?,?,?,1,1,?)",
+                (name, pw, seal, f"0{rnd.choice([3, 7, 8, 9])}{rnd.randint(10**7, 10**8 - 1)}", "Nhập hàng bán lại, ưu tiên giữ hàng" if shop else rnd.choice(NOTES), now - ago * D, last, last, rnd.randint(1, 90), "113.161.8.8", f"{name.replace('thu_', 'thu.')}@example.com", full),
             ).lastrowid
             for j in range(40 if many else rnd.randint(1, 4)):
                 dev, os_, br = rnd.choice([("Điện thoại", "iOS", "Safari"), ("Điện thoại", "Android", "Chrome"), ("Máy tính", "Windows", "Chrome"), ("Máy tính", "macOS", "Safari")])
                 c.execute("INSERT INTO login_log(user_id, at, ip, ua, device, os, browser, country, region) VALUES(?,?,?,?,?,?,?,'Vietnam',?)", (uid, last - j * rnd.randint(5, 40) * H, f"113.{rnd.randint(160, 190)}.{rnd.randint(1, 250)}.{rnd.randint(1, 250)}", f"{br} {os_}", dev, os_, br, rnd.choice(["TP. Hồ Chí Minh", "Hà Nội", "Đà Nẵng", "Cần Thơ"])))
             b = td._Book(c, uid, now - ago * D, rnd.choice([20000, 50000, 100000, 200000, 500000]) if not many else 200000, w, rnd)
             b.many = many
+            taste = rnd.choices(goods, [HOT[i // 3] for i in range(len(goods))], k=3)  # khách hay mua lại đúng món quen
             for _ in range(n):
-                t = now - rnd.randint(H, max(2 * H, ago * D - 5 * H))
-                b.at(t, lambda ts, g=rnd.choice(goods), q=rnd.choice([1, 1, 1, 1, 2, 3, 5]), ch="api" if rnd.random() < 0.12 else "web": order(c, b, ts, g, q, ch))
+                t = when(rnd, now, ago)
+                g = rnd.choice(taste) if rnd.random() < 0.62 else rnd.choices(goods, [HOT[i // 3] for i in range(len(goods))])[0]
+                b.at(t, lambda ts, g=g, q=rnd.choice([1, 2, 3, 5, 5, 10]) if shop else rnd.choices([1, 2, 3], [86, 10, 4])[0], ch="api" if shop and rnd.random() < 0.7 else "web": order(c, b, ts, g, q, ch))
             for _ in range(12 if many else rnd.choice([0, 0, 1])):
                 b.at(now - rnd.randint(1, ago * 24 - 1) * H, lambda ts: b.topup(rnd.choice([50000, 100000, 200000]), ts, "expired"))
             b.run()
+            if getattr(b, "last_buy", 0):
+                seen = min(now - 60, max(last, b.last_buy + rnd.randint(1, 30) * 60))
+                c.execute("UPDATE users SET last_seen=?, last_login=? WHERE id=?", (seen, b.last_buy - rnd.randint(1, 12) * 60, uid))
     # số dư ví nguồn theo sức mua thật của tuần qua: đa số đủ một đến năm tuần, vài nguồn sắp hết
     for i, (name, bal, *_x) in enumerate(SUPS):
         s = db.one("SELECT id FROM suppliers WHERE kind='trial' AND name=?", (name,))
@@ -160,6 +219,9 @@ def create(users: int = 160, seed: int = 77) -> Dict[str, Any]:
             days = [21, 26, 14, 1.6, 33, 9, 18, 3.2, 12, 40, 11, 24, 30, 5, 16, 28, 2.4][i]
             db.ex("UPDATE suppliers SET balance=? WHERE id=?", (round(week / 7 * days / 10000) * 10000, s["id"]))
     td.wallets()
+    from app.jobs import trial_team
+
+    trial_team.create()
     n = db.one("SELECT COUNT(*) n FROM orders")["n"] - orders0
     db.audit("system", "trial.big", "", f"{users + 1} khách, {n} đơn, {len(SUPS)} nguồn")
     return {"created": True, "orders": n}

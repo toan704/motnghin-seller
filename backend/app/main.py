@@ -13,15 +13,19 @@ from app.api import (
     admin_catalog,
     admin_content,
     admin_help,
+    admin_domain,
     admin_mail,
+    admin_mailbox,
+    admin_marketing,
     admin_orders,
     admin_products,
     admin_reports,
     admin_settings,
-    admin_share,
+    admin_team,
     admin_suppliers,
     admin_system,
     admin_users,
+    admin_zalo,
     notifs,
     orders,
     pages,
@@ -41,6 +45,9 @@ from app.jobs import scheduler, seed
 async def _lifespan(_app):
     await _startup()
     yield
+    from app.services.zalo.bridge import bridge
+
+    bridge.stop()
 
 
 app = FastAPI(title="motnghin", docs_url=None, redoc_url=None, openapi_url=None, lifespan=_lifespan)
@@ -126,6 +133,12 @@ async def _startup() -> None:
 
     supwallet.backfill()
     scheduler.start()
+    from app.services.marketing import mailbox
+
+    app.state.mailbox = asyncio.create_task(mailbox.loop())
+    from app.services.zalo import hub
+
+    hub.boot()
 
 
 for module in (
@@ -138,9 +151,12 @@ for module in (
     webhooks,
     warranty,
     admin_reports,
-    admin_share,
+    admin_team,
     admin_system,
+    admin_domain,
     admin_mail,
+    admin_mailbox,
+    admin_marketing,
     admin_orders,
     admin_products,
     admin_catalog,
@@ -148,6 +164,7 @@ for module in (
     admin_help,
     admin_suppliers,
     admin_users,
+    admin_zalo,
     admin_bank,
     admin_settings,
     partner,

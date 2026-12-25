@@ -2,8 +2,8 @@
 .sp-pg{overflow:hidden;gap:12px}.sp-pg>*{max-width:1120px}
 .sp-pg .sp{flex:1;min-height:0}
 .sp{display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;overflow:hidden;overflow:clip;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card)}
-#adm-sup .sp-card{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-#adm-sup .sp{flex:1;border:0;border-top:1px solid var(--border);border-radius:0}
+:is(#adm-sup,#adm-zalo) .sp-card{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+:is(#adm-sup,#adm-zalo) .sp{flex:1;border:0;border-top:1px solid var(--border);border-radius:0}
 .sp-l{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--border);background:var(--surface-soft)}
 .sp-lh{display:flex;gap:8px;padding:10px;border-bottom:1px solid var(--border)}
 .sp-lh .inp{flex:1;min-width:0;height:var(--h-ctrl)}
@@ -107,17 +107,17 @@ textarea.inp.sp-ta{max-height:120px;line-height:1.4}
   .sp{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
   .sp .sp-r{display:none}.sp.r .sp-l{display:none}.sp.r .sp-r{display:flex}
   .sp-back{display:inline-flex}
-  .sp.r{position:fixed;top:var(--rail-h,52px);left:0;right:0;bottom:0;z-index:30;height:auto}
+  .sp.r{position:fixed;top:var(--rail-h,52px);left:0;right:0;bottom:0;z-index:var(--z-page);height:auto}
   .sp-pg{padding:12px}
   #view-support.in-thread .pg-hd{display:none}
   #view-support.in-thread .sp-pg{padding:0}#view-support.in-thread .sp{border-radius:0;border-left:0;border-right:0}
-  #adm-sup.in-thread .card-hdr{display:none}
+  :is(#adm-sup,#adm-zalo).in-thread .card-hdr{display:none}
   .sp-mg{max-width:88%}
   .sp-h{padding:8px 10px}
   .sp-form{padding:12px}
   .sp-ab .btn{flex:1 1 calc(50% - 4px)}
 }
-#adm-sup .sp-card{overflow:clip}
+:is(#adm-sup,#adm-zalo) .sp-card{overflow:clip}
 
 .sp-pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .sp-pf .fg{margin:0}
@@ -278,8 +278,8 @@ textarea.inp.sp-ta{max-height:120px;line-height:1.4}
 .sp-mdl .sp-pa{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
 .sp-mdl .sp-pa .btn{width:auto}
 /* viền gọn: không viền đôi, không bóng nổi */
-#adm-sup .sp-card{box-shadow:none}
-#adm-sup .sp-card .sp{border:0;border-radius:0;box-shadow:none;border-top:1px solid var(--border)}
+:is(#adm-sup,#adm-zalo) .sp-card{box-shadow:none}
+:is(#adm-sup,#adm-zalo) .sp-card .sp{border:0;border-radius:0;box-shadow:none;border-top:1px solid var(--border)}
 .sp{box-shadow:none}
 .sp-hi{height:16px;line-height:16px;align-items:center}.sp-hi svg{display:block}
 .sp-h2{align-items:center}
@@ -448,7 +448,7 @@ textarea.inp.sp-ta{max-height:120px;line-height:1.4}
 /* iOS Safari: bàn phím mở thì khung chat bám đúng vùng nhìn thấy */
 @media (max-width:900px){
   .sp.r{top:var(--rail-h,52px);bottom:auto;height:calc(var(--vv-h,100dvh) - var(--rail-h,52px))}
-  html.kb .sp.r{top:var(--vv-t,0px);height:var(--vv-h,100dvh);z-index:2000}
+  html.kb .sp.r{top:var(--vv-t,0px);height:var(--vv-h,100dvh);z-index:var(--z-full)}
   html.kb{overflow:hidden}
   html.kb .sp-stw{display:none}
   .sp .inp,.sp textarea,.sp input{font-size:16px}
@@ -1667,9 +1667,9 @@ button.u-tile{cursor:pointer;transition:box-shadow .12s var(--ease-apple),border
 /* D-094: mobile cuon mot lan toan trang, khong long khung cuon; tab khong bi cat */
 @layer imp{
 @media (max-width:900px){
- #view-admin .page-wrap,#view-admin [id^="adm-"]:not(#adm-sup),#adm-biz .biz-main{overflow:visible;height:auto;max-height:none;flex:none}
- #view-admin [id^="adm-"]:not(#adm-sup) .card:not(.sp-card),#adm-biz .biz-main .card{height:auto;max-height:none;overflow:visible;flex:none}
- #view-admin [id^="adm-"]:not(#adm-sup) .tbl-wrap{overflow-y:visible;max-height:none;flex:none}
+ #view-admin .page-wrap,#view-admin [id^="adm-"]:not(:is(#adm-sup,#adm-zalo)),#adm-biz .biz-main{overflow:visible;height:auto;max-height:none;flex:none}
+ #view-admin [id^="adm-"]:not(:is(#adm-sup,#adm-zalo)) .card:not(.sp-card),#adm-biz .biz-main .card{height:auto;max-height:none;overflow:visible;flex:none}
+ #view-admin [id^="adm-"]:not(:is(#adm-sup,#adm-zalo)) .tbl-wrap{overflow-y:visible;max-height:none;flex:none}
  .utabs,.biz-sub,#adm-cfg .cfg-nav{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  .utabs::-webkit-scrollbar,.biz-sub::-webkit-scrollbar,#adm-cfg .cfg-nav::-webkit-scrollbar{display:none}
  .utabs button,.biz-sub button,#adm-cfg .cfg-nav button{flex:none;white-space:nowrap}

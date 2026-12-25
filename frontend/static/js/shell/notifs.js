@@ -5,7 +5,7 @@
   Object.defineProperty(NF, 'prefs', { get() { const n = (window.PUB && PUB.ops && PUB.ops.notif) || {}; return { on: true, popup: n.popup !== false, sound: n.sound !== false, volume: n.volume == null ? 60 : +n.volume, groups: {} }; } });
   const isA = () => !!(ME && ME.role === 'admin');
   const GU = [['order', 'Đơn hàng', 'file'], ['wallet', 'Ví', 'wallet'], ['support', 'Hỗ trợ', 'headset'], ['shop', 'Cửa hàng', 'shopping-bag'], ['account', 'Tài khoản', 'user']];
-  const GA = [['order', 'Đơn hàng', 'file'], ['wallet', 'Ví và nạp tiền', 'wallet'], ['support', 'Hỗ trợ', 'headset'], ['customer', 'Khách hàng', 'users'], ['cost', 'Giá nhập', 'tag']];
+  const GA = [['order', 'Đơn hàng', 'file'], ['wallet', 'Ví và nạp tiền', 'wallet'], ['support', 'Hỗ trợ', 'headset'], ['customer', 'Khách hàng', 'users'], ['cost', 'Giá nhập', 'tag'], ['source', 'Nguồn và kho', 'truck'], ['team', 'Làm việc nhóm', 'calendar'], ['sys', 'Bảo mật', 'shield']];
   const groups = () => isA() ? GA : GU;
   const gInfo = k => groups().concat(GU, GA).find(g => g[0] === k) || [k, 'Khác', 'bell'];
   const ago = t => {
@@ -61,7 +61,7 @@
   }
   function paintPage() {
     const m = document.getElementById('nfMain'); if (!m) return;
-    m.innerHTML = `<div class="pg-sh"><h3>Tất cả thông báo</h3></div>${cats()}<div class="nf-list nf-full">${list(500)}</div>${NF.more && NF.items.length >= 40 ? `<div class="nf-f"><button type="button" class="btn btn-ghost btn-sm" onclick="nfMore()">Xem thêm</button></div>` : ''}`;
+    m.innerHTML = `<div class="pg-sh"><h3>Tất cả thông báo</h3></div>${cats()}<div class="nf-list nf-full">${list(500)}</div>${NF.more && NF.items.length >= 40 ? kit.more('nfMore()') : ''}`;
   }
   const paintAll = () => { badge(); paintPanel(); paintPage(); };
 
@@ -85,7 +85,7 @@
   window.nfFilter = k => { NF.filter = k; paintPanel(); paintPage(); };
 
   function target(n) {
-    if (isA()) { if (n.link) go('admin', n.link); return; }
+    if (isA()) { const L = { sources: () => { go('admin', 'products'); setTimeout(() => CP.setView('sources'), 60); }, team: () => { go('admin', 'biz'); bizView('share'); teamSub(n.ref === 'team_fund' ? 'money' : 'cal'); }, log: () => { go('admin', 'cfg'); cfgGo('audit', 'log'); } }; if (L[n.link]) L[n.link](); else if (n.link) go('admin', n.link); return; }
     if (n.link === 'support') { go('support'); } else if (n.link) go(n.link);
   }
   window.nfOpen = id => {

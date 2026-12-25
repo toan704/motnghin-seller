@@ -26,10 +26,15 @@ Cập nhật 23/12/2026. Trái với luật cũ ở DECISIONS.md thì theo file 
 - Mỗi loại số một màu trên mọi trang: doanh thu xanh dương, lãi và tiền vào xanh lá, đơn và số lượng tím, khách xanh ngọc, ví vàng đậm, lỗi đỏ, còn lại màu chữ thường.
 - Thanh bên trắng, icon và chữ của mục đang chọn cùng màu. PC có ô cam nhạt trượt sang mục mới; điện thoại chỉ đổi màu chữ và icon, không ô nền.
 - Rê chuột: nền xám rất nhạt (`--hov-rl`), dưới 120ms. Ô bấm để sao chép thì không có hiệu ứng rê chuột.
-- Mỗi nguồn hàng một logo riêng (`kit.src`): khung bo nhỏ nền rất nhạt, hình cùng tông màu trầm, dùng giống nhau ở mọi màn. Không nền đặc, không màu rực, không icon trần nhiều màu.
+- Mỗi nguồn hàng một logo riêng (`kit.src`): ô bo góc màu tươi, hình khối đặc hai sắc trắng, nhìn một cái là phân biệt được. Dùng giống nhau ở mọi màn, không dùng lại kiểu nền nhạt tông trầm (chê mờ nhạt 24/12).
+- Bảng nào có tên sản phẩm thì có logo sản phẩm, có tên khách thì có avatar (ảnh Google, không có thì hình người có màu, cố định theo từng khách). Dùng `kit.prod`, `kit.user`, `kit.via`, `kit.code`, `kit.rank`.
+- Hạng khách: Kim cương, Vàng, Bạc, Chưa mua.
+- Bảng dài: cuộn tới đâu tải tới đó. Không nút Xem thêm, không đếm "đã hiện".
+- Gửi tin nhắn mượt như Telegram: tin hiện ngay lúc bấm, phần cũ đứng yên.
+- Mỗi cài đặt chỉ ở một nơi. Thứ thuộc từng sản phẩm thì nằm trong trang sửa sản phẩm.
 
 ## Tài liệu API
-- Dùng đúng Swagger UI bản gốc (D-205), khóa của khách nằm trên cùng, tạo xong tự điền vào Authorize.
+- Dùng đúng Swagger UI bản gốc (D-205), khóa của khách nằm trên cùng, tên trang bên trái, nút Tạo khóa API bên phải, mỗi tài khoản một khóa, gọi thử ngay tại chỗ.
 - Thao tác tạo (khóa API) chỉ một nút, bấm là xong. Không hỏi tên, quyền, địa chỉ IP hay thứ gì đoán được.
 
 - Icon trong nút phụ có màu theo việc: thêm xanh lá, xem sửa gửi xanh dương, tiền vàng đậm, xóa từ chối đỏ; chữ màu thường.

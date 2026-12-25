@@ -145,6 +145,7 @@
 .cp-undo { margin-left: 12px; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-m); text-decoration: underline; cursor: pointer; padding: 0; }
 
 /* Popup: có kích thước cuối ngay khung đầu, chỉ mờ dần, không phóng to */
+#modalMsg { z-index: 1010; } /* hộp hỏi luôn nằm trên popup đang mở (popup là 1000) */
 .modal-bg.cp-bg { align-items: center; justify-content: center; padding: 16px; transition: opacity 100ms ease; }
 .modal-bg.cp-bg .modal { display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; transform: none; opacity: 1; transition: none; will-change: auto; }
 .modal.cp-m { width: min(1040px, calc(100vw - 32px)); max-width: none; height: min(720px, calc(100dvh - 32px)); max-height: none; }

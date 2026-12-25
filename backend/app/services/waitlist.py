@@ -5,7 +5,6 @@ from app.core.errors import BizError
 from app.core.events import bus
 from app.integrations import mailer
 from app.services.catalog import catalog, sellable
-from app.services.notify import config_url
 
 
 def wait_add(user: Dict[str, Any], product_id: int, qty: int) -> None:

@@ -23,7 +23,7 @@ return out})()"""
 PAGES = {
  'guest': (None, ['go("shop")']),
  'cust': (('mau_thuhang', 'test1234'), ['go("shop")', 'go("history")', 'go("support")', 'go("topup")']),
- 'adm': (('admin', 'admin123'), [f'go("admin","{k}")' for k in ('dash', 'biz', 'tx', 'users', 'orders', 'sup', 'products', 'cfg')]),
+ 'adm': (('admin', 'admin123'), [f'go("admin","{k}")' for k in ('dash', 'biz', 'tx', 'users', 'marketing', 'orders', 'mail', 'sup', 'zalo', 'products', 'cfg')]),
 }
 def main():
     strict = '--strict' in sys.argv; agg = collections.OrderedDict(); n = 0

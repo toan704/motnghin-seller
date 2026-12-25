@@ -36,7 +36,7 @@ GOODS = [
 # tên, tên hiện, số ngày trước khi đăng ký, số đơn nền, mức nạp
 PEOPLE = [
     ("tatca", "Nguyễn Minh Anh", 74, 0, 500000), ("khachlon", "Trần Quốc Bảo", 72, 46, 2000000), ("khachkha", "Lê Thu Hà", 65, 24, 1000000), ("khachnho", "Phạm Gia Huy", 40, 5, 100000),
-    ("moi", "Đỗ Khánh Linh", 1, 0, 0), ("hetvi", "Vũ Hoàng Nam", 30, 4, 0), ("bikhoa", "Tài khoản bị khóa", 50, 3, 100000), ("lauroi", "Bùi Thanh Tâm", 74, 6, 200000),
+    ("moi", "Đỗ Khánh Linh", 1, 0, 0), ("hetvi", "Vũ Hoàng Nam", 30, 4, 0), ("bikhoa", "Trịnh Quốc Khánh", 50, 3, 100000), ("lauroi", "Bùi Thanh Tâm", 74, 6, 200000),
     ("baohanh", "Hoàng Đức Phúc", 45, 14, 500000), ("daily", "Đại lý Kho Số Sài Gòn", 60, 40, 2000000), ("google", "Ngô Bảo Châu", 20, 3, 200000), ("ten_rat_dai_de_thu_giao_dien", "Công Tằng Tôn Nữ Hoàng Thị Phương Anh", 25, 5, 200000),
     ("tuan", "Tuấn Phạm", 55, 15, 300000), ("vy", "Vy Shop", 52, 20, 500000), ("lananh", "Lan Anh", 47, 10, 200000), ("nam", "Hoàng Nam", 38, 12, 300000), ("mai", "Quỳnh Mai", 28, 7, 100000), ("hang", "Thu Hằng", 18, 6, 200000), ("long", "Bảo Long", 10, 5, 200000), ("ngoc", "Ngọc Linh", 6, 3, 100000),
 ]
@@ -108,7 +108,7 @@ def _pdf(t: str) -> bytes:
 def _goods(c, now: int, rnd: random.Random) -> Dict[str, Dict[str, Any]]:
     sup = {}
     top = c.execute("SELECT COALESCE(MAX(priority),0) m FROM suppliers").fetchone()["m"]
-    for i, (k, name, bal, url, st, err) in enumerate((("A", "Nguồn thử A", 15630000, "", "ok", ""), ("B", "Nguồn thử B ví sắp hết", 240000, "", "ok", ""), ("C", "Nguồn thử C mất kết nối", 900000, "down", "err", "Không kết nối được máy chủ nguồn"))):
+    for i, (k, name, bal, url, st, err) in enumerate((("A", "Kho Số Gia Bảo", 15630000, "", "ok", ""), ("B", "MMO Store 365", 240000, "", "ok", ""), ("C", "Tài Nguyên Số Hoàng Long", 900000, "down", "err", "Không kết nối được máy chủ nguồn"))):
         sup[k] = c.execute("INSERT INTO suppliers(name, kind, base_url, enabled, priority, poll_sec, warn_balance, balance, status, last_error, last_sync, latency_ms, created_at) VALUES(?,?,?,1,?,?,0,?,?,?,?,?,?)", (name, "trial", url, top + i + 1, 60, bal, st, err, now, 120 + i * 90, now - 80 * D)).lastrowid
     for k, ago, dur, kind, msg in (("A", 21, 1800, "down", "Không kết nối được máy chủ nguồn"), ("B", 9, 5400, "wallet", "Ví nguồn hết tiền"), ("B", 33, 14400, "auth", "Khóa API bị từ chối"), ("C", 0, 0, "down", "Không kết nối được máy chủ nguồn")):
         t = now - ago * D - 5 * H
@@ -365,6 +365,9 @@ def remove() -> Dict[str, Any]:
         c.execute(f"DELETE FROM suppliers WHERE id IN ({s(sids)})")
     for f in gone:
         f.unlink(missing_ok=True)
+    from app.jobs import trial_team
+
+    trial_team.remove()
     db.audit("system", "trial.remove", "", f"{len(ids)} khách")
     return {"removed": len(ids), "info": info}
 
@@ -379,7 +382,7 @@ def wait_demo() -> None:
     now = db.now()
     with db.tx() as c:
         top = c.execute("SELECT COALESCE(MAX(priority),0) m FROM suppliers").fetchone()["m"]
-        sid = c.execute("INSERT INTO suppliers(name, kind, base_url, enabled, priority, poll_sec, warn_balance, balance, status, last_sync, latency_ms, created_at) VALUES('Nguồn thử D ví còn ít','trial','',1,?,60,0,120000,'ok',?,140,?)", (top + 1, now, now - 20 * D)).lastrowid
+        sid = c.execute("INSERT INTO suppliers(name, kind, base_url, enabled, priority, poll_sec, warn_balance, balance, status, last_sync, latency_ms, created_at) VALUES('AI Key Việt','trial','',1,?,60,0,120000,'ok',?,140,?)", (top + 1, now, now - 20 * D)).lastrowid
         name = "Midjourney 1 tháng"
         pid = c.execute("INSERT INTO products(sku, name, category, description, status, enabled, retail_mode, retail_fixed, agent_mode, warranty_days, max_qty, created_at) VALUES(?,?,?,?,'active',1,'fixed',130000,'rule',30,20,?)", (WAIT_SKU, name, guess_category(name), "Tạo ảnh bằng AI, giao sau khi thanh toán.", now - 20 * D)).lastrowid
         iid = c.execute("INSERT INTO supplier_items(supplier_id, code, ext_id, title, cost, prev_cost, stock, present, first_seen, last_seen, need, use) VALUES(?,'OK-CHOVI','OK-CHOVI',?,95000,95000,40,1,?,?,'',1)", (sid, name, now, now)).lastrowid
@@ -424,10 +427,17 @@ def wallets() -> None:
 OLD_TEXT = [('Mua từ 2 để thử: ví nguồn chỉ đủ một, phần còn lại chờ nạp ví.', 'Tạo ảnh bằng AI, giao sau khi thanh toán.'), ('Giao đủ ngay. Hai nguồn, nguồn A hết thì tự lấy nguồn B.', 'Tài khoản giao ngay sau khi thanh toán.'), ('Giao đủ ngay, có đủ năm loại hướng dẫn: bài viết, ảnh, video, tệp và liên kết.', 'Giao ngay, có kèm hướng dẫn sử dụng.'), ('Nguồn từ chối đơn, tiền tự hoàn về ví ngay.', 'Nghe nhạc không quảng cáo.'), ('Kích hoạt trên email của khách. Đơn ở trạng thái đang xử lý khoảng 2 phút rồi hoàn tất.', 'Kích hoạt trên email của bạn, thường xong trong vài phút.'), ('Nguồn không phản hồi lần đầu, hệ thống tự thử lại và giao sau khoảng 30 giây.', 'Dùng đủ tính năng Pro trong 1 năm.'), ('Lãi mỏng, màn Kinh doanh sẽ nhắc nâng giá.', 'Dùng trên máy tính và điện thoại.'), ('Giá nhập cao hơn giá bán nên hệ thống tự ẩn với khách.', 'Trọn bộ ứng dụng Adobe.'), ('Nguồn đang mất kết nối.', 'Học thẻ ghi nhớ không giới hạn.'), ('Mua từ 2 để thử đơn chờ nạp ví nguồn.', 'Tạo ảnh bằng AI, giao sau khi thanh toán.')]
 
 
+RENAME = {"Nguồn thử A": "Kho Số Gia Bảo", "Nguồn thử B ví sắp hết": "MMO Store 365", "Nguồn thử C mất kết nối": "Tài Nguyên Số Hoàng Long", "Nguồn thử D ví còn ít": "AI Key Việt"}
+
+
 def tidy() -> int:
     """Sửa bộ thử đã tạo trước đây: nguồn thật chỉ giao đủ hoặc thất bại, nên đơn thử kiểu "giao một phần" thành thất bại và hoàn đủ tiền."""
     wait_demo()
     wallets()
+    for a, b in RENAME.items():
+        db.ex("UPDATE suppliers SET name=? WHERE name=? AND kind='trial'", (b, a))
+    for a, b in (("Tài khoản bị khóa", "Trịnh Quốc Khánh"), ("Khách Nhiều Đơn", "Võ Thành Đạt")):
+        db.ex(f"UPDATE users SET full_name=? WHERE full_name=? AND {WHO}", (b, a))
     n = 0
     for a, b in OLD_TEXT:  # mô tả hàng thử hiện với khách nên không nói chuyện nguồn hàng
         db.ex("UPDATE products SET description=REPLACE(description, ?, ?) WHERE sku LIKE 'THU-%'", (a, b))

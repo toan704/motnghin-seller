@@ -161,7 +161,7 @@ input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible { outlin
 @media (min-width: 901px) {
   .m-admin #view-admin .page-wrap { padding: 0; gap: 0; }
   .m-admin .adm-sub { gap: 0; }
-  .m-admin #adm-orders > .card, .m-admin #adm-users > .card, .m-admin #adm-tx > .card, .m-admin #adm-biz .biz-main > .card, .m-admin #adm-cfg > .card, .m-admin #adm-sup > .card, .m-admin .cp-card { border: 0; border-radius: 0; }
+  .m-admin #adm-orders > .card, .m-admin #adm-users > .card, .m-admin #adm-tx > .card, .m-admin #adm-biz .biz-main > .card, .m-admin #adm-cfg > .card, .m-admin :is(#adm-sup,#adm-zalo) > .card, .m-admin .cp-card { border: 0; border-radius: 0; }
   .m-admin #adm-biz .biz-main { padding: 0; }
   .m-admin .adm-sub:not(#adm-dash) > .card > .card-hdr, .m-admin .biz-main > .card > .card-hdr { min-height: 56px; padding: 8px 20px; justify-content: flex-start; }
   .m-admin #adm-dash { padding: 16px 20px; gap: 14px; }

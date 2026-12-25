@@ -204,6 +204,131 @@
    ]
   },
   {
+   "name": "admin-marketing",
+   "steps": [
+    {
+     "eval": "go('admin','marketing')"
+    },
+    {
+     "wait": 700
+    },
+    {
+     "eval": "MK.go('send')"
+    },
+    {
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "name": "admin-marketing-moi",
+   "steps": [
+    {
+     "eval": "go('admin','marketing')"
+    },
+    {
+     "wait": 700
+    },
+    {
+     "eval": "MK.go('send')"
+    },
+    {
+     "wait": 1300
+    },
+    {
+     "eval": "MK.O.more||document.querySelector('#mkF [data-k=more]').click()"
+    },
+    {
+     "wait": 600
+    }
+   ]
+  },
+  {
+   "name": "admin-marketing-dot",
+   "steps": [
+    {
+     "eval": "go('admin','marketing')"
+    },
+    {
+     "wait": 700
+    },
+    {
+     "eval": "MK.go('send')"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "eval": "(document.querySelector('#mkO .mk-cd header')||document.body).click()"
+    },
+    {
+     "wait": 1200
+    }
+   ]
+  },
+  {
+   "name": "admin-marketing-kho",
+   "steps": [
+    {
+     "eval": "go('admin','marketing')"
+    },
+    {
+     "wait": 700
+    },
+    {
+     "eval": "MK.go('kho')"
+    },
+    {
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "name": "admin-marketing-mau",
+   "steps": [
+    {
+     "eval": "go('admin','marketing')"
+    },
+    {
+     "wait": 700
+    },
+    {
+     "eval": "MK.go('mau')"
+    },
+    {
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "name": "admin-marketing-gmail",
+   "steps": [
+    {
+     "eval": "go('admin','marketing')"
+    },
+    {
+     "wait": 700
+    },
+    {
+     "eval": "MK.go('gmail')"
+    },
+    {
+     "wait": 900
+    }
+   ]
+  },
+  {
+   "name": "admin-zalo",
+   "steps": [
+    {
+     "eval": "go('admin','zalo')"
+    },
+    {
+     "wait": 1500
+    }
+   ]
+  },
+  {
    "name": "admin-tx",
    "steps": [
     {
@@ -305,6 +430,46 @@
     },
     {
      "wait": 1800
+    }
+   ]
+  },
+  {
+   "name": "admin-mail",
+   "steps": [
+    {
+     "eval": "go('admin','marketing')"
+    },
+    {
+     "wait": 700
+    },
+    {
+     "eval": "MK.go('thu')"
+    },
+    {
+     "wait": 1200
+    }
+   ]
+  },
+  {
+   "name": "admin-mail-open",
+   "steps": [
+    {
+     "eval": "go('admin','marketing')"
+    },
+    {
+     "wait": 700
+    },
+    {
+     "eval": "MK.go('thu')"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "eval": "(document.querySelector('.mb-o')||{click(){}}).click()"
+    },
+    {
+     "wait": 900
     }
    ]
   }

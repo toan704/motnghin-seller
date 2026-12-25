@@ -8,7 +8,7 @@ from app.core.events import bus
 from app.core.text import fmt, normalize
 from app.integrations import mailer
 from app.integrations.payments import payment_client
-from app.services.notify import config_url, notify
+from app.services.notify import notify
 from app.services.orders import BANK_BINS
 
 
@@ -129,7 +129,7 @@ async def on_payment(p: Dict[str, Any]) -> None:
                 return
             _release_bank(bid)
             continue
-    notify("topup", f"<b>Giao dịch chưa khớp</b>\n{fmt(amount)}\n{content[:80]}")
+    notify("unmatched", f"<b>Tiền vào chưa khớp</b>\n{fmt(amount)}\n{content[:80]}")
     bus.publish("admin", {"what": "bank"}, admin_only=True)
 
 

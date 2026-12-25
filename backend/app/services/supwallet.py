@@ -173,7 +173,7 @@ def rows(sid: int, kind: str = "", page: int = 1, size: int = 40, a: int = 0, b:
         args += [a, b]
     n = db.one(f"SELECT COUNT(*) n FROM sup_ledger l WHERE {w}", tuple(args))["n"]
     l = db.q(
-        "SELECT l.id, l.kind, l.amount, l.balance_after bal, l.at, l.note, l.auto, o.code, o.product_name name, o.product_id pid, u.username user, p.qty "
+        "SELECT l.id, l.kind, l.amount, l.balance_after bal, l.at, l.note, l.auto, o.code, o.product_name name, o.product_id pid, u.username user, u.picture upic, p.qty "
         f"FROM sup_ledger l LEFT JOIN orders o ON o.id=l.order_id LEFT JOIN users u ON u.id=o.user_id LEFT JOIN order_parts p ON p.id=l.part_id WHERE {w} ORDER BY l.at DESC, l.id DESC LIMIT ? OFFSET ?",
         (*args, size, (max(1, page) - 1) * size),
     )

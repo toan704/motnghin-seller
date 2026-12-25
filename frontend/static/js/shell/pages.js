@@ -12,9 +12,9 @@ function initPages() {
       <div class="card pg-card" id="tpMain">
         <div class="tp-step"><b>Chọn số tiền</b></div>
         <div id="tpPresets" class="tp-presets"></div>
-        <div class="tp-cap">Hoặc nhập số khác</div>
-        <div class="tp-row"><div class="sfx"><input id="tpAmt" class="inp no-ico tnum" type="text" inputmode="numeric" placeholder="Nhập số tiền" autocomplete="off" oninput="tpPrev();tpChanged()" onkeydown="if(event.key==='Enter'){event.preventDefault();tpGen()}"><span>đ</span></div><button class="btn btn-primary btn-sm" id="tpGo" onclick="tpGen()">${ic('landmark', 14)}Chuyển khoản ngân hàng</button></div>
-        <div class="tp-get"><span>Thực nhận <i id="tpPct"></i></span><b class="tnum" id="tpTot">0đ</b></div>
+        <div class="tp-cap tp-c2"><label for="tpAmt">Hoặc nhập số khác</label><span class="tnum" id="tpLim"></span></div>
+        <div class="sfx tp-in"><input id="tpAmt" class="inp no-ico tnum" type="text" inputmode="numeric" placeholder="Nhập số tiền" autocomplete="off" oninput="tpFmt(this);tpPrev();tpChanged()" onkeydown="if(event.key==='Enter'){event.preventDefault();tpGen()}"><span>đ</span></div>
+        <div class="tp-ft"><div class="tp-get"><span>Thực nhận</span><div><b class="tnum" id="tpTot">0đ</b><i class="tnum" id="tpPct"></i></div></div><button class="btn btn-primary" id="tpGo" onclick="tpGen()">${ic('landmark', 16)}Chuyển khoản ngân hàng</button></div>
       </div>
       <div class="pg-side"><div class="card pg-card" id="tpGuide"></div></div>
     </div>
@@ -55,7 +55,7 @@ function tpGuide() {
   const w = PUB.wallet, tiers = [...(w.tiers || [])].sort((x, y) => x.from - y.from).filter(x => x.pct > 0);
   $('#tpGuide').innerHTML = `<h3>Ưu đãi khi nạp</h3>
     ${tiers.length ? `<div class="tp-tiers" id="tpTiers">${tiers.map(x => `<div data-from="${x.from}"><span>Từ ${fmt(x.from)}</span><b>+${x.pct}%</b></div>`).join('')}</div>` : '<p class="muted" style="margin:0;font-size:13px">Chưa có ưu đãi.</p>'}
-    <ul class="tp-notes"><li>${ic('zap', 14)}<span>Tiền vào ví tự động sau vài giây.</span></li><li>${ic('clock', 14)}<span>Mã QR có hiệu lực ${Math.round((w.expire_sec || 300) / 60)} phút.</span></li><li>${ic('copy', 14)}<span>Giữ nguyên nội dung chuyển khoản.</span></li><li>${ic('wallet', 14)}<span>Nạp từ ${fmt(w.min_topup)} đến ${fmt(w.max_topup)}.</span></li></ul>`;
+    <ul class="tp-notes"><li>${ic('zap', 14)}<span>Tiền vào ví tự động sau vài giây.</span></li><li>${ic('clock', 14)}<span>Mã QR có hiệu lực ${Math.round((w.expire_sec || 300) / 60)} phút.</span></li><li>${ic('copy', 14)}<span>Giữ nguyên nội dung chuyển khoản.</span></li></ul>`; $('#tpLim').textContent = `${fmt(w.min_topup)} đến ${fmt(w.max_topup)}`;
   tpMark();
 }
 function tpMark() { const a = parseN(($('#tpAmt') || {}).value || ''); $$('#tpPresets .tp-pre').forEach(b => b.classList.toggle('on', +b.dataset.v === a)); let on = null; $$('#tpTiers div').forEach(d => { d.classList.remove('on'); if (a >= +d.dataset.from) on = d; }); if (on) on.classList.add('on'); }
@@ -68,7 +68,7 @@ function tpHist() {
   const l = topFilter('tpF'); kit.tcount('tpF', l.length, 'giao dịch'); $('#tpBody').innerHTML = topRows(l);
 }
 function tpShow(suggest) {
-  const w = PUB.wallet;
+  const w = window.PUB && PUB.wallet; if (!w) { setTimeout(() => { if (S.tab === 'topup') tpShow(suggest); }, 120); return; }
   clearInterval(tpT); clearTimeout(tpPoll); tpCur = null; tpReset();
     const pre = [20000, 50000, 100000, 200000, 500000, 1000000].filter(v => v >= w.min_topup && v <= w.max_topup);
   $('#tpPresets').innerHTML = pre.map(v => { const bp = bonusOf(v); return `<button class="tp-pre tnum" data-v="${v}" onclick="tpSet(${v})">${fmtN(v)}<i>${bp ? `+${bp}%` : ''}</i></button>`; }).join('');
@@ -86,6 +86,7 @@ function tpDrop() { tpCur = null; clearInterval(tpT); clearTimeout(tpPoll); }
 const _tpPrev0 = tpPrev; tpPrev = function () { _tpPrev0(); tpMark(); };
 tpSet = function (v) { $('#tpAmt').value = fmtN(v); tpPrev(); tpChanged(); const b = document.activeElement; if (b && b.classList && b.classList.contains('tp-pre')) b.blur(); };
 function tpChanged() { }
+function tpFmt(e) { const n = e.value.length - e.selectionEnd, a = parseN(e.value); e.value = a ? fmtN(a) : ''; const c = Math.max(0, e.value.length - n); e.setSelectionRange(c, c); }
 function tpOpen(t) {
   tpDrop(); tpCur = t;
   $('#tpQrImg').innerHTML = t.qr ? `<img src="${esc(t.qr)}" alt="Mã QR" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'qr-fail',textContent:'Không tải được mã QR. Chuyển khoản theo thông tin bên cạnh.'}))">` : '';
@@ -152,7 +153,7 @@ initPages(); tbarRender();
   openAuth = function (m) {
     _oa(m); const box = $('.auth-box'); if (!box) return;
     if (!$('#auBrand')) { const w = $('.auth-logo-wrap'); w.insertAdjacentHTML('beforeend', '<b id="auBrand"></b><span id="auSlogan"></span>'); box.insertAdjacentHTML('beforeend', '<div class="au-or" id="auOr" style="display:none"><span>hoặc</span></div><div id="auGoogle" style="display:none"></div>'); }
-    $('#auBrand').textContent = ($('#brandName') || {}).textContent || 'motnghin'; $('#auSlogan').textContent = (PUB.shop && PUB.shop.slogan) || 'Tài khoản số giá tốt, giao tự động';
+    $('#auBrand').textContent = ($('#brandName') || {}).textContent || 'motnghin'; $('#auSlogan').textContent = ((PUB || {}).shop && (PUB || {}).shop.slogan) || 'Tài khoản số giá tốt, giao tự động';
     const g = PUB.google; $('#auOr').style.display = $('#auGoogle').style.display = g ? '' : 'none'; if (!g) return;
     const box2 = $('#auGoogle');
     if (!box2.dataset.b) { box2.dataset.b = 1; box2.innerHTML = `<button type="button" class="btn btn-ghost au-g" id="auGBtn"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Tiếp tục với Google</button><div class="au-gx" id="auGx"></div>`; $('#auGBtn').onclick = () => { if (!(window.google && google.accounts)) { toast('Không kết nối được Google', 1); load(); } }; }

@@ -204,11 +204,19 @@ def badges(raw: Any) -> List[Dict[str, str]]:
     return out
 
 
-def _shown(r: Dict[str, Any]) -> int:
+def show_mode(r: Dict[str, Any]) -> str:
+    """Số lượng khách thấy, đặt riêng từng sản phẩm (D-214). Để trống thì theo cách cũ của cả cửa hàng."""
+    if r.get("show_mode") in ("wallet", "exact"):
+        return r["show_mode"]
     ops = db.get_section("ops")
-    if ops.get("short") == "wait":  # thiếu tiền ví nguồn thì đơn chờ nạp, nên khách vẫn đặt được đủ số nguồn đang có
-        return min(r["stock"], r["reach"])
-    return r["stock"] if ops.get("show") == "exact" else min(r["stock"], r["avail"])
+    return "exact" if ops.get("short") == "wait" or ops.get("show") == "exact" else "wallet"
+
+
+def _shown(r: Dict[str, Any]) -> int:
+    if show_mode(r) == "wallet":
+        return min(r["stock"], r["avail"])
+    wait = db.get_section("ops").get("short") == "wait"  # đơn chờ nạp ví nguồn thì khách vẫn đặt được đủ số nguồn đang có
+    return min(r["stock"], r["reach"]) if wait else r["stock"]
 
 
 _HOUR_W = [1, 1, 1, 1, 1, 2, 3, 5, 6, 6, 6, 6, 7, 6, 6, 6, 6, 7, 8, 9, 10, 10, 8, 4]

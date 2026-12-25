@@ -45,6 +45,14 @@ def need_admin(r: Request) -> Dict[str, Any]:
     return u
 
 
+def need_zalo(r: Request) -> Dict[str, Any]:
+    """Quản trị, hoặc người được quản trị cho trả lời khách trên Zalo. Người này không vào được phần quản trị khác."""
+    u = need_user(r)
+    if u["role"] != "admin" and not u.get("zalo"):
+        raise BizError(403, "Không có quyền", "forbidden")
+    return u
+
+
 def limit(r: Request, scope: str, n: int, win: float) -> None:
     if not security.limiter.allow(f"{scope}:{ip_of(r)}", n, win):
         raise BizError(429, "Thao tác quá nhanh, thử lại sau ít giây", "rate_limited")
@@ -61,6 +69,7 @@ def user_view(u: Dict[str, Any]) -> Dict[str, Any]:
         "email": mailer.email_of(u),
         "name": u.get("full_name") or "",
         "picture": u.get("picture") or "",
+        "zalo": bool(u.get("zalo")),
     }
 
 

@@ -401,7 +401,7 @@ def biz_report(a: int = 0, b: Optional[int] = None, up: float = 5.0) -> Dict[str
     led_u = {
         r["uid"]: r
         for r in db.q(
-            "SELECT u.id uid, u.username, u.balance bal, u.blocked, u.war_off,\n        COALESCE(SUM(CASE WHEN w.kind='topup' THEN w.amount END),0) dep, COALESCE(SUM(CASE WHEN w.kind='bonus' THEN w.amount END),0) bonus\n        FROM users u LEFT JOIN wallet_tx w ON w.user_id=u.id AND w.created_at BETWEEN ? AND ? WHERE u.role<>'admin' GROUP BY u.id",
+            "SELECT u.id uid, u.username, u.full_name, u.picture, u.balance bal, u.blocked, u.war_off,\n        COALESCE(SUM(CASE WHEN w.kind='topup' THEN w.amount END),0) dep, COALESCE(SUM(CASE WHEN w.kind='bonus' THEN w.amount END),0) bonus\n        FROM users u LEFT JOIN wallet_tx w ON w.user_id=u.id AND w.created_at BETWEEN ? AND ? WHERE u.role<>'admin' GROUP BY u.id",
             (a, b),
         )
     }
@@ -426,6 +426,8 @@ def biz_report(a: int = 0, b: Optional[int] = None, up: float = 5.0) -> Dict[str
             {
                 "id": uid,
                 "username": u["username"],
+                "picture": u["picture"] or "",
+                "name": u["full_name"] or "",
                 "dep": u["dep"],
                 "bonus": u["bonus"],
                 "orders": o.get("n", 0),

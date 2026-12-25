@@ -4,7 +4,7 @@ from typing import Any, Dict
 
 from fastapi import APIRouter, Request
 
-from app.api.deps import COOKIE_BACK, body, ip_of, limit, need_admin, need_user, to_int
+from app.api.deps import COOKIE_BACK, body, ip_of, limit, me, need_admin, need_user, to_int
 from app.core import database as db
 from app.core import security
 from app.core.errors import BizError
@@ -22,6 +22,8 @@ def agent(r: Request, buy: bool = False) -> Dict[str, Any]:
     raw = h[7:].strip() if h[:7].lower() == "bearer " else r.headers.get("x-api-key", "").strip()
     if not raw:
         raise BizError(401, "Thiếu khóa API trong tiêu đề Authorization", "no_key")
+    if raw == pt.TRY:
+        return pt.auth_session(me(r), bool(r.cookies.get(COOKIE_BACK)))
     return pt.auth(raw, ip_of(r), buy)
 
 
@@ -178,7 +180,7 @@ async def my_key_new(r: Request):
     u = _owner(r)
     limit(r, "apikey", 10, 600)
     d = await body(r)
-    out = pt.create(u["id"], str(d.get("name") or ""), bool(d.get("buy", True)), d.get("ips"))
+    out = pt.create(u["id"], str(d.get("name") or ""), bool(d.get("buy", True)), d.get("ips"), bool(d.get("replace")))
     db.audit(u["username"], "api.key", str(u["id"]), str(d.get("name") or "")[:40])
     return {"ok": True, **out}
 

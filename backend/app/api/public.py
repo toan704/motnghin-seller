@@ -145,7 +145,7 @@ async def products(r: Request):
 @router.get("/api/stream")
 async def stream(r: Request):
     u = me(r)
-    sub = bus.add(u["id"] if u else None, bool(u and u["role"] == "admin"))
+    sub = bus.add(u["id"] if u else None, bool(u and u["role"] == "admin"), bool(u and u.get("zalo")))
 
     async def gen():
         try:

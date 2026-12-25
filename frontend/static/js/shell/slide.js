@@ -12,11 +12,12 @@
     let ind = box.querySelector(':scope > .kit-ind');
     const act = box.querySelector(g.item + g.on);
     if (!act || !box.offsetParent || !act.offsetParent || (g.skip && g.skip(box))) { if (ind) ind.remove(); box.classList.remove('has-ind'); return; }
-    const b = box.getBoundingClientRect(), r = act.getBoundingClientRect(); if (!r.width) return;
+    const z = box.offsetWidth ? box.getBoundingClientRect().width / box.offsetWidth || 1 : 1, raw = e => { const q = e.getBoundingClientRect(); return { left: q.left / z, top: q.top / z, width: q.width / z, height: q.height / z }; };
+    const b = raw(box), r = raw(act); if (!r.width) return;
     const x = r.left - b.left + box.scrollLeft - box.clientLeft, y = r.top - b.top + box.scrollTop - box.clientTop;
     const key = box.id || g.box, prev = last.get(box) || (g.kind !== 'seg' ? lastKey[key] : null);
     let pos = { x, y, w: r.width, h: r.height };
-    if (g.kind === 'tab' || g.kind === 'line') { const rg = document.createRange(), tn = document.createTreeWalker(act, NodeFilter.SHOW_TEXT, n => n.textContent.trim() && !n.parentElement.closest('svg, .cnt, .rl-n') ? 1 : 2); let n = tn.nextNode(), L = r.left, W = r.width; if (n) { rg.setStart(n, 0); let e = n; while (tn.nextNode()) e = tn.currentNode; rg.setEnd(e, e.length); const q = rg.getBoundingClientRect(); L = q.left; W = q.width; } pos = { x: L - b.left + box.scrollLeft - box.clientLeft + W * .025, y: y + r.height - 2, w: W * .95, h: 2 }; }
+    if (g.kind === 'tab' || g.kind === 'line') { const rg = document.createRange(), tn = document.createTreeWalker(act, NodeFilter.SHOW_TEXT, n => n.textContent.trim() && !n.parentElement.closest('svg, .cnt, .rl-n') ? 1 : 2); let n = tn.nextNode(), L = r.left, W = r.width; if (n) { rg.setStart(n, 0); let e = n; while (tn.nextNode()) e = tn.currentNode; rg.setEnd(e, e.length); const q = raw(rg); L = q.left; W = q.width; } pos = { x: L - b.left + box.scrollLeft - box.clientLeft + W * .025, y: y + r.height - 2, w: W * .95, h: 2 }; }
     const fresh = !ind; if (!ind) { ind = document.createElement('i'); ind.className = 'kit-ind kit-ind-' + g.kind; if (getComputedStyle(box).position === 'static') box.style.position = 'relative'; box.appendChild(ind); box.classList.add('has-ind'); }
     const set = p => { ind.style.width = p.w + 'px'; ind.style.height = p.h + 'px'; ind.style.transform = `translate(${p.x}px,${p.y}px)`; };
     if (fresh) { ind.style.transition = 'none'; set(prev || pos); void ind.offsetWidth; ind.style.transition = ''; if (prev) set(pos); }

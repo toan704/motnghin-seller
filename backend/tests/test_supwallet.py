@@ -91,7 +91,7 @@ def test_old_topups(client):  # noqa: F811
 def test_buy_and_support_order(client):  # noqa: F811
     trial_data.create()
     try:
-        s = db.one("SELECT id, balance FROM suppliers WHERE name='Nguồn thử A'")
+        s = db.one("SELECT id, balance FROM suppliers WHERE name='Kho Số Gia Bảo'")
         assert _ok(s["id"], s["balance"])["n"] >= 4
         from fastapi.testclient import TestClient
 

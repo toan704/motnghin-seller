@@ -9,7 +9,8 @@ from app.core import security
 from app.core.errors import BizError
 
 # Khóa của bản API rất cũ (can_buy = -1) không có quyền rõ ràng nên không bao giờ được chấp nhận
-MAX_KEYS = 5
+MAX_KEYS = 1  # mỗi tài khoản một khóa; ai đang có nhiều khóa từ trước vẫn dùng được cho tới khi đổi khóa
+TRY = "KHOA_CUA_BAN"  # chữ giữ chỗ trong Swagger: gọi thử bằng phiên đăng nhập, chưa cần dán khóa
 PREFIX = "mn_"
 
 
@@ -50,15 +51,17 @@ def keys_of(uid: int) -> List[Dict[str, Any]]:
     return [view(k) for k in db.q("SELECT * FROM api_keys WHERE user_id=? AND revoked=0 AND can_buy>=0 ORDER BY id DESC", (uid,))]
 
 
-def create(uid: int, name: str, buy: bool, ips: Any) -> Dict[str, Any]:
+def create(uid: int, name: str, buy: bool, ips: Any, replace: bool = False) -> Dict[str, Any]:
     if not conf().get("api_on"):
         raise BizError(403, "API đang tạm đóng", "api_off")
     allow = clean_ips(ips)
     raw = PREFIX + secrets.token_urlsafe(30)
     with db.tx() as c:
+        if replace:
+            c.execute("UPDATE api_keys SET revoked=1 WHERE user_id=? AND revoked=0 AND can_buy>=0", (uid,))
         n = c.execute("SELECT COUNT(*) n FROM api_keys WHERE user_id=? AND revoked=0 AND can_buy>=0", (uid,)).fetchone()["n"]
         if n >= MAX_KEYS:
-            raise BizError(400, f"Mỗi tài khoản có tối đa {MAX_KEYS} khóa, hãy xóa khóa không dùng", "too_many_keys")
+            raise BizError(400, "Tài khoản đã có khóa. Đổi khóa thì khóa cũ ngừng ngay", "too_many_keys")
         c.execute(
             "INSERT INTO api_keys(user_id, name, key_hash, prefix, can_buy, ips, created_at) VALUES(?,?,?,?,?,?,?)",
             (uid, (name or "").strip()[:40] or "Khóa API", security.hash_key(raw), raw[:7] + "..." + raw[-4:], int(bool(buy)), allow, db.now()),
@@ -100,6 +103,20 @@ def auth(raw: str, ip: str, buy: bool = False) -> Dict[str, Any]:
     if t - k["last_used"] > 30 or k["last_ip"] != ip:
         db.ex("UPDATE api_keys SET last_used=?, last_ip=? WHERE id=?", (t, ip, k["id"]))
     return db.one("SELECT * FROM users WHERE id=?", (k["user_id"],))
+
+
+def auth_session(u: Any, viewing: bool) -> Dict[str, Any]:
+    """Gọi thử ngay trên trang tài liệu bằng phiên đăng nhập. Tiêu đề Authorization không gửi chéo trang được nên không bị lợi dụng từ web khác."""
+    cf = conf()
+    if not cf.get("api_on"):
+        raise BizError(403, "API đang tạm đóng", "api_off")
+    if not u:
+        raise BizError(401, "Đăng nhập để gọi thử, hoặc thay KHOA_CUA_BAN bằng khóa của bạn", "no_key")
+    if viewing:
+        raise BizError(403, "Đang xem hộ khách nên không gọi thử API được", "forbidden")
+    if not security.limiter.allow(f"api:{u['id']}", max(10, int(cf.get("rate_per_min") or 120)), 60):
+        raise BizError(429, "Gọi quá nhanh, thử lại sau ít giây", "rate_limited")
+    return db.one("SELECT * FROM users WHERE id=?", (u["id"],))
 
 
 def admin_view() -> Dict[str, Any]:

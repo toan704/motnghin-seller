@@ -46,6 +46,8 @@ def main():
         def longer(route):
             r = route.fetch()
             d = r.json()
+            if not d.get("products"):
+                d["products"] = cu.get("/api/products").json()["products"]  # khách vãng lai không thấy hàng thử
             for i, x in enumerate(d.get("products", [])):
                 if i % 3 == 0:
                     x["name"] += " gói gia đình dùng chung sáu người bảo hành trọn thời hạn"

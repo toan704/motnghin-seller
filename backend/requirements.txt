@@ -6,3 +6,5 @@ qrcode>=7.4
 cryptography>=42
 pillow>=10
 ddddocr>=1.5
+# Marketing: nhập email từ file Excel
+openpyxl>=3.1

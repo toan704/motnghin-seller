@@ -195,10 +195,37 @@ D:785 D-202 Khách không hủy được đơn đang chuẩn bị (thay phần k
 D:790 D-203 Bấm tiêu đề màn quản trị là mở video hướng dẫn
 D:797 D-204 Tài liệu API là cho mọi người, không câu dặn dò thừa
 D:802 D-205 (24/12) Tài liệu API dùng Swagger UI chính thức (thay phần tr…
-D:807 D-206 (24/12) Không tự dời chỗ thành phần
-D:810 D-207 (24/12) Màu icon theo việc của nút
-D:814 D-208 (24/12) Dữ liệu phải về dưới 100ms
-D:817 D-209 (24/12) Chữ hiện đủ, không lặp, không trong suốt
+D:808 D-206 (24/12) Không tự dời chỗ thành phần
+D:811 D-207 (24/12) Màu icon theo việc của nút
+D:815 D-208 (24/12) Dữ liệu phải về dưới 100ms
+D:818 D-209 (24/12) Chữ hiện đủ, không lặp, không trong suốt
+D:824 D-210 (24/12) Nạp tiền gọn
+D:828 D-211 (24/12) Logo nguồn mới (thay D-176)
+D:830 D-212 (24/12) Hạng khách và avatar
+D:833 D-213 (24/12) Ô chung trong bảng
+D:835 D-214 (24/12) Mỗi cài đặt một nơi
+D:839 D-215 (24/12) Làm việc nhóm
+D:842 D-216 (24/12) Vẽ lại đúng phần đổi
+D:845 D-217 (24/12) Thông báo khớp với tính năng
+D:849 D-218 (24/12) Quỹ thử nguồn
+D:853 D-219 (24/12) Tầng chồng lớp dùng biến
+D:856 D-220 (24/12) Video
+D:859 D-221 (24/12) Marketing đơn giản
+D:865 D-224 (24/12) Nguồn chuyên món gì
+D:870 D-222 (24/12) Nạp tiền
+D:873 D-230 (24/12) Tên miền đặt một chỗ
+D:878 D-231 (24/12) Làm việc nhóm tối giản (thay D-215, D-218 và phần chi…
+D:884 D-225 (24/12) Mẫu thư sửa ngay trên thư
+D:888 D-226 (24/12) Lượt gửi, trạng thái, số lần gửi
+D:892 D-227 (24/12) Kho Gmail như một bảng tài liệu
+D:895 D-228 (24/12) Lô email
+D:899 D-229 (24/12) Hộp thư Zalo của đội
+D:905 D-232 (24/12) Ảnh minh chứng cho khoản Chi
+D:909 D-233 (24/12) Video hướng dẫn kể một câu chuyện
+D:911 D-234 (24/12) Marketing: đợt gửi và kho email, làm trong trang
+D:917 D-235 (25/12) Marketing: một ô gửi, Gmail tự chia, không lọc bằng d…
+D:922 D-236 (25/12) Thư mời xem trang, không nút Mua ngay
+D:925 D-237 (25/12) Hộp thư là một thẻ của Marketing, nối thẳng với đợt g…
 R:7 2026-12-07  Popup chi tiết khách trên mobile bị cắt nhãn bên trái
 R:8 2026-12-07  Popup hoàn tiền: ô nhập lệch trái, nút Hoàn đỏ đậm khác nút c…
 R:9 2026-12-07  Nội dung chuyển khoản thiếu tên khách
