@@ -7,7 +7,7 @@ from app.core import database as db
 from app.core.errors import BizError
 from app.core.events import bus
 from app.jobs import sample_data, trial_big, trial_data
-from app.services import audit_view, commercial
+from app.services import audit_view, commercial, ready
 
 router = APIRouter()
 
@@ -65,7 +65,7 @@ async def adm_sample_remove(r: Request):
 @router.get("/api/admin/commercial")
 async def adm_commercial_state(r: Request):
     need_admin(r)
-    return {"ok": True, **commercial.preview()}
+    return {"ok": True, **commercial.preview(), "checks": await asyncio.to_thread(ready.checks)}
 
 
 @router.post("/api/admin/commercial")
@@ -74,7 +74,7 @@ async def adm_commercial_run(r: Request):
     d = await body(r)
     if d.get("confirm") is not True:
         raise BizError(400, "Cần xác nhận")
-    return {"ok": True, **await commercial.run(a["username"], d.get("full") is True)}
+    return {"ok": True, **await commercial.run(a["username"], [x for x in (d.get("keep") if isinstance(d.get("keep"), list) else []) if isinstance(x, int)])}
 
 
 @router.get("/api/admin/audit")

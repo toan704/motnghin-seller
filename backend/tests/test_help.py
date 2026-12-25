@@ -7,7 +7,7 @@ from test_core import _user, client  # noqa: F401
 from test_partner import _adm, server
 
 HELP = pathlib.Path(__file__).resolve().parents[1] / "app" / "help"
-TABS = {"dash", "biz", "orders", "tx", "users", "sup", "products", "src", "cfg"}
+TABS = {"zalo", "marketing", "dash", "biz", "orders", "tx", "users", "sup", "products", "src", "cfg"}
 
 
 def test_index_matches_files():

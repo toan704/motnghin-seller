@@ -244,6 +244,7 @@ def _seal_supplier_keys(c) -> None:
 def init() -> None:
     c = connect()
     c.executescript(SCHEMA)
+    c.execute("CREATE TABLE IF NOT EXISTS bank_seen(tx_id TEXT PRIMARY KEY)")
     scols = [r[1] for r in c.execute("PRAGMA table_info(suppliers)")]
     if "contact" not in scols:
         c.execute("ALTER TABLE suppliers ADD COLUMN contact TEXT NOT NULL DEFAULT ''")

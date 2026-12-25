@@ -4288,3 +4288,26 @@ Nhập tin, gửi từ Zalo ¤	Type a message, sent from Zalo ¤	พิมพ์
 Khách Zalo	Zalo customer	ลูกค้า Zalo
 Tài khoản Zalo đang xem	Zalo account in view	บัญชี Zalo ที่ดูอยู่
 Không giao được	Not delivered	ส่งไม่สำเร็จ
+Sẵn sàng bán	Ready to sell	พร้อมขาย
+Dọn dữ liệu để bán thật	Clear data and go live	ล้างข้อมูลเพื่อขายจริง
+Xóa để bán thật	Clear and go live	ล้างเพื่อขายจริง
+Giữ lại quản trị	Keeps admins	เก็บผู้ดูแล
+, cấu hình, Gmail, Zalo, nguồn hàng và sản phẩm. Tự lưu một bản trước khi xóa.	, settings, Gmail, Zalo, sources and products. A copy is saved first.	การตั้งค่า Gmail Zalo แหล่งสินค้า และสินค้า สำรองข้อมูลก่อนลบเสมอ
+Khách không thuộc bộ thử, tích vào ai thì giữ người đó	Customers outside the test set, tick to keep	ลูกค้าที่ไม่ใช่ข้อมูลทดสอบ ติ๊กเพื่อเก็บไว้
+Rà trước khi bán	Checks before selling	ตรวจก่อนขาย
+Rà lại	Check again	ตรวจอีกครั้ง
+Cấu hình và sản phẩm đã đủ để bán.	Settings and products are ready.	การตั้งค่าและสินค้าพร้อมขายแล้ว
+Đã dọn xong, sẵn sàng bán thật	All clear, ready to sell	ล้างเสร็จแล้ว พร้อมขายจริง
+Dữ liệu thật giữ nguyên.	Real data stays.	ข้อมูลจริงคงเดิม
+Đăng ký ¤	Joined ¤	สมัคร ¤
+Xóa ¤ khách và ¤ đơn hàng?	Delete ¤ customers and ¤ orders?	ลบลูกค้า ¤ รายและ ¤ คำสั่งซื้อ?
+Xóa cả ¤ lần nạp, ¤ yêu cầu hỗ trợ và nhật ký. Bản lưu nằm trong thư mục data, backup.	Also deletes ¤ top-ups, ¤ support requests and the log. The saved copy is in data, backup.	ลบการเติมเงิน ¤ ครั้ง คำขอ ¤ รายการ และบันทึกด้วย ไฟล์สำรองอยู่ในโฟลเดอร์ data, backup
+Xóa cả ¤ lần nạp, ¤ yêu cầu hỗ trợ và nhật ký. Giữ ¤ khách đã tích. Bản lưu nằm trong thư mục data, backup.	Also deletes ¤ top-ups, ¤ support requests and the log. Keeps ¤ ticked customers. The saved copy is in data, backup.	ลบการเติมเงิน ¤ ครั้ง คำขอ ¤ รายการ และบันทึกด้วย เก็บลูกค้าที่ติ๊ก ¤ ราย ไฟล์สำรองอยู่ในโฟลเดอร์ data, backup
+Mật khẩu quản trị còn mặc định	Admin password is still the default	รหัสผ่านผู้ดูแลยังเป็นค่าเริ่มต้น
+¤. Đăng nhập từng tài khoản rồi đổi trong trang Tài khoản.	¤. Sign in to each and change it on the Account page.	¤ เข้าสู่ระบบทีละบัญชีแล้วเปลี่ยนในหน้าบัญชี
+Ví nguồn không đủ tiền mua hàng	Source wallet cannot cover orders	กระเป๋าแหล่งสินค้าเงินไม่พอ
+¤ sản phẩm chưa gắn nguồn	¤ products without a source	สินค้า ¤ รายการยังไม่ผูกแหล่ง
+¤ sản phẩm có giá bán theo nguồn rẻ bất thường	¤ products priced from an unusually cheap source	สินค้า ¤ รายการตั้งราคาจากแหล่งที่ถูกผิดปกติ
+¤ sản phẩm chưa có mô tả	¤ products without a description	สินค้า ¤ รายการไม่มีคำอธิบาย
+¤ sản phẩm đang ghi không bảo hành	¤ products marked as no warranty	สินค้า ¤ รายการไม่มีการรับประกัน
+¤ tên sản phẩm còn chữ viết tắt của nguồn	¤ product names still use source shorthand	ชื่อสินค้า ¤ รายการยังมีคำย่อของแหล่ง

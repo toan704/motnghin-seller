@@ -221,3 +221,7 @@ Triệu chứng: `.sp-os` cao 220px làm hàng thứ 4 bị cắt, phía dưới
 
 | 2026-12-25 | Danh sách chọn dài đè lên ô bấm ở màn hình thấp | popup không giới hạn theo khoảng trống hai phía | `ai/kit/pop_check.py` đo khoảng cách ở mọi ô chọn 390 và 1440 | `CP.pop` giới hạn chiều cao danh sách theo phía rộng hơn |
 | 2026-12-25 | Bấm vào hàng lô hoặc mép ô tích mà ô không tích | `data-tap-ok` trên `<label>`: mã chung bấm hộ một lần, nhãn tự bấm lần nữa nên hủy nhau | `grep -rn 'label[^>]*data-tap-ok' frontend/static/js`; `ai/kit/ops_check.py` bấm thử cả label lẫn div | `kit.js` bỏ qua khi `label.control` chính là ô đó |
+| 2026-12-25 | Đổi mật khẩu admin xong mở lại web là về mặc định | `seed_admin` so với `ADMIN_PASS` mỗi lần mở | `grep -n pass_hash backend/app/jobs/seed.py` | `test_admin_pass_not_reset` |
+| 2026-12-25 | Nhiều khách đăng nhập cùng lúc bị báo thử quá nhiều | Sau Cloudflare mọi khách chung địa chỉ 127.0.0.1 nên chung hạn mức | `grep -rn 'client.host' backend/app` | `test_ip_behind_tunnel` |
+| 2026-12-25 | Dọn dữ liệu làm tài khoản đã giao quay lại kho bán, tạo lại sản phẩm giá cũ | `commercial.run` đặt `sold_ref=NULL` và gọi `ensure_catalog` | `grep -n sold_ref backend/app/services/commercial.py` | `test_wipe` so nguyên `local_stock` |
+| 2026-12-25 | Sản phẩm "Link Join Canva" nằm ở danh mục Link | Lấy từ đầu tiên của tên | `guess_category` | `test_brand_category_and_tidy` |

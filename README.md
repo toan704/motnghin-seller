@@ -9,7 +9,7 @@ Web bán tài khoản số: nhiều nguồn hàng, thanh toán bằng ví, có A
    - Muốn dùng mục Zalo thì cài thêm Node.js bản LTS (nodejs.org). Lần nối Zalo đầu tiên web tự cài phần còn lại trong `backend/zalo`.
 3. Mở http://localhost:8090. Quản trị: http://localhost:8090/#/admin
 
-Tài khoản quản trị lấy từ `.env` (mặc định `admin` / `admin123`, cần đổi).
+Tài khoản quản trị lấy từ `.env` (mặc định `admin` / `admin123`, cần đổi; đổi trong web là giữ luôn, quên thì đổi `ADMIN_PASS` rồi mở lại web).
 
 ## Đưa mã lên GitHub
 
@@ -17,9 +17,8 @@ Bấm đúp `day_len_github.bat`. Lần đầu có cửa sổ đăng nhập GitH
 
 ## Dữ liệu thử
 
-Lần khởi động đầu sau bản 22/12, web tự sao lưu rồi tạo một bộ dữ liệu thử: 20 khách, 14 sản phẩm, hơn 250 đơn, 15 yêu cầu hỗ trợ đủ mọi trạng thái. Xem danh sách tài khoản, tạo lại hoặc xóa ở Cấu hình > Nhật ký > Dữ liệu thử.
+Web không tự nạp dữ liệu thử. Cần thì bấm Tạo dữ liệu thử ở Cấu hình > Nhật ký > Sẵn sàng bán.
 
-- Chạy bằng `start_web.bat` thì có thêm bộ dữ liệu lớn: 19 nguồn, 160 khách, hơn 3.400 đơn. Máy chủ thật không tự nạp bộ nào.
 - Đăng nhập `thu_tatca` để thấy đủ mọi loại đơn, `thu_nhieudon` để thấy tài khoản có vài trăm đơn. Mật khẩu chung `Test1234!`.
 - Bấm Xóa ở cùng chỗ là sạch cả hai bộ, dữ liệu thật giữ nguyên.
 - Khách thật không thấy hàng thử. Tài khoản thử không mua được hàng thật nên không tốn tiền ví nguồn.
@@ -28,7 +27,7 @@ Lần khởi động đầu sau bản 22/12, web tự sao lưu rồi tạo một
 ## Chạy thật
 
 1. Sửa `.env`: `DEMO_MODE=0`, `ADMIN_PASS`, `PUBLIC_URL` bằng tên miền lúc cài (về sau đổi ở Cấu hình > Cửa hàng > Tên miền, không cần sửa tệp này), `COOKIE_SECURE=1` khi có HTTPS.
-2. Xóa dữ liệu thử ở Cấu hình > Nhật ký > Dữ liệu thử. Không xóa thư mục `data/`.
+2. Vào Cấu hình > Nhật ký > Sẵn sàng bán: bấm Xóa để bán thật (dùng một lần, có bản lưu trong `data/backup`), rồi xử lý hết các dòng ở phần Rà trước khi bán.
 3. Quản trị, Sản phẩm, Nguồn, Kết nối: bật Nas Nabi, nhập API key mới (đổi key trong bot nếu key cũ từng lộ). Hàng mới về mục Sản phẩm, Chờ duyệt.
 4. Cấu hình, Thanh toán: nhập tài khoản ngân hàng, tạo token webhook, bật cổng dùng (SePay, Casso, Auto Bank VCB, email biến động).
 5. Cấu hình, Giá và lãi: đặt lãi khách lẻ, lãi đại lý, cách làm tròn.

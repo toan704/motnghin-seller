@@ -242,6 +242,10 @@ D:970 D-250 (25/12) Marketing phủ hết màn hình
 D:972 D-251 (25/12) Nhiều tài khoản Zalo
 D:974 D-252 (25/12) Làm việc nhóm có Giao việc (thay phần "không giao việ…
 D:976 D-253 (25/12) Video theo giao diện mới
+D:978 D-254 (25/12) Dọn dữ liệu để bán thật (thay D-177, D-190 phần tự nạ…
+D:981 D-255 (25/12) Mật khẩu quản trị
+D:983 D-256 (25/12) Rà trước khi bán
+D:985 D-257 (25/12) Sau Cloudflare
 R:7 2026-12-07  Popup chi tiết khách trên mobile bị cắt nhãn bên trái
 R:8 2026-12-07  Popup hoàn tiền: ô nhập lệch trái, nút Hoàn đỏ đậm khác nút c…
 R:9 2026-12-07  Nội dung chuyển khoản thiếu tên khách

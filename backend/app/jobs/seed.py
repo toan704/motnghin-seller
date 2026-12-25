@@ -1,3 +1,4 @@
+import json
 import random
 import secrets
 
@@ -18,11 +19,16 @@ def seed_admin() -> None:
             "INSERT INTO users(username, pass_hash, role, created_at) VALUES(?,?,?,?)",
             (u, security.hash_password(config.ADMIN_PASS), "admin", db.now()),
         )
-    elif not security.check_password(config.ADMIN_PASS, row["pass_hash"]) or row["role"] != "admin" or row["blocked"]:
-        db.ex(
-            "UPDATE users SET pass_hash=?, role='admin', blocked=0 WHERE id=?",
-            (security.hash_password(config.ADMIN_PASS), row["id"]),
-        )
+    else:
+        # Chỉ đặt lại mật khẩu khi ADMIN_PASS trong .env vừa đổi. Trước đây lần mở web nào cũng đặt lại, đổi mật khẩu trong web là mất (D-255).
+        if row["role"] != "admin" or row["blocked"]:
+            db.ex("UPDATE users SET role='admin', blocked=0 WHERE id=?", (row["id"],))
+        old = db.one("SELECT v FROM settings WHERE k='admin_pass_env'")
+        if old and not security.check_password(config.ADMIN_PASS, json.loads(old["v"])):
+            db.ex("UPDATE users SET pass_hash=? WHERE id=?", (security.hash_password(config.ADMIN_PASS), row["id"]))
+            db.ex("DELETE FROM settings WHERE k='admin_pass_env'")
+    if not db.one("SELECT 1 FROM settings WHERE k='admin_pass_env'"):
+        db.ex("INSERT INTO settings(k, v) VALUES('admin_pass_env', ?)", (json.dumps(security.hash_password(config.ADMIN_PASS)),))
     for m in {x.strip().lower() for x in config.ADMIN_MORE.split(",")} - {"", u}:
         if not db.one("SELECT 1 FROM users WHERE username=?", (m,)):  # đã có thì không đụng, kể cả khi trùng tên khách
             db.ex("INSERT INTO users(username, pass_hash, role, created_at) VALUES(?,?,'admin',?)", (m, security.hash_password(config.ADMIN_PASS), db.now()))

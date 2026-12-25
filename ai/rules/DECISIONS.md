@@ -975,3 +975,12 @@ Trang khách trên PC: bốn nút nằm góc phải trên trang Cửa hàng, có
 - Gõ việc, bấm chọn người trong nhóm, chọn hạn. Người làm nhận thông báo. Các tài khoản quản trị tự vào nhóm một lần khi nhóm còn trống.
 ## D-253 (25/12) Video theo giao diện mới
 - 28 đoạn, thêm Zalo, Nối Gmail, Kho email và gửi thư, Giao việc. Bấm tiêu đề tab hoặc mục đang mở ở thanh bên là mở đúng đoạn. Kiểm: `help_check.py`.
+## D-254 (25/12) Dọn dữ liệu để bán thật (thay D-177, D-190 phần tự nạp)
+- Cấu hình, Nhật ký, Sẵn sàng bán: xóa khách, đơn, nạp tiền, hỗ trợ, nhật ký, hàng và nguồn thử. Giữ quản trị, cấu hình, Gmail, Zalo, nguồn, sản phẩm, kho riêng, tiền vào thật chưa khớp. Lưu bản riêng ở `data/backup/truoc-khi-don-...` trước. Dùng một lần rồi khóa (`live_at`). Kiểm: `test_zready.py`.
+- Web không bao giờ tự nạp dữ liệu thử.
+## D-255 (25/12) Mật khẩu quản trị
+- Mở lại web không đặt lại mật khẩu; chỉ đặt khi `ADMIN_PASS` trong .env vừa đổi.
+## D-256 (25/12) Rà trước khi bán
+- `services/ready.py` chỉ đọc: mật khẩu mặc định, bán lỗ do thưởng nạp, giá theo nguồn rẻ bất thường, ví nguồn thiếu, chưa bảo hành, chưa mô tả, tên viết tắt, ngân hàng, kênh báo, https.
+## D-257 (25/12) Sau Cloudflare
+- Lấy địa chỉ thật của khách khi yêu cầu tới từ cloudflared trên cùng máy; cookie tự bật Secure khi khách vào bằng https.

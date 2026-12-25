@@ -1,37 +1,46 @@
-"""Chuyển sang bán thật: sao lưu, xóa dữ liệu mẫu, tạo danh mục sản phẩm thật."""
+"""Chuyển sang bán thật: sao lưu, xóa khách, đơn, nạp tiền và hàng thử. Giữ quản trị, cấu hình, nguồn, sản phẩm, kho riêng, Zalo, Gmail (D-254)."""
 import asyncio
-from typing import Any, Dict, List
+import contextlib
+import shutil
+import sqlite3
+import time
+from typing import Any, Dict, Iterable, List, Set
 
+from app.core import config
 from app.core import database as db
+from app.core.errors import BizError
 from app.core.events import bus
 from app.jobs import sample_data, trial_data
 
-KHO = "Kho riêng"
-# (mã, tên, giá bán, số ngày bảo hành)
-CATALOG: List[tuple] = [
-    ("capcut7", "CapCut Pro 7 ngày", 16000, 7),
-    ("capcut30", "CapCut Pro 30 ngày", 55000, 30),
-    ("canva1m", "Canva Pro 1 tháng", 20000, 30),
-    ("canva1y", "Canva Pro 1 năm", 99000, 30),
-    ("gptplus1m", "ChatGPT Plus 1 tháng", 199000, 30),
-]
 SAMPLE_BANK_TX = ("CHUYEN TIEN", "NGUYEN VAN B CK", "NAP SHOPVY")
+THU = "username LIKE 'thu\\_%' ESCAPE '\\' AND username NOT LIKE '%@%'"
+MAU = "username LIKE 'mau\\_%' ESCAPE '\\' AND username NOT LIKE '%@%'"
+NOT_REAL = ("trial", "demo")
+
+
+def live_at() -> int:
+    """Lúc đã dọn để bán thật. Có rồi thì khóa hẳn việc xóa hàng loạt, tránh bấm nhầm mất khách thật."""
+    r = db.one("SELECT v FROM settings WHERE k='live_at'")
+    return int(r["v"]) if r else 0
 
 
 def preview() -> Dict[str, Any]:
-    n = lambda sql, a=(): (db.one(sql, a) or {"n": 0})["n"]  # noqa: E731
+    """Đếm những gì sẽ xóa. `others` là khách không thuộc bộ thử: chủ cửa hàng tự chọn ai được giữ."""
+    n = lambda sql: (db.one(sql) or {"n": 0})["n"]  # noqa: E731
     return {
-        "all_users": n("SELECT COUNT(*) n FROM users WHERE role!='admin'"),
-        "all_orders": n("SELECT COUNT(*) n FROM orders"),
-        "all_claims": n("SELECT COUNT(*) n FROM warranty_claims"),
-        "all_topups": n("SELECT COUNT(*) n FROM topups"),
-        "sample_users": n("SELECT COUNT(*) n FROM users WHERE username LIKE 'mau\\_%' ESCAPE '\\' AND username NOT LIKE '%@%'"),
-        "demo_suppliers": n("SELECT COUNT(*) n FROM suppliers WHERE kind='demo'"),
-        "demo_products": n(
-            "SELECT COUNT(DISTINCT p.id) n FROM products p JOIN product_sources ps ON ps.product_id=p.id "
-            "JOIN supplier_items si ON si.id=ps.item_id JOIN suppliers s ON s.id=si.supplier_id WHERE s.kind='demo'"
+        "users": n("SELECT COUNT(*) n FROM users WHERE role!='admin'"),
+        "orders": n("SELECT COUNT(*) n FROM orders"),
+        "topups": n("SELECT COUNT(*) n FROM topups"),
+        "claims": n("SELECT COUNT(*) n FROM warranty_claims"),
+        "products": n("SELECT COUNT(*) n FROM products WHERE sku LIKE 'THU-%'"),
+        "suppliers": n("SELECT COUNT(*) n FROM suppliers WHERE kind IN ('trial','demo')"),
+        "live": live_at(),
+        "admins": [r["username"] for r in db.q("SELECT username FROM users WHERE role='admin' ORDER BY id")],
+        "others": db.q(
+            "SELECT u.id, u.username, u.full_name, u.picture, u.balance, u.created_at, (SELECT COUNT(*) FROM orders o WHERE o.user_id=u.id) orders, "
+            f"(SELECT COALESCE(SUM(t.credited),0) FROM topups t WHERE t.user_id=u.id AND t.status='paid') paid FROM users u WHERE u.role!='admin' AND NOT ({THU}) AND NOT ({MAU}) ORDER BY u.id DESC LIMIT 300"
         ),
-        "catalog_missing": sum(1 for c in CATALOG if not db.one("SELECT 1 FROM local_items WHERE code=?", (c[0],))),
+        "loose": n("SELECT COUNT(*) n FROM bank_tx WHERE status='unmatched' AND tx_id NOT LIKE 'THU%'"),
     }
 
 
@@ -126,71 +135,103 @@ def _canboso_shops() -> int:
     return made
 
 
-async def ensure_catalog() -> int:
-    from app.services.supplier_sync import sync_supplier
-
-    sid = ensure_local()
-    made = 0
-    for code, title, _price, _w in CATALOG:
-        if not db.one("SELECT 1 FROM local_items WHERE supplier_id=? AND code=?", (sid, code)):
-            db.ex("INSERT INTO local_items(supplier_id, code, title, cost) VALUES(?,?,?,0)", (sid, code, title))
-            made += 1
-    from app.services.supplier_sync import auto_map
-
-    with auto_map():
-        await sync_supplier(sid)
-    for code, title, price, warranty in CATALOG:
-        row = db.one(
-            "SELECT p.id FROM products p JOIN product_sources ps ON ps.product_id=p.id JOIN supplier_items si ON si.id=ps.item_id "
-            "WHERE si.supplier_id=? AND si.code=?",
-            (sid, code),
-        )
-        if row:
-            db.ex(
-                "UPDATE products SET status='active', enabled=1, retail_mode='fixed', retail_fixed=?, agent_mode='rule', warranty_days=? WHERE id=?",
-                (price, warranty, row["id"]),
-            )
-    return made
+def _snapshot() -> str:
+    """Bản lưu riêng trước khi dọn: cơ sở dữ liệu kèm ảnh hỗ trợ và tệp hướng dẫn. Nằm ngoài vòng xoay 7 bản nên không tự mất."""
+    d = db.backup_dir() / time.strftime("truoc-khi-don-%Y%m%d-%H%M%S")
+    d.mkdir(parents=True, exist_ok=True)
+    src, out = db.connect(), sqlite3.connect(str(d / "motnghin.db"))
+    try:
+        src.backup(out)
+        if out.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+            raise BizError(500, "Bản sao lưu bị lỗi nên chưa xóa gì")
+    finally:
+        out.close()
+        src.close()
+    for sub in ("support", "guides"):
+        if (config.DATA_DIR / sub).is_dir():
+            shutil.copytree(config.DATA_DIR / sub, d / sub, dirs_exist_ok=True)
+    return d.name
 
 
-_WIPE = (
-    "claim_files", "claim_msgs", "warranty_claims", "warranties", "restock_waits", "order_events",
-    "order_parts", "orders", "wallet_tx", "topups", "bank_tx", "notifs", "login_log", "api_keys",
-    "cost_log", "sup_incidents", "sup_ledger", "audit",
-)
+def _busy() -> int:
+    """Đơn thật đang mua dở ở nguồn thật: xóa lúc này là mất tiền nguồn mà không ai nhận hàng."""
+    return db.one("SELECT COUNT(DISTINCT o.id) n FROM orders o LEFT JOIN order_parts p ON p.order_id=o.id LEFT JOIN suppliers s ON s.id=p.supplier_id JOIN products x ON x.id=o.product_id "
+                  "WHERE o.status='processing' AND x.sku NOT LIKE 'THU-%' AND (s.kind IS NULL OR s.kind NOT IN ('trial','demo'))")["n"]
 
 
-def _wipe_all() -> Dict[str, int]:
-    """Xóa MỌI dữ liệu giao dịch và khách. Giữ tài khoản admin, cấu hình, nguồn hàng thật, kho riêng."""
+def _wipe(keep: Set[int]) -> Dict[str, int]:
     out: Dict[str, int] = {}
+    files: List[str] = []
     with db.tx() as c:
-        for t in _WIPE:
-            out[t] = c.execute(f"DELETE FROM {t}").rowcount
-        adm = [r[0] for r in c.execute("SELECT id FROM users WHERE role='admin'").fetchall()]
-        ph = ",".join("?" * len(adm)) if adm else "NULL"
-        out["sessions"] = c.execute(f"DELETE FROM sessions WHERE user_id NOT IN ({ph})", adm).rowcount
-        out["users"] = c.execute(f"DELETE FROM users WHERE role!='admin'").rowcount
-        c.execute("UPDATE users SET balance=0")
-        c.execute("UPDATE products SET sold=0")
-        c.execute("UPDATE local_stock SET sold_ref=NULL WHERE sold_ref IS NOT NULL")
+        c.execute("CREATE TEMP TABLE IF NOT EXISTS w_u(id INTEGER PRIMARY KEY)")
+        c.execute("CREATE TEMP TABLE IF NOT EXISTS w_o(id INTEGER PRIMARY KEY)")
+        c.execute("DELETE FROM w_u")
+        c.execute("DELETE FROM w_o")
+        c.executemany("INSERT OR IGNORE INTO w_u VALUES(?)", [(r[0],) for r in c.execute("SELECT id FROM users").fetchall() if r[0] not in keep])
+        c.execute("INSERT INTO w_o SELECT id FROM orders WHERE user_id IN (SELECT id FROM w_u) OR user_id NOT IN (SELECT id FROM users)")
+        claims = "claim_id IN (SELECT id FROM warranty_claims WHERE order_id IN (SELECT id FROM w_o))"
+        files = [r[0] for r in c.execute(f"SELECT stored FROM claim_files WHERE {claims}").fetchall()]
+        for t in ("claim_files", "claim_msgs"):
+            c.execute(f"DELETE FROM {t} WHERE {claims}")
+        for t in ("warranty_claims", "warranties", "order_events", "order_parts"):
+            out[t] = c.execute(f"DELETE FROM {t} WHERE order_id IN (SELECT id FROM w_o)").rowcount
+        out["orders"] = c.execute("DELETE FROM orders WHERE id IN (SELECT id FROM w_o)").rowcount
+        # Nhớ mã giao dịch đã đọc: ngân hàng trả lại lịch sử cũ thì không báo tiền vào thêm lần nữa
+        gone = "tx_id LIKE 'THU%' OR (status!='unmatched' AND COALESCE(ref,'') NOT IN (SELECT code FROM topups WHERE user_id NOT IN (SELECT id FROM w_u)))"
+        c.execute(f"INSERT OR IGNORE INTO bank_seen(tx_id) SELECT tx_id FROM bank_tx WHERE ({gone}) AND tx_id NOT LIKE 'THU%'")
+        out["bank_tx"] = c.execute(f"DELETE FROM bank_tx WHERE {gone}").rowcount
+        for t in ("topups", "wallet_tx", "login_log", "restock_waits", "notifs"):
+            out[t] = c.execute(f"DELETE FROM {t} WHERE user_id IN (SELECT id FROM w_u) OR user_id NOT IN (SELECT id FROM users)").rowcount
+        for t in ("sessions", "api_keys"):
+            c.execute(f"DELETE FROM {t} WHERE user_id IN (SELECT id FROM w_u) AND user_id NOT IN (SELECT id FROM users WHERE role='admin') OR user_id NOT IN (SELECT id FROM users)")
+        out["users"] = c.execute("DELETE FROM users WHERE id IN (SELECT id FROM w_u) AND role!='admin'").rowcount
+        c.execute("UPDATE users SET balance=0 WHERE role='admin'")
+        c.execute("DELETE FROM sup_ledger")  # sổ ví nguồn mở lại từ số dư thật ở lần đồng bộ sau
+        c.execute("DELETE FROM audit")
+        c.execute("UPDATE products SET sold=(SELECT COALESCE(SUM(o.delivered),0) FROM orders o WHERE o.product_id=products.id AND o.status IN ('completed','partial')), sold_mode='real', sold_base=0")
+        c.execute("DELETE FROM settings WHERE k IN ('trial_once','trial_big')")
+        c.execute("INSERT INTO settings(k, v) VALUES('live_at', ?)", (str(db.now()),))
+    for f in files:
+        (config.DATA_DIR / "support" / f).unlink(missing_ok=True)
     return out
 
 
-async def run(actor: str = "system", full: bool = False) -> Dict[str, Any]:
-    backup = await asyncio.to_thread(db.backup_now)
-    wiped = _wipe_all() if full else {}
-    removed_users = trial_data.remove()["removed"] + sample_data.remove().get("removed", 0)
-    sups = _remove_demo_suppliers()
+def _clean(actor: str, keep: Set[int]) -> Dict[str, Any]:
+    if live_at():
+        raise BizError(409, "Web đã chuyển sang bán thật, không xóa hàng loạt được nữa")
+    if _busy():
+        raise BizError(409, "Còn đơn thật đang xử lý ở nguồn. Đợi đơn xong rồi dọn.")
+    keep = {r["id"] for r in db.q(f"SELECT id FROM users WHERE role!='admin' AND NOT ({THU}) AND NOT ({MAU})")} & keep
+    backup = _snapshot()
+    trial_data.remove()
+    sample_data.remove()
+    _remove_demo_suppliers()
+    out = _wipe(keep)
     ph = ",".join("?" * len(SAMPLE_BANK_TX))
     db.ex(f"DELETE FROM bank_tx WHERE status='unmatched' AND content IN ({ph})", SAMPLE_BANK_TX)
     b = db.get_section("bank")
     if b.get("account") == "0988100001":
         b.update({"account": "", "owner": ""})
         db.put_section("bank", b)
-    made = await ensure_catalog()
-    from app.services.catalog import tidy_products
+    from app.services import supwallet
 
-    tidy = tidy_products()
-    db.audit(actor, "commercial.reset", "", f"{'xóa sạch; ' if full else ''}{removed_users} khách mẫu, {sups} nguồn mẫu, {made} sản phẩm mới")
+    supwallet.backfill()
+    db.audit(actor, "commercial.reset", "", f"{out['users']} khách, {out['orders']} đơn, giữ {len(keep)} khách, bản lưu {backup}")
+    with contextlib.suppress(sqlite3.Error):  # đang có người đọc thì bỏ qua, chỉ là thu gọn tệp
+        c = db.connect()
+        try:
+            c.execute("VACUUM")
+        finally:
+            c.close()
+    return {"backup": backup, "wiped": out}
+
+
+_run_lock = asyncio.Lock()
+
+
+async def run(actor: str = "system", keep: Iterable[int] = ()) -> Dict[str, Any]:
+    async with _run_lock:
+        res = await asyncio.to_thread(_clean, actor, {int(x) for x in keep})
     bus.publish("catalog")
-    return {"backup": backup, "users": removed_users, "suppliers": sups, "products": made, "wiped": wiped, "tidy": tidy}
+    bus.publish("admin", {"what": "order"}, admin_only=True)
+    return res

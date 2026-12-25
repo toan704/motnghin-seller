@@ -389,39 +389,10 @@ def test_price_watch_alerts(client, monkeypatch):
     assert any("dồn dập" in t for t in sent)
 
 
-def test_commercial_reset_keeps_real_data(client):
-    import asyncio
-
-    from app.services import commercial
-
-    adm = TestClient(server.app)
-    adm.post("/api/auth/login", json={"username": "admin", "password": "admin123"})
-    assert adm.post("/api/admin/commercial", json={}).status_code == 400
-    pv = commercial.preview()
-    assert pv["sample_users"] > 0
-    res = asyncio.run(commercial.run("test"))
-    assert res["users"] > 0 and res["products"] == 5
-    pv = commercial.preview()
-    assert pv["sample_users"] == 0 and pv["demo_suppliers"] == 0 and pv["catalog_missing"] == 0
-    names = {r["name"]: r["retail_fixed"] for r in db.q("SELECT name, retail_fixed FROM products WHERE enabled=1")}
-    assert names["CapCut Pro 7 ngày"] == 16000 and names["ChatGPT Plus 1 tháng"] == 199000
-
-
-def test_commercial_full_wipe(tmp_path, monkeypatch):
-    import asyncio
-    from app.services import commercial
-    from app.core import database as db
-    before_admin = db.one("SELECT COUNT(*) n FROM users WHERE role='admin'")["n"]
-    uid = db.ex("INSERT INTO users(username,pass_hash,role,balance,created_at) VALUES('khach_that','x','user',5000,1)")
-    db.ex("INSERT INTO wallet_tx(user_id,amount,balance_after,kind,created_at) VALUES(?,5000,5000,'topup',1)", (uid,))
-    r = asyncio.run(commercial.run("t", True))
-    assert r["wiped"]["users"] >= 1
-    assert db.one("SELECT COUNT(*) n FROM users WHERE role!='admin'")["n"] == 0
-    assert db.one("SELECT COUNT(*) n FROM wallet_tx")["n"] == 0
-    assert db.one("SELECT COUNT(*) n FROM users WHERE role='admin'")["n"] == before_admin
-
-
 def test_brand_category_and_tidy():
+    from app.services.catalog import guess_category as g
+
+    assert [g(x) for x in ("Link Join Canva Pro 1 tháng", "Link - Canva Pro", "[pre-ord ] ChatGPT Pro", "Code Adobe Express", "Link", "")] == ["Canva", "Canva", "ChatGPT", "Adobe", "Link", "Khác"]
     from app.core import database as db
     from app.services import catalog, commercial
 

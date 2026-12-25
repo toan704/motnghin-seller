@@ -6,7 +6,7 @@
     ['wallet', 'Ví và thưởng', 'gift', 'wallet', []],
     ['ops', 'Bán hàng', 'shopping-cart', 'ops', [['qty', 'Khi thiếu hàng', ['Khi khách mua quá khả năng của ví nhập hàng', 'Khách hết hàng']], ['give', 'Giao tài khoản', ['Hiển thị tài khoản giao cho khách']], ['api', 'API', []]]],
     ['tg', 'Thông báo', 'bell', 'tg', [['ch', 'Kênh gửi', ['Kênh gửi']], ['ev', 'Sự kiện', ['Sự kiện và nơi nhận']], ['mail', 'Mẫu thư', []], ['cost', 'Giá nhập', ['Cảnh báo giá nhập']]]],
-    ['audit', 'Nhật ký', 'history', '', [['log', 'Thao tác', ['Nhật ký thao tác']], ['bak', 'Sao lưu', ['Sao lưu dữ liệu']], ['trial', 'Dữ liệu thử', []]]]
+    ['audit', 'Nhật ký', 'history', '', [['log', 'Thao tác', ['Nhật ký thao tác']], ['bak', 'Sao lưu', ['Sao lưu dữ liệu']], ['trial', 'Sẵn sàng bán', []]]]
   ];
   CFG_TABS = TREE.map(t => t.slice(0, 4));
   const kids = k => (TREE.find(t => t[0] === k) || [])[4] || [], subs = {};
@@ -39,7 +39,7 @@
     if (IDX) return IDX; IDX = []; const box = document.createElement('template');
     TREE.forEach(([k, l, , , ch]) => {
       if (k === 'tg') ['Mẫu thư gửi khách', 'Lời chào trong thư', 'Dòng cuối thư', 'Icon Zalo trong thư', 'Mẫu thư nạp tiền', 'Mẫu thư đơn hàng'].forEach(t => IDX.push({ k, s: 'mail', t, g: 'Mẫu thư' }));
-      if (k === 'audit') ['Dữ liệu thử', 'Dữ liệu mẫu', 'Xóa dữ liệu thử'].forEach(t => IDX.push({ k, s: 'trial', t, g: 'Dữ liệu thử' }));
+      if (k === 'audit') ['Sẵn sàng bán', 'Dữ liệu thử', 'Xóa dữ liệu thử', 'Dọn dữ liệu để bán thật', 'Rà trước khi bán'].forEach(t => IDX.push({ k, s: 'trial', t, g: 'Sẵn sàng bán' }));
       if (k === 'ops') ['API', 'Khóa API', 'Giới hạn lượt gọi API'].forEach(t => IDX.push({ k, s: 'api', t, g: 'API' }));
       if (k === 'shop') ['Kênh liên hệ', 'Zalo', 'Nhóm Zalo', 'Telegram', 'Facebook', 'Messenger', 'Nút liên hệ góc phải'].forEach(t => IDX.push({ k, s: 'contact', t, g: 'Liên hệ' }));
       if (k === 'shop') ['Tên miền', 'Đổi tên miền', 'Địa chỉ web', 'Domain'].forEach(t => IDX.push({ k, s: 'dom', t, g: 'Tên miền' }));

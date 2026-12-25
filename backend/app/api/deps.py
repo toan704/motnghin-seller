@@ -12,9 +12,18 @@ COOKIE = "mn_sid"
 COOKIE_BACK = "mn_back"
 
 
+def via_tunnel(r: Request) -> bool:
+    """Yêu cầu tới từ chính máy này kèm tiêu đề Cloudflare: đi qua cloudflared. Người ngoài gọi thẳng vào cổng thì peer là địa chỉ của họ nên không giả được."""
+    return bool(r.client and r.client.host in ("127.0.0.1", "::1") and r.headers.get("cf-ray"))
+
+
+def https_on(r: Request) -> bool:
+    return config.COOKIE_SECURE or (r.headers.get("x-forwarded-proto") == "https" and (config.TRUST_PROXY or via_tunnel(r)))
+
+
 def ip_of(r: Request) -> str:
     peer = r.client.host if r.client else ""
-    if config.TRUST_PROXY:
+    if config.TRUST_PROXY or (via_tunnel(r) and r.headers.get("cf-connecting-ip")):
         return r.headers.get("cf-connecting-ip") or r.headers.get("x-forwarded-for", "").split(",")[0].strip() or peer
     return peer
 

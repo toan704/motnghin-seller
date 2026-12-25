@@ -73,4 +73,4 @@ def test_trial(client):  # noqa: F811
     assert n1 == {**n0, "users": n1["users"], "orders": n1["orders"], "wallet_tx": n1["wallet_tx"], **{k: n1[k] for k in ("order_parts", "order_events", "topups", "warranty_claims", "claim_msgs", "claim_files", "api_keys", "restock_waits", "products", "product_sources", "notifs")}}
     assert not trial_data.exists() and db.one("SELECT balance FROM users WHERE username='admin'")["balance"] == bal0 + 2000000
     assert db.one("SELECT id FROM users WHERE id=?", (mau,)), "không được xóa khách thật tên bắt đầu bằng mau"
-    assert "mau" not in str(commercial.preview()["sample_users"]) and not sample_data.exists()
+    assert not sample_data.exists() and any(x["id"] == mau for x in commercial.preview()["others"])

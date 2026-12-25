@@ -5,7 +5,7 @@ import httpx
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
-from app.api.deps import COOKIE, COOKIE_BACK, body, ip_of, limit, me, need_admin, need_user, user_view
+from app.api.deps import COOKIE, COOKIE_BACK, body, https_on, ip_of, limit, me, need_admin, need_user, user_view
 from app.api.public import google_client_id
 from app.core import config, security
 from app.core import database as db
@@ -92,7 +92,7 @@ async def register(r: Request):
         max_age=config.SESSION_DAYS * 86400,
         httponly=True,
         samesite="lax",
-        secure=config.COOKIE_SECURE,
+        secure=https_on(r),
     )
     return resp
 
@@ -122,7 +122,7 @@ async def login(r: Request):
         max_age=config.SESSION_DAYS * 86400,
         httponly=True,
         samesite="lax",
-        secure=config.COOKIE_SECURE,
+        secure=https_on(r),
     )
     return resp
 
@@ -189,7 +189,7 @@ async def login_google(r: Request):
         max_age=config.SESSION_DAYS * 86400,
         httponly=True,
         samesite="lax",
-        secure=config.COOKIE_SECURE,
+        secure=https_on(r),
     )
     return resp
 
@@ -223,9 +223,9 @@ async def adm_impersonate(uid: int, r: Request):
         max_age=age,
         httponly=True,
         samesite="lax",
-        secure=config.COOKIE_SECURE,
+        secure=https_on(r),
     )
-    resp.set_cookie(COOKIE, tok, max_age=age, httponly=True, samesite="lax", secure=config.COOKIE_SECURE)
+    resp.set_cookie(COOKIE, tok, max_age=age, httponly=True, samesite="lax", secure=https_on(r))
     return resp
 
 
@@ -240,7 +240,7 @@ async def impersonate_exit(r: Request):
         db.ex("DELETE FROM sessions WHERE token=?", (cur,))
     resp = JSONResponse({"ok": True})
     resp.set_cookie(
-        COOKIE, back, max_age=config.SESSION_DAYS * 86400, httponly=True, samesite="lax", secure=config.COOKIE_SECURE
+        COOKIE, back, max_age=config.SESSION_DAYS * 86400, httponly=True, samesite="lax", secure=https_on(r)
     )
     resp.delete_cookie(COOKIE_BACK)
     return resp

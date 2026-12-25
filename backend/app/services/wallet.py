@@ -107,7 +107,7 @@ async def on_payment(p: Dict[str, Any]) -> None:
     tx_id = str(p.get("transaction_id") or p.get("id") or "").strip()
     amount = int(p.get("amount") or 0)
     content = str(p.get("content") or "")
-    if not tx_id or amount <= 0:
+    if not tx_id or amount <= 0 or db.one("SELECT 1 FROM bank_seen WHERE tx_id=?", (tx_id,)):
         return
     try:
         bid = db.ex(

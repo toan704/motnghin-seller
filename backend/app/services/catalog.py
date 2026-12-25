@@ -35,10 +35,14 @@ def merge_key(name: str) -> str:
     return re.sub("[^a-z0-9]", "", strip_accents(name).lower())
 
 
+_LEAD = {"link", "join", "code", "key", "acc", "nick"}  # chữ đứng trước tên ứng dụng: "Link Join Canva Pro" thuộc Canva
+
+
 def guess_category(name: str) -> str:
     """Danh mục = tên ứng dụng (CapCut, Gemini, Canva...): từ đầu tiên của tên sản phẩm."""
-    w = re.split(r"\s+", pretty_title(name).strip())[0] if name.strip() else ""
-    return w[:40] or "Khác"
+    ws = [w for w in re.split(r"[\s|–-]+", pretty_title(re.sub(r"^\s*\[[^\]]*\]\s*", "", name)).strip()) if w]
+    i = next((k for k, w in enumerate(ws) if strip_accents(w).lower() not in _LEAD), 0)
+    return (ws[i] if ws else "")[:40] or "Khác"
 
 
 def brand_list(only_enabled: bool = False) -> List[str]:

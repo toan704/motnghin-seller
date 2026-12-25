@@ -24,16 +24,11 @@ def test_big(client):  # noqa: F811
     assert _count() == n0, "xóa dữ liệu thử phải sạch cả bộ lớn"
 
 
-def test_dev_box(monkeypatch):
-    """Dữ liệu thử chỉ tự nạp trên máy cá nhân, không bao giờ trên máy chủ thật (D-190)."""
-    from app import main
-    from app.core import config
+def test_no_auto_trial():
+    """Mở web không bao giờ tự nạp dữ liệu thử, kể cả trên máy cá nhân (D-254, thay D-190)."""
+    import inspect
 
-    monkeypatch.setattr(config, "DEMO_MODE", False)
-    monkeypatch.delenv("DEV_RELOAD", raising=False)
-    monkeypatch.setattr(config, "PUBLIC_URL", "http://localhost:8090")
-    assert not main._is_dev_box()
-    monkeypatch.setenv("DEV_RELOAD", "1")
-    assert main._is_dev_box()
-    monkeypatch.setattr(config, "DEMO_MODE", True)
-    assert not main._is_dev_box()
+    from app import main
+
+    src = inspect.getsource(main)
+    assert "trial" not in src.replace("trial_user", "") and "DEV_RELOAD" not in src

@@ -1,5 +1,4 @@
 import asyncio
-import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -67,7 +66,7 @@ async def _static_revalidate(request, call_next):
 @app.get("/api/dev/ver")
 async def _dev_ver(request: Request):
     """Chỉ dùng khi chạy trên máy cá nhân: số phiên bản của giao diện để trang tự tải lại."""
-    if (request.client.host if request.client else "") not in ("127.0.0.1", "::1", "localhost"):
+    if (request.client.host if request.client else "") not in ("127.0.0.1", "::1", "localhost") or request.headers.get("cf-ray"):
         return {"ok": False}
     m = max(
         (
@@ -87,28 +86,6 @@ app.mount("/uploads", StaticFiles(directory=str(config.UPLOAD_DIR)), name="uploa
 @app.exception_handler(BizError)
 async def _biz(_: Request, e: BizError):
     return JSONResponse({"ok": False, "error": e.message, "code": e.code}, status_code=e.status)
-
-
-async def _trial() -> None:
-    """Dữ liệu thử nạp ở luồng riêng sau khi web đã mở; vướng lượt khởi động trước còn giữ cơ sở dữ liệu thì thử lại."""
-    from app.jobs import trial_big, trial_data
-
-    for job in (trial_data.once, trial_data.tidy, trial_big.once):
-        for k in range(4):
-            try:
-                await asyncio.to_thread(job)
-                break
-            except Exception as e:  # dữ liệu thử lỗi không được cản web chạy
-                if k == 3:
-                    db.audit("system", "trial.fail", "", f"{job.__module__}: {e}"[:200])
-                await asyncio.sleep(3)
-
-
-def _is_dev_box() -> bool:
-    """Máy cá nhân: mở bằng start_web.bat, hoặc chạy trên Windows với địa chỉ web còn để localhost. Máy chủ thật không bao giờ tự có dữ liệu thử."""
-    if config.DEMO_MODE:
-        return False
-    return os.environ.get("DEV_RELOAD") == "1" or (os.name == "nt" and "//localhost" in config.PUBLIC_URL)
 
 
 async def _startup() -> None:
@@ -134,8 +111,6 @@ async def _startup() -> None:
     from app.services import team
 
     team.adopt_admins()
-    if _is_dev_box():
-        app.state.trial = asyncio.create_task(_trial())  # giữ tham chiếu để tác vụ không bị thu gom giữa chừng
     from app.services import supwallet
 
     supwallet.backfill()
