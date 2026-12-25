@@ -146,6 +146,15 @@ async def book_del(i: int, r: Request):
     return {"ok": True, **book.view()}
 
 
+@router.post("/api/admin/team/start")
+async def book_start(r: Request):
+    a = need_admin(r)
+    share.start_at(to_int((await body(r)).get("at"), 0))
+    db.audit(a["username"], "share.start", "", "")
+    _tell("book")
+    return {"ok": True, **book.view()}
+
+
 @router.post("/api/admin/team/close")
 async def book_close(r: Request):
     a = need_admin(r)

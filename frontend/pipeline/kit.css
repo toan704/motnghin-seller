@@ -311,8 +311,6 @@ input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible { outlin
 .sp-act .btn, .sp-acts .btn { background: var(--fill); }
 
 /* Thông báo nổi: góc dưới, không che thanh công cụ */
-.nf-toasts { top: auto; bottom: 16px; }
-@media (max-width: 900px) { .nf-toasts { top: auto; bottom: 12px; } }
 
 /* Popup */
 .modal { border: 0; border-radius: 14px; box-shadow: 0 20px 60px rgba(28, 31, 38, .2); }

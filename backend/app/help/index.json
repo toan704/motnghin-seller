@@ -17,7 +17,7 @@
  },
  "biz": {
   "title": "Hướng dẫn: Kinh doanh",
-  "v": "dd7e59f1",
+  "v": "6efba5eb",
   "parts": [
    {
     "k": "ov",
@@ -37,22 +37,22 @@
    {
     "k": "cash",
     "t": "Hai loại ví",
-    "s": 56.0
+    "s": 62.67
    },
    {
     "k": "user",
     "t": "Khách hàng",
-    "s": 91.97
-   },
-   {
-    "k": "share",
-    "t": "Lịch nhóm",
-    "s": 117.5
+    "s": 98.63
    },
    {
     "k": "money",
-    "t": "Tiền chung",
-    "s": 141.8
+    "t": "Góp và chia",
+    "s": 124.17
+   },
+   {
+    "k": "share",
+    "t": "Lịch họp",
+    "s": 169.5
    }
   ]
  },
@@ -138,7 +138,7 @@
  },
  "src": {
   "title": "Hướng dẫn: Nguồn",
-  "v": "ba7d52e3",
+  "v": "e757d8e7",
   "parts": [
    {
     "k": "",

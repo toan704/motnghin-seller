@@ -62,7 +62,8 @@ def test_round_trip(uid):
     assert [x["amount"] for x in r["members"] if x["id"] == i] == [2000000], "rời nhóm vẫn lấy lại đủ tiền góp"
     assert a.post(U + "close", json={"total": r["total"] + 1}).status_code == 409, "số vừa đổi thì phải xem lại"
     v = a.post(U + "close", json={"total": r["total"]}).json()
-    assert v["round"]["end"] and v["past"][0]["total"] == r["total"]
+    assert v["round"]["end"] and [x["no"] for x in v["rounds"]] == [2, 1] and v["rounds"][1]["total"] == r["total"] and v["rounds"][1]["put"] == r["put"]
+    assert a.post(U + "start", json={"at": db.now() - 9000}).status_code == 400, "đợt sau nối liền đợt trước"
     cur = a.get(U + "book").json()["round"]
     assert cur["no"] == 2 and cur["put"] == cur["spend"] == 0 and not cur["rows"]
     assert a.delete(U + f"book/{r['rows'][0]['id']}").status_code == 400, "đã chia thì không xóa được"

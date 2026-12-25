@@ -31,22 +31,19 @@ async def mk_overview(r: Request):
 @router.post(P + "/runs")
 async def mk_start(r: Request):
     a = need_admin(r)
-    return {"ok": True, "run": queue.start(await body(r), a["username"])}
+    return {"ok": True, "run": await asyncio.to_thread(queue.start, _pick(await body(r)), a["username"])}
 
 
 @router.post(P + "/runs/check")
 async def mk_check(r: Request):
     need_admin(r)
-    return {"ok": True, **queue.precheck(await body(r))}
+    return {"ok": True, **await asyncio.to_thread(queue.precheck, _pick(await body(r)))}
 
 
-@router.put(P + "/warmup")
-async def mk_warmup(r: Request):
+@router.put(P + "/settings")
+async def mk_settings(r: Request):
     a = need_admin(r)
-    on = bool((await body(r)).get("on"))
-    senders.set_warmup(on)
-    db.audit(a["username"], "marketing.warmup", "", "bật" if on else "tắt")
-    return {"ok": True}
+    return {"ok": True, "set": queue.save_prefs(await body(r), a["username"])}
 
 
 @router.get(P + "/runs/{cid}")
@@ -83,6 +80,17 @@ def _where(tab: Any, q: Any, times: Any = "", lot: Any = ""):
         w += " AND " + pool.times_sql([int(times)])
     lw, la = lots.where(lot)
     return w + lw, (*a, *la)
+
+
+def _pick(d: Dict[str, Any]) -> Dict[str, Any]:
+    """Người nhận là các dòng đã tick trong kho, hoặc người nhận của một đợt cũ."""
+    k = d.get("pick") if isinstance(d.get("pick"), dict) else None
+    d["scope"] = None
+    if k and k.get("run"):
+        d["scope"] = ("c.id IN (SELECT contact_id FROM campaign_logs WHERE campaign_id=?)", (to_int(k["run"], 0),))
+    elif k is not None:
+        d["scope"] = _target(k)
+    return d
 
 
 def _target(d: Dict[str, Any]):

@@ -211,3 +211,10 @@ Triệu chứng: `.sp-os` cao 220px làm hàng thứ 4 bị cắt, phía dưới
 | 25/12 | Thư đến lệch 7 tiếng, xếp sai thứ tự | ngày thư đuôi `-0000` được Python trả về không kèm múi giờ nên bị hiểu là giờ máy | không có múi giờ thì coi là UTC; `test_date` trong `test_mailbox.py` |
 | 25/12 | Tên có dấu trong phần trích thư hiện `=?utf-8?b?...` | dùng `formataddr` cho chữ hiển thị, hàm này chỉ dành cho đầu thư | chữ hiển thị tự ghép tên và địa chỉ; `test_reply_threads_and_phone` kiểm tên có dấu |
 | 25/12 | Xem phản hồi của một đợt mất 25 giây khi có 60.000 cuộc thư | chỉ mục một phần (`WHERE contact_id<>0`) không được dùng khi nối `b.contact_id=c.id`; câu truy vấn con chạy cho mọi dòng trước khi cắt 60 dòng | chỉ mục đầy đủ, chọn mã dòng trước rồi mới tính cột phụ; `test_lookup_uses_index` |
+| 25/12 | Zalo: thả một cảm xúc mà hiện số 2, không bỏ được | cảm xúc của mình ghi hai khóa, một theo mã tài khoản, một theo tên trong tin dội về | luôn ghi theo mã người thả, bỏ qua tin dội về của chính web, dữ liệu cũ tự dọn; `test_fail_retry_undo_react` |
+| 25/12 | Số điện thoại trong Zalo hiện khung nút mặc định của trình duyệt | dùng lớp `mk-c1` của Marketing, ngoài màn đó không có kiểu | nút trong màn nào thì dùng lớp của màn đó hoặc của kit; `pop_check.py` dò nút còn viền mặc định |
+| 25/12 | Danh sách chọn hẹp hơn ô bấm, mép lệch | bề rộng cố định 236px | rộng tối thiểu bằng ô bấm; `pop_check.py` |
+| 25/12 | Khung tải của Zalo còn sót dưới danh sách | chèn khung chờ mà không đánh dấu để dọn | đặt `_e` cùng lúc với khung chờ |
+| 25/12 | Danh sách chọn lệch mép ô, chữ phía sau lộ qua nền | bề rộng cứng 236px, nền trong 78%, lề trong mỗi nơi một số | `CP.pop` lấy rộng theo ô bấm, nền đặc; sweep `popover-khop-o-bam` |
+| 25/12 | Bấm Bỏ chọn mà ô tick vẫn sáng | bảng vá theo HTML, thuộc tính `checked` do người bấm không đổi theo | vẽ xong đặt lại `checked` từ dữ liệu |
+| 25/12 | Thanh công cụ soạn mẫu đè lên chữ trong thư | thanh nổi đặt theo vị trí khối | gắn cố định phía trên thư |

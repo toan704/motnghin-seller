@@ -27,3 +27,9 @@ Luồng: thêm Gmail, nhập email, chọn số lượng và mẫu, bắt đầu
 | 21 | Sửa một ô Gmail sai | Viền đỏ, giữ chữ vừa gõ, báo lý do | Mắt |
 
 Chưa kiểm: gửi qua Gmail thật, đọc hộp thư Gmail thật và Đăng nhập Google thật (cần tài khoản của chủ shop).
+
+## Luồng mới 25/12: dán rồi gửi
+1. Ba admin cùng dán ba danh sách khác nhau và bấm Gửi: mỗi người một đợt, Gmail tự chia, email trùng giữa hai danh sách chỉ nhận một thư.
+2. Dán danh sách có dòng trùng, dòng sai, người vừa nhận thư: số bỏ qua phải đúng trước khi gửi.
+3. Đổi Cài đặt chung khi có đợt đang chạy: đợt đó theo ngay giờ và tốc độ mới.
+4. Bấm Gửi lúc 20h với giờ hành chính: đợt được tạo, 8h sáng hôm sau tự gửi.

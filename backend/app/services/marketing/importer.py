@@ -94,14 +94,16 @@ def dump(rows: List[List[Any]], kind: str) -> bytes:
     return b2.getvalue()
 
 
+def emails(d: Dict[str, Any]) -> List[str]:
+    """Mọi địa chỉ trong chữ dán vào hoặc trong file, còn cả dòng trùng và dòng sai để báo số."""
+    return _table(read_file(d)) if d.get("filename") else _text(str(d.get("text") or "")[:MAX_BYTES])
+
+
 def run(d: Dict[str, Any], actor: str) -> Dict[str, Any]:
     name = str(d.get("filename") or "").strip()[:200]
-    if name:
-        rows = _table(read_file(d))
-    else:
-        rows = _text(str(d.get("text") or "")[:MAX_BYTES])
+    rows = emails(d)
     if not rows:
         raise BizError(400, "Không thấy địa chỉ email nào")
     if len(rows) > MAX_ROWS:
         raise BizError(400, "Tối đa 200.000 email mỗi lần nhập")
-    return dedup.import_rows([{"email": e} for e in rows], source_type="manual_csv" if name else "manual_text", source_name=name, actor=actor, lot_id=lots.get_or_make(d.get("lot")))
+    return dedup.import_rows([{"email": e} for e in rows], source_type="manual_csv" if name else "manual_text", source_name=name, actor=actor, lot_id=lots.get_or_make(d.get("lot"), actor))

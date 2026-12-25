@@ -217,6 +217,12 @@ ADDED = [
     ("box_threads", "campaign_id", "INTEGER NOT NULL DEFAULT 0"),
     ("campaigns", "tpl_name", "TEXT NOT NULL DEFAULT ''"),
     ("marketing_settings", "warmup", "INTEGER NOT NULL DEFAULT 1"),
+    ("marketing_settings", "hour_from", "INTEGER NOT NULL DEFAULT 8"),
+    ("marketing_settings", "hour_to", "INTEGER NOT NULL DEFAULT 17"),
+    ("marketing_settings", "rate", "INTEGER NOT NULL DEFAULT 40"),
+    ("marketing_settings", "gap_days", "INTEGER NOT NULL DEFAULT 7"),
+    ("marketing_settings", "skip_same", "INTEGER NOT NULL DEFAULT 1"),
+    ("email_lots", "owner", "TEXT NOT NULL DEFAULT ''"),
 ]
 
 # Mẫu có sẵn, sửa trong tab Mẫu thư: (tên, tiêu đề thư, các ô của phiếu báo giá)

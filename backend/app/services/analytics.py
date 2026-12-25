@@ -515,39 +515,25 @@ def biz_report(a: int = 0, b: Optional[int] = None, up: float = 5.0) -> Dict[str
     }
 
 
-def _sup_advice(sups: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Gợi ý cho từng nguồn, chỉ nói điều cần làm. Uy tín = tỷ lệ giao đủ trừ tỷ lệ bảo hành (cùng cách tính với màn Sản phẩm)."""
+def _sup_issues(sups: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Mọi vấn đề đang có của các nguồn, mỗi vấn đề một dòng, gấp xếp trước. Không khen, không gợi ý chung chung."""
     pc = lambda v: (f"{v:g}".replace(".", ",")) + "%"  # noqa: E731
+    since = {r["supplier_id"]: r["started_at"] for r in db.q("SELECT supplier_id, MIN(started_at) started_at FROM sup_incidents WHERE ended_at=0 GROUP BY supplier_id")}
     out: List[Dict[str, Any]] = []
-    live = [s for s in sups if s["enabled"]]
-    good = [s for s in live if s["status"] != "err" and s["orders"] >= 3 and (s["trust"] or 0) >= 85 and s["profit"] > 0 and not s["flag"]]
-    if good:
-        s = max(good, key=lambda x: (x["trust"] + min(40.0, x["margin"]) / 2, x["profit"]))
-        out.append({"id": s["id"], "k": "best", "t": "Nên ưu tiên", "s": f"Uy tín {s['trust']}, giữ lại {pc(s['margin'])} doanh thu, {s['orders']} đơn trong kỳ"})
-    for s in live:
-        if s["kind"] == "local":
+    for s in sups:
+        if not s["enabled"]:
             continue
-        if s["status"] == "err":
-            out.append({"id": s["id"], "k": "err", "t": "Mất kết nối", "s": s["err"] or "Hàng của nguồn này đang ẩn với khách"})
-        elif s["days"] is not None and s["days"] < 7:
-            need = -(-int(s["balance"] / s["days"] * 14 - s["balance"]) // 50000) * 50000 if s["days"] > 0 else 0
-            out.append({"id": s["id"], "k": "low", "t": "Nên nạp thêm", "s": f"Còn {fmt(s['balance'])}, đủ {pc(s['days'])[:-1]} ngày" + (f". Nạp {fmt(need)} để đủ 14 ngày" if need > 0 else "")})
-    for s in live:
-        if s["parts"] < 3:
-            continue
-        if s["fail_rate"] >= 15:
-            out.append({"id": s["id"], "k": "bad", "t": "Hay lỗi giao", "s": f"{s['failed']} trên {s['parts']} lần mua không thành công ({pc(s['fail_rate'])})"})
-        elif s["flag"]:
-            out.append({"id": s["id"], "k": "bad", "t": "Bảo hành nhiều", "s": f"{s['claims']} yêu cầu, {pc(s['rate'])} số hàng đã bán"})
-    # tối đa bốn thẻ để vừa một hàng: một nguồn nên ưu tiên, rồi việc gấp nhất
-    rank = {"best": 0, "err": 1, "low": 2, "bad": 3}
-    pick = sorted(out, key=lambda x: (rank[x["k"]], next((s["days"] or 99 for s in live if s["id"] == x["id"]), 99)))
-    seen: List[Dict[str, Any]] = []
-    for k in ("best", "low", "bad", "err", "low", "bad", "err"):
-        x = next((p for p in pick if p["k"] == k and p not in seen and p["id"] not in {q["id"] for q in seen}), None)
-        if x and len(seen) < 4:
-            seen.append(x)
-    return seen
+        if s["kind"] != "local":
+            if s["status"] == "err":
+                out.append({"id": s["id"], "k": "err", "s": s["err"] or "Hàng của nguồn này đang ẩn với khách", "at": since.get(s["id"], 0), "w": 0})
+            if s["days"] is not None and s["days"] < 7:
+                need = -(-int(s["balance"] / s["days"] * 14 - s["balance"]) // 50000) * 50000 if s["days"] > 0 else 0
+                out.append({"id": s["id"], "k": "low", "s": f"Còn {fmt(s['balance'])}, đủ mua {pc(s['days'])[:-1]} ngày" + (f". Nạp {fmt(need)} thì đủ 14 ngày" if need > 0 else ""), "at": 0, "w": 1 if s["days"] < 2 else 3 + s["days"] / 10})
+        if s["parts"] >= 3 and s["fail_rate"] >= 15:
+            out.append({"id": s["id"], "k": "bad", "s": f"{s['failed']} trên {s['parts']} lần mua không giao được ({pc(s['fail_rate'])})", "at": 0, "w": 2 - s["fail_rate"] / 1000})
+        if s["flag"]:
+            out.append({"id": s["id"], "k": "war", "s": f"{s['claims']} yêu cầu bảo hành, {pc(s['rate'])} số hàng đã bán", "at": 0, "w": 2.5 - s["rate"] / 1000})
+    return [{k: v for k, v in x.items() if k != "w"} for x in sorted(out, key=lambda x: x["w"])]
 
 
 def _real_orders(a: int, b: int, extra: str = "", args: tuple = ()) -> List[Dict[str, Any]]:
@@ -776,7 +762,7 @@ def _biz_extra(a, b, stt, prods, sups, b_avg, b_max, mm, step, top, bon, up, tip
                 "trust": guard.info(0, s_["id"], 0)["trust"],
             }
         )
-    advice = _sup_advice(sups)
+    sup_issues = _sup_issues(sups)
     tiers = db.get_section("wallet").get("tiers") or []
     weeks = [x for x in bk if x["bonus_pct"] is not None]
     bvals = [x["bonus_pct"] for x in weeks]
@@ -857,7 +843,7 @@ def _biz_extra(a, b, stt, prods, sups, b_avg, b_max, mm, step, top, bon, up, tip
     tips.sort(key=lambda t: 0 if t["lv"] == "bad" else 1)
     del tips[20:]
     return {
-        "advice": advice,
+        "sup_issues": sup_issues,
         "trend": {"unit": ulab, "rows": bk, "prev": prev, "prev_rows": prev_rows},
         "cust": cust,
         "issues": issues,

@@ -17,6 +17,7 @@ from app.services.zalo.bridge import bridge
 QR: Dict[str, Dict[str, Any]] = {}
 CAP = {"find": (30, 3600, "Mỗi tài khoản chỉ nên tìm 30 số mỗi giờ, thử lại sau"), "add": (20, 86400, "Mỗi tài khoản chỉ nên gửi 20 lời mời kết bạn mỗi ngày, mai gửi tiếp")}
 _used: Dict[tuple, List[float]] = {}
+_mine: Dict[str, float] = {}
 _tasks: set = set()
 IMG = (".jpg", ".jpeg", ".png", ".webp")
 BAD_EXT = (".exe", ".bat", ".cmd", ".msi", ".scr", ".ps1", ".vbs", ".js", ".jar")
@@ -56,7 +57,8 @@ def _event(e: Dict[str, Any]) -> None:
     elif k == "undo":
         store.undo(uid, e["msg"], e["cli"])
     elif k == "react":
-        store.react(uid, e["msg"], e["cli"], e.get("name") or e["from"], e["icon"])
+        if e["from"] != uid or time.time() - _mine.get(e["msg"], 0) > 10:  # tin dội về của cảm xúc vừa thả từ web thì bỏ qua
+            store.react(uid, e["msg"], e["cli"], e["from"], e["icon"])
     elif k == "seen":
         store.seen(uid, e["tid"], e["msg"])
     elif k == "typing":
@@ -110,7 +112,7 @@ def boot() -> None:
 
 
 def state(me: Dict[str, Any]) -> Dict[str, Any]:
-    return {"bridge": bridge.step, "bridge_error": bridge.error, "accounts": [store.acc_view(a) for a in store.accounts()], "badge": store.badge(), "staff": [{"id": k, "name": v} for k, v in store.names().items()], "me": me["id"], "admin": me["role"] == "admin", "quick": quick()}
+    return {"bridge": bridge.step, "bridge_error": bridge.error, "accounts": [store.acc_view(a) for a in store.accounts()], "badge": store.badge(), "me": me["id"], "me_name": me.get("full_name") or me["username"], "admin": me["role"] == "admin", "quick": quick()}
 
 
 async def _ready(sec: float = 200) -> None:
@@ -262,10 +264,21 @@ def retry(i: int) -> None:
 
 
 async def react(i: int, icon: str) -> None:
+    """Mỗi tài khoản một cảm xúc trên một tin: chọn cái khác là đổi, icon rỗng là bỏ. Zalo cộng dồn nên phải gỡ cái cũ trước."""
     m = store.msg(i)
     t = store.get_thread(m["thread_id"])
     a = _online(t)
-    await bridge.call("react", uid=a["uid"], tid=t["tid"], kind=t["kind"], msg=m["msg_id"], cli=m["cli_id"], icon=icon)
+    had = json.loads(m["react"]).get(a["uid"], "")
+    if had == icon:
+        return
+    for k in [k for k, v in _mine.items() if v < time.time() - 60]:
+        _mine.pop(k)
+    _mine[m["msg_id"]] = time.time()
+    for x in ([""] if had else []) + ([icon] if icon else []):
+        await bridge.call("react", uid=a["uid"], tid=t["tid"], kind=t["kind"], msg=m["msg_id"], cli=m["cli_id"], icon=x)
+    _mine[m["msg_id"]] = time.time()
+    if icon and not m["self"]:
+        db.ex("UPDATE zalo_threads SET wait_at=0 WHERE id=?", (t["id"],))  # thả cảm xúc cũng là đã phản hồi
     store.react(a["uid"], m["msg_id"], m["cli_id"], a["uid"], icon)
 
 

@@ -69,7 +69,7 @@ with sync_playwright() as p:
         d = J("()=>{const m=document.querySelector('#modalTeam .modal').getBoundingClientRect(),b=[...document.querySelectorAll('.tm-pk')].map(e=>e.getBoundingClientRect().right);return [m.left>=0&&m.right<=innerWidth,document.querySelectorAll('.tm-pk button').length,Math.max(...b)-Math.min(...b),!!document.querySelector('#tmA')]}")
         ck(f"{W} bấm một ngày: mỗi người hai nút Rảnh Bận thẳng cột, có chỗ thêm họp", d[0] and d[1] >= 2 and d[2] <= 1 and d[3], d)
         J("closeModal('modalTeam');teamSub('money')", 1200)
-        d = J("()=>{const m=document.getElementById('bizMain');return [document.querySelectorAll('.bk-p').length,m.scrollWidth-m.clientWidth,[...document.querySelectorAll('.bk b,.bk-i span,.bk-p span')].filter(e=>e.scrollWidth>e.clientWidth+1&&!e.classList.contains('sp-gav')).length,document.querySelectorAll('.bk-f input').length]}")
+        d = J("()=>{const m=document.getElementById('bizMain');return [document.querySelectorAll('.bk-t tbody tr').length,m.scrollWidth-m.clientWidth,[...document.querySelectorAll('.bk b,.bk-i span,.bk-t td span')].filter(e=>e.scrollWidth>e.clientWidth+1&&!e.classList.contains('sp-gav')).length,document.querySelectorAll('.bk-f input').length]}")
         ck(f"{W} tiền chung: đủ người, không tràn, không cắt chữ, chỉ hai ô nhập", d[0] > 0 and d[1] <= 0 and d[2] == 0 and d[3] == 2, d)
         J("go('admin','cfg');cfgGo('tg','ev')", 1000)
         d = J("()=>[document.querySelectorAll('.ev-g').length,document.querySelectorAll('.ev-r:not(.ev-h)').length,[...document.querySelectorAll('.ev-r')].filter(r=>r.children.length!==6||r.scrollWidth>r.clientWidth+1).length,!!document.querySelector('#ddTmB .c-dd-btn')]")

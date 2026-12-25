@@ -122,9 +122,9 @@ async def z_staff_put(uid: int, r: Request):
 
 @router.get(P + "/threads")
 async def z_threads(r: Request):
-    u = need_zalo(r)
+    need_zalo(r)
     p = r.query_params
-    return {"ok": True, **store.threads(u["id"], to_int(p.get("acc")), p.get("f") or "all", p.get("q") or "", p.get("kind") or "", to_int(p.get("before")), to_int(p.get("size"), 60)), "badge": store.badge()}
+    return {"ok": True, **store.threads(to_int(p.get("acc")), p.get("f") or "all", p.get("q") or "", p.get("kind") or "", to_int(p.get("before")), to_int(p.get("size"), 60)), "badge": store.badge()}
 
 
 @router.get(P + "/threads/{i}")
@@ -146,26 +146,26 @@ async def z_thread_put(i: int, r: Request):
     u = need_zalo(r)
     d = await body(r)
     t = store.get_thread(i)
-    if "assignee" in d:
-        w = to_int(d["assignee"])
-        if w and w not in store.names():
-            raise BizError(400, "Người này chưa được phản hồi Zalo")
-        db.ex("UPDATE zalo_threads SET assignee=? WHERE id=?", (w, i))
-    if "done" in d:
-        db.ex("UPDATE zalo_threads SET done=?, unread=CASE WHEN ? THEN 0 ELSE unread END, wait_at=CASE WHEN ? THEN 0 ELSE wait_at END WHERE id=?", (int(bool(d["done"])),) * 3 + (i,))
     if "pin" in d:
         db.ex("UPDATE zalo_threads SET pin=? WHERE id=?", (int(bool(d["pin"])), i))
     if "note" in d:
         db.ex("UPDATE zalo_threads SET note=? WHERE id=?", (str(d["note"] or "").strip()[:1000], i))
     if "customer" in d:
-        k = str(d["customer"] or "").strip()
-        c = db.one("SELECT id FROM users WHERE username=? OR email=? OR phone=?", (k, k, k)) if k else {"id": 0}
+        k = to_int(d["customer"])
+        c = db.one("SELECT id, username FROM users WHERE id=? AND role<>'admin'", (k,)) if k else {"id": 0, "username": ""}
         if not c:
             raise BizError(404, "Không tìm thấy khách này trên web")
         db.ex("UPDATE zalo_threads SET user_id=? WHERE id=?", (c["id"], i))
-        db.audit(u["username"], "zalo.link", t["name"], k)
+        db.audit(u["username"], "zalo.link", t["name"], c["username"])
     store.live("list", thread=i)
     return {"ok": True, "thread": store.one_thread(i)}
+
+
+@router.get(P + "/customers")
+async def z_customers(r: Request):
+    need_zalo(r)
+    q = r.query_params.get("q") or ""
+    return {"ok": True, "rows": store.find_customers(q) if len(q.strip()) > 1 else []}
 
 
 @router.post(P + "/threads/{i}/read")

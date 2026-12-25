@@ -18,7 +18,7 @@ def clean(name: Any) -> str:
 
 def rows() -> List[Dict[str, Any]]:
     schema.ensure()
-    return db.q("SELECT o.id, o.name, o.created_at, COUNT(z.contact_id) total, COALESCE(SUM(c.send_count>0),0) sent FROM email_lots o LEFT JOIN lot_contacts z ON z.lot_id=o.id LEFT JOIN contacts c ON c.id=z.contact_id GROUP BY o.id ORDER BY o.id DESC")
+    return db.q("SELECT o.id, o.name, o.owner, o.created_at, COUNT(z.contact_id) total, COALESCE(SUM(c.send_count>0),0) sent FROM email_lots o LEFT JOIN lot_contacts z ON z.lot_id=o.id LEFT JOIN contacts c ON c.id=z.contact_id GROUP BY o.id ORDER BY o.id DESC")
 
 
 def _find(name: str) -> int:
@@ -26,15 +26,15 @@ def _find(name: str) -> int:
     return next((r["id"] for r in db.q("SELECT id, name FROM email_lots") if r["name"].casefold() == k), 0)
 
 
-def get_or_make(name: Any) -> int:
-    """Tên đã có thì dùng lại lô đó (không phân biệt hoa thường), chưa có thì tạo."""
+def get_or_make(name: Any, owner: str = "") -> int:
+    """Tên đã có thì dùng lại lô đó (không phân biệt hoa thường), chưa có thì tạo và ghi admin đã nhập."""
     schema.ensure()
     n = clean(name)
     if not n:
         return 0
     i = _find(n)
     if not i:
-        db.ex("INSERT OR IGNORE INTO email_lots(name, created_at) VALUES(?,?)", (n, db.now()))
+        db.ex("INSERT OR IGNORE INTO email_lots(name, owner, created_at) VALUES(?,?,?)", (n, owner, db.now()))
         i = _find(n)
     return i
 
@@ -65,6 +65,8 @@ def where(v: Any) -> Tuple[str, tuple]:
     """Điều kiện lọc cho một lô, nhiều lô, hoặc chưa có lô. Rỗng là mọi email."""
     if v == NONE:
         return " AND NOT EXISTS (SELECT 1 FROM lot_contacts z WHERE z.contact_id=c.id)", ()
+    if isinstance(v, str) and v.startswith("u:"):  # mọi lô do một admin nhập
+        return " AND c.id IN (SELECT z.contact_id FROM lot_contacts z JOIN email_lots o ON o.id=z.lot_id WHERE o.owner=?)", (v[2:],)
     ids = tuple(sorted({int(x) for x in (v if isinstance(v, (list, tuple)) else [v]) if str(x).isdigit() and int(x)}))
     if not ids:
         return "", ()

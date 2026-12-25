@@ -894,3 +894,22 @@ def test_audit_actions_have_names():
         used |= set(re.findall(r'audit\([^,()]*(?:\[[^\]]*\])?,\s*"([a-z]+\.[a-z_.]*[a-z_])"', p.read_text(encoding="utf-8")))
     used |= {"warranty." + a for a in ("approve", "refund", "partial", "reject", "close")}
     assert not used - names, sorted(used - names)
+
+
+def test_more_admins(client):
+    """Quản trị thêm: tạo một lần, tự đổi mật khẩu xong thì lần mở web sau không bị đặt lại, trùng tên khách thì không lên quyền."""
+    from app.core import config, security
+    from app.jobs import seed
+
+    old = config.ADMIN_MORE
+    config.ADMIN_MORE = "qt_a, QT_B,qt_khach"
+    try:
+        db.ex("INSERT INTO users(username, pass_hash, role, created_at) VALUES('qt_khach','x','user',1)")
+        seed.seed_admin()
+        assert {r["username"]: r["role"] for r in db.q("SELECT username, role FROM users WHERE username LIKE 'qt_%'")} == {"qt_a": "admin", "qt_b": "admin", "qt_khach": "user"}
+        db.ex("UPDATE users SET pass_hash=? WHERE username='qt_a'", (security.hash_password("mat-khau-moi"),))
+        seed.seed_admin()
+        assert security.check_password("mat-khau-moi", db.one("SELECT pass_hash FROM users WHERE username='qt_a'")["pass_hash"])
+    finally:
+        config.ADMIN_MORE = old
+        db.ex("DELETE FROM users WHERE username LIKE 'qt_%'")

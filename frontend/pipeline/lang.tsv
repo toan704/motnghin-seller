@@ -3992,3 +3992,134 @@ Khách phản hồi	Customer replied	ลูกค้าตอบกลับ
 Có phản hồi	Replied	มีการตอบกลับ
 Chưa có khách nào phản hồi	No replies yet	ยังไม่มีลูกค้าตอบกลับ
 Thư đã gửi	Sent emails	อีเมลที่ส่งแล้ว
+Bảng nguồn hàng	Sources table	ตารางแหล่งสินค้า
+Bỏ gắn ¤	Unlink ¤	ยกเลิกการผูก ¤
+Chưa có nhóm nào	No groups yet	ยังไม่มีกลุ่ม
+Chưa đọc	Unread	ยังไม่ได้อ่าน
+Cá nhân	Direct	ส่วนตัว
+Các khoản ghi sau đó được gộp về đợt này.	Entries made since then move back to this round.	รายการที่บันทึกหลังจากนั้นจะรวมกลับมาในรอบนี้
+Các đợt	All rounds	ทุกรอบ
+Ghim lên đầu	Pin to top	ปักหมุดไว้บนสุด
+Giá nhập không đổi trong kỳ.	No cost changes in this period.	ต้นทุนไม่เปลี่ยนในช่วงนี้
+Giảm giá	Price down	ราคาลด
+Tăng giá	Price up	ราคาเพิ่ม
+Tăng và giảm	Up and down	เพิ่มและลด
+Góp và chia	Contribute and split	ลงเงินและแบ่ง
+Gõ ít nhất 2 ký tự	Type at least 2 characters	พิมพ์อย่างน้อย 2 ตัวอักษร
+Gắn khách	Link customer	ผูกลูกค้า
+Khách đợi ¤	Waiting ¤	ลูกค้ารอ ¤
+Không có nguồn nào khớp.	No matching sources.	ไม่พบแหล่งที่ตรงกัน
+Không có sản phẩm nào khớp.	No matching products.	ไม่พบสินค้าที่ตรงกัน
+Kéo dài	Duration	ระยะเวลา
+Loại hội thoại	Conversation type	ประเภทการสนทนา
+Lãi để chia	Profit to split	กำไรที่แบ่ง
+Lịch họp	Meeting calendar	ปฏิทินประชุม
+Lợi nhuận	Profit	กำไร
+Mọi nguồn đều ổn.	All sources are fine.	ทุกแหล่งปกติดี
+Mỗi người nhận	Each person gets	แต่ละคนได้รับ
+Nhận về	Receives	ได้รับ
+Phần lãi	Profit share	ส่วนแบ่งกำไร
+Quét mã QR bằng Zalo trên điện thoại.	Scan the QR code with Zalo on your phone.	สแกน QR ด้วย Zalo บนโทรศัพท์
+Sắp hết tiền	Running low	เงินใกล้หมด
+Sửa đợt gửi thư	Edited sending run	แก้ไขรอบส่งอีเมล
+Thêm người trong nhóm để góp và chia.	Add people to contribute and split.	เพิ่มคนในกลุ่มเพื่อลงเงินและแบ่ง
+Thêm quản trị	Added admin	เพิ่มผู้ดูแล
+Tên, email, số điện thoại	Name, email, phone	ชื่อ อีเมล เบอร์โทร
+Tìm khách trên web	Find web customer	ค้นหาลูกค้าบนเว็บ
+Tìm nguồn	Find source	ค้นหาแหล่ง
+Tìm sản phẩm, nguồn	Find product, source	ค้นหาสินค้า แหล่ง
+Tìm trong bảng nguồn hàng	Search sources table	ค้นหาในตารางแหล่งสินค้า
+Vấn đề	Issues	ปัญหา
+Về đợt đang chạy	Back to current round	กลับไปรอบปัจจุบัน
+Xem lỗi	See errors	ดูข้อผิดพลาด
+Đã kết nối lại	Reconnected	เชื่อมต่อแล้ว
+Đã đọc hết	All read	อ่านครบแล้ว
+Đổi khách	Change customer	เปลี่ยนลูกค้า
+Đổi ngày bắt đầu đợt	Changed round start	เปลี่ยนวันเริ่มรอบ
+Đợt	Round	รอบ
+Đã tất toán đợt ¤	Settled round ¤	ปิดรอบ ¤ แล้ว
+Tất toán đợt ¤?	Settle round ¤?	ปิดรอบ ¤ ใช่ไหม
+Chia ¤. Đợt ¤ bắt đầu từ 0.	Split ¤. Round ¤ starts from 0.	แบ่ง ¤ รอบ ¤ เริ่มจาก 0
+Mở lại đợt ¤?	Reopen round ¤?	เปิดรอบ ¤ อีกครั้งไหม
+Đã mở lại đợt ¤	Reopened round ¤	เปิดรอบ ¤ อีกครั้งแล้ว
+Đang ổn	Fine	ปกติ
+Mọi vấn đề	All issues	ทุกปัญหา
+Mọi Zalo	All Zalo	ทุก Zalo
+Bỏ cảm xúc	Remove reaction	เอาความรู้สึกออก
+¤ cảm xúc	¤ reactions	¤ ความรู้สึก
+Ví ¤, ¤ đơn	Wallet ¤, ¤ orders	กระเป๋า ¤, ¤ คำสั่งซื้อ
+Ví ¤, chưa mua	Wallet ¤, no orders	กระเป๋า ¤, ยังไม่เคยซื้อ
+Ghi	Save	บันทึก
+Còn ¤, đủ mua ¤ ngày. Nạp ¤ thì đủ 14 ngày	¤ left, lasts ¤ days. Top up ¤ for 14 days	เหลือ ¤ พอ ¤ วัน เติม ¤ จะพอ 14 วัน
+Còn ¤, đủ mua ¤ ngày	¤ left, lasts ¤ days	เหลือ ¤ พอ ¤ วัน
+¤ trên ¤ lần mua không giao được (¤)	¤ of ¤ purchases failed (¤)	¤ จาก ¤ ครั้งส่งไม่ได้ (¤)
+¤ yêu cầu bảo hành, ¤ số hàng đã bán	¤ claims, ¤ of items sold	เคลม ¤ ครั้ง ¤ ของที่ขาย
+Bù trừ đợt trước	Carried from last round	ยกมาจากรอบก่อน
+Cài đặt chung	Shared settings	การตั้งค่ารวม
+Dán email	Paste emails	วางอีเมล
+Chọn từ kho	Pick from list	เลือกจากคลัง
+Người nhận	Recipients	ผู้รับ
+Các đợt gửi	Sends	รอบการส่ง
+Dán email vào đây, mỗi dòng một địa chỉ hoặc cách nhau bằng dấu phẩy. Kéo thả file CSV, Excel cũng được.	Paste emails here, one per line or separated by commas. You can also drop a CSV or Excel file.	วางอีเมลที่นี่ บรรทัดละหนึ่งที่อยู่หรือคั่นด้วยจุลภาค ลากไฟล์ CSV หรือ Excel มาวางก็ได้
+Xóa hết	Clear	ล้างทั้งหมด
+Gửi ¤ email	Send ¤ emails	ส่ง ¤ อีเมล
+Dán danh sách email rồi bấm Gửi. Thư tự gửi từ ¤h đến ¤h bằng mọi Gmail đang rảnh.	Paste a list and press Send. Mail goes out from ¤:00 to ¤:00 using every free Gmail.	วางรายการแล้วกดส่ง ระบบจะส่งตั้งแต่ ¤:00 ถึง ¤:00 ด้วย Gmail ที่ว่างทั้งหมด
+Dán danh sách email rồi bấm Gửi. Thư tự gửi cả ngày đêm bằng mọi Gmail đang rảnh.	Paste a list and press Send. Mail goes out around the clock using every free Gmail.	วางรายการแล้วกดส่ง ระบบจะส่งตลอดวันด้วย Gmail ที่ว่างทั้งหมด
+Tick lô cần gửi. Thư tự gửi từ ¤h đến ¤h bằng mọi Gmail đang rảnh.	Tick the batches to send. Mail goes out from ¤:00 to ¤:00 using every free Gmail.	ติ๊กชุดที่จะส่ง ระบบจะส่งตั้งแต่ ¤:00 ถึง ¤:00 ด้วย Gmail ที่ว่างทั้งหมด
+Tick lô cần gửi. Thư tự gửi cả ngày đêm bằng mọi Gmail đang rảnh.	Tick the batches to send. Mail goes out around the clock using every free Gmail.	ติ๊กชุดที่จะส่ง ระบบจะส่งตลอดวันด้วย Gmail ที่ว่างทั้งหมด
+Kho chưa có lô nào, hãy dán email để gửi. Thư tự gửi từ ¤h đến ¤h bằng mọi Gmail đang rảnh.	No batches yet, paste emails to send. Mail goes out from ¤:00 to ¤:00 using every free Gmail.	ยังไม่มีชุดอีเมล วางอีเมลเพื่อส่ง ระบบจะส่งตั้งแต่ ¤:00 ถึง ¤:00
+Kho chưa có lô nào, hãy dán email để gửi. Thư tự gửi cả ngày đêm bằng mọi Gmail đang rảnh.	No batches yet, paste emails to send. Mail goes out around the clock using every free Gmail.	ยังไม่มีชุดอีเมล วางอีเมลเพื่อส่ง ระบบจะส่งตลอดวัน
+Gửi được ¤ email, ¤ Gmail cùng gửi, xong khoảng ¤:¤ hôm nay.	¤ emails can go out, ¤ Gmail sending, done around ¤:¤ today.	ส่งได้ ¤ อีเมล ใช้ ¤ Gmail เสร็จประมาณ ¤:¤ วันนี้
+Gửi được ¤ email, ¤ Gmail cùng gửi, xong khoảng ¤:¤ ¤/¤.	¤ emails can go out, ¤ Gmail sending, done around ¤:¤ ¤/¤.	ส่งได้ ¤ อีเมล ใช้ ¤ Gmail เสร็จประมาณ ¤:¤ ¤/¤
+Gửi được ¤ email, ¤ Gmail cùng gửi.	¤ emails can go out, ¤ Gmail sending.	ส่งได้ ¤ อีเมล ใช้ ¤ Gmail
+Gửi ¤ trong ¤ email, ¤ Gmail cùng gửi, xong khoảng ¤:¤ hôm nay.	Sending ¤ of ¤ emails, ¤ Gmail sending, done around ¤:¤ today.	ส่ง ¤ จาก ¤ อีเมล ใช้ ¤ Gmail เสร็จประมาณ ¤:¤ วันนี้
+Gửi ¤ trong ¤ email, ¤ Gmail cùng gửi, xong khoảng ¤:¤ ¤/¤.	Sending ¤ of ¤ emails, ¤ Gmail sending, done around ¤:¤ ¤/¤.	ส่ง ¤ จาก ¤ อีเมล ใช้ ¤ Gmail เสร็จประมาณ ¤:¤ ¤/¤
+¤ vừa nhận thư gần đây	¤ emailed recently	เพิ่งได้รับอีเมล ¤
+¤ đã nhận mẫu này	¤ already got this template	ได้รับเทมเพลตนี้แล้ว ¤
+¤ đang ở đợt khác	¤ in another send	อยู่ในรอบอื่น ¤
+¤ không gửi được	¤ can't be emailed	ส่งไม่ได้ ¤
+Đang ngoài giờ gửi, ¤:¤ hôm nay tự bắt đầu.	Outside sending hours, starts at ¤:¤ today.	นอกเวลาส่ง จะเริ่มเวลา ¤:¤ วันนี้
+Đang ngoài giờ gửi, ¤:¤ ¤/¤ tự bắt đầu.	Outside sending hours, starts at ¤:¤ ¤/¤.	นอกเวลาส่ง จะเริ่มเวลา ¤:¤ ¤/¤
+Không còn email nào gửi được trong danh sách này.	No email in this list can be sent.	ไม่มีอีเมลที่ส่งได้ในรายการนี้
+Chưa có Gmail để gửi.	No Gmail to send from.	ยังไม่มี Gmail สำหรับส่ง
+Không còn email nào gửi được: đã nhận thư gần đây, đã nhận mẫu này, đang nằm trong đợt khác hoặc đã hủy nhận	Nothing left to send: emailed recently, already got this template, in another send, or unsubscribed	ไม่มีอีเมลให้ส่ง: เพิ่งได้รับอีเมล ได้รับเทมเพลตนี้แล้ว อยู่ในรอบอื่น หรือยกเลิกรับแล้ว
+Không thấy địa chỉ email nào đúng	No valid email address found	ไม่พบอีเมลที่ถูกต้อง
+khoảng	about	ประมาณ
+Gửi lại cho danh sách này	Send to this list again	ส่งให้รายการนี้อีกครั้ง
+¤ người nhận của	¤ recipients of	ผู้รับ ¤ คนของ
+¤ email đã chọn	¤ emails selected	เลือก ¤ อีเมล
+Chọn mẫu thư rồi bấm Gửi.	Pick a template, then press Send.	เลือกเทมเพลตแล้วกดส่ง
+Bỏ danh sách này	Remove this list	เอารายการนี้ออก
+Kho chưa có lô nào	No batches yet	ยังไม่มีชุดอีเมล
+Dán email ở thẻ bên cạnh, gửi xong tự thành một lô.	Paste emails in the other tab, they become a batch after sending.	วางอีเมลในแท็บข้างๆ ส่งแล้วจะเป็นชุดอัตโนมัติ
+Chưa có mẫu	No template	ยังไม่มีเทมเพลต
+Giờ hành chính, 8h đến 17h	Office hours, 8:00 to 17:00	เวลาทำการ 8:00 ถึง 17:00
+Chậm, 20 thư mỗi giờ	Slow, 20 per hour	ช้า 20 ฉบับต่อชั่วโมง
+Vừa, 40 thư mỗi giờ	Medium, 40 per hour	ปานกลาง 40 ฉบับต่อชั่วโมง
+Nhanh, 60 thư mỗi giờ	Fast, 60 per hour	เร็ว 60 ฉบับต่อชั่วโมง
+Gửi lại cho người đã nhận	Emailing the same person again	ส่งซ้ำให้คนเดิม
+Sau ¤ ngày	After ¤ days	หลัง ¤ วัน
+Lúc nào cũng được	Any time	เมื่อใดก็ได้
+Không gửi lại đúng mẫu người đó đã nhận	Don't resend a template the person already got	ไม่ส่งเทมเพลตเดิมที่คนนั้นได้รับแล้ว
+Gmail mới tăng dần số thư mỗi ngày để không bị khóa	New Gmail accounts ramp up daily to avoid being blocked	Gmail ใหม่ค่อยๆ เพิ่มจำนวนต่อวันเพื่อไม่ให้ถูกล็อก
+Đặt một lần cho mọi admin và mọi đợt, kể cả đợt đang chạy.	Set once for every admin and every send, including running ones.	ตั้งครั้งเดียวสำหรับแอดมินทุกคนและทุกรอบ รวมถึงรอบที่กำลังส่ง
+Đã lưu cho mọi đợt	Saved for every send	บันทึกสำหรับทุกรอบแล้ว
+Thông tin đợt	Send details	รายละเอียดรอบ
+Người gửi	Sent by	ผู้ส่ง
+Đổi tên	Rename	เปลี่ยนชื่อ
+Đổi tên đợt gửi	Rename send	เปลี่ยนชื่อรอบ
+Lô tôi đã nhập	My batches	ชุดของฉัน
+Gửi cho email này	Send to this email	ส่งให้อีเมลนี้
+Lịch sử gửi	Send history	ประวัติการส่ง
+Sửa địa chỉ	Edit address	แก้ไขที่อยู่
+Gửi email	Send email	ส่งอีเมล
+Bấm Nhập email để dán danh sách hoặc chọn file.	Press Import to paste a list or pick a file.	กดนำเข้าเพื่อวางรายการหรือเลือกไฟล์
+Gửi lần cuối	Last sent	ส่งล่าสุด
+Gửi bằng mẫu này	Send with this template	ส่งด้วยเทมเพลตนี้
+Soạn một mẫu để bắt đầu gửi.	Create a template to start sending.	สร้างเทมเพลตเพื่อเริ่มส่ง
+Về danh sách mẫu thư	Back to templates	กลับไปที่เทมเพลต
+Bấm vào chữ, ảnh hay dòng giá trên thư để sửa.	Click text, an image or a price line in the email to edit it.	คลิกข้อความ รูป หรือบรรทัดราคาในอีเมลเพื่อแก้ไข
+Mẫu này là mã HTML nguyên trang.	This template is a full HTML page.	เทมเพลตนี้เป็น HTML ทั้งหน้า
+Email, SĐT khôi phục	Recovery email, phone	อีเมลและเบอร์กู้คืน
+¤ / ¤ hôm nay	¤ / ¤ today	¤ / ¤ วันนี้
+Cài đặt Marketing	Marketing settings	ตั้งค่าการตลาด

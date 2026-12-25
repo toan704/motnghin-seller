@@ -202,6 +202,9 @@ def main():
                     if m.get('ref') and m.get('trigger'):
                         hs = pg.evaluate("([a,b])=>{const f=q=>[...document.querySelectorAll(q)].find(e=>e.offsetParent!==null);return [f(a).getBoundingClientRect().height,f(b).getBoundingClientRect().height]}", [m['trigger'], m['ref']])
                         add(vp, m['name'], 'popover-trigger-height', abs(hs[0] - hs[1]) < 1.01, f'{hs[0]} vs {hs[1]}')
+                    if m.get('trigger') and '.cbx' in m['selector']:  # danh sách chọn: thẳng mép trái ô bấm, ô rộng thì rộng bằng ô, nền đặc, lề trong đều hai bên
+                        g = pg.evaluate("([t,s])=>{const b=[...document.querySelectorAll(t)].find(e=>e.offsetParent!==null).getBoundingClientRect(),e=document.querySelector(s),r=e.getBoundingClientRect(),i=e.querySelector('.cp-mi').getBoundingClientRect(),a=(getComputedStyle(e).backgroundColor.match(/[\\d.]+/g)||[]);return {l:Math.min(Math.abs(r.left-b.left),Math.abs(r.right-b.right)),w:b.width>=180?Math.abs(r.width-b.width):0,pad:Math.abs((i.left-r.left)-(r.right-i.right)),alpha:a.length>3&&!/color/.test(getComputedStyle(e).backgroundColor)?+a[3]:1}}", [m['trigger'], m['selector']])
+                        add(vp, m['name'], 'popover-khop-o-bam', g['l'] < 1.01 and g['w'] < 1.01 and g['pad'] < 1.01 and g['alpha'] == 1, json.dumps(g))
                     pg.mouse.click(3, 3); pg.wait_for_timeout(500)
                     add(vp, m['name'], 'popover-closes-on-outside-click', not pg.evaluate(vis, m['selector']))
                     pg.evaluate(m['open']) if m.get('open') else pg.click(m['trigger']); pg.wait_for_timeout(450); pg.keyboard.press('Escape'); pg.wait_for_timeout(500)

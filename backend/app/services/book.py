@@ -104,15 +104,18 @@ def view(no: int = 0) -> Dict[str, Any]:
     cur = share._open()
     r = db.one("SELECT * FROM share_rounds WHERE no=?", (no,)) if no else cur
     if not r:
-        raise BizError(404, "Không tìm thấy lần chia này")
-    past = [{"no": x["no"], "end": x["end_at"], "total": _snap(x)["total"]} for x in db.q("SELECT * FROM share_rounds WHERE end_at>0 ORDER BY no DESC")]
+        raise BizError(404, "Không tìm thấy đợt này")
+    rounds = []
+    for x in db.q("SELECT * FROM share_rounds ORDER BY no DESC"):
+        s = _snap(x) if x["end_at"] else _live(x)
+        rounds.append({"no": x["no"], "start": x["start_at"], "end": x["end_at"], "n": len(s["members"]), **{k: s[k] for k in ("rev", "put", "profit", "spend", "pot", "total")}})
     d = _snap(r) if r["end_at"] else _live(r)
     pics: Dict[int, List[int]] = {}
     for x in db.q("SELECT id, book_id FROM team_pics ORDER BY id"):
         pics.setdefault(x["book_id"], []).append(x["id"])
     for x in d["rows"]:
         x["pics"] = pics.get(x["id"], []) if x["id"] else []
-    return {"round": {"no": r["no"], "start": r["start_at"], "end": r["end_at"], "last": bool(r["end_at"]) and r["no"] == cur["no"] - 1, **d}, "past": past}
+    return {"round": {"no": r["no"], "start": r["start_at"], "end": r["end_at"], "last": bool(r["end_at"]) and r["no"] == cur["no"] - 1, "first": not r["end_at"] and r["no"] == 1, **d}, "rounds": rounds}
 
 
 def add(kind: str, who: int, amount: int, note: str) -> int:
@@ -138,7 +141,7 @@ def _mine(bid: int) -> Dict[str, Any]:
     if not x:
         raise BizError(404, "Khoản này đã bị xóa")
     if x["round_id"] != share._open()["id"]:
-        raise BizError(400, "Lần này đã chia xong nên không sửa được ảnh")
+        raise BizError(400, "Đợt này đã tất toán nên không sửa được ảnh")
     return x
 
 
@@ -186,7 +189,7 @@ def drop(i: int) -> Optional[Dict[str, Any]]:
     _init()
     x = db.one("SELECT * FROM team_book WHERE id=?", (i,))
     if x and x["round_id"] != share._open()["id"]:
-        raise BizError(400, "Lần này đã chia xong nên không xóa được")
+        raise BizError(400, "Đợt này đã tất toán nên không xóa được")
     db.ex("DELETE FROM team_book WHERE id=?", (i,))
     pics_drop("book_id", i)
     return x
@@ -199,13 +202,13 @@ def close(actor: str, total: Optional[int]) -> Dict[str, Any]:
     if not s["members"]:
         raise BizError(400, "Thêm người trong nhóm trước")
     if total is not None and total != s["total"]:
-        raise BizError(409, "Số liệu vừa thay đổi, xem lại rồi chia", "changed")
+        raise BizError(409, "Số liệu vừa thay đổi, xem lại rồi tất toán", "changed")
     with db.tx() as c:
         if c.execute("UPDATE share_rounds SET end_at=?, snap=?, closed_by=? WHERE id=? AND end_at=0", (now, json.dumps(s, ensure_ascii=False), actor, r["id"])).rowcount != 1:
-            raise BizError(400, "Vừa có người bấm chia rồi")
+            raise BizError(400, "Vừa có người tất toán rồi")
         c.execute("INSERT INTO share_rounds(no, start_at) VALUES(?,?)", (r["no"] + 1, now))
-    db.audit(actor, "share.close", f"Lần {r['no']}", str(s["total"]))
-    _tell(f"Đã chia tiền lần {r['no']}", ", ".join(f"{m['name']} {fmt(m['amount'])}" for m in s["members"]))
+    db.audit(actor, "share.close", f"Đợt {r['no']}", str(s["total"]))
+    _tell(f"Đã tất toán đợt {r['no']}", ", ".join(f"{m['name']} {fmt(m['amount'])}" for m in s["members"]))
     return view(r["no"])
 
 
@@ -214,7 +217,7 @@ def reopen(actor: str, no: int) -> Dict[str, Any]:
     _init()
     cur, r = share._open(), db.one("SELECT * FROM share_rounds WHERE no=? AND end_at>0", (no,))
     if not r or cur["no"] != no + 1:
-        raise BizError(400, "Chỉ mở lại được lần chia gần nhất")
+        raise BizError(400, "Chỉ mở lại được đợt vừa tất toán")
     fresh = not db.one("SELECT 1 FROM team_book WHERE round_id=?", (r["id"],))
     with db.tx() as c:
         if fresh:  # kỳ chốt từ bản cũ: đưa chi phí của kỳ đó vào sổ mới
@@ -222,7 +225,7 @@ def reopen(actor: str, no: int) -> Dict[str, Any]:
         c.execute("UPDATE team_book SET round_id=? WHERE round_id=?", (r["id"], cur["id"]))
         c.execute("DELETE FROM share_rounds WHERE id=?", (cur["id"],))
         c.execute("UPDATE share_rounds SET end_at=0, snap='', closed_by='' WHERE id=?", (r["id"],))
-    db.audit(actor, "share.reopen", f"Lần {no}", "")
+    db.audit(actor, "share.reopen", f"Đợt {no}", "")
     return view()
 
 

@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional
 from app.core import database as db
 from app.core import site
 from app.core.errors import BizError
-from app.services.marketing import design, lots, pool, render, schema, senders
+from app.services.marketing import dedup, design, importer, lots, pool, render, schema, senders
 
 MAX_ATTEMPTS = 3  # lần đầu + tối đa 2 lần thử lại cho lỗi tạm thời
 RATES = (20, 40, 60)  # thư mỗi giờ mỗi Gmail: chậm, vừa, nhanh
@@ -32,8 +32,29 @@ _made: Dict[int, tuple] = {}
 # ---------- bắt đầu một lượt gửi ----------
 
 
+PREFS = ("hour_from", "hour_to", "rate", "gap_days", "skip_same")
+
+
+def prefs() -> Dict[str, int]:
+    """Cài đặt dùng chung cho mọi đợt, đặt một lần."""
+    schema.ensure()
+    return db.one(f"SELECT {', '.join(PREFS)}, warmup FROM marketing_settings WHERE id=1")
+
+
+def save_prefs(d: Dict[str, Any], actor: str) -> Dict[str, int]:
+    """Lưu cài đặt chung và áp ngay cho các đợt chưa xong."""
+    o = options({k: d[k] for k in PREFS if k in d})
+    db.ex("UPDATE marketing_settings SET hour_from=?, hour_to=?, rate=?, gap_days=?, skip_same=?, updated_at=? WHERE id=1", (*(int(o[k]) for k in PREFS), db.now()))
+    db.ex("UPDATE campaigns SET hour_from=?, hour_to=?, rate_per_hour=? WHERE status IN ('running','paused')", (o["hour_from"], o["hour_to"], o["rate"]))
+    if "warmup" in d:
+        senders.set_warmup(d["warmup"])
+    db.audit(actor, "marketing.settings", "", f"{o['hour_from']}h đến {o['hour_to']}h, {o['rate']} thư mỗi giờ")
+    return prefs()
+
+
 def options(d: Dict[str, Any]) -> Dict[str, Any]:
-    """Cấu hình một lượt: nhóm nhận, mẫu, lúc bắt đầu, khung giờ, tốc độ, lọc trùng."""
+    """Cấu hình một lượt. Ô nào không gửi lên thì lấy theo cài đặt chung."""
+    p = prefs()
 
     def num(k: str, dv: int, lo: int, hi: int) -> int:
         try:
@@ -42,11 +63,11 @@ def options(d: Dict[str, Any]) -> Dict[str, Any]:
             v = dv
         return min(hi, max(lo, v))
 
-    h0, h1 = num("hour_from", 0, 0, 23), num("hour_to", 24, 1, 24)
+    h0, h1 = num("hour_from", p["hour_from"], 0, 23), num("hour_to", p["hour_to"], 1, 24)
     if h1 <= h0:
         raise BizError(400, "Giờ ngừng gửi phải sau giờ bắt đầu")
-    rate = num("rate", RATE, 1, 60)
-    times = d.get("times") if isinstance(d.get("times"), list) else [0]
+    rate = num("rate", p["rate"], 1, 60)
+    times = d.get("times") if isinstance(d.get("times"), list) else [0, 1, 2, 3]
     start_at = num("start_at", 0, 0, 4_000_000_000)
     if start_at > db.now() + 60 * 86400:
         raise BizError(400, "Chỉ hẹn trước tối đa 60 ngày")
@@ -61,22 +82,34 @@ def options(d: Dict[str, Any]) -> Dict[str, Any]:
         "hour_from": h0,
         "hour_to": h1,
         "rate": rate,
-        "gap_days": num("gap_days", 7, 0, 365),
-        "skip_same": bool(d.get("skip_same", True)),
+        "gap_days": num("gap_days", p["gap_days"], 0, 3650),
+        "skip_same": bool(d.get("skip_same", p["skip_same"])),
     }
 
 
 def _count(d: Dict[str, Any]) -> int:
+    """Không ghi số lượng nghĩa là gửi hết."""
+    if d.get("count") in (None, ""):
+        return MAX_TARGET
     try:
-        return int(d.get("count") or 0)
+        return int(d["count"])
     except (TypeError, ValueError):
         return 0
+
+
+def _pasted(d: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """Danh sách dán vào hoặc file, đã bỏ trùng và địa chỉ sai."""
+    if not d.get("filename") and not str(d.get("text") or "").strip():
+        return None
+    p = dedup.prepare([{"email": e} for e in importer.emails(d)])
+    return {"emails": [r["email"] for r in p["rows"]], "dup": p["dup_in_file"], "invalid": p["invalid"]}
 
 
 def precheck(d: Dict[str, Any]) -> Dict[str, Any]:
     """Xem trước một lượt: lọc còn bao nhiêu, bao giờ xong, mẫu thư có điểm nào dễ vào thư rác."""
     schema.ensure()
-    o, n = options(d), _count(d)
+    o, n, got = options(d), _count(d), _pasted(d)
+    o |= {"emails": got["emails"] if got else None, "scope": d.get("scope")}
     k = pool.target_count(o)
     tpl = db.one("SELECT subject, data FROM email_templates WHERE id=?", (o["template_id"],))
     rows = senders.live()
@@ -86,6 +119,9 @@ def precheck(d: Dict[str, Any]) -> Dict[str, Any]:
     return {
         **k,
         "take": take,
+        "dup": got["dup"] if got else 0,
+        "invalid": got["invalid"] if got else 0,
+        "opens": _gate(o),
         "warn": design.review(tpl["subject"], design.clean(json.loads(tpl["data"]))) if tpl else [],
         "ts": forecast([*others, {"id": 0, "n": take, "rate": o["rate"], "h0": o["hour_from"], "h1": o["hour_to"], "at": o["start_at"], "sids": o["senders"]}], rows).get(0, 0),
         "today": sum(senders.left(r) for r in mine),
@@ -97,13 +133,20 @@ def precheck(d: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def _gate(o: Dict[str, Any]) -> int:
+    """Đang ngoài giờ gửi thì trả giờ mở gần nhất, đang trong giờ thì 0."""
+    return _opens({"hour_from": o["hour_from"], "hour_to": o["hour_to"], "start_at": 0, "status": "running"})
+
+
 def start(d: Dict[str, Any], actor: str) -> Dict[str, Any]:
     """Một lượt gửi: lấy N email theo nhóm đã chọn, dùng một mẫu, chia đều cho mọi tài khoản Gmail đang nối."""
     schema.ensure()
-    o, want = options(d), _count(d)
+    o, want, got = options(d), _count(d), _pasted(d)
     tpl = render.template(o["template_id"])
     if not 1 <= want <= MAX_TARGET:
         raise BizError(400, "Nhập số lượng từ 1 đến 100.000")
+    if got and not got["emails"]:
+        raise BizError(400, "Không thấy địa chỉ email nào đúng")
     o["lot_names"] = lots.names(o["lots"])
     if len(o["lot_names"]) < len(o["lots"]):
         raise BizError(400, "Lô đã chọn không còn, tải lại trang rồi chọn lại")
@@ -116,6 +159,13 @@ def start(d: Dict[str, Any], actor: str) -> Dict[str, Any]:
         raise BizError(400, "Chưa có tài khoản Gmail nào")
     if not any(r["status"] == "active" for r in rows) or not (o["start_at"] or any(senders.usable(r) for r in rows)):
         raise BizError(400, "Không có tài khoản Gmail nào gửi được lúc này: đang lỗi, tạm dừng hoặc hết hạn mức hôm nay")
+    seek = o | {"emails": got["emails"] if got else None, "scope": d.get("scope")}
+    if not pool.target_count(seek)["ready"]:
+        raise BizError(400, "Không còn email nào gửi được: đã nhận thư gần đây, đã nhận mẫu này, đang nằm trong đợt khác hoặc đã hủy nhận")
+    if got:  # cất vào kho thành một lô mang tên admin rồi gửi đúng danh sách vừa dán
+        name = lots.clean(d.get("lot")) or time.strftime("Danh sách %H:%M %d/%m", time.localtime())
+        lid = importer.run({**d, "lot": name}, actor)["lot"]
+        o["lots"], o["lot_names"] = [lid], lots.names([lid])
     _made.pop(tpl["id"], None)
     t = db.now()
     with db.tx() as c:
@@ -123,7 +173,7 @@ def start(d: Dict[str, Any], actor: str) -> Dict[str, Any]:
             "INSERT INTO campaigns(name, tpl_name, template_id, status, sender_ids, rate_per_hour, filters, start_at, hour_from, hour_to, created_by, created_at, started_at) VALUES(?,?,?, 'running', ?,?,?,?,?,?,?,?,?)",
             (o["name"] or ", ".join(o["lot_names"].values())[:80] or tpl["name"], tpl["name"], tpl["id"], json.dumps(o["senders"]), o["rate"], json.dumps(o), o["start_at"], o["hour_from"], o["hour_to"], actor, t, o["start_at"] or t),
         ).lastrowid
-        ids = pool.pick_for(c, cid, o, want)
+        ids = pool.pick_for(c, cid, seek, want)
         if not ids:
             raise BizError(400, "Kho không còn email nào hợp với nhóm đã chọn")
         c.executemany("INSERT INTO campaign_logs(campaign_id, contact_id, status, created_at) VALUES(?,?, 'pending', ?)", [(cid, i, t) for i in ids])
@@ -261,6 +311,7 @@ def _view(r: Dict[str, Any], rows: List[Dict[str, Any]], fc: Dict[int, int]) -> 
         "template": r["tpl_name"] or r["name"],
         "times": o.get("times", [0]),
         "lots": _lots(o),
+        "by": r["created_by"],
         "set": {"template_id": r["template_id"], "times": o.get("times", [0]), "lots": o.get("lots", []), "senders": sids, "gap": o.get("gap_days", 7), "same": int(o.get("skip_same", True))},
         "target": r["target_count"],
         "sent": r["stats_sent"],
@@ -676,7 +727,7 @@ def overview() -> Dict[str, Any]:
         "accounts": sum(1 for r in rows if r["status"] != "stored"),
         "gmails": sum(1 for r in rows if senders.usable(r)),
         "today": sum(senders.left(r) for r in rows),
-        "warmup": senders.warmup(),
+        "set": prefs(),
         "public": site.is_public(re.sub(r"^https?://", "", site.base())),
         "sent_today": db.one("SELECT COUNT(*) n FROM campaign_logs WHERE sent_at>=? AND status='sent'", (int(_midnight(time.time())),))["n"],
         "gm": senders.brief(rows),

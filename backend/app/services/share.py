@@ -78,3 +78,13 @@ def member_save(mid: int, name: str, part: Optional[float], email: Optional[str]
 
 def member_off(mid: int) -> None:
     db.ex("UPDATE share_members SET active=0 WHERE id=?", (mid,))
+
+
+def start_at(t: int) -> None:
+    """Chỉ đợt đầu tiên đổi được ngày bắt đầu, các đợt sau nối liền đợt trước."""
+    r = _open()
+    if r["no"] != 1:
+        raise BizError(400, "Đợt này nối liền đợt trước nên không đổi ngày bắt đầu")
+    if not 0 < t <= db.now():
+        raise BizError(400, "Ngày bắt đầu phải trước hôm nay")
+    db.ex("UPDATE share_rounds SET start_at=? WHERE id=?", (t, r["id"]))

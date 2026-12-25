@@ -1,5 +1,6 @@
 """ContactPoolSelector: chọn email cho chiến dịch theo thời gian nghỉ (cooldown), loại trừ vĩnh viễn và khóa chống trùng chéo."""
 
+import json
 from typing import Any, Dict, List, Optional, Tuple
 
 from app.core import database as db
@@ -167,14 +168,23 @@ def counts(lot: Any = "") -> Dict[str, Any]:
     r = db.one(f"SELECT COUNT(*) total, {cols} FROM contacts c WHERE 1=1{lw}", la)
     r["reply"] = db.one(f"SELECT COUNT(*) n FROM contacts c WHERE {REPLY}{lw}", la)["n"]
     free = f"c.status NOT IN {_SUP} AND c.locked_by_campaign_id IS NULL"
-    r["times"] = {n: 0 for n in range(4)} | {min(x["k"], 3): x["n"] for x in db.q(f"SELECT MIN(c.send_count,3) k, COUNT(*) n FROM contacts c WHERE {free}{lw} GROUP BY 1", la)}
+    r["times"] = dict.fromkeys(range(4), 0) | {min(x["k"], 3): x["n"] for x in db.q(f"SELECT MIN(c.send_count,3) k, COUNT(*) n FROM contacts c WHERE {free}{lw} GROUP BY 1", la)}
     return r
+
+
+def scope_sql(o: Dict[str, Any]) -> Tuple[str, tuple]:
+    """Người nhận của một đợt: danh sách vừa dán, các dòng đã tick, hoặc các lô đã chọn."""
+    if o.get("emails") is not None:
+        return " AND c.email IN (SELECT value FROM json_each(?))", (json.dumps(o["emails"]),)
+    if o.get("scope"):
+        return f" AND ({o['scope'][0]})", tuple(o["scope"][1])
+    return lots.where(o.get("lots"))
 
 
 def target_sql(o: Dict[str, Any]) -> Tuple[str, tuple]:
     """Điều kiện nhận thư của một lượt: đúng nhóm số lần gửi, đủ ngày nghỉ, chưa nhận chính mẫu này."""
     w = f"c.status NOT IN {_SUP} AND c.locked_by_campaign_id IS NULL AND {times_sql(o['times'])}"
-    lw, la = lots.where(o.get("lots"))
+    lw, la = scope_sql(o)
     w += lw
     a: List[Any] = [*la]
     if o["gap_days"]:
@@ -192,7 +202,10 @@ def target_count(o: Dict[str, Any]) -> Dict[str, int]:
     grp = n({**o, "gap_days": 0, "skip_same": False})
     rest = n({**o, "skip_same": False}) if o["gap_days"] else grp
     ok = n(o) if o["skip_same"] else rest
-    return {"group": grp, "recent": grp - rest, "same": rest - ok, "ready": ok}
+    lw, la = scope_sql(o)
+    x = db.one(f"SELECT COUNT(*) n, COALESCE(SUM(c.status IN {_SUP}),0) bad, COALESCE(SUM(c.status NOT IN {_SUP} AND c.locked_by_campaign_id IS NOT NULL),0) busy FROM contacts c WHERE 1=1{lw}", la)
+    new = len(o["emails"]) - x["n"] if o.get("emails") is not None else 0  # chưa có trong kho thì chắc chắn gửi được
+    return {"group": grp + new, "recent": grp - rest, "same": rest - ok, "ready": ok + new, "bad": x["bad"], "busy": x["busy"]}
 
 
 def pick_for(c, campaign_id: int, o: Dict[str, Any], n: int) -> List[int]:

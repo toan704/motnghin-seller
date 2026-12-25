@@ -74,7 +74,9 @@ def render(tpl: Dict[str, Any], v: Dict[str, str]) -> Dict[str, str]:
 def templates() -> List[Dict[str, Any]]:
     schema.ensure()
     v = values(None, "", {})
-    return [_view(r, v) for r in db.q("SELECT id, name, subject, data FROM email_templates ORDER BY id")]
+    n = {r["t"]: r for r in db.q("SELECT k.template_id t, COALESCE(SUM(k.stats_sent),0) sent, MAX(k.created_at) at FROM campaigns k GROUP BY 1")}
+    say = {r["t"]: r["n"] for r in db.q("SELECT k.template_id t, COUNT(DISTINCT b.contact_id) n FROM box_threads b JOIN campaigns k ON k.id=b.campaign_id WHERE b.got>0 AND b.trash=0 GROUP BY 1")}
+    return [{**_view(r, v), "sent": (n.get(r["id"]) or {}).get("sent", 0), "used_at": (n.get(r["id"]) or {}).get("at") or 0, "replied": say.get(r["id"], 0)} for r in db.q("SELECT id, name, subject, data FROM email_templates ORDER BY id")]
 
 
 def _view(r: Dict[str, Any], v: Dict[str, str]) -> Dict[str, Any]:

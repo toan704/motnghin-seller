@@ -87,7 +87,7 @@ with sync_playwright() as p:
             g.evaluate("closeDrawer()")
         g.evaluate("bizView('share');teamSub('money')")
         g.wait_for_timeout(1400)
-        d = g.evaluate("""()=>{const m=document.getElementById('bizMain'),t=[...document.querySelectorAll('#bizTabs button')].map(b=>b.getBoundingClientRect()),n=document.getElementById('bkN');return [!!document.querySelector('.bk-a'),m.scrollWidth-m.clientWidth,Math.min(...t.slice(1).map((r,i)=>r.left-t[i].right)),n?n.clientWidth:200,document.getElementById('drpWrap').offsetWidth]}""")
+        d = g.evaluate("""()=>{const m=document.getElementById('bizMain'),t=[...document.querySelectorAll('#bizTabs button')].map(b=>b.getBoundingClientRect()),n=document.getElementById('bkN');return [!!document.querySelector('.bk-g'),m.scrollWidth-m.clientWidth,Math.min(...t.slice(1).map((r,i)=>r.left-t[i].right)),n?n.clientWidth:200,document.getElementById('drpWrap').offsetWidth]}""")
         ck(f"{W} Tiền chung không tràn, tab cách nhau, ô ghi chú đủ rộng, không lọc ngày thừa", d[0] and d[1] <= 0 and d[2] >= 4 and d[3] >= 90 and d[4] == 0, d)
         u = br.new_context(**k).new_page()
         # Hàng thử chỉ khách thử thấy, nên đưa danh sách của khách thử cho trang chưa đăng nhập

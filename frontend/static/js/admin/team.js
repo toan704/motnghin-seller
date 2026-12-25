@@ -1,7 +1,7 @@
 'use strict';
 (function () {
   const p2 = n => String(n).padStart(2, '0'), iso = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`, day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }, dm = s => s.slice(8) + '/' + s.slice(5, 7), $id = i => document.getElementById(i);
-  let D = null, Y, M, sub = LS.get('rs_team', 'cal') === 'cal' ? 'cal' : 'money', open = '', at = 0; { const n = new Date(); Y = n.getFullYear(); M = n.getMonth(); }
+  let D = null, Y, M, sub = LS.get('rs_team', 'money') === 'lich' ? 'cal' : 'money', open = '', at = 0; { const n = new Date(); Y = n.getFullYear(); M = n.getMonth(); }
   const on = () => !!document.querySelector('#bizMain[data-v="share"]'), act = () => D.members.filter(m => m.active), mem = id => D.members.find(m => m.id === id) || { id, name: 'Đã rời nhóm' }, today = () => iso(new Date());
   const cells = () => { const o = (new Date(Y, M, 1).getDay() + 6) % 7, n = Math.ceil((o + new Date(Y, M + 1, 0).getDate()) / 7) * 7; return Array.from({ length: n }, (_, i) => new Date(Y, M, 1 - o + i)); };
   const load = async () => { const c = cells(), t = new Date(); let a = c[0], b = c[c.length - 1]; if (t > b || t < a) { a = t < a ? t : a; b = t > b ? t : b; if ((b - a) / 864e5 > 60) { a = c[0]; b = c[c.length - 1]; } } try { D = await API.get(`/api/admin/team?d1=${iso(a)}&d2=${iso(b)}`); at = Date.now(); paint(); if (open && $id('modalTeam')?.classList.contains('open')) dayBody(); } catch (e) { toast(e.message, 1); } };
@@ -10,9 +10,9 @@
   const one = l => l.length === 1 ? `<span class="x" data-noi18n>${esc(l[0].name)}</span>` : '';
   const send = async (p, msg) => { try { const r = await p; if (msg) toast(msg); return r; } catch (e) { toast(e.message, 1); return null; } };
 
-  window.teamHtml = () => `<div class="tm-h"><div class="tm-seg" role="tablist" aria-label="Mục">${[['cal', 'calendar', 'Lịch'], ['money', 'wallet', 'Tiền chung']].map(([k, i, t]) => `<button type="button" role="tab" aria-selected="${sub === k}" class="${sub === k ? 'on' : ''}" onclick="teamSub('${k}')">${ic(i, 15)}<span>${t}</span></button>`).join('')}</div><span class="cp-fill"></span><button type="button" class="btn btn-ghost btn-sm" onclick="teamWho()">${ic('users', 15)}<span>Người trong nhóm</span></button></div>${sub === 'money' ? `<div class="bk" id="bkBox">${bookHtml()}</div>` : `<div class="tm" id="tmBox">${CP.skel(6)}</div>`}`;
+  window.teamHtml = () => `<div class="tm-h"><div class="tm-seg" role="tablist" aria-label="Mục">${[['money', 'wallet', 'Góp và chia'], ['cal', 'calendar', 'Lịch họp']].map(([k, i, t]) => `<button type="button" role="tab" aria-selected="${sub === k}" class="${sub === k ? 'on' : ''}" onclick="teamSub('${k}')">${ic(i, 15)}<span>${t}</span></button>`).join('')}</div><span class="cp-fill"></span><button type="button" class="btn btn-ghost btn-sm" onclick="teamWho()">${ic('users', 15)}<span>Người trong nhóm</span></button></div>${sub === 'money' ? `<div class="bk" id="bkBox">${bookHtml()}</div>` : `<div class="tm" id="tmBox">${CP.skel(6)}</div>`}`;
   window.teamMount = () => { if (sub === 'money') { bookMount(); return; } if (D) paint(); if (Date.now() - at > 3000) load(); };
-  window.teamSub = k => { if (sub === k) return; sub = k; LS.set('rs_team', k); bizDraw(); const m = $id('bizMain'); if (m) m.scrollTop = 0; };
+  window.teamSub = k => { if (sub === k) return; sub = k; LS.set('rs_team', k === 'cal' ? 'lich' : 'dot'); bizDraw(); const m = $id('bizMain'); if (m) m.scrollTop = 0; };
   window.teamLive = w => { at = 0; if (!on()) return; if (sub === 'cal') load(); else if (w === 'book') bookLoad(); };
 
   function paint() {

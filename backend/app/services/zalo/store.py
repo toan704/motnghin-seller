@@ -57,11 +57,22 @@ def ensure() -> None:
             c.execute("ALTER TABLE users ADD COLUMN zalo INTEGER NOT NULL DEFAULT 0")
         c.execute("UPDATE zalo_accounts SET status='off' WHERE status IN ('on','wait')")
         c.execute("UPDATE zalo_msgs SET status='failed', error='Web tắt giữa lúc gửi, xem trên Zalo trước khi gửi lại' WHERE status='sending'")
+        _clean_react(c)
         c.commit()
     finally:
         c.close()
     DIR.mkdir(parents=True, exist_ok=True)
     _ok["path"] = p
+
+
+def _clean_react(c: Any) -> None:
+    """Bản cũ ghi cảm xúc của chính mình hai lần, một theo mã tài khoản, một theo tên, nên bấm một lần hiện số 2."""
+    for m in c.execute("SELECT m.id, m.react, a.uid, a.name FROM zalo_msgs m JOIN zalo_accounts a ON a.id=m.acc_id WHERE m.react<>'{}'").fetchall():
+        r = json.loads(m["react"])
+        if m["name"] in r:
+            v = r.pop(m["name"])
+            r.setdefault(m["uid"], v)
+            c.execute("UPDATE zalo_msgs SET react=? WHERE id=?", (json.dumps(r, ensure_ascii=False), m["id"]))
 
 
 def now() -> int:
@@ -221,7 +232,7 @@ def take(uid: str, m: Dict[str, Any], old: bool = False) -> Optional[int]:
     if me:
         db.ex("UPDATE zalo_threads SET unread=0, wait_at=0 WHERE id=? AND last_at<=?", (t["id"], at))  # phản hồi bằng điện thoại cũng tính là đã phản hồi
     elif fresh:
-        db.ex("UPDATE zalo_threads SET unread=unread+1, done=0, wait_at=CASE WHEN wait_at=0 THEN ? ELSE wait_at END WHERE id=?", (at, t["id"]))
+        db.ex("UPDATE zalo_threads SET unread=unread+1, wait_at=CASE WHEN wait_at=0 THEN ? ELSE wait_at END WHERE id=?", (at, t["id"]))
     if x["type"] in ("photo", "gif", "file", "voice", "video") and (fresh or not old):
         threading.Thread(target=keep, args=(i,), daemon=True).start()
     live("msg", thread=t["id"], id=i, inn=int(not me and fresh and not old), name=t["name"], text=parse.short(x["type"], x["text"], x["data"]) if not me else "", kind=kind)
@@ -233,7 +244,8 @@ def _bump(tid: int) -> None:
     m = db.one("SELECT * FROM zalo_msgs WHERE thread_id=? ORDER BY at DESC, id DESC LIMIT 1", (tid,))
     if m:
         s = "Tin nhắn đã thu hồi" if m["undone"] else parse.short(m["type"], m["text"], json.loads(m["data"]))
-        db.ex("UPDATE zalo_threads SET last_text=?, last_at=?, last_self=?, last_by=? WHERE id=?", (s, m["at"], m["self"], m["from_name"], tid))
+        by = names().get(m["staff"], "") if m["self"] else m["from_name"]
+        db.ex("UPDATE zalo_threads SET last_text=?, last_at=?, last_self=?, last_by=? WHERE id=?", (s, m["at"], m["self"], by, tid))
 
 
 def keep(i: int) -> None:
@@ -296,22 +308,18 @@ def seen(uid: str, tid: str, mid: str) -> None:
 # ---------- danh sách và nội dung ----------
 
 
-FILTER = {
-    "all": "1=1",
-    "wait": "t.wait_at>0 AND t.done=0",
-    "mine": "t.assignee=:me",
-    "free": "t.assignee=0 AND t.wait_at>0 AND t.done=0",
-    "done": "t.done=1",
-}
+WAIT = 24 * 3600 * 1000  # quá một ngày thì thôi nhắc chờ phản hồi
+FILTER = {"all": "1=1", "unread": "t.unread>0", "wait": "t.kind=0 AND t.wait_at>:late"}
 
 
-def threads(me: int, acc: int = 0, f: str = "all", q: str = "", kind: str = "", before: int = 0, size: int = 60) -> Dict[str, Any]:
+def threads(acc: int = 0, f: str = "all", q: str = "", kind: str = "", before: int = 0, size: int = 60) -> Dict[str, Any]:
     ensure()
     base = "a.enabled=1 AND t.last_at>0"
-    p: Dict[str, Any] = {"me": me}
+    p: Dict[str, Any] = {"late": now() - WAIT}
     if acc:
         base += " AND t.acc_id=:acc"
         p["acc"] = acc
+    new = {r["kind"]: r["n"] for r in db.q(f"SELECT t.kind, COUNT(*) n FROM zalo_threads t JOIN zalo_accounts a ON a.id=t.acc_id WHERE {base} AND t.unread>0 GROUP BY t.kind", {k: v for k, v in p.items() if k == "acc"})}
     if kind in ("0", "1"):
         base += f" AND t.kind={kind}"
     counts = db.one(f"SELECT {', '.join(f'COALESCE(SUM({w}),0) "{k}"' for k, w in FILTER.items())} FROM zalo_threads t JOIN zalo_accounts a ON a.id=t.acc_id WHERE {base}", p)
@@ -324,18 +332,17 @@ def threads(me: int, acc: int = 0, f: str = "all", q: str = "", kind: str = "", 
         w += " AND t.last_at<:b AND t.pin=0"
         p["b"] = before
     p["n"] = min(200, max(10, size))
-    rows = db.q(f"SELECT t.*, u.full_name uf, u.username uu FROM zalo_threads t JOIN zalo_accounts a ON a.id=t.acc_id LEFT JOIN users u ON u.id=t.assignee WHERE {w} ORDER BY t.pin DESC, t.last_at DESC LIMIT :n", p)
-    return {"rows": [_tv(r) for r in rows], "counts": counts, "more": len(rows) == p["n"]}
+    rows = db.q(f"SELECT t.* FROM zalo_threads t JOIN zalo_accounts a ON a.id=t.acc_id WHERE {w} ORDER BY t.pin DESC, t.last_at DESC LIMIT :n", p)
+    return {"rows": [_tv(r) for r in rows], "counts": counts, "new": [new.get(0, 0), new.get(1, 0)], "more": len(rows) == p["n"]}
 
 
 def _tv(r: Dict[str, Any]) -> Dict[str, Any]:
-    x = {k: r[k] for k in ("id", "acc_id", "tid", "kind", "name", "avatar", "total", "last_text", "last_at", "last_self", "last_by", "unread", "wait_at", "seen_at", "assignee", "note", "user_id")}
-    return {**x, "done": bool(r["done"]), "pin": bool(r["pin"]), "who": (r.get("uf") or r.get("uu") or "") if r["assignee"] else ""}
+    x = {k: r[k] for k in ("id", "acc_id", "tid", "kind", "name", "avatar", "total", "last_text", "last_at", "last_self", "last_by", "unread", "seen_at", "note", "user_id")}
+    return {**x, "pin": bool(r["pin"]), "wait_at": r["wait_at"] if not r["kind"] and r["wait_at"] > now() - WAIT else 0}
 
 
 def one_thread(i: Any) -> Dict[str, Any]:
-    get_thread(i)
-    return _tv(db.one("SELECT t.*, u.full_name uf, u.username uu FROM zalo_threads t LEFT JOIN users u ON u.id=t.assignee WHERE t.id=?", (int(i),)))
+    return _tv(get_thread(i))
 
 
 def _mv(m: Dict[str, Any], who: Dict[int, str]) -> Dict[str, Any]:
@@ -382,7 +389,7 @@ def queue_out(t: Dict[str, Any], me: Dict[str, Any], typ: str, text: str, data: 
     if reply:
         q = json.dumps({"msg": reply["msg_id"], "name": "Bạn" if reply["self"] else reply["from_name"], "text": parse.short(reply["type"], reply["text"], json.loads(reply["data"]))[:300], "thumb": ""}, ensure_ascii=False)
     i = db.ex("INSERT INTO zalo_msgs(thread_id, acc_id, self, type, text, data, quote, status, staff, file, at) VALUES(?,?,1,?,?,?,?,'sending',?,?,?)", (t["id"], t["acc_id"], typ, text, json.dumps(data, ensure_ascii=False), q, me["id"], file, now()))
-    db.ex("UPDATE zalo_threads SET unread=0, wait_at=0, done=0, assignee=CASE WHEN assignee=0 THEN ? ELSE assignee END WHERE id=?", (me["id"], t["id"]))
+    db.ex("UPDATE zalo_threads SET unread=0, wait_at=0 WHERE id=?", (t["id"],))
     _bump(t["id"])
     live("msg", thread=t["id"], id=i)
     return i
@@ -410,19 +417,25 @@ def failed(i: int, why: str) -> None:
 
 def badge() -> int:
     ensure()
-    return db.one("SELECT COUNT(*) n FROM zalo_threads t JOIN zalo_accounts a ON a.id=t.acc_id WHERE a.enabled=1 AND t.kind=0 AND t.wait_at>0 AND t.done=0")["n"]
+    return db.one("SELECT COUNT(*) n FROM zalo_threads t JOIN zalo_accounts a ON a.id=t.acc_id WHERE a.enabled=1 AND t.kind=0 AND t.wait_at>?", (now() - WAIT,))["n"]
+
+
+def find_customers(q: str) -> List[Dict[str, Any]]:
+    """Tìm khách của web để gắn vào hội thoại."""
+    k = "%" + re.sub(r"([!%_])", r"!\1", q.strip()) + "%"
+    return db.q("SELECT id, username, full_name, email, phone, picture, balance FROM users WHERE role<>'admin' AND (username LIKE ? ESCAPE '!' OR full_name LIKE ? ESCAPE '!' OR email LIKE ? ESCAPE '!' OR phone LIKE ? ESCAPE '!') ORDER BY last_seen DESC LIMIT 8", (k,) * 4)
 
 
 def customer(t: Dict[str, Any]) -> Dict[str, Any]:
     """Khách của web ứng với người này: gắn tay, hoặc khớp số điện thoại Zalo."""
     p = db.one("SELECT * FROM zalo_people WHERE acc_id=? AND uid=?", (t["acc_id"], t["tid"])) or {}
     u, auto = None, False
-    cols = "id, username, full_name, email, phone, balance, created_at"
+    cols = "id, username, full_name, email, phone, picture, balance, created_at"
     if t["user_id"]:
         u = db.one(f"SELECT {cols} FROM users WHERE id=?", (t["user_id"],))
     elif p.get("phone"):
         k = re.sub(r"\D", "", p["phone"])[-9:]
         if len(k) == 9:
             u, auto = db.one(f"SELECT {cols} FROM users WHERE role<>'admin' AND REPLACE(REPLACE(REPLACE(phone,' ',''),'.',''),'-','') LIKE ? LIMIT 1", ("%" + k,)), True
-    orders = db.q("SELECT code, product_name, qty, total, status, created_at FROM orders WHERE user_id=? ORDER BY id DESC LIMIT 6", (u["id"],)) if u else []
-    return {"person": {k: p.get(k) or "" for k in ("name", "real", "phone", "asking")} | {"friend": bool(p.get("friend"))}, "user": u, "auto": auto and bool(u), "orders": orders}
+    orders = db.q("SELECT code, product_name, qty, total, status, created_at FROM orders WHERE user_id=? ORDER BY id DESC LIMIT 3", (u["id"],)) if u else []
+    return {"person": {k: p.get(k) or "" for k in ("name", "real", "phone", "asking")} | {"friend": bool(p.get("friend"))}, "user": u, "auto": auto and bool(u), "orders": orders, "bought": db.one("SELECT COUNT(*) n FROM orders WHERE user_id=?", (u["id"],))["n"] if u else 0}

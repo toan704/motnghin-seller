@@ -23,6 +23,10 @@ def seed_admin() -> None:
             "UPDATE users SET pass_hash=?, role='admin', blocked=0 WHERE id=?",
             (security.hash_password(config.ADMIN_PASS), row["id"]),
         )
+    for m in {x.strip().lower() for x in config.ADMIN_MORE.split(",")} - {"", u}:
+        if not db.one("SELECT 1 FROM users WHERE username=?", (m,)):  # đã có thì không đụng, kể cả khi trùng tên khách
+            db.ex("INSERT INTO users(username, pass_hash, role, created_at) VALUES(?,?,'admin',?)", (m, security.hash_password(config.ADMIN_PASS), db.now()))
+            db.audit("system", "admin.add", m)
 
 
 async def seed_demo() -> None:

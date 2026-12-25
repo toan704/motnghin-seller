@@ -233,13 +233,13 @@
      "eval": "MK.go('send')"
     },
     {
-     "wait": 1300
+     "wait": 1100
     },
     {
-     "eval": "MK.O.more||document.querySelector('#mkF [data-k=more]').click()"
+     "eval": "document.querySelector('#mkF [data-m=lots]').click()"
     },
     {
-     "wait": 600
+     "wait": 500
     }
    ]
   },
@@ -256,10 +256,10 @@
      "eval": "MK.go('send')"
     },
     {
-     "wait": 900
+     "wait": 1100
     },
     {
-     "eval": "(document.querySelector('#mkO .mk-cd header')||document.body).click()"
+     "eval": "(document.querySelector('#mkR tr[data-id] td')||document.body).click()"
     },
     {
      "wait": 1200
@@ -472,6 +472,52 @@
      "wait": 900
     }
    ]
+  },
+  {
+   "name": "admin-marketing-kho-nhap",
+   "steps": [
+    {
+     "eval": "go('admin','marketing')"
+    },
+    {
+     "wait": 700
+    },
+    {
+     "eval": "MK.go('kho')"
+    },
+    {
+     "wait": 1100
+    },
+    {
+     "eval": "(document.querySelector('#mkTools [data-k=imp]')).click()"
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "admin-marketing-mau-soan",
+   "steps": [
+    {
+     "eval": "go('admin','marketing')"
+    },
+    {
+     "wait": 700
+    },
+    {
+     "eval": "MK.go('mau')"
+    },
+    {
+     "wait": 1100
+    },
+    {
+     "eval": "(document.querySelector('#mkMain tr[data-i] b')||document.body).click()"
+    },
+    {
+     "wait": 1100
+    }
+   ]
   }
  ],
  "modals": [
@@ -527,7 +573,65 @@
    ]
   }
  ],
- "popovers": [],
+ "popovers": [
+  {
+   "name": "mk-mau-thu",
+   "before": [
+    {
+     "eval": "go('admin','marketing')"
+    },
+    {
+     "wait": 700
+    },
+    {
+     "eval": "MK.go('send')"
+    },
+    {
+     "wait": 1100
+    }
+   ],
+   "trigger": "#mkF [data-cb=tpl]",
+   "selector": ".cp-pop.cbx.open"
+  },
+  {
+   "name": "mk-loc-kho",
+   "before": [
+    {
+     "eval": "go('admin','marketing')"
+    },
+    {
+     "wait": 700
+    },
+    {
+     "eval": "MK.go('kho')"
+    },
+    {
+     "wait": 1100
+    }
+   ],
+   "trigger": "#ktB [data-cb=tab]",
+   "selector": ".cp-pop.cbx.open"
+  },
+  {
+   "name": "mk-loc-gmail",
+   "before": [
+    {
+     "eval": "go('admin','marketing')"
+    },
+    {
+     "wait": 700
+    },
+    {
+     "eval": "MK.go('gmail')"
+    },
+    {
+     "wait": 1100
+    }
+   ],
+   "trigger": "#sdB [data-cb=tab]",
+   "selector": ".cp-pop.cbx.open"
+  }
+ ],
  "viewports": {
   "pc": [
    1280,

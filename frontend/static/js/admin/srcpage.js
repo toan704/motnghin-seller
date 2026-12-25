@@ -4,8 +4,9 @@
   const p2 = n => String(n).padStart(2, '0'), dtm = t => { const d = new Date(t * 1000), y = d.getFullYear() !== new Date().getFullYear(); return `${p2(d.getHours())}:${p2(d.getMinutes())} ${p2(d.getDate())}/${p2(d.getMonth() + 1)}${y ? '/' + d.getFullYear() : ''}`; };
   const pc = v => (Math.round(v * 10) / 10 + '%').replace('.', ','), sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v)), num = v => v < 10 ? String(v).replace('.', ',') : String(Math.floor(v));
   const none = t => PP.none(t), tbl = (h, r, c) => PP.table(h, r, c);
+  window.srcAt = '';
   window.srcPage = function (d) {
-    const same = X && X.head.id === d.head.id; X = d; if (!same) { tab = d.head.kind === 'local' ? 'prod' : 'wal'; } W = { k: same ? W.k : '', p: 1, rows: [], more: false };
+    const same = X && X.head.id === d.head.id; X = d; if (!same) { tab = d.head.kind === 'local' ? 'prod' : 'wal'; } if (window.srcAt) { tab = srcAt; srcAt = ''; } W = { k: same ? W.k : '', p: 1, rows: [], more: false };
     const h = d.head, w = d.wal, own = h.kind === 'local', R = d.rows, sum = k => R.reduce((a, x) => a + x[k], 0), rev = sum('rev'), cost = sum('cost'), qty = sum('qty'), pro = rev - cost, n = d.fail.n || 0, bad = d.fail.failed || 0;
     const on = d.trend && d.trend.rows.some(x => x.qty || x.rev || x.bal), P = PP, red = d.days != null && d.days < 3;
     const tabs = [['wal', 'Lịch sử ví'], ['prod', 'Sản phẩm ' + R.length], ['user', 'Khách mua ' + d.users.length], ['err', 'Lỗi, sự cố ' + (d.errs.length + d.incidents.length)]].filter(t => !own || t[0] !== 'wal');

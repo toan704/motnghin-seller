@@ -78,7 +78,7 @@
 .ml-p { background: #fff; border: 1px solid var(--border); }
 
 /* Thông báo nổi đứng trên thanh nút cuối trang, không che Lưu */
-.nf-toasts { bottom: 80px; }
+
 .cp-tag.info { color: var(--t-blue); }
 
 /* 5. Trang khách: phẳng, tràn khung, không khung bo quanh bảng */

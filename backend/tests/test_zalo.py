@@ -72,7 +72,7 @@ def test_login_and_chat(za):
     assert [(x["self"], x["text"], x["status"]) for x in m] == [(False, "Tin cũ", "sent"), (True, "HOI", "sent"), (False, "Khách đáp", "sent")]
     assert m[1]["staff"] and m[1]["mid"]
     t = c.get(B + "/threads?f=wait").json()
-    assert t["rows"][0]["unread"] == 1 and t["rows"][0]["who"] and t["badge"] == 1  # ai trả lời trước thì nhận hội thoại
+    assert t["rows"][0]["unread"] == 1 and t["rows"][0]["wait_at"] and t["badge"] == 1 and t["new"] == [1, 0]
     # dội về chậm hơn phản hồi: vẫn chỉ một dòng
     c.post(f"{B}/threads/{i}/send", json={"text": "CHAM", "reply": m[2]["id"]})
     time.sleep(0.4)
@@ -93,6 +93,14 @@ def test_fail_retry_undo_react(za, monkeypatch):
     m = _until(lambda: [y for y in _msgs(c, i) if y["id"] == m["id"] and y["status"] == "sent" and y["mid"]])[0]
     assert c.post(f"{B}/msgs/{m['id']}/react", json={"icon": "/-heart"}).status_code == 200
     assert _msgs(c, i)[-1]["react"] == {"900": "/-heart"}
+    for k in ("/-strong", ":>"):  # thả ba lần vẫn chỉ là một cảm xúc, lấy cái sau cùng
+        assert c.post(f"{B}/msgs/{m['id']}/react", json={"icon": k}).status_code == 200
+        hub.on_event({"ev": "react", "uid": "900", "from": "900", "name": "Shop Zalo", "msg": m["mid"], "cli": "", "icon": k})
+    assert _msgs(c, i)[-1]["react"] == {"900": ":>"}
+    hub.on_event({"ev": "react", "uid": "900", "from": "77", "name": "Khách A", "msg": m["mid"], "cli": "", "icon": "/-heart"})
+    assert len(_msgs(c, i)[-1]["react"]) == 2
+    assert c.post(f"{B}/msgs/{m['id']}/react", json={"icon": ""}).status_code == 200  # bỏ cảm xúc của mình, của khách vẫn còn
+    assert _msgs(c, i)[-1]["react"] == {"77": "/-heart"}
     assert c.post(f"{B}/msgs/{m['id']}/undo").status_code == 200
     x = _msgs(c, i)[-1]
     assert x["undone"] and x["text"] == "" and c.get(B + "/threads").json()["rows"][0]["last_text"] == "Tin nhắn đã thu hồi"
@@ -129,10 +137,14 @@ def test_staff_rights(za):
     for u in ("/qr", "/accounts/1/stop"):
         assert nv.post(B + u).status_code == 403
     assert nv.get("/api/admin/marketing/senders").status_code == 403
-    assert c.put(f"{B}/threads/{i}", json={"assignee": uid, "note": "Khách quen", "pin": True}).json()["thread"]["who"] == "nv1"
-    assert nv.get(B + "/threads?f=mine").json()["rows"][0]["note"] == "Khách quen"
-    c.put(f"{B}/threads/{i}", json={"done": True})
-    assert c.get(B + "/threads?f=done").json()["counts"]["done"] == 1
+    assert c.put(f"{B}/threads/{i}", json={"note": "Khách quen", "pin": True}).json()["thread"]["pin"]
+    assert nv.get(B + "/threads").json()["rows"][0]["note"] == "Khách quen"
+    # nhiều người cùng phản hồi: tin nào của ai ghi đúng tên người đó
+    nv.post(f"{B}/threads/{i}/send", json={"text": "nv1 gửi"})
+    c.post(f"{B}/threads/{i}/send", json={"text": "admin gửi"})
+    who = {x["text"]: x["staff"] for x in _msgs(c, i)}
+    assert (who["nv1 gửi"], who["admin gửi"]) == ("nv1", "admin")
+    assert c.get(B + "/threads").json()["rows"][0]["last_by"] == "admin"
     c.put(f"{B}/staff/{uid}", json={"on": False})
     assert nv.get(B + "/threads").status_code == 403
 
@@ -145,6 +157,10 @@ def test_people_find_customer(za):
     i = next(t["id"] for t in c.get(B + "/threads").json()["rows"] if t["tid"] == "77")
     d = c.get(f"{B}/threads/{i}").json()
     assert d["user"]["username"] == "khach_zl" and d["auto"] and d["person"]["friend"]  # khớp theo số điện thoại
+    k = c.get(B + "/customers?q=khach_z").json()["rows"][0]
+    assert k["username"] == "khach_zl" and c.put(f"{B}/threads/{i}", json={"customer": k["id"]}).status_code == 200
+    assert c.put(f"{B}/threads/{i}", json={"customer": 1}).status_code == 404  # tài khoản quản trị không phải khách
+    assert c.get(B + "/threads?kind=1").json()["rows"] == [] and c.get(B + "/threads?kind=0").json()["rows"]
     assert c.post(B + "/find", json={"acc": a["id"], "phone": "12"}).status_code == 400
     assert c.post(B + "/find", json={"acc": a["id"], "phone": "0999999999"}).status_code == 404
     u = c.post(B + "/find", json={"acc": a["id"], "phone": "0988 777 666"}).json()["user"]

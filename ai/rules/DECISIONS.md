@@ -930,3 +930,23 @@ Trang khách trên PC: bốn nút nằm góc phải trên trang Cửa hàng, có
 - Phản hồi đi đúng từ Gmail đã nhận, đúng luồng, tính vào hạn mức ngày. Thư lỗi giữ lại kèm Gửi lại, web không tự gửi lại. Câu mẫu dùng chung với Zalo.
 - Lượng lớn: lọc theo đợt, lô, Gmail; tìm không dấu qua FTS5; chọn cả danh sách đang lọc; đọc 8 Gmail một lúc, Gmail có gửi hoặc có khách trong 3 ngày đọc mỗi phút, còn lại 15 phút; nhiều thư tới cùng lúc gộp một thông báo.
 - HTML của khách chạy trong khung sandbox không script. Kiểm bằng `test_mailbox.py` và sweep `admin-mail`, `admin-mail-open`.
+## D-238 (25/12) Marketing: dán email rồi bấm Gửi, cài đặt chung một lần
+- Ô gửi chỉ có người nhận, mẫu thư và nút Gửi. Người nhận: dán hoặc chọn file, tick lô trong kho, tick dòng ở Kho email, hoặc danh sách của một đợt cũ. Tên lô và số lượng không bắt buộc. Không còn tên đợt, giờ bắt đầu, chọn Gmail, nhóm nhận ở từng đợt.
+- Giờ gửi, tốc độ, khoảng nghỉ, không gửi trùng mẫu, tăng dần: đặt ở Cài đặt chung (`marketing_settings`), dùng cho mọi admin và áp ngay cho đợt đang chạy. Mặc định giờ hành chính 8h đến 17h mọi ngày.
+- Danh sách dán vào tự thành một lô mang tên admin đã nhập (`email_lots.owner`); đợt chỉ gửi đúng người vừa dán, kể cả khi trùng tên lô cũ. Xem trước không ghi gì vào kho.
+- Đợt gửi, Kho email, Mẫu thư, Gmail cùng một kiểu: ô tìm và nút ở đầu trang, hàng lọc 56px, bảng với nút icon ở cuối dòng. Nhập email mở ngay trên bảng, không popup. Soạn mẫu là trang riêng, thanh công cụ cố định phía trên thư, không nổi đè lên chữ.
+- Danh sách chọn (combo): nền đặc, thẳng mép với ô bấm, ô rộng từ 180px thì danh sách rộng bằng ô. Kiểm bằng sweep `popover-khop-o-bam`.
+## D-239 (25/12) Nguồn hàng trong Kinh doanh là một bảng quản trị
+- Không rải thẻ đề xuất (Nên ưu tiên, Nên nạp thêm...) vì nguồn càng nhiều càng rối. Một bảng, ba góc nhìn: Nguồn (mỗi nguồn một dòng, cột Vấn đề nằm ngay cạnh tên), Vấn đề (mỗi việc một dòng, có chi tiết, kéo dài bao lâu, nút xử lý), Giá nhập đổi. Tìm và lọc theo tình trạng dùng chung một thanh.
+- Máy chủ trả đủ mọi vấn đề (`sup_issues`), gấp xếp trước, không cắt bớt. Thay phần gợi ý ở D-174.
+## D-240 (25/12) Làm việc nhóm: góp rồi tất toán từng đợt
+- Mở ra là Góp và chia: tiêu đề Đợt kèm ngày bắt đầu, ba khối Lợi nhuận, Mỗi người nhận (đã góp, phần lãi, nhận về), Góp và chi (kèm ảnh minh chứng), dưới cùng là bảng Các đợt. Lịch họp là thẻ thứ hai. Thay cách trình bày ở D-231, cách tính giữ nguyên.
+## D-241 (25/12) Zalo cho nhiều quản trị
+- Không có người phụ trách, không có nút Xong. Ai gửi thì tên người đó nằm dưới tin và ở dòng xem trước. Chờ phản hồi tự hết khi đã gửi tin, thả cảm xúc hoặc quá một ngày.
+- Cá nhân và Nhóm tách hai thẻ, số chưa đọc riêng; nhóm không tính vào số cần phản hồi ở thanh bên.
+- Mỗi tài khoản một cảm xúc trên một tin: bấm cái khác là đổi, bấm lại hoặc bấm dấu x là bỏ. Kiểm bằng `test_fail_retry_undo_react`.
+- Khách trên web: một dòng tên, ví, số đơn; đổi khách bằng ô tìm có kết quả ngay. Không chữ dặn dò, không cảnh báo dài trong Zalo.
+- Quản trị thêm khai ở `ADMIN_MORE` (mặc định cauadmin, diemadmin), tạo một lần cùng mật khẩu với quản trị chính, mỗi người tự đổi. Kiểm bằng `test_more_admins`.
+## D-242 (25/12) Thông báo nổi và danh sách chọn
+- Thông báo nổi luôn nằm trên cùng bên phải, ngay dưới hàng chuông, ngôn ngữ, Quản trị, ở cả trang khách và quản trị. Không đặt ở đáy.
+- Danh sách chọn rộng tối thiểu bằng ô bấm, mép thẳng nhau, cách 4px, viền mảnh bo 10px. Kiểm bằng `ai/kit/pop_check.py`.

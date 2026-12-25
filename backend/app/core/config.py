@@ -29,6 +29,7 @@ STATIC_DIR = ROOT_DIR / "frontend" / "static"
 GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "").strip()
 ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
 ADMIN_PASS = os.environ.get("ADMIN_PASS", "admin123")
+ADMIN_MORE = os.environ.get("ADMIN_MORE", "cauadmin,diemadmin")  # quản trị thêm, tạo một lần với mật khẩu ADMIN_PASS rồi mỗi người tự đổi
 DEMO_MODE = os.environ.get("DEMO_MODE", "0") == "1"
 TRUST_PROXY = os.environ.get("TRUST_PROXY", "0") == "1"
 PUBLIC_URL = os.environ.get("PUBLIC_URL", f"http://localhost:{WEB_PORT}").rstrip("/")

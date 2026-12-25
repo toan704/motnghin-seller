@@ -26,6 +26,7 @@ def mk(client, monkeypatch):  # noqa: F811
         db.ex(f"DELETE FROM {t}")
     queue._next.clear()
     senders.set_warmup(True)
+    db.ex("UPDATE marketing_settings SET hour_from=0, hour_to=24, rate=40, gap_days=7, skip_same=1 WHERE id=1")
     senders._hist["t"] = 0
     monkeypatch.setattr(inbox, "fetch", lambda row, since: ([], []))
     sent, fail = [], {}
@@ -169,7 +170,7 @@ def test_run_sends_each_email_once(mk):
     assert r2["target"] == 15  # kho còn bao nhiêu lấy bấy nhiêu
     _work()
     assert len({x["to"] for x in sent}) == len(sent) == 25
-    assert _start(c, 1, 400)["error"].startswith("Kho không còn")
+    assert _start(c, 1, 400)["error"].startswith("Không còn email")
 
 
 def test_run_needs_gmail_and_count(mk):
@@ -288,6 +289,64 @@ def test_run_settings(mk):
     assert x["template"] == T[1]["name"], "kho ghi tên mẫu, không phải tên đợt"
 
 
+def test_paste_and_send(mk):
+    """Ba admin mỗi người một danh sách: dán vào là gửi, không cần cấu hình gì thêm."""
+    c, sent, _ = mk
+    _add(c, 3)
+    _gmail()
+    T = render.templates()
+    q = {"template_id": T[0]["id"], "text": "a0@x.vn, moi1@y.vn\nMOI1@y.vn\nsai@\nmoi2@y.vn"}
+    k = c.post(B + "/runs/check", json=q).json()
+    assert (k["ready"], k["take"], k["dup"], k["invalid"]) == (3, 3, 1, 1)
+    assert db.one("SELECT COUNT(*) n FROM contacts")["n"] == 3, "xem trước không được ghi vào kho"
+    r = c.post(B + "/runs", json={**q, "lot": "Danh sách của A"}).json()["run"]
+    assert r["target"] == 3 and r["lots"] == ["Danh sách của A"] and r["name"] == "Danh sách của A" and r["by"] == "admin"
+    L = c.get(B + "/lots").json()["lots"][0]
+    assert L["owner"] == "admin" and L["total"] == 3
+    assert c.get(B + "/contacts?lot=u:admin").json()["total"] == 3 and c.get(B + "/contacts?lot=u:khac").json()["total"] == 0
+    _work()
+    assert sorted(x["to"] for x in sent) == ["a0@x.vn", "moi1@y.vn", "moi2@y.vn"]
+    # dán lại đúng danh sách đó: không gửi trùng, không tạo lô rác
+    n = len(c.get(B + "/lots").json()["lots"])
+    assert c.post(B + "/runs/check", json=q).json()["ready"] == 0
+    assert "Không còn" in c.post(B + "/runs", json=q).json()["error"] and len(c.get(B + "/lots").json()["lots"]) == n
+    # thêm vào lô đã có chỉ gửi đúng người vừa dán
+    r = c.post(B + "/runs", json={"template_id": T[0]["id"], "text": "moi3@y.vn", "lot": "danh sách của a"}).json()["run"]
+    assert r["target"] == 1
+
+
+def test_send_ticked_rows_and_old_run(mk):
+    c, sent, _ = mk
+    _add(c, 5)
+    _gmail()
+    T = render.templates()
+    ids = [x["id"] for x in db.q("SELECT id FROM contacts ORDER BY id LIMIT 2")]
+    r = c.post(B + "/runs", json={"template_id": T[0]["id"], "pick": {"ids": ids}}).json()["run"]
+    assert r["target"] == 2
+    _work()
+    q = {"template_id": T[1]["id"], "gap_days": 0, "pick": {"run": r["id"]}}
+    assert c.post(B + "/runs/check", json=q).json()["ready"] == 2
+    assert c.post(B + "/runs", json=q).json()["run"]["target"] == 2
+    assert c.post(B + "/runs/check", json={"template_id": T[0]["id"], "pick": {"all": True, "tab": "never", "q": "a"}}).json()["ready"] == 3
+    assert c.post(B + "/runs/check", json={"template_id": T[0]["id"], "pick": {}}).status_code == 400, "không chọn ai thì không được hiểu là gửi cả kho"
+
+
+def test_shared_settings(mk):
+    c, _, _ = mk
+    _add(c, 4)
+    _gmail()
+    r = _start(c, 2)
+    s = c.put(B + "/settings", json={"hour_from": 8, "hour_to": 17, "rate": 20, "gap_days": 30, "warmup": False}).json()["set"]
+    assert (s["hour_from"], s["hour_to"], s["rate"], s["gap_days"], s["skip_same"], s["warmup"]) == (8, 17, 20, 30, 1, 0)
+    assert queue.detail(r["id"])["hours"] == [8, 17] and queue.detail(r["id"])["rate"] == 20, "đợt đang chạy theo ngay cài đặt mới"
+    n = _start(c, 1)
+    assert n["hours"] == [8, 17] and n["rate"] == 20 and n["set"]["gap"] == 30
+    assert c.put(B + "/settings", json={"hour_from": 9, "hour_to": 8}).status_code == 400
+    k = c.post(B + "/runs/check", json={"template_id": 1}).json()
+    h = time.localtime().tm_hour
+    assert bool(k["opens"]) == (not 8 <= h < 17)
+
+
 def test_errors(mk):
     c, sent, fail = mk
     _add(c, 4)
@@ -368,7 +427,7 @@ def test_groups_and_times(mk):
     assert len(x) == 3 and x[0]["send_count"] == 2 and x[0]["template"] == T[1]["name"]
     h = c.get(f"{B}/contacts/{x[0]['id']}/history").json()["rows"]
     assert [y["name"] for y in h] == [T[1]["name"], T[0]["name"]] and h[0]["sender"] == "s1@gmail.com"
-    assert "nhóm" in _start(c, 1, 400, times=[3])["error"] and _start(c, 1, 400, times=[])["error"]
+    assert "Không còn" in _start(c, 1, 400, times=[3])["error"] and _start(c, 1, 400, times=[])["error"]
     csv = c.get(B + "/contacts/export?tab=sent&times=2").content.decode("utf-8-sig").splitlines()
     assert len(csv) == 4 and csv[0].startswith("Email,Lô,Tình trạng,Số lần gửi")
 
@@ -666,3 +725,19 @@ def test_admin_only(mk):
         assert pub.get(B + p).status_code in (401, 403)
     with pytest.raises(BizError):
         queue.get(999999)
+
+
+def test_three_admins_overlap(mk):
+    """Ba admin gửi cùng lúc, danh sách chồng nhau: mỗi người nhận đúng một thư, mọi Gmail đều được dùng."""
+    c, sent, _ = mk
+    for i in range(3):
+        _gmail(f"g{i}")
+    t = render.templates()[0]["id"]
+    for k in range(3):
+        d = {"template_id": t, "text": "\n".join(f"p{i}@x.vn" for i in range(k * 5, k * 5 + 10))}
+        queue.start({**d, "lot": f"Danh sách {k}"}, f"admin{k}")
+    assert [r["target"] for r in c.get(B + "/overview").json()["runs"]] == [5, 5, 10]
+    _work(60)
+    to = [x["to"] for x in sent]
+    assert sorted(to) == sorted(f"p{i}@x.vn" for i in range(20)) and {x["by"] for x in sent} == {"g0", "g1", "g2"}
+    assert {x["owner"] for x in c.get(B + "/lots").json()["lots"]} == {"admin0", "admin1", "admin2"}

@@ -8,10 +8,16 @@
     note: ['info', 'Ghi chú', () => ({ t: 'note', text: 'Ghi chú nhỏ.' })], social: ['message-circle', 'Liên hệ', () => ({ t: 'social', text: '', off: [] })], line: ['minus', 'Vạch', () => ({ t: 'line' })], head: ['store', 'Đầu thư', () => ({ t: 'head', avatar: '', name: '', sub: '' })], html: ['code', 'Mã HTML', null],
   };
   const BLANK = () => ({ name: '', subject: '', data: { color: HUE[0][0], blocks: [NEW.head[2](), NEW.title[2](), NEW.text[2](), NEW.items[2](), NEW.button[2](), NEW.social[2]()] } });
-  let L = null, id = 0, E = null, was = '', prods = null, seq = 0, sel = -1, line = -1, root = null;
+  let ed = false, L = null, id = 0, E = null, was = '', prods = null, seq = 0, sel = -1, line = -1, root = null;
   const B = () => E.data.blocks, dirty = () => !!E && JSON.stringify(E) !== was, page = () => B().length === 1 && B()[0].t === 'html' && /<(html|body)\b/i.test(B()[0].code);
   const open = t => { id = t ? t.id : 0; E = t ? copy({ name: t.name, subject: t.subject, data: t.data }) : BLANK(); was = JSON.stringify(E); sel = line = -1; };
-  const list = () => kit.put($id('mtL'), (id ? '' : '<button type="button" class="on" data-i="0"><b>Mẫu mới</b><small>Chưa lưu</small></button>') + L.map(t => `<button type="button" data-i="${t.id}" class="${t.id === id ? 'on' : ''}"><b>${esc(t.name)}</b><small>${esc(t.subject)}</small></button>`).join(''));
+  const pic = t => { const b = t.data.blocks.find(x => x.t === 'title' && x.logo) || t.data.blocks.find(x => x.t === 'image' && x.src); return b ? `<img src="${esc(b.logo || b.src)}" alt="" loading="lazy">` : ic('file-text', 20); };
+  const tr = t => `<tr class="clickable" data-i="${t.id}" tabindex="0"><td class="mk-nm"><div class="mk-tn0"><span class="mk-pi">${pic(t)}</span><span><b data-noi18n>${esc(t.name)}</b><small data-noi18n>${esc(t.subject)}</small></span></div></td><td class="num tnum">${CP.num(t.sent)}</td><td class="num tnum ${t.replied ? '' : 'mu'}">${CP.num(t.replied)}</td><td class="num tnum h">${t.used_at ? MK.dt(t.used_at) : '—'}</td><td class="mk-ac">${MK.acts([['go', 'send', 'Gửi bằng mẫu này', 'go'], ['ed', 'pen-line', 'Sửa'], ['copy', 'copy', 'Nhân bản'], ['rm', 'trash-2', 'Xóa']])}</td></tr>`;
+  function table() { ed = false; E = null; const m = $id('mkMain'); m.classList.remove('ed'); $id('mkTools').innerHTML = MK.V.mau.tools(); m.innerHTML = L.length ? `<div class="mk-sc"><table class="bz-tb"><thead><tr><th>Mẫu thư</th><th class="num">Đã gửi</th><th class="num">Phản hồi</th><th class="num h">Gửi lần cuối</th><th></th></tr></thead><tbody>${L.map(tr).join('')}</tbody></table></div>` : CP.empty('Chưa có mẫu thư', 'Soạn một mẫu để bắt đầu gửi.', MK.btn('new', 'plus', 'Mẫu mới')); }
+  function editor(t, from) {
+    ed = true; open(t); if (from) { E = { ...from, name: from.name + ' (bản sao)' }; } root = null; const m = $id('mkMain'); m.classList.add('ed'); m.scrollTop = 0; $id('mkTools').innerHTML = '';
+    m.innerHTML = '<div class="mk-tp"><section class="mk-pv" id="mtP" aria-label="Thư, bấm vào để sửa"><header class="mk-tb"><button type="button" class="sp-ib" data-k="back" aria-label="Về danh sách mẫu thư">' + ic('arrow-left', 18) + '</button><div id="mtB" role="toolbar" aria-label="Sửa khối"></div></header><div class="mk-cv"><div id="mtC"></div><div id="mtR" class="mk-lt" hidden></div></div></section><section class="mk-tf" id="mtF"></section></div>'; all();
+  }
   const sync = () => { const b = $id('mtS'); if (b) b.disabled = !dirty(); }, warn = l => kit.put($id('mtW'), l.map(x => `<li class="wa">${ic('circle-alert', 15)}<span>${esc(x)}</span></li>`).join(''));
 
   async function paint() {
@@ -26,7 +32,7 @@
     host.hidden = false; $id('mtR').hidden = true; const d = new DOMParser().parseFromString(html, 'text/html');
     d.querySelectorAll('script,iframe,object,embed,link,meta,base').forEach(x => x.remove()); d.querySelectorAll('*').forEach(x => [...x.attributes].forEach(a => { if (/^on/i.test(a.name) || /^\s*javascript:/i.test(a.value)) x.removeAttribute(a.name); }));
     if (!root) { root = host.shadowRoot || host.attachShadow({ mode: 'open' }); bind(); }
-    root.innerHTML = `<style>:host{display:block}*{box-sizing:border-box}a{cursor:default}[data-b]{position:relative;cursor:pointer;border-radius:6px;outline:1px solid transparent;outline-offset:5px}@media (hover:hover){[data-b]:hover{outline-color:#cbd5e1}}[data-b].on{outline-color:${esc(E.data.color)}}[data-r].on td{background:#f8fafc}[data-f]{outline:0;cursor:text;min-width:24px}[data-f]:empty::before{content:attr(data-ph);color:#98a2b3;font-weight:400;text-decoration:none}[data-r]:not(.on) [data-f=old]:empty{display:none}</style><div style="${esc(d.body.getAttribute('style') || '')}">${d.body.innerHTML}</div>`;
+    root.innerHTML = `<style>:host{display:block}*{box-sizing:border-box}a{cursor:default}[data-b]{position:relative;cursor:pointer;border-radius:6px;outline:1px solid transparent;outline-offset:1px}@media (hover:hover){[data-b]:hover{outline-color:#cbd5e1}}[data-b].on{outline:0;background:color-mix(in srgb,${esc(E.data.color)} 9%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,${esc(E.data.color)} 9%,transparent)}[data-r].on td{background:#f8fafc}[data-f]{outline:0;cursor:text;min-width:24px}[data-f]:empty::before{content:attr(data-ph);color:#98a2b3;font-weight:400;text-decoration:none}[data-r]:not(.on) [data-f=old]:empty{display:none}</style><div style="${esc(d.body.getAttribute('style') || '')}">${d.body.innerHTML}</div>`;
   }
   const cellOf = f => { const r = f.closest('[data-r]'), b = B()[+f.closest('[data-b]').dataset.b]; return r ? b.rows[+r.dataset.r] : b; };
   function bind() {
@@ -36,21 +42,18 @@
       const pc = e.target.closest('[data-pic]'), ci = e.target.closest('[data-ic]'); if (pc) avatar(pc); else if (e.target.closest('[data-logo]')) plogo(e.target); else if (ci) icons(ci); else if (B()[sel].t === 'image' && !B()[sel].src) image(e.target);
     });
     root.addEventListener('focusin', e => { const f = e.target.closest('[data-f]'); if (!f) return; const r = f.closest('[data-r]'); sel = +f.closest('[data-b]').dataset.b; line = r ? +r.dataset.r : -1; mark(); });
-    root.addEventListener('input', e => { const f = e.target.closest('[data-f]'); if (!f) return; let v = f.innerText.replace(/\u00a0/g, ' '); if (v === '\n') { v = ''; f.textContent = ''; } cellOf(f)[f.dataset.f] = v.replace(/\n$/, ''); sync(); check(); place(); });
+    root.addEventListener('input', e => { const f = e.target.closest('[data-f]'); if (!f) return; let v = f.innerText.replace(/\u00a0/g, ' '); if (v === '\n') { v = ''; f.textContent = ''; } cellOf(f)[f.dataset.f] = v.replace(/\n$/, ''); sync(); check(); });
     root.addEventListener('keydown', e => { const f = e.target.closest('[data-f]'); if (!f) return; if (e.key === 'Escape') { f.blur(); return; } e.stopPropagation(); if (e.key === 'Enter' && !['text'].includes(B()[+f.closest('[data-b]').dataset.b].t)) { e.preventDefault(); f.blur(); } });
     root.addEventListener('paste', e => { const f = e.target.closest('[data-f]'); if (!f) return; const t = (e.clipboardData || window.clipboardData).getData('text'); e.preventDefault(); document.execCommand('insertText', false, B()[+f.closest('[data-b]').dataset.b].t === 'text' ? t : t.replace(/\s+/g, ' ')); });
   }
   function mark() {
-    if (!root) return; root.querySelectorAll('.on').forEach(x => x.classList.remove('on')); const bar = $id('mtB'), el = sel >= 0 && root.querySelector(`[data-b="${sel}"]`); if (!bar) return; if (!el || page()) { bar.hidden = true; return; }
+    if (!root) return; root.querySelectorAll('.on').forEach(x => x.classList.remove('on')); const bar = $id('mtB'), el = sel >= 0 && root.querySelector(`[data-b="${sel}"]`); if (!bar) return; if (!el || page()) { kit.put(bar, `<span class="mu">${page() ? 'Mẫu này là mã HTML nguyên trang.' : 'Bấm vào chữ, ảnh hay dòng giá trên thư để sửa.'}</span>`); return; }
     el.classList.add('on'); const r = line >= 0 && el.querySelector(`[data-r="${line}"]`); if (r) r.classList.add('on'); else line = -1; const b = B()[sel], t = b.t, al = b.align === 'center', row = line >= 0 && b.rows && b.rows[line], x = [];
     if (t === 'head') x.push(['avatar', 'image', 'Ảnh đại diện']); if (t === 'title') x.push(['logo', 'image', 'Logo sản phẩm']); if (t === 'button') x.push(['kind', b.kind === 'btn' ? 'type' : 'send', b.kind === 'btn' ? 'Đổi sang dòng chữ' : 'Đổi sang nút']); if (t === 'social') x.push(['chan', 'sliders-horizontal', 'Bật tắt kênh liên hệ']); if (t === 'image') x.push(['img', 'image', 'Đổi ảnh'], ['url', 'link', 'Ảnh mở tới']); if (t === 'button') x.push(['url', 'link', 'Mở tới']); if (t === 'html') x.push(['code', 'code', 'Sửa mã HTML']);
     if (['title', 'text', 'note', 'button'].includes(t)) x.push(['align', al ? 'align-left' : 'align-center', al ? 'Canh trái' : 'Canh giữa']);
     if (t === 'items') { x.push(['prod', 'store', 'Thêm sản phẩm'], ['row', 'plus', 'Thêm dòng']); if (row) x.push(['icon', 'image', 'Ảnh hoặc icon của dòng'], ['cut', 'x', 'Bỏ dòng này']); }
-    kit.put(bar, x.map(([k, i, l]) => MK.act(k, i, l)).join('') + (x.length ? '<i></i>' : '') + MK.act('up', 'arrow-up', row ? 'Đưa dòng lên' : 'Đưa lên') + MK.act('down', 'arrow-down', row ? 'Đưa dòng xuống' : 'Đưa xuống') + MK.act('dup', 'copy', 'Nhân bản khối') + MK.act('kill', 'trash-2', 'Xóa khối')); bar.hidden = false; place();
+    kit.put(bar, x.map(([k, i, l]) => MK.act(k, i, l)).join('') + (x.length ? '<i></i>' : '') + MK.act('up', 'arrow-up', row ? 'Đưa dòng lên' : 'Đưa lên') + MK.act('down', 'arrow-down', row ? 'Đưa dòng xuống' : 'Đưa xuống') + MK.act('dup', 'copy', 'Nhân bản khối') + MK.act('kill', 'trash-2', 'Xóa khối', 'bad'));
   }
-  const place = () => { const bar = $id('mtB'), el = root && sel >= 0 && root.querySelector(`[data-b="${sel}"]`); if (!bar || bar.hidden || !el) return; const w = $id('mtP').firstElementChild.getBoundingClientRect(), r = el.getBoundingClientRect(), y = r.top - w.top - bar.offsetHeight - 10; bar.style.top = (y < 4 ? r.bottom - w.top + 10 : y) + 'px'; bar.style.left = Math.max(8, Math.min(r.left - w.left + (r.width - bar.offsetWidth) / 2, w.width - bar.offsetWidth - 8)) + 'px'; };
-  addEventListener('resize', () => { if (MK.on('mau')) place(); });
-
   const load = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
   async function logo(p, w, h) {
     const t = document.createElement('div'); t.innerHTML = p.icon ? ic(p.icon, 24) : pfLogo(pfOf(p), 24); const v = t.querySelector('svg'), im = t.querySelector('img'), c = document.createElement('canvas'), g = c.getContext('2d'); c.width = w; c.height = h; g.fillStyle = w === h ? '#fff' : '#f3f5f8'; g.fillRect(0, 0, w, h); if (!v && !im) return '';
@@ -101,31 +104,34 @@
     $id('mtF').innerHTML = `<div class="mk-fs"><div class="ed-f"><label for="mt_name">Tên mẫu</label><input class="ed-in" id="mt_name" data-f="name" maxlength="80" value="${esc(E.name)}" placeholder="Canva Pro 7 ngày" autocomplete="off"></div><div class="ed-f"><label for="mt_subject">Tiêu đề thư</label><input class="ed-in" id="mt_subject" data-f="subject" maxlength="200" value="${esc(E.subject)}" placeholder="Canva Pro 7 ngày chỉ 5.000đ" autocomplete="off"></div>
       <div class="ed-f"><label>Thêm vào thư</label><div class="mk-add">${Object.entries(NEW).map(([k, v]) => `<button type="button" data-add="${k}">${ic(v[0], 16)}<span>${v[1]}</span></button>`).join('')}</div></div>
       <div class="ed-f"><label>Màu nhấn</label><div class="mk-hue" role="group">${HUE.map(([c, n]) => `<button type="button" data-hue="${c}" class="${E.data.color === c ? 'on' : ''}" style="--c:${c}" aria-label="Màu ${n}" data-tip="${n}">${ic('check', 14)}</button>`).join('')}</div></div>
-      <p class="mk-h mu">Bấm thẳng vào chữ, ảnh hay dòng giá trên thư để sửa.</p><ul class="mk-wl" id="mtW"></ul></div>
-      <footer class="mk-ft">${MK.btn('save', 'check', 'Lưu mẫu', 'btn-primary').replace('data-k', 'id="mtS" data-k')}${MK.btn('test', 'send', 'Gửi thử')}<span class="cp-fill"></span>${id ? MK.act('copy', 'copy', 'Nhân bản mẫu') + MK.act('del', 'trash-2', 'Xóa mẫu') : ''}</footer>`; sync();
+      <ul class="mk-wl" id="mtW"></ul></div>
+      <footer class="mk-ft">${MK.btn('test', 'send', 'Gửi thử')}<span class="cp-fill"></span>${MK.btn('save', 'check', 'Lưu mẫu', 'btn-primary').replace('data-k', 'id="mtS" data-k')}</footer>`; sync();
   };
-  const all = () => { list(); side(); $id('mtB').hidden = true; paint(); };
-  const swap = t => { const go = () => { open(t); all(); }; if (dirty()) CP.askDrop(go); else go(); };
-  const save = async () => { const r = await CP.act(() => A(id ? 'PUT' : 'POST', '/templates' + (id ? '/' + id : ''), E), 'Đã lưu mẫu'); if (!r) return; const i = L.findIndex(x => x.id === r.item.id); if (i < 0) L.push(r.item); else L[i] = r.item; MK.setTemplates(L); const s = sel, l = line; open(r.item); sel = s; line = l; if (MK.on('mau')) all(); };
+  const all = () => { side(); mark(); paint(); };
+  const swap = t => { const go = () => editor(t); if (dirty()) CP.askDrop(go); else go(); }, out = () => { if (dirty()) CP.askDrop(table); else table(); };
+  const save = async () => { const r = await CP.act(() => A(id ? 'PUT' : 'POST', '/templates' + (id ? '/' + id : ''), E), 'Đã lưu mẫu'); if (!r) return; const i = L.findIndex(x => x.id === r.item.id); if (i < 0) L.push({ sent: 0, replied: 0, used_at: 0, ...r.item }); else L[i] = { ...L[i], ...r.item }; MK.setTemplates(L); const s = sel, l = line; open(r.item); sel = s; line = l; if (MK.on('mau')) all(); };
 
   MK.V.mau = {
-    dirty, tools: () => MK.btn('new', 'plus', 'Mẫu mới', 'btn-primary'),
+    dirty, tools: () => ed ? '' : MK.btn('new', 'plus', 'Mẫu mới', 'btn-primary'),
     async show() {
-      const m = $id('mkMain'); root = null; if (!L) m.innerHTML = CP.skel(6); try { L = await MK.templates(true); } catch (e) { CP.fail(e); return; } if (!MK.on('mau')) return;
-      const w = MK.pick || id; MK.pick = 0; open(L.find(t => t.id === w) || L[0]); root = null; m.innerHTML = '<div class="mk-tp"><nav class="mk-tl" id="mtL" aria-label="Các mẫu thư"></nav><section class="mk-pv" id="mtP" aria-label="Thư, bấm vào để sửa"><div class="mk-cv"><div id="mtC"></div><div id="mtR" class="mk-lt" hidden></div><div class="mk-tb" id="mtB" role="toolbar" aria-label="Sửa khối" hidden></div></div></section><section class="mk-tf" id="mtF"></section></div>'; all();
+      const m = $id('mkMain'), w = MK.pick; MK.pick = 0; ed = false; root = null; E = null; m.classList.remove('ed'); if (L) table(); else m.innerHTML = CP.skel(6); try { L = await MK.templates(true); } catch (e) { CP.fail(e); return; } if (!MK.on('mau') || ed) return;
+      const t = w && L.find(x => x.id === w); if (t) editor(t); else table();
     },
+    key(e) { if (e.key === 'Enter' && e.target.matches('tr[data-i]')) editor(L.find(t => t.id === +e.target.dataset.i)); },
     input(e) { const t = e.target; if (t.dataset.f) { E[t.dataset.f] = t.value; sync(); if (t.dataset.f === 'subject') check(); } },
     async click(e) {
-      const i = e.target.closest('[data-i]'), k = e.target.closest('[data-k]'), ad = e.target.closest('[data-add]'), h = e.target.closest('[data-hue]'); if (i) { if (+i.dataset.i !== id) swap(L.find(t => t.id === +i.dataset.i)); return; }
+      const i = e.target.closest('[data-i]'), k = e.target.closest('[data-k]'), ad = e.target.closest('[data-add]'), h = e.target.closest('[data-hue]'); if (i) { const t = L.find(x => x.id === +i.dataset.i); if (k && k.dataset.k === 'more') MK.more(k, a => rowAct(a, t)); else rowAct(k ? k.dataset.k : 'ed', t); return; }
       if (h) { E.data.color = h.dataset.hue; $id('mtF').querySelectorAll('[data-hue]').forEach(b => b.classList.toggle('on', b === h)); paint(); return; }
-      if (ad) { const t = ad.dataset.add; if (t === 'html') { code(page() ? B()[0] : null); return; } if (page()) { CP.askDrop(() => { E.data.blocks = [NEW.head[2]()]; put(NEW[t][2]()); paint(); }); return; } if (t === 'head' && B().some(b => b.t === 'head')) { sel = B().findIndex(b => b.t === 'head'); mark(); return; } put(NEW[t][2]()); paint().then(() => { if (t === 'image') image($id('mtB')); }); return; }
+      if (ad) { const t = ad.dataset.add; if (t === 'html') { code(page() ? B()[0] : null); return; } if (page()) { CP.askDrop(() => { E.data.blocks = [NEW.head[2]()]; put(NEW[t][2]()); paint(); }); return; } if (t === 'head' && B().some(b => b.t === 'head')) { sel = B().findIndex(b => b.t === 'head'); mark(); return; } put(NEW[t][2]()); paint().then(() => { if (t === 'image') image($id('mtB').querySelector('[data-k=img]') || $id('mtB')); }); return; }
       if (!k) return; const a = k.dataset.k; if (k.closest('#mtB')) { tool(a, k); return; }
-      if (a === 'new') swap(null); else if (a === 'save') MK.busy(k, save).then(sync); else if (a === 'test') test();
-      else if (a === 'copy') { const c = copy(E); open(null); E = { ...c, name: c.name + ' (bản sao)' }; all(); }
-      else if (a === 'del') confirmBox({ title: 'Xóa mẫu này?', body: E.name, ok: 'Xóa', danger: true, onOk: async () => { if (!await CP.act(() => A('DELETE', '/templates/' + id), 'Đã xóa')) return; L = L.filter(t => t.id !== id); MK.setTemplates(L); open(L[0]); all(); } });
+      if (a === 'back') out(); else if (a === 'new') swap(null); else if (a === 'save') MK.busy(k, save).then(sync); else if (a === 'test') test();
     },
   };
 
+  function rowAct(a, t) {
+    if (a === 'go') { MK.useT(t.id); MK.go('send'); } else if (a === 'ed') editor(t); else if (a === 'copy') editor(null, copy({ name: t.name, subject: t.subject, data: t.data }));
+    else if (a === 'rm') confirmBox({ title: 'Xóa mẫu này?', body: t.name, ok: 'Xóa', danger: true, onOk: async () => { if (!await CP.act(() => A('DELETE', '/templates/' + t.id), 'Đã xóa')) return; L = L.filter(x => x.id !== t.id); MK.setTemplates(L); if (MK.on('mau') && !ed) table(); } });
+  }
   function test() {
     let last = ''; try { last = localStorage.getItem('mk_test') || ''; } catch (e) { }
     const m = MK.modal('Gửi thử', `<div class="ed-f"><label for="tsE">Gửi tới</label><input class="ed-in" id="tsE" value="${esc(last)}" autocomplete="off" placeholder="email của bạn"></div><p class="mk-h">Gửi đúng nội dung đang soạn, chưa cần lưu. Tính vào hạn mức hôm nay.</p>`, MK.foot('tsOk', 'send', 'Gửi thử')), b = m.q('#tsOk');
