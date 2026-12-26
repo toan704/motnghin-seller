@@ -47,7 +47,6 @@ HOT = {"topup": "Số tiền nạp", "order_fail": "Hoàn vào ví", "w_refund":
 KINDS_ALL: Dict[str, Dict[str, Any]] = dict(KINDS)
 # Nhãn đầu tiêu đề: nhìn hộp thư là biết loại thư, kể cả khi chủ shop tự sửa tiêu đề
 TAG = {"welcome": "Tài khoản", "order": "Đơn hàng", "order_fail": "Hoàn tiền", "topup": "Nạp tiền", "restock": "Có hàng", "w_reply": "Hỗ trợ", "w_done": "Hỗ trợ", "w_replace": "Bảo hành", "w_refund": "Hoàn tiền", "w_reject": "Bảo hành"}
-OWNER_TAG = {"order": "Đơn hàng", "topup": "Nạp tiền", "expired": "Nạp tiền", "bank": "Ngân hàng", "stock": "Kho hàng", "cost": "Giá nhập", "supplier": "Nguồn hàng", "warranty": "Hỗ trợ", "risk": "Rủi ro", "newuser": "Khách hàng", "security": "Bảo mật", "unmatched": "Tiền chưa khớp", "fail": "Đơn hàng", "short": "Đơn hàng"}
 FIELDS = {"subject": 120, "title": 90, "body": 1200, "btn": 30, "note": 300}
 COMMON = {"hello": "Chào {ten}.", "about": "", "contact": False, "sticker": True}
 SAMPLE = {"ten": "Minh Anh", "ma": "MN2612221030", "sanpham": "CapCut Pro 30 ngày", "soluong": "1", "tien": "200.000đ", "thuong": "4.000đ", "sodu": "254.000đ", "taikhoan": "minhanh@gmail.com", "madoi": "MN2612221045", "ghichu": "Bạn thử đăng xuất rồi đăng nhập lại giúp chúng tôi nhé."}
@@ -90,7 +89,7 @@ def common() -> Dict[str, Any]:
     return {**COMMON, **clean_common(db.get_section("mail").get("tpl_common") or {})}
 
 
-# Thư báo nội bộ, một khung chung cho mọi loại: đầu thư có thương hiệu và nhãn, tựa, lời nhắn, bảng hai cột, một nút, chân thư (D-280)
+# Thư báo nội bộ, HTML thuần, không ảnh nên không có tệp đính kèm: tên web, tựa, lời nhắn, bảng hai cột, một nút, tất cả căn trái, không chữ đậm (D-289)
 BLUE, AMBER, RED, VIOLET = "#1d4ed8", "#a15c07", "#c81e1e", "#6d28d9"
 # loại: (nhãn, màu nhãn, nền nhãn, chữ trên nút, trang mở ra)
 TINT = {BLUE: "#eef3ff", GREEN: "#eaf7ef", AMBER: "#fdf4e3", RED: "#fdeeee", VIOLET: "#f4effe", SUB: "#f1f4f7"}
@@ -134,9 +133,6 @@ def button(url: str, label: str, color: str = "#c2410c", tint: str = "#fff3ec") 
     return f'<table role="presentation" cellpadding="0" cellspacing="0" style="margin:14px 0 0"><tr><td bgcolor="{tint}" style="background:{tint};border-radius:8px"><a href="{html.escape(url, quote=True)}" target="_blank" style="display:block;padding:7px 14px;font-size:13px;line-height:18px;font-weight:600;color:{color};text-decoration:none">{html.escape(label)}&nbsp;&nbsp;&#8594;</a></td></tr></table>'
 
 
-DAYS = ("Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy")
-
-
 def note(event: str, title: str, lines: Any = (), rows: Any = (), preview: bool = False) -> Dict[str, Any]:
     label, color, btn, go = NOTE.get(event, ("Thông báo", SUB, "Mở trang quản trị", "admin/dash"))
     e, base, name = html.escape, site.base(), db.get_section("shop").get("name") or "motnghin"
@@ -144,18 +140,23 @@ def note(event: str, title: str, lines: Any = (), rows: Any = (), preview: bool 
     ps = [x.strip() for x in lines if x.strip()]
     rs = [(a, str(b)) for a, b in rows if b not in (None, "")]
     lt = time.gmtime(db.now() + 7 * 3600)
-    at = time.strftime("%H:%M", lt) + f", {DAYS[(lt.tm_wday + 1) % 7]} " + time.strftime("%d/%m", lt)
-    art = {"short": "fail"}.get(event, event if event in NOTE else "warranty")
-    src = lambda n: f"/static/img/mail/{n}" if preview else f"cid:{n.split('.')[0]}"  # noqa: E731
-    H = f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td width="40" style="padding:0 11px 0 0"><img src="{src("brand.png")}" width="40" height="40" alt="" style="display:block;border:0;width:40px;height:40px;border-radius:11px"></td><td style="font-size:14px;line-height:20px;font-weight:600;color:{INK}">{e(name)}<div style="font-size:12px;line-height:18px;font-weight:500;color:{SUB}">{at}</div></td><td align="right" width="120"><img src="{src("n-" + art + ".gif")}" width="120" height="64" alt="{e(label)}" style="display:block;border:0;width:120px;height:64px"></td></tr></table>'
-    B = f'<div style="margin:12px 0 0;font-size:12px;line-height:16px;font-weight:600;color:{color}">{e(label)}</div><h1 style="margin:3px 0 0;font-size:17px;line-height:24px;font-weight:600;color:{INK}">{e(title)}</h1>'
-    B += "".join(f'<p style="margin:4px 0 0;font-size:13px;line-height:20px;color:#344054">{e(x)}</p>' for x in ps)
-    B += panel(rs, color) if rs else ""
-    B += button(url, btn, color, TINT[color])
-    pre = ", ".join([*ps[:1], *(f"{a}: {b}" for a, b in rs)]) or at
-    page = f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head><body style="margin:0;padding:0;background:#ffffff;font-family:{FONT}"><div style="display:none;max-height:0;overflow:hidden;opacity:0">{e(pre[:120])}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding:14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:420px"><tr><td style="font-family:{FONT};text-align:left">{H}{B}</td></tr></table></td></tr></table></body></html>'
-    text = "\n".join([title, at, *ps, *(f"{a}: {b}" for a, b in rs), "", f"{btn}: {url}"])
-    return {"html": page, "text": text, "images": {} if preview else {"brand": IMG / "brand.png", "n-" + art: IMG / f"n-{art}.gif"}}
+    at = time.strftime("%H:%M, %d/%m/%Y", lt)
+    rs = [*rs, ("Gửi lúc" if event in ("meet", "task") else "Thời gian", at)]  # lịch và công việc có giờ riêng, ghi khác để khỏi nhầm
+    p = f"margin:0;font-family:{FONT};font-weight:400;text-align:left"
+    body = f'<p style="{p};padding:0 0 14px;border-bottom:1px solid {LINE};font-size:19px;line-height:26px;color:#c2410c">{e(name)}</p>'
+    body += f'<h1 style="{p};padding:22px 0 0;font-size:20px;line-height:28px;color:{INK}">{e(title)}</h1>'
+    body += "".join(f'<p style="{p};padding:6px 0 0;font-size:15px;line-height:23px;color:#475467">{e(x)}</p>' for x in ps)
+    cell = f"padding:9px 0;border-bottom:1px solid {LINE};font-family:{FONT};font-size:14px;line-height:21px;font-weight:400;text-align:left;vertical-align:top"
+    hot = {"Số dư", "Số tiền"}
+    tr = "".join(f'<tr><td width="112" style="{cell};width:112px;padding-right:14px;color:{SUB}">{e(a)}</td><td style="{cell};color:{color if a in hot else INK};word-break:break-word">{e(b)}</td></tr>' for a, b in rs)
+    body += f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:14px 0 0">{tr}</table>'
+    body += f'<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0 0"><tr><td bgcolor="#c2410c" style="background:#c2410c;border-radius:8px"><a href="{e(url, quote=True)}" target="_blank" style="display:block;padding:10px 20px;font-family:{FONT};font-size:14px;line-height:20px;font-weight:400;color:#ffffff;text-decoration:none">{e(btn)}</a></td></tr></table>'
+    host = re.sub(r"^https?://", "", base)
+    body += f'<p style="{p};margin-top:24px;padding:12px 0 0;border-top:1px solid {LINE};font-size:12px;line-height:18px;color:#98a2b3">{e(label)}, {e(host)}</p>'
+    pre = ", ".join([*ps[:1], *(f"{a}: {b}" for a, b in rs)])
+    page = f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head><body style="margin:0;padding:0;background:#ffffff"><div style="display:none;max-height:0;overflow:hidden;opacity:0">{e(pre[:120])}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px"><tr><td style="padding:12px 4px">{body}</td></tr></table></body></html>'
+    text = "\n".join([title, *ps, *(f"{a}: {b}" for a, b in rs), "", f"{btn}: {url}"])
+    return {"html": page, "text": text, "images": {}}
 
 
 def short(t: str, n: int = 60) -> str:

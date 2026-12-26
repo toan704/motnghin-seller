@@ -13,6 +13,7 @@ from app.integrations.payments import payment_client
 from app.services import inbox, mailtpl
 
 _tg_last: Dict[str, float] = {}
+_KV = re.compile(r"([^:.,]{1,24}): (.{1,70})")  # dòng "tên: giá trị" thì thành một dòng trong bảng của thư
 # Trang mở ra khi bấm liên kết trong tin Telegram
 _GO = {
     **dict.fromkeys(("fail", "short", "order"), "admin/orders"),
@@ -65,10 +66,7 @@ def notify(event: str, text: str, cooldown: int = 0, subject: str = "", key: str
         plain = re.sub("</?b>", "", text)
         ls = [x for x in plain.split("\n") if x.strip()]
         sub = mailtpl.short(subject or (ls[0] + (f": {ls[1]}" if len(ls) > 1 else "")), 78)
-        tag = mailtpl.OWNER_TAG.get(event)
-        if tag and not sub.startswith("["):
-            sub = f"[{tag}] {sub}"
-        m = mailtpl.note(**card) if card else mailtpl.note(event, ls[0], ls[1:])
+        m = mailtpl.note(**card) if card else mailtpl.note(event, ls[0], [x for x in ls[1:] if not _KV.fullmatch(x)], [_KV.fullmatch(x).groups() for x in ls[1:] if _KV.fullmatch(x)])
         for to in mails:
             loop.create_task(mailer.send(to, sub, m["html"], m["text"], images=m["images"]))
 

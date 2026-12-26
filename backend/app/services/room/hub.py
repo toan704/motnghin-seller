@@ -22,7 +22,7 @@ from app.services.notify import notify
 from app.services.room import hands, screen
 
 CAM = 30000  # số ghế cộng thêm chừng này là camera của người đó
-KEY, FPS, AHEAD = "room", 8, 2  # AHEAD: số hình được gửi trước khi người xem báo đã nhận
+KEY, FPS, AHEAD = "room", 10, 3  # AHEAD: số hình được gửi trước khi người xem báo đã nhận
 VOICE = 640  # một gói tiếng: 40 mili giây, 16 kHz, mã hóa mu-law
 WEAK = ("admin123", "admin", "123456", "12345678", "123456789", "password", "matkhau")
 PEOPLE: Dict[int, "Seat"] = {}
@@ -45,6 +45,7 @@ class Seat:
         self.voice = self.mic = self.gone = False
         self.tab = ""
         self.view: Dict[int, List[int]] = {}  # nguồn đang xem: [hình đã gửi tới, số gói đã gửi, số gói đã nhận]
+        self.near: Set[int] = set()  # ghế đã nối thẳng với người này, khỏi chuyển tiếng qua máy chủ (D-290)
         self.asked: Set[int] = set()  # nguồn của mình đang có người xem, đã báo cho trình duyệt
         self.st: Optional[str] = None
         self.cur: Optional[bytes] = None
@@ -116,7 +117,7 @@ def state(u: Dict[str, Any]) -> Dict[str, Any]:
         out.append({"id": i, "name": p["name"], "pic": p["pic"], "me": i == u["id"], "web": i in web or bool(ss), "room": bool(ss), "voice": any(s.voice for s in ss), "mic": any(s.voice and s.mic for s in ss), "cast": any(s.id in FEEDS for s in ss), "cam": next((s.id + CAM for s in ss if s.id + CAM in FEEDS), 0), "user": p["username"], "look": not any(s.voice for s in ss) and i in look, "boss": boss(p), "ctl": boss(p) or i in _st["allow"]})
     out.sort(key=lambda x: (not x["voice"], not x["room"], not x["web"], not x["me"], x["name"].lower()))
     src = ([{"id": 0, "uid": 0, "name": ""}] if _st["on"] else []) + [{"id": i, "uid": PEOPLE[i].uid, "name": pic[PEOPLE[i].uid]["name"]} for i in FEEDS if i in PEOPLE and PEOPLE[i].uid in pic]  # camera đi theo từng người, không nằm trong danh sách màn hình
-    return {"people": out, "src": src, "meet": {"id": _meet["id"], "at": _meet["at"], "uid": _meet["uid"]} if _meet["id"] else None, "seats": {s.id: s.uid for s in PEOPLE.values()}, "share": _st["on"], "err": _st["err"], "asking": _st["asking"], "can": hands.ok(), "boss": boss(u), "ctl": _may(u)}
+    return {"people": out, "src": src, "meet": {"id": _meet["id"], "at": _meet["at"], "uid": _meet["uid"]} if _meet["id"] else None, "seats": {s.id: s.uid for s in PEOPLE.values()}, "call": {s.id: s.tab for s in PEOPLE.values() if s.voice and not s.gone}, "share": _st["on"], "err": _st["err"], "asking": _st["asking"], "can": hands.ok(), "boss": boss(u), "ctl": _may(u)}
 
 
 def _may(u: Dict[str, Any]) -> bool:
@@ -439,7 +440,13 @@ def got(s: Seat, d: Dict[str, Any]) -> bool:
     if t == "ping":  # trình duyệt dò xem đường truyền còn sống không
         s.put("fr", '{"t": "pong"}')
         return False
-    if t == "ack":
+    if t == "sig":  # chuyển lời mời nối thẳng giữa hai người đang họp, máy chủ không đọc nội dung
+        o = PEOPLE.get(d["to"]) if isinstance(d.get("to"), int) else None
+        if o and s.voice and o.voice and not o.gone and o.uid != s.uid and len(o.fr) < 200:
+            o.put("fr", json.dumps({"t": "sig", "from": s.id, "tab": s.tab, "d": d.get("d")}))
+    elif t == "near":
+        s.near = {i for i in (d.get("ids") or [])[:24] if isinstance(i, int)}
+    elif t == "ack":
         i = d.get("i") if isinstance(d.get("i"), int) else 0
         v = s.view.get(i)
         if v:
@@ -491,7 +498,7 @@ def speak(s: Seat, b: bytes) -> None:
         return
     out = struct.pack("<BH", 1, s.id) + b[1:]
     for o in PEOPLE.values():
-        if o.voice and o.uid != s.uid:
+        if o.voice and o.uid != s.uid and s.id not in o.near:
             o.put("vo", out)
 
 
@@ -527,7 +534,7 @@ async def join(ws: Any, u: Dict[str, Any], sid: Optional[str], tab: str = "") ->
                 (frame if m["bytes"][0] in (4, 5) else speak)(s, m["bytes"])
             elif m.get("text"):
                 with contextlib.suppress(ValueError, TypeError, OSError):
-                    d = json.loads(m["text"][:9000])
+                    d = json.loads(m["text"][:40000])  # lời mời nối thẳng dài khoảng 12.000 chữ
                     if isinstance(d, dict) and got(s, d):
                         tell()
     finally:

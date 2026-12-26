@@ -94,7 +94,7 @@ async def sync_supplier(sid: int) -> Dict[str, Any]:
         if changed or row.get("status") != "ok":
             LIVE["ver"] += 1
         if row["kind"] != "local" and bal < int(row["warn_balance"] or 0):
-            notify("supplier", f"<b>Ví nguồn hàng thấp</b>\n{row['name']}: {fmt(bal)}", cooldown=3600)
+            notify("supplier", f"<b>Ví nguồn hàng thấp</b>\n{row['name']}: {fmt(bal)}", cooldown=3600, subject=f"Ví {row['name']} còn {fmt(bal)}", card={"event": "supplier", "title": f"Ví {row['name']} đã hết tiền" if bal <= 0 else f"Ví {row['name']} sắp hết tiền", "lines": ["Nạp thêm để đơn mới không bị dừng."], "rows": [("Nguồn hàng", row["name"]), ("Số dư", fmt(bal))]})
         if changed:
             bus.publish("catalog")
         with contextlib.suppress(Exception):

@@ -1073,19 +1073,31 @@ Trang khách trên PC: bốn nút nằm góc phải trên trang Cửa hàng, có
 - Kiểm: `room_check.py`, `align_check.py`.
 
 ## D-285 Họp: một nút Vào họp, giờ và LIVE ở đầu khung (26/12 15:25, 15:30, 15:36)
-- Mỗi màn chỉ một nút Vào họp. Ở Phòng chung nút nằm cuối hàng đầu khung hình, cùng hàng LIVE và giờ. Trang khác: PC có khung xem trước ở chân thanh bên, điện thoại có dải xem trước dưới thanh trên (`roomDock`). Không bật thêm thông báo nổi "đang họp".
+- (Thay bằng D-290) Khung xem trước ở thanh bên, nút Vào họp riêng và nút chiếu màn hình ở ô soạn đã bỏ.
 - Giữ luồng: đồng hồ dò trong worker, quá 12 giây không nghe máy chủ thì nối lại; mỗi tab một mã nên nối lại không sinh ghế thừa; tải lại trang tự vào lại; đang chia sẻ màn hình thì trình duyệt hỏi trước khi rời trang.
 - Hiệu ứng đang diễn ra: `kit.wave` (ba vạch sóng), vòng lan quanh ảnh người đang họp. Kiểm: `room_check.py`.
 
 ## D-286 HĐQT gọn, ít chữ (26/12 15:43)
 - Trên ô nhập chỉ có bốn nút; không thanh việc, không cột phụ bên phải. Số việc, số lỗi còn lại nằm cạnh icon ở đầu trang.
-- Người trong nhóm là các ảnh ở góc phải tiêu đề, không thêm hàng riêng. Chọn người phụ trách chỉ bằng ảnh.
+- Chọn người phụ trách chỉ bằng ảnh.
 - Tên mục "Lịch", không "Lịch họp".
 - Ngày cùng năm thì bỏ năm. Thẻ chat không lặp tên người gửi.
 
 ## D-288 HĐQT ba tab: Phòng chung, Lịch, Góp và chia (26/12 16:11, 16:12)
-- Không còn tab Công việc. Công việc và lỗi là hai icon có số ở đầu trang HĐQT, bấm là hiện popup `workOpen`: chuyển Công việc, Báo lỗi, Đã xong; mỗi dòng ô đánh dấu, tên, ảnh người, ngày. Mỗi lúc chỉ một loại.
+- Không còn tab Công việc. Đầu trang HĐQT chỉ một nút có số (26/12 16:55), bấm là hiện popup `workOpen`: Công việc, Báo lỗi, Đã xong, Thành viên; mỗi dòng ô đánh dấu, tên, ảnh người, ngày. Mỗi lúc chỉ một loại.
 - Lịch là lịch tháng đầy màn (`#tmBox`), bấm ngày để xem, thêm họp, đánh dấu rảnh bận.
 - Góp và chia: đợt và khoảng ngày gộp trong một nút kiểu ô chọn ngày; ba thẻ Lợi nhuận, Mỗi người nhận, Góp và chi. Dòng số kiểu icon xám, tên, số có màu ở mép phải (`.bk-li`), chủ dự án khen kiểu này.
 - Tạo việc, báo lỗi, đặt lịch, ghi tiền làm ở Phòng chung.
 - Không dùng thanh trượt `.tm-seg` để đổi mục trong HĐQT; dùng tab gạch chân `.utabs.bz-t` như mọi nơi (26/12 16:19).
+
+## D-289 Thư nội bộ căn trái, không ảnh; chia sẻ màn hình một nút (26/12 16:46, 16:48)
+- Thư nội bộ là HTML thuần: không logo, không ảnh động, không tệp đính kèm, không chữ đậm, tất cả căn trái, rộng tối đa 560px. Tên web, tựa, một câu, bảng hai cột, một nút. Tiêu đề thư nói thẳng việc, không có nhãn trong ngoặc vuông. Kiểm: `test_note_mails_are_small_and_typed`.
+- Bấm Chia sẻ màn hình là chia sẻ luôn màn hình của người bấm, không hỏi máy chủ hay của tôi, không hiện cảnh báo mật khẩu.
+
+## D-290 Họp nhúng trong Phòng chung, nối thẳng giữa các máy (26/12 17:01, 17:19)
+- Ô soạn chỉ có một icon họp. Bấm là vào họp, cuộc họp nằm ngay trong khung Phòng chung thay chỗ khung chat; không popup, không xếp chồng với chat. Chia sẻ màn hình chỉ nằm trong cuộc họp.
+- Chat trong họp ẩn sau icon, bấm mới mở, bấm lại thì ẩn. Có tin mới thì hiện một dòng 5 giây và số trên icon. Dùng lại nguyên khung chat của Phòng chung (`chatInto`, `chatHome`), không viết khung thứ hai.
+- Thu nhỏ, sang tab hay trang khác: vẫn trong cuộc họp, chân thanh bên còn một hàng gồm người đang nói, mic, rời. Rời hẳn: icon họp báo LIVE khi còn người.
+- Tiếng, camera, màn hình đi thẳng giữa các trình duyệt (WebRTC, `roomrtc.js`), máy chủ chỉ chuyển lời mời. Mạng chặn nối thẳng thì tự về đường qua máy chủ. Màn hình máy chủ luôn đi qua máy chủ.
+- Thu nhỏ hoặc ẩn trang thì người kia thôi gửi hình.
+- Kiểm: `room_check.py`, `test_direct_link_only_inside_call`.

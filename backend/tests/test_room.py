@@ -304,3 +304,29 @@ def test_peek_before_joining(room):
         assert r.headers["content-type"] == "image/jpeg" and r.content == j
         time.sleep(0.6)
         assert not any(p["look"] for p in a.get(R + "/state").json()["people"])
+
+
+def test_direct_link_only_inside_call(room):
+    """Nối thẳng (D-290): lời mời chỉ chuyển giữa hai người đang họp, đã nối thẳng thì máy chủ thôi chuyển tiếng."""
+    a, b, _, _, _ = room
+    with a.websocket_connect(R + "?tab=aa", headers=H) as x, b.websocket_connect(R + "?tab=bb", headers=H) as y:
+        x.send_json({"t": "voice", "on": True, "mic": True})
+        s = json.loads(until(x, lambda v: isinstance(v, str) and '"aa"' in v))
+        me = s["seat"]
+        to = next(i for i, p in hub.PEOPLE.items() if p.tab == "bb")
+        assert list(s["call"].values()) == ["aa"]
+        x.send_json({"t": "sig", "to": to, "d": {"som": 1}})  # y chưa vào họp
+        y.send_json({"t": "voice", "on": True})
+        until(x, lambda v: isinstance(v, str) and '"bb"' in v)
+        x.send_json({"t": "sig", "to": to, "d": {"s": "m" * 12000}})
+        g = json.loads(until(y, lambda v: isinstance(v, str) and '"t": "sig"' in v))
+        assert g["from"] == me and g["tab"] == "aa" and len(g["d"]["s"]) == 12000, "lời mời lúc chưa họp phải bị bỏ"
+        pk = b"\x01" + bytes([7]) * hub.VOICE
+        x.send_bytes(pk)
+        until(y, lambda v: isinstance(v, bytes) and v[0] == 1)
+        y.send_json({"t": "near", "ids": [me]})
+        y.send_json({"t": "ping"})
+        until(y, lambda v: isinstance(v, str) and "pong" in v)
+        x.send_bytes(pk)
+        x.send_json({"t": "sig", "to": to, "d": {"het": 1}})
+        assert '"het"' in until(y, lambda v: isinstance(v, bytes) or '"t": "sig"' in v), "đã nối thẳng thì không nhận tiếng qua máy chủ nữa"

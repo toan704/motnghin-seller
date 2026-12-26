@@ -22,7 +22,7 @@ function renderRail() {
   const t = (typeof OV !== 'undefined' && OV) ? OV.todo || {} : {};
   const badge = { orders: (t.failed || 0) + (t.processing || 0), products: t.sup_err || 0, tx: t.bank || 0, sup: window.supNav ? supNav() : 0, zalo: window.zaloNav ? zaloNav() : 0, marketing: window.mailNav ? mailNav() : 0, team: window.chatNav ? chatNav() : 0 };
   const go_ = a => a.replace(/^go\(/, 'railPick(this,');
-  const it = (on, ico, lbl, act, n, cls) => `<button class="rl ${on ? 'on' : ''} ${cls || ''}" onclick="${go_(act)}" aria-label="${lbl}">${ic(ico, 16)}<span class="rl-t">${lbl}</span>${n ? `<i class="rl-n tnum">${n}</i>` : ''}</button>`;
+  const it = (on, ico, lbl, act, n, cls) => `<button class="rl ${on ? 'on' : ''} ${cls || ''}" onclick="${go_(act)}" aria-label="${lbl}">${ic(ico, 16)}<span class="rl-t">${lbl}</span>${act.includes("'team'") && window.roomLive && roomLive() ? kit.wave : ''}${n ? `<i class="rl-n tnum">${n}</i>` : ''}</button>`;
   const nm = ($('#brandName') || {}).textContent || 'motnghin';
   const isA = typeof isAdmin === 'function' && isAdmin();
   const bal = ME ? (S.me ? S.me.bal : ME.balance) || 0 : 0;

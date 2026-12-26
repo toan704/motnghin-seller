@@ -1,3 +1,4 @@
+import re
 import time as tm
 
 import pytest
@@ -126,7 +127,8 @@ def test_note_mails_are_small_and_typed():
     for k, (label, _, btn, go) in mailtpl.NOTE.items():
         m = mailtpl.note(k, "<b>x</b>", rows=[("Hạn", "27/12"), ("Trống", "")])
         assert label in m["html"] and btn in m["html"] and "/#" + go in m["html"], k
-        assert m["html"].count("<img") == 2 and len(m["images"]) == 2 and all(p.exists() for p in m["images"].values()) and "<b>x" not in m["html"] and "Trống" not in m["html"] and len(m["html"]) < 5000, k
+        assert "<img" not in m["html"] and not m["images"] and ("Thời gian" in m["html"] or "Gửi lúc" in m["html"]) and "<b>x" not in m["html"] and "Trống" not in m["html"] and len(m["html"]) < 5000, k
+        assert not re.search(r"font-weight:[5-9]|text-align:(center|right)|<b>|<strong>", m["html"]), k
     assert "50.000đ" in mailtpl.note("out", "Khoản chi mới", rows=[("Số tiền", "50.000đ")])["text"]
     s = mailtpl.short("vừa giao việc, vừa thống kê thu chi, vừa chat, vừa meeting luôn anh em đang phát triển")
     assert len(s) <= 61 and s.endswith("…") and s[:-1].split()[-1] in "vừa giao việc, vừa thống kê thu chi, vừa chat, vừa meeting luôn"

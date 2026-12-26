@@ -49,7 +49,7 @@ def _told(e: Dict[str, Any], head: str) -> None:
     today = time.strftime("%Y-%m-%d", _local(db.now()))
     if e["kind"] == "meet" and e["d1"] >= today:
         day = "hôm nay" if e["d1"] == today else _dm(e["d1"])
-        notify("team_new", f"<b>{head}</b>\n{e['note'] or 'Họp nhóm'}. {e['at'] + ' ' if e['at'] else ''}{day}", people=_all(), card={"event": "meet", "title": f"{e['at']} {day}: {e['note'] or 'Họp nhóm'}".strip(), "lines": [{"Lịch họp mới": "Cả đội sắp xếp vào đúng giờ nhé.", "Đổi lịch họp": "Lịch vừa đổi sang giờ này.", "Hủy họp": "Buổi họp này đã hủy."}.get(head, "")]})
+        notify("team_new", f"<b>{head}</b>\n{e['note'] or 'Họp nhóm'}. {e['at'] + ' ' if e['at'] else ''}{day}", people=_all(), card={"event": "meet", "title": f"{e['at']} {day}: {e['note'] or 'Họp nhóm'}".strip(), "lines": [{"Lịch mới": "Cả đội sắp xếp vào đúng giờ nhé.", "Đổi lịch": "Lịch vừa đổi sang giờ này.", "Hủy họp": "Buổi họp này đã hủy."}.get(head, "")]})
 
 
 def tick(now: int = 0) -> int:
