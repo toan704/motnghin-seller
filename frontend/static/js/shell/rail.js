@@ -10,7 +10,10 @@ function railPick(b, tab, adm) {
   const nav = b.closest('.rl-nav'), mob = innerWidth <= 900; if (nav) { nav.querySelectorAll('.rl.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); if (!mob && window.kitSide) kitSide(nav, b); }
   clearTimeout(railGoT); railGoT = setTimeout(() => { if (mob) railToggle(false); go(tab, adm); }, mob ? 190 : 34);
 }
-function railToggle(on) { RAIL_OPEN = on == null ? !RAIL_OPEN : on; railSync(); }
+var RAIL_ADM = null;
+function railToggle(on) { const was = RAIL_OPEN; RAIL_OPEN = on == null ? !RAIL_OPEN : on; if (RAIL_ADM !== null && !(was && RAIL_OPEN)) { RAIL_ADM = null; renderRail(); } railSync(); }
+function railList(v) { RAIL_ADM = v; renderRail(); const p = $('.rl-panel'); if (p) p.scrollTop = 0; }
+function railHome() { if (RAIL_OPEN && innerWidth <= 900) { if (ME && isAdmin() && (RAIL_ADM === null ? S.tab === 'admin' : RAIL_ADM)) { railList(false); return; } } railToggle(false); go('shop'); }
 document.addEventListener('click', e => { const r = $('#rail'); if (RAIL_OPEN && r && !e.composedPath().includes(r)) railToggle(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && RAIL_OPEN) railToggle(false); });
 addEventListener('resize', () => { if (RAIL_OPEN && innerWidth > 900) railToggle(false); });
@@ -26,13 +29,13 @@ function renderRail() {
   const nm = ($('#brandName') || {}).textContent || 'motnghin';
   const isA = typeof isAdmin === 'function' && isAdmin();
   const bal = ME ? (S.me ? S.me.bal : ME.balance) || 0 : 0;
-  const dock = window.roomDock ? roomDock() : '', mob = innerWidth <= 900; document.body.classList.toggle('on-air', !!dock);
-  let h = `<div class="rl-top"><div class="rl-brand" onclick="railToggle(false);go('shop')" role="link" tabindex="0"><img src="/static/logo.png?v=48" alt=""><span>${esc(nm)}</span></div>`;
+  const dock = window.roomDock ? roomDock() : '', mob = innerWidth <= 900, lst = mob && RAIL_ADM !== null ? RAIL_ADM : adm; document.body.classList.toggle('on-air', !!dock);
+  let h = `<div class="rl-top"><div class="rl-brand" onclick="railHome()" role="link" tabindex="0"><img src="/static/logo.png?v=48" alt=""><span>${esc(nm)}</span></div>`;
   if (ME) h += `<button class="rl-topbal" onclick="railToggle(false);go('topup')" aria-label="Nạp tiền">${ic('wallet', 15)}<b class="tnum">${fmt(bal)}</b><i>${ic('plus', 12)}</i></button>`;
   const tt = ME ? '' : `<div class="rl-tools rl-tools-top"><button class="rl-tool" onclick="toggleTheme();tbarRender();renderRail()" aria-label="Sáng, tối">${ic(document.documentElement.getAttribute('data-theme') === 'dark' ? 'sun' : 'moon', 16)}</button><div class="lang-w"></div></div>`;
   h += `${tt}${ME && window.nfBell ? nfBell('rl-mbell') : ''}<button class="rl-burger" onclick="railToggle()" aria-label="Menu" aria-expanded="${RAIL_OPEN}">${RAIL_OPEN ? ic('x', 20) : BURGER}</button></div>${mob ? dock : ''}<div class="rl-panel">`;
   h += '<nav class="rl-nav">';
-  if (adm) {
+  if (lst) {
     const G = [['', ['team', 'dash', 'biz']], ['Bán hàng', ['orders', 'tx', 'users', 'marketing', 'sup', 'zalo']], ['Kho hàng', ['products']], ['Hệ thống', ['cfg']]], one = k => { const x = ADM.find(a => a[0] === k); return x ? it(S.adm === k, x[2], x[1], `go('admin','${k}')`, badge[k]) : ''; }, in_ = G.flatMap(g => g[1]);
     h += G.map(([t, l], i) => (t ? `<div class="rl-g">${t}</div>` : '') + l.map(one).join('') + (i === 2 ? ADM.filter(a => !in_.includes(a[0])).map(a => one(a[0])).join('') : '')).join('');
   } else {
@@ -42,10 +45,10 @@ function renderRail() {
     if (ME && !isA && ME.zalo) h += it(S.tab === 'zalo', 'message-circle', 'Zalo', "go('zalo')", window.zaloNav ? zaloNav() : 0);
     if (ME) h += it(S.tab === 'topup', 'credit-card', 'Nạp tiền', "go('topup')");
     if (ME && PUB && PUB.api) h += it(S.tab === 'api', 'code', 'Tài liệu API', "go('api')");
-    if (isA) h += it(false, 'shield', 'Quản trị', "go('admin',S.adm||'dash')", 0, 'rl-mob rl-adm');
+    if (isA) h += mob ? `<button class="rl rl-mob rl-adm" onclick="event.stopPropagation();railList(true)" aria-label="Quản trị">${ic('shield', 16)}<span class="rl-t">Quản trị</span>${ic('chevron-right', 16)}</button>` : it(false, 'shield', 'Quản trị', "go('admin',S.adm||'dash')", 0, 'rl-mob rl-adm');
   }
   h += '</nav><div class="rl-foot">';
-  if (!adm) {
+  if (!lst) {
     if (ME) h += `<div class="rl-bal" onclick="go('topup')" role="button" tabindex="0"><span class="rl-bl">Số dư ví</span><b class="tnum">${fmt(bal)}</b></div>`;
     else h += `<button class="btn btn-primary btn-sm rl-login" onclick="railToggle(false);openAuth('login')">${ic('login', 14)}Đăng nhập</button>`;
   }
@@ -62,6 +65,6 @@ function renderRail() {
   else { r.innerHTML = h; r._sig = sig; railSync(); if (window.langRender) langRender(); if (window.roomFill) roomFill(); }
   if (window.kitInd) kitInd();
 }
-const _rail_go = go; go = function () { RAIL_OPEN = false; _rail_go.apply(this, arguments); renderRail(); };
+const _rail_go = go; go = function () { RAIL_OPEN = false; RAIL_ADM = null; _rail_go.apply(this, arguments); renderRail(); };
 const _rail_tabs = renderAdmTabs; renderAdmTabs = function () { _rail_tabs(); renderRail(); };
 const _rail_me = applyMe; applyMe = function () { _rail_me(); renderRail(); };

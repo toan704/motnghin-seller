@@ -258,3 +258,14 @@ Triệu chứng: `.sp-os` cao 220px làm hàng thứ 4 bị cắt, phía dưới
 - Gửi thử không ghi vào Hộp thư; thư soạn thẳng trong Gmail tới người lạ bị bỏ; lỗi ở một thư làm hỏng cả lượt đọc. Kiểm: `mailbox_check.py`, `test_mailbox.py`.
 - Máy kiểm đăng nhập nhiều lần bị giới hạn 429 rồi báo lỗi giả: đăng nhập một lần, dùng `storage_state`.
 - Quay lại cửa sổ trình duyệt hoặc có đơn mới thì `admRun` gọi `admShow`, trang Marketing dựng lại từ đầu: đang đứng đúng trang thì chỉ gọi `soft()`. Trang quản trị mới nào cũng phải tự nhận ra lượt gọi lại này. Kiểm: `mailbox_check.py` (bắn sự kiện focus trong lúc gõ).
+
+## R-295 (26/12) Popup hỗ trợ vỡ vì trùng tên lớp
+- Nguyên nhân: `room.css` đặt luật trần `.rc` cho hàng đang họp, trùng phiếu `.rc` của popup hỗ trợ, nạp tiền, giao hàng.
+- Chặn: đổi thành `.rdk`; `clash_check.py` so tên lớp giữa các màn.
+
+## R-296 (26/12) Hộp thư: việc làm nhầm người, thư mới bị bỏ qua lúc đang gửi
+- Đang chọn nhiều mà bấm xóa ở đầu khung thì xóa các dòng đã chọn: nay nút đầu khung chỉ áp cho người đang mở.
+- Thư tới trong lúc đang gửi: gửi xong tải lại cuộc đang mở. Gửi lỗi sau khi sang người khác: chữ về nháp của đúng người.
+- Phản hồi bằng Gmail hay điện thoại thì người đó hết "chưa đọc".
+- Danh sách thư trên điện thoại che hàng tab Marketing: `mailbox_check.py` đo tab còn bấm được.
+

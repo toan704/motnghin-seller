@@ -1,4 +1,5 @@
 import asyncio
+import re
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -64,20 +65,18 @@ async def _static_revalidate(request, call_next):
     return resp
 
 
-@app.get("/api/dev/ver")
-async def _dev_ver(request: Request):
-    """Chỉ dùng khi chạy trên máy cá nhân: số phiên bản của giao diện để trang tự tải lại."""
-    if (request.client.host if request.client else "") not in ("127.0.0.1", "::1", "localhost") or request.headers.get("cf-ray"):
-        return {"ok": False}
-    m = max(
-        (
-            f.stat().st_mtime_ns
-            for f in config.STATIC_DIR.rglob("*")
-            if f.is_file() and f.suffix in (".js", ".css", ".html")
-        ),
-        default=0,
-    )
-    return {"ok": True, "v": m}
+_ver: dict = {"at": 0, "v": ""}
+
+
+@app.get("/api/ver")
+async def _web_ver():
+    """Phiên bản giao diện đang chạy. Trang mở lâu trên điện thoại so với bản của mình, khác thì tự tải lại lúc rảnh tay."""
+    p = config.STATIC_DIR / "index.html"
+    m = p.stat().st_mtime_ns
+    if m != _ver["at"]:
+        x = re.search(r"devreload\.js\?v=(\w+)", p.read_text(encoding="utf-8"))
+        _ver.update(at=m, v=x.group(1) if x else "")
+    return JSONResponse({"ok": True, "v": _ver["v"]}, headers={"Cache-Control": "no-store"})
 
 
 app.mount("/static", StaticFiles(directory=str(config.STATIC_DIR)), name="static")

@@ -170,7 +170,7 @@ let focusHook = 0;
 function connectStream() {
   if (!focusHook) { focusHook = 1; const kick = () => { if (!es || !document.hasFocus || document.visibilityState !== 'visible') return; if (es.readyState === 2) connectStream(); else if (es.onmessage) { es.onmessage({ data: '{"type":"me"}' }); if (S.tab === 'shop') es.onmessage({ data: '{"type":"catalog"}' }); if (ME && ME.role === 'admin') es.onmessage({ data: '{"type":"admin"}' }); } }; document.addEventListener('visibilitychange', kick); window.addEventListener('focus', kick); }
   try { if (es) es.close(); es = new EventSource('/api/stream'); } catch (e) { return; }
-  let opened = 0; es.onopen = () => { $('#netBanner').classList.remove('show'); if (opened++) { es.onmessage({ data: '{"type":"me"}' }); es.onmessage({ data: '{"type":"catalog"}' }); if (ME && ME.role === 'admin') { es.onmessage({ data: '{"type":"admin"}' }); if (window.teamLive) ['chat', 'task', 'bug', 'event'].forEach(w => teamLive(w)); } } };
+  let opened = 0; es.onopen = () => { $('#netBanner').classList.remove('show'); if (opened++) { if (window.verLook) verLook(); es.onmessage({ data: '{"type":"me"}' }); es.onmessage({ data: '{"type":"catalog"}' }); if (ME && ME.role === 'admin') { es.onmessage({ data: '{"type":"admin"}' }); if (window.teamLive) ['chat', 'task', 'bug', 'event'].forEach(w => teamLive(w)); } } };
   es.onerror = () => { if (!navigator.onLine) $('#netBanner').classList.add('show'); };
   es.onmessage = ev => {
     let m; try { m = JSON.parse(ev.data); } catch (e) { return; }

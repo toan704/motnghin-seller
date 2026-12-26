@@ -130,7 +130,7 @@
   window.supSteps = stepsOf;
   function paintHead(c) {
     const a = adm(), open = isOpenSt(c); const stw = document.getElementById('spSt'); if (stw) stw.innerHTML = '';
-    kit.put(document.getElementById('spH'), `<button class="sp-ib sp-back" onclick="supBack()" aria-label="Quay lại">${ic('arrow-left', 18)}</button><div class="sp-ho"><div class="sp-h1"><span class="ellip">${esc(c.product_name)}${c.qty > 1 ? ' x' + c.qty : ''}</span></div><div class="sp-h2 muted">${a ? `<span class="sp-hi" ${c.name ? `data-tip="${esc(c.name)}"` : ''}>${esc(cu(c))}</span>` : ''}</div></div>`);
+    kit.put(document.getElementById('spH'), `<button class="bkb sp-back" onclick="supBack()" aria-label="Quay lại">${ic('arrow-left', 18)}</button><div class="sp-ho"><div class="sp-h1"><span class="ellip">${esc(c.product_name)}${c.qty > 1 ? ' x' + c.qty : ''}</span></div><div class="sp-h2 muted">${a ? `<span class="sp-hi" ${c.name ? `data-tip="${esc(c.name)}"` : ''}>${esc(cu(c))}</span>` : ''}</div></div>`);
     paintQa(c);
   }
   function paintQa(c) {
@@ -382,7 +382,7 @@
 
   function mdOpen(title, sub, body) {
     const page = SP.md !== 'act', host = page && document.querySelector('.view.active .adm-sub.active .sp, .view.active#view-support .sp'), old = document.getElementById('spMd'); if (old) old.remove();
-    const inner = `<div class="modal-hdr">${host ? `<button type="button" class="icon-btn" onclick="supBack()" aria-label="Quay lại">${ic('arrow-left', 18)}</button>` : ''}<span id="spMdT"></span>${host ? '' : `<button class="icon-btn" onclick="supBack()" aria-label="Đóng">${ic('x', 16)}</button>`}</div><div class="modal-body" id="spMdB"></div>`;
+    const inner = `<div class="modal-hdr">${host ? `<button type="button" class="bkb" onclick="supBack()" aria-label="Quay lại">${ic('arrow-left', 18)}</button>` : ''}<span id="spMdT"></span>${host ? '' : `<button class="icon-btn" onclick="supBack()" aria-label="Đóng">${ic('x', 16)}</button>`}</div><div class="modal-body" id="spMdB"></div>`;
     if (host) host.insertAdjacentHTML('beforeend', `<section class="sp-page ${SP.md === 'anew' ? 'two' : ''}" id="spMd" aria-labelledby="spMdT">${inner}</section>`);
     else document.body.insertAdjacentHTML('beforeend', `<div class="modal-bg" id="spMd" onclick="if(event.target===this)supBack()"><div class="modal sp-mdl ${page ? 'sp-m-big' : 'sp-m-sm'}" role="dialog" aria-modal="true" aria-labelledby="spMdT">${inner}</div></div>`);
     const m = document.getElementById('spMd'); document.getElementById('spMdT').textContent = title; document.getElementById('spMdB').innerHTML = `${sub ? `<div class="muted sp-mds">${sub}</div>` : ''}<div class="sp-form" id="spForm"></div>`;
@@ -395,7 +395,7 @@
   const keepReason = () => { const r = document.getElementById('spReason'); if (r) SP.nf.reason = r.value; const e = document.getElementById('wkErr'); if (e && r && r.value.trim().length >= 3 && /mô tả/.test(e.textContent)) e.classList.remove('show'); };
   const orderOf = code => WAR.orders.find(o => o.code === code);
   const roomOf = (o, k) => o ? (k === 'replace' ? o.room_replace : o.room_refund) : 1;
-  function newForm() { return `<div class="sp-h"><button class="sp-ib sp-back" onclick="supBack()" aria-label="Quay lại">${ic('arrow-left', 18)}</button><div class="sp-ho"><div class="sp-h1"><b>Gửi yêu cầu hỗ trợ</b></div></div></div><div class="sp-form" id="spForm"></div>`; }
+  function newForm() { return `<div class="sp-h"><button class="bkb sp-back" onclick="supBack()" aria-label="Quay lại">${ic('arrow-left', 18)}</button><div class="sp-ho"><div class="sp-h1"><b>Gửi yêu cầu hỗ trợ</b></div></div></div><div class="sp-form" id="spForm"></div>`; }
   function paintForm() {
     const F = document.getElementById('spForm'); if (!F) return; const f = SP.nf, o = orderOf(f.code), q = (f.oq || '').trim().toLowerCase();
     if (WAR.blocked) { F.innerHTML = kit.empty('shield', 'Tài khoản này tạm dừng gửi yêu cầu hỗ trợ. Bạn liên hệ Zalo của cửa hàng để được mở lại.', 'sp-e'); return; }
@@ -464,7 +464,7 @@
     ta.value = ta.value && !/\s$/.test(ta.value) ? ta.value + ' ' + txt : ta.value + txt; draft(c.id).text = ta.value; autosize(ta); sendState(); const m = document.getElementById('spTpl'); if (m) m.remove(); ta.focus();
   };
   var AWANT = null, AF = { q: '', rows: [], code: '', reason: '', kind: 'replace' };
-  function aNewForm() { return `<div class="sp-h"><button class="sp-ib sp-back" onclick="supBack()" aria-label="Quay lại">${ic('arrow-left', 18)}</button><div class="sp-ho"><div class="sp-h1"><b>Tạo yêu cầu hỗ trợ</b></div></div></div><div class="sp-form" id="spForm"></div>`; }
+  function aNewForm() { return `<div class="sp-h"><button class="bkb sp-back" onclick="supBack()" aria-label="Quay lại">${ic('arrow-left', 18)}</button><div class="sp-ho"><div class="sp-h1"><b>Tạo yêu cầu hỗ trợ</b></div></div></div><div class="sp-form" id="spForm"></div>`; }
   function paintAForm() {
     const F = document.getElementById('spForm'); if (!F) return;
     F.innerHTML = `<div class="sp-two"><div class="sp-ps"><input class="inp no-ico" id="spAq" type="text" placeholder="Tìm mã đơn, khách hoặc sản phẩm" value="${esc(AF.q)}" oninput="supAq(this.value)" autocomplete="off"><div class="sp-os" id="spAs"></div></div><div class="sp-pr"><div class="sp-sel" id="spSel"></div><label class="sp-nlb">Khách cần</label><div class="seg sp-kind" id="spKind"><button type="button" class="${AF.kind === 'replace' ? 'on' : ''}" onclick="supAKind('replace')">${ic('sync', 14)}Đổi sản phẩm mới</button><button type="button" class="${AF.kind === 'refund' ? 'on' : ''}" onclick="supAKind('refund')">${ic('wallet', 14)}Hoàn tiền vào ví</button></div><label class="sp-nlb" for="spAr">Ghi chú gửi khách</label><textarea class="inp no-ico sp-ta2" id="spAr" rows="4" maxlength="300" placeholder="Không bắt buộc">${esc(AF.reason)}</textarea><div class="inline-err" id="wkErr"></div><div class="sp-fa">${kit.actions('supBack()', 'supACreate()', { save: 'Tạo yêu cầu' })}</div></div></div>`;

@@ -52,7 +52,7 @@
 :is(#adm-cfg > .card, #adm-products).has-pg > :not(.cp-pg-v) { display: none; }
 .cp-pg-v { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--surface); }
 .cp-pg-v > .modal-hdr { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px 0 12px; border-bottom: 1px solid var(--border); flex: none; }
-.cp-pg-v .ed-bk { width: 36px; height: 36px; margin: 0; border-radius: 10px; color: var(--text-2); }
+
 .cp-pg-v > .cp-mf { height: 54px; padding: 0 20px; }
 .cp-pg-v.ed .ed-b { grid-template-columns: 400px minmax(0, 1fr); }
 .cp-pg-v.ed.alt .ed-b { grid-template-columns: minmax(0, 1fr); }
@@ -202,7 +202,6 @@
   #adm-cfg .cfg-nav .cf-t .adm-tab:hover, .adm-tab:hover, .adm-tab:hover svg { background: none; color: var(--brand-hover); }
   #adm-cfg .cfg-nav .cf-s button:not(.on):hover { background: var(--fill-2); color: var(--text); }
   .cfg-res .ct-h:hover, .au-r:hover { background: var(--surface-soft); }
-  .cp-pg-v .ed-bk:hover { background: var(--fill); }
   .ed-way:not(.on):hover { background: var(--fill); }
   .rc-c:hover { background: var(--fill); }
   .qr-l .icon-btn:hover { color: var(--brand-hover); }

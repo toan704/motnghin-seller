@@ -251,7 +251,7 @@ textarea.ed-in { height: 76px; padding: 8px 10px; resize: none; line-height: 1.5
 .ed-rh h3 { margin: 0; font-size: 14px; font-weight: var(--fw-m); white-space: nowrap; }
 .ed-cnt { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ed-cnt:empty { display: none; }
-.ed-bk { margin-left: -8px; }
+
 .ed-sb { display: flex; align-items: center; gap: 8px; flex: none; }
 .ed-sb .cp-search { flex: 0 1 260px; }
 @media (min-width: 768px) and (max-width: 1023px) { .ed-sb .cp-search { flex: 0 1 190px; } }

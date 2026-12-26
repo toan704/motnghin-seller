@@ -47,13 +47,14 @@ class Seat:
         self.tab = ""
         self.view: Dict[int, List[int]] = {}  # nguồn đang xem: [hình đã gửi tới, số gói đã gửi, số gói đã nhận]
         self.near: Set[int] = set()  # ghế đã nối thẳng với người này, khỏi chuyển tiếng qua máy chủ (D-290)
+        self.au = False  # trình duyệt nén và giải mã được Opus
         self.vc = False  # trình duyệt giải mã được video nén
         self.hold: Set[int] = set()  # nguồn đang chờ khung hình gốc: mới xem hoặc mạng không theo kịp
         self.asked: Dict[int, bool] = {}  # nguồn của mình đang có người xem, đã báo cho trình duyệt: gửi video nén hay ảnh
         self.st: Optional[str] = None
         self.cur: Optional[bytes] = None
         self.fr: Deque[bytes] = deque()
-        self.vo: Deque[bytes] = deque(maxlen=25)  # tiếng cũ hơn một giây thì bỏ
+        self.vo: Deque[bytes] = deque(maxlen=60)  # tiếng cũ hơn khoảng một giây thì bỏ
         self.wake = asyncio.Event()
         self.down: Set[Any] = set()  # phím và nút đang giữ, rời phòng thì nhả hết
 
@@ -120,7 +121,7 @@ def state(u: Dict[str, Any]) -> Dict[str, Any]:
         out.append({"id": i, "name": p["name"], "pic": p["pic"], "me": i == u["id"], "web": i in web or bool(ss), "room": bool(ss), "voice": any(s.voice for s in ss), "mic": any(s.voice and s.mic for s in ss), "cast": any(s.id in FEEDS for s in ss), "cam": next((s.id + CAM for s in ss if s.id + CAM in FEEDS), 0), "user": p["username"], "look": not any(s.voice for s in ss) and i in look, "boss": boss(p), "ctl": boss(p) or i in _st["allow"]})
     out.sort(key=lambda x: (not x["voice"], not x["room"], not x["web"], not x["me"], x["name"].lower()))
     src = ([{"id": 0, "uid": 0, "name": ""}] if _st["on"] else []) + [{"id": i, "uid": PEOPLE[i].uid, "name": pic[PEOPLE[i].uid]["name"]} for i in FEEDS if i in PEOPLE and PEOPLE[i].uid in pic]  # camera đi theo từng người, không nằm trong danh sách màn hình
-    return {"people": out, "src": src, "meet": {"id": _meet["id"], "at": _meet["at"], "uid": _meet["uid"]} if _meet["id"] else None, "seats": {s.id: s.uid for s in PEOPLE.values()}, "call": {s.id: s.tab for s in PEOPLE.values() if s.voice and not s.gone}, "share": _st["on"], "err": _st["err"], "asking": _st["asking"], "can": hands.ok(), "boss": boss(u), "ctl": _may(u)}
+    return {"people": out, "src": src, "meet": {"id": _meet["id"], "at": _meet["at"], "uid": _meet["uid"]} if _meet["id"] else None, "seats": {s.id: s.uid for s in PEOPLE.values()}, "call": {s.id: s.tab for s in PEOPLE.values() if s.voice and not s.gone}, "opus": all(s.au for s in PEOPLE.values() if s.voice and not s.gone), "share": _st["on"], "err": _st["err"], "asking": _st["asking"], "can": hands.ok(), "boss": boss(u), "ctl": _may(u)}
 
 
 def _may(u: Dict[str, Any]) -> bool:
@@ -502,6 +503,7 @@ def got(s: Seat, d: Dict[str, Any]) -> bool:
             _act(s, d)
     elif t == "voice":
         was = s.voice
+        s.au = bool(d.get("au"))
         s.voice, s.mic = bool(d.get("on")), bool(d.get("mic")) and bool(d.get("on"))
         if not s.voice:  # rời cuộc họp thì tắt camera và thôi xem camera người khác
             _drop(s, s.id + CAM)
@@ -543,6 +545,15 @@ def got(s: Seat, d: Dict[str, Any]) -> bool:
 
 def speak(s: Seat, b: bytes) -> None:
     """Chuyển tiếng nói cho mọi người khác đang nghe."""
+    if b[0] == 8:  # Opus: 1 byte nguồn (0 giọng, 1 tiếng hệ thống) rồi dữ liệu
+        on = s.id in FEEDS if b[1:2] == b"\x01" else s.mic
+        if s.gone or not s.voice or not on or not 3 <= len(b) <= 4000:
+            return
+        out = struct.pack("<BH", 8, s.id + (CAM if b[1] == 1 else 0)) + b[2:]
+        for o in PEOPLE.values():
+            if o.voice and o.au and o.uid != s.uid and s.id not in o.near:
+                o.put("vo", out)
+        return
     sys = b[0] == 6  # tiếng hệ thống của màn hình đang chia sẻ, đi như một giọng riêng
     if s.gone or not s.voice or len(b) != VOICE + 1 or not (s.id in FEEDS if sys else b[0] == 1 and s.mic):
         return

@@ -5,16 +5,17 @@
   const on = () => window.S && S.tab === 'admin' && S.adm === 'team' && !!$id('rmC'), need = () => !dead && (on() || want.voice || !!cast), up = () => ws && ws.readyState === 1, tx = o => { if (up()) ws.send(JSON.stringify(o)); };
 
   const TAB = Math.random().toString(36).slice(2, 12); let W = null, chat = false, stay = false; const shown = () => !!W && on() && !!W.offsetParent;
-  const RT = RoomRTC({ tab: TAB, send: o => tx(o), fresh: () => paint(), tell: i => tell(D && D.seats ? D.seats[i] : 0), tracks: () => [mic && mic.getAudioTracks()[0], cam && cam.st.getVideoTracks()[0], cast && cast.st.getVideoTracks()[0], cast && cast.st.getAudioTracks()[0]] });
+  const RT = RoomRTC({ tab: TAB, send: o => tx(o), fresh: () => paint(), tell: i => tell(D && D.seats ? D.seats[i] : 0), tracks: () => [mic && mic.getAudioTracks()[0], cam && cam.st.getVideoTracks()[0], cast && cast.st.getVideoTracks()[0], cast && (cast.snd || cast.st.getAudioTracks()[0])] });
+  const AU = RoomAU({ ready: () => { if (up()) tx({ t: 'voice', on: want.voice, mic: want.mic, au: true }); }, push: o => { if (up() && ws.bufferedAmount < 131072) ws.send(o); }, want: () => up() && !!D && D.opus && crowd().some(p => !p.me) });
   const VC = RoomVC({ ready: () => { seen = ''; if (up()) sight(); }, push: o => { if (up()) ws.send(o); }, wait: () => ws ? ws.bufferedAmount : 1e9, ack: i => tx({ t: 'ack', i }), lost: i => tx({ t: 'key', i }), draw: (s, i, f, w, h) => put(s, i, w, h, g => g.drawImage(f, 0, 0, w, h)) });
   function link() {
     if (ws || !need()) return; clearTimeout(tm);
     ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${U}?tab=${TAB}`); ws.binaryType = 'arraybuffer';
-    ws.onopen = () => { rx = Date.now(); if (lost) { lost = 0; if (want.voice) toast('Đã nối lại'); } line(); tx({ t: 'voice', on: want.voice, mic: want.mic }); seen = ''; RT.again(); if (cast) { cast.old = null; cast.fly = 0; cast.want = false; tx({ t: 'cast', on: true }); } if (cam) { cam.fly = 0; cam.want = false; tx({ t: 'cam', on: true }); } sight(); };
+    ws.onopen = () => { rx = Date.now(); if (lost) { lost = 0; if (want.voice) toast('Đã nối lại'); } line(); tx({ t: 'voice', on: want.voice, mic: want.mic, au: AU.ok }); seen = ''; RT.again(); if (cast) { cast.old = null; cast.fly = 0; cast.want = false; tx({ t: 'cast', on: true }); } if (cam) { cam.fly = 0; cam.want = false; tx({ t: 'cam', on: true }); } sight(); };
     ws.onmessage = e => {
       rx = Date.now(); tries = 0;
       if (typeof e.data === 'string') { const m = JSON.parse(e.data); if (m.t === 'state') { D = m; admSet(m.people); me = m.seat || me; if (want.voice) RT.sync(D); paint(); } else if (m.t === 'sig') { if (want.voice) RT.got(m.from, m.tab, m.d); } else { const c = m.cam ? cam : cast; if (c && m.t === 'want') { c.want = m.on; c.vid = m.on && m.vc && VC.enc ? c.vid || VC.make(!m.cam) : c.vid && c.vid.stop(); c.old = null; if (c.vid) c.vid.key(); } else if (c && m.t === 'key') { if (c.vid) { m.slow ? c.vid.slow() : c.vid.key(); } } else if (c && m.t === 'fack') c.fly = Math.max(0, c.fly - 1); } return; }
-      const v = new DataView(e.data), k = v.getUint8(0); if (k === 1) hear(v); else if (k === 3) cur(v); else if (k === 7) VC.show(scr(v.getUint16(1, true)), v.getUint16(1, true), v, e.data); else if (k === 2) { const s = scr(v.getUint16(1, true)); s.q = s.q.then(() => tiles(s, v, e.data)); }
+      const v = new DataView(e.data), k = v.getUint8(0); if (k === 1) hear(v); else if (k === 3) cur(v); else if (k === 8) { const id = v.getUint16(1, true), sy = id > 30000; if (ac && want.voice && !RT.near(sy ? id - 30000 : id)) { AU.hear(ac, id, sy, new Uint8Array(e.data, 3)); if (!sy) tell(D && D.seats ? D.seats[id] : 0); } } else if (k === 7) VC.show(scr(v.getUint16(1, true)), v.getUint16(1, true), v, e.data); else if (k === 2) { const s = scr(v.getUint16(1, true)); s.q = s.q.then(() => tiles(s, v, e.data)); }
     };
     ws.onclose = e => { ws = null; seen = ''; line(); if (e.code === 4001 || e.code === 4003) { dead = true; quit(); if (e.code === 4003) toast('Địa chỉ web chưa khớp, không mở được phòng họp', 1); const m = $id('tmMain'); if (m && $id('rmC')) m.innerHTML = ''; return; } if (!need()) return; if (want.voice && !lost) lost = Date.now(); const w8 = Math.min(5000, 300 * 2 ** tries++) + Math.random() * 300; due = Date.now() + w8; tm = setTimeout(link, w8); if (tries === 3 && !D) sync(); };
   }
@@ -88,7 +89,7 @@
     const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.srcObject = st; try { await v.play(); } catch (e) { }
     cast = { st, v, want: false, fly: 0, old: null, cv: document.createElement('canvas'), w: new Worker(URL.createObjectURL(new Blob([TICK]))), busy: false }; const c = cast, tr = st.getVideoTracks()[0]; const snd = st.getAudioTracks()[0]; try { tr.contentHint = snd ? 'motion' : 'detail'; if (snd) snd.contentHint = 'music'; } catch (e) { }
     if (window.MediaStreamTrackProcessor) { const rd = new MediaStreamTrackProcessor({ track: tr }).readable.getReader(); (async () => { for (; ;) { const { done, value } = await rd.read(); if (done || cast !== c) { value && value.close(); break; } c.f && c.f.close(); c.f = value; } })().catch(() => { }); }
-    tr.onended = () => uncast(); c.w.onmessage = () => shoot(c); if (!want.voice) await listen(true); if (cast !== c) return; if (snd) { loud(snd); toast('Đang chia sẻ kèm âm thanh'); } link(); RT.feed(); tx({ t: 'cast', on: true }); keep(); paint();
+    tr.onended = () => uncast(); c.w.onmessage = () => shoot(c); if (!want.voice) await listen(true); if (cast !== c) return; if (snd) { cast.snd = clean(snd); loud(cast.snd); toast('Đang chia sẻ kèm âm thanh'); } link(); RT.feed(); tx({ t: 'cast', on: true }); keep(); paint();
   }
   async function shoot(c) {
     if (cast !== c || !c.want || c.busy || !up() || !c.vid && (c.fly > 1 || Date.now() - (c.at || 0) < 90)) return; const im = c.f || c.v, W = c.f ? c.f.displayWidth : c.v.videoWidth, H = c.f ? c.f.displayHeight : c.v.videoHeight; if (!W) return; if (c.vid) { c.vid.put(im, W, H); return; } c.busy = true; c.at = Date.now();
@@ -103,7 +104,7 @@
       }
     } catch (e) { } c.busy = false;
   }
-  function uncast(mute) { const c = cast; if (!c) return; cast = null; c.vid && c.vid.stop(); loud(null); RT.feed(); c.w.terminate(); c.st.getTracks().forEach(t => t.stop()); c.v.srcObject = null; c.f && c.f.close(); if (!mute) { tx({ t: 'cast', on: false }); keep(); paint(); drop(); } }
+  function uncast(mute) { const c = cast; if (!c) return; cast = null; dk = null; c.vid && c.vid.stop(); loud(null); RT.feed(); c.w.terminate(); c.st.getTracks().forEach(t => t.stop()); c.v.srcObject = null; c.f && c.f.close(); if (!mute) { tx({ t: 'cast', on: false }); keep(); paint(); drop(); } }
 
   const inp = o => tx({ t: 'in', ...o }), at = e => { const r = scr(0).cv.getBoundingClientRect(), f = v => Math.max(0, Math.min(1, v)); return { x: +f((e.clientX - r.left) / r.width).toFixed(5), y: +f((e.clientY - r.top) / r.height).toFixed(5) }; };
   function grip(o) { if (ctl === o) return; ctl = o; if (!o) inp({ k: 'up' }); const s = $id('rmS'); if (s) { s.classList.toggle('ctl', o); bar(); } if (o) { const b = view(0); b && b.focus({ preventScroll: true }); } }
@@ -133,34 +134,40 @@
   const line = () => { const [t, c] = label(); document.querySelectorAll('.rcS').forEach(e => { if (e.textContent !== t) e.textContent = t; if (e.className !== 'rcS ' + c) e.className = 'rcS ' + c; }); };
   const clock = () => { if (!D || !D.meet) return ''; const s = Math.max(0, Math.floor(Date.now() / 1000 - D.meet.at)), h = Math.floor(s / 3600), z = n => String(n).padStart(2, '0'); return `${h ? h + ':' : ''}${z(Math.floor(s / 60) % 60)}:${z(s % 60)}`; };
   setInterval(() => { if (D && D.meet && !document.hidden) { const t = clock(); document.querySelectorAll('[data-rct]').forEach(e => { e.textContent = t; }); line(); } }, 1000);
-  const tell = u => { if (!u) return; clearTimeout(talk[u]); const f = o => document.querySelectorAll(`[data-u="${u}"]:is(.rm-p, .rm-u)`).forEach(e => e.classList.toggle('talk', o)); f(true); say2(u); talk[u] = setTimeout(() => { f(false); if (who === u) say2(0); }, 700); };
+  const tell = u => { if (!u) return; if (window.ME && u !== ME.id) duck(); clearTimeout(talk[u]); const f = o => document.querySelectorAll(`[data-u="${u}"]:is(.rm-p, .rm-u)`).forEach(e => e.classList.toggle('talk', o)); f(true); say2(u); talk[u] = setTimeout(() => { f(false); if (who === u) say2(0); }, 700); };
   const wake = () => { const f = () => { RT.play(); if (ac) ac.resume().catch(() => { }); ['pointerdown', 'keydown'].forEach(n => removeEventListener(n, f, true)); }; if (ac && ac.state !== 'running') ['pointerdown', 'keydown'].forEach(n => addEventListener(n, f, true)); };
   async function listen(o) {
-    if (o) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); wake(); await Promise.race([ac.resume(), new Promise(r => setTimeout(r, 400))]); } catch (e) { } want.voice = true; link(); }
-    else { run++; RT.stop(); stay = false; shut(); camOff(true); uncast(); want.voice = want.mic = false; hush(); if (ac) { ac.close().catch(() => { }); ac = null; } next = {}; }
-    tx({ t: 'voice', on: want.voice, mic: want.mic }); keep(); paint(); rail(); if (!o) drop();
+    if (o) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000, latencyHint: 'interactive' }); wake(); await Promise.race([ac.resume(), new Promise(r => setTimeout(r, 400))]); } catch (e) { } want.voice = true; link(); }
+    else { run++; RT.stop(); AU.stop(); stay = false; shut(); camOff(true); uncast(); want.voice = want.mic = false; hush(); if (ac) { ac.close().catch(() => { }); ac = null; } next = {}; }
+    tx({ t: 'voice', on: want.voice, mic: want.mic, au: AU.ok }); keep(); paint(); rail(); if (!o) drop();
   }
-  const hush = () => { if (node) { node.port.onmessage = null; node.disconnect(); node = null; } if (mic) { mic.getTracks().forEach(t => t.stop()); mic = null; RT.feed(); } };
-  let sys = null; const mod = () => ac.audioWorklet.addModule('/static/js/core/miclet.js?v=1');
+  const hush = () => { if (micO) { micO.stop(); micO = null; } if (node) { node.port.onmessage = null; node.disconnect(); node = null; } if (mic) { mic.getTracks().forEach(t => t.stop()); mic = null; RT.feed(); } };
+  let sys = null, sysO = null, micO = null; const mod = () => ac.audioWorklet.addModule('/static/js/core/miclet.js?v=1');
   async function loud(t) {
-    if (sys) { sys.port.onmessage = null; sys.disconnect(); sys = null; } if (!t || !ac) return;
-    try { await mod(); if (!cast || t.readyState !== 'live') return; const n = sys = new AudioWorkletNode(ac, 'mic', { numberOfOutputs: 0 }); ac.createMediaStreamSource(new MediaStream([t])).connect(n); n.port.onmessage = e => { if (up() && cast && ws.bufferedAmount < 65536) { e.data[0] = 6; ws.send(e.data); } }; } catch (e) { sys = null; }
+    if (sys) { sys.port.onmessage = null; sys.disconnect(); sys = null; } if (sysO) { sysO.stop(); sysO = null; } if (!t || !ac) return;
+    try { const o = await AU.send(ac, t, 1); if (cast) sysO = o; else if (o) o.stop(); await mod(); if (!cast || t.readyState !== 'live') return; const n = sys = new AudioWorkletNode(ac, 'mic', { numberOfOutputs: 0 }); ac.createMediaStreamSource(new MediaStream([t])).connect(n); n.port.onmessage = e => { if (up() && cast && !(AU.ok && D && D.opus) && ws.bufferedAmount < 65536) { e.data[0] = 6; ws.send(e.data); } }; } catch (e) { sys = null; }
   }
+  let dk = null, dt0 = 0; function clean(t) {
+    const x = t.getSettings ? t.getSettings() : {}, v = cast && cast.st.getVideoTracks()[0], f = v && v.getSettings ? v.getSettings().displaySurface : ''; dk = null; if (x.restrictOwnAudio === true || f === 'browser' || !ac) return t;
+    const s = ac.createMediaStreamSource(new MediaStream([t])), g = ac.createGain(), o = ac.createMediaStreamDestination(); o.channelCount = 2; s.connect(g).connect(o); dk = g.gain; return o.stream.getAudioTracks()[0];
+  }
+  const duck = () => { if (!dk || !ac) return; const t = ac.currentTime; dk.cancelScheduledValues(t); dk.setTargetAtTime(.03, t, .015); clearTimeout(dt0); dt0 = setTimeout(() => { if (dk && ac) dk.setTargetAtTime(1, ac.currentTime, .12); }, 450); };
   async function speak(o) {
-    if (!o) { hush(); want.mic = false; tx({ t: 'voice', on: want.voice, mic: false }); keep(); paint(); rail(); return; }
+    if (!o) { hush(); want.mic = false; tx({ t: 'voice', on: want.voice, mic: false, au: AU.ok }); keep(); paint(); rail(); return; }
     if (!window.isSecureContext || !navigator.mediaDevices) { toast('Mở web bằng địa chỉ https mới dùng được mic', 1); return; }
     if (ask || mic) return; ask = true; const r0 = run; window.dictStop && dictStop();
     try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } }); } catch (e) { toast(e.name === 'NotFoundError' ? 'Không tìm thấy mic' : 'Trình duyệt đang chặn mic, bấm biểu tượng ổ khóa cạnh địa chỉ web để cho phép', 1); ask = false; return; }
     ask = false; if (r0 !== run) { hush(); return; }
     if (!want.voice) await listen(true);
     try { await mod(); if (!mic) return; const src = ac.createMediaStreamSource(mic); node = new AudioWorkletNode(ac, 'mic', { numberOfOutputs: 0 }); src.connect(node); } catch (e) { hush(); toast('Chưa bật được mic, bấm lại lần nữa', 1); return; }
-    node.port.onmessage = e => { if (up() && want.mic && ws.bufferedAmount < 32768) { ws.send(e.data); if (window.ME) tell(ME.id); } };
-    mic.getAudioTracks()[0].onended = () => speak(false); want.mic = true; RT.feed(); tx({ t: 'voice', on: true, mic: true }); keep(); paint(); rail();
+    node.port.onmessage = e => { if (up() && want.mic && ws.bufferedAmount < 32768) { if (!(AU.ok && D && D.opus)) ws.send(e.data); if (window.ME) tell(ME.id); } };
+    AU.send(ac, mic.getAudioTracks()[0], 0).then(o => { if (mic) micO = o; else if (o) o.stop(); }).catch(() => { });
+    mic.getAudioTracks()[0].onended = () => speak(false); want.mic = true; RT.feed(); tx({ t: 'voice', on: true, mic: true, au: AU.ok }); keep(); paint(); rail();
   }
   let rs = ''; const rail = () => { lit(); if (window.teamOnAir) teamOnAir(crowd().length); const n = crowd().length, s = [want.voice, want.mic, D && D.meet ? D.meet.id : 0, n, on(), shown()].join('|'), b = document.querySelector('#tcA [data-k="call"]'); if (b) { kit.put(b, n ? `${ic('video', 17)}<em class="lv">LIVE</em>` : ic('video', 17)); b.classList.toggle('live', !!n); b.setAttribute('aria-label', n ? want.voice ? 'Mở cuộc họp' : 'Vào họp' : 'Họp ngay'); b.dataset.tip = b.getAttribute('aria-label'); } if (s !== rs) { rs = s; if (window.chatPaint) chatPaint(); if (window.renderRail) renderRail(); line(); } }, live2 = () => D && D.meet && want.voice && !shown();
-  const info = () => `<span class="rc-tx"><b class="rcS"></b><small>${kit.wave}<i class="tnum" data-rct data-noi18n></i></small></span>`; window.roomFill = () => { line(); roomTick(); };
+  const info = () => `<span class="rdk-tx"><b class="rcS"></b><small>${kit.wave}<i class="tnum" data-rct data-noi18n></i></small></span>`; window.roomFill = () => { line(); roomTick(); };
   const ib = (c, i, l, f) => `<button type="button" class="${c}" onclick="${f}" aria-label="${l}" data-tip="${l}">${ic(i, 17)}</button>`;
-  window.roomDock = () => !live2() ? '' : `<div class="rc in"><button type="button" class="rc-g" onclick="roomOpen()" aria-label="Mở cuộc họp">${info()}</button>${ib(`rc-m ${want.mic ? 'on' : ''}`, want.mic ? 'mic' : 'mic-off', want.mic ? 'Tắt mic' : 'Bật mic', 'roomTalk()') + ib('rc-q', 'phone-off', 'Rời cuộc họp', 'roomVoice(false)')}</div>`;
+  window.roomDock = () => !live2() ? '' : `<div class="rdk in"><button type="button" class="rdk-g" onclick="roomOpen()" aria-label="Mở cuộc họp">${info()}</button>${ib(`rdk-m ${want.mic ? 'on' : ''}`, want.mic ? 'mic' : 'mic-off', want.mic ? 'Tắt mic' : 'Bật mic', 'roomTalk()') + ib('rdk-q', 'phone-off', 'Rời cuộc họp', 'roomVoice(false)')}</div>`;
   function shut() { if (!W) return; const w = W; W = null; grip(false); if (window.chatHome) chatHome(); w.parentNode && w.parentNode.classList.remove('meet'); w.remove(); sight(); keep(); rail(); }
   function build() {
     const m = $id('tmMain'); if (W || !m || !$id('rmC')) return; chat = false; W = document.createElement('div'); W.className = 'rm call nos'; W.id = 'rmA'; m.classList.add('meet');

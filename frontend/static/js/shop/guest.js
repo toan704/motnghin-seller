@@ -111,7 +111,7 @@
     const hs = (e ? 'p' + e.pf.k + e.pf.n : 'a') + '|' + n;
     if (h.dataset.s !== hs) {
       h.dataset.s = hs;
-      h.innerHTML = e ? `<button type="button" class="g-back" onclick="gBack()" aria-label="Quay lại danh mục">${ic('chevL', 16)}<span>Danh mục</span></button><div class="g-ph"><span class="g-hl">${logoHtml(e.pf, 30)}</span><h2>${esc(e.pf.n)}</h2></div>` : `<h2>Tất cả</h2>${cnt}`;
+      h.innerHTML = e ? `<button type="button" class="bkb g-back" onclick="gBack()" aria-label="Quay lại danh mục">${ic('chevron-left', 18)}<span>Danh mục</span></button><div class="g-ph"><span class="g-hl">${logoHtml(e.pf, 30)}</span><h2>${esc(e.pf.n)}</h2></div>` : `<h2>Tất cả</h2>${cnt}`;
     }
     h.classList.toggle('is-plat', !!e);
     h.hidden = !items.length; if (bar) bar.hidden = !items.length; g.classList.toggle('g-none', !items.length);

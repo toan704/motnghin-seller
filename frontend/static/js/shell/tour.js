@@ -2,7 +2,7 @@
 (function () {
   let S = null;
   const first = s => (Array.isArray(s) ? s : [s]).map(q => [...document.querySelectorAll(q)].find(e => e.checkVisibility && e.checkVisibility() && e.getBoundingClientRect().width > 4)).find(Boolean);
-  function stop(ok) { if (!S) return; const s = S; S = null; s.box.classList.remove('on'); s.ring.classList.remove('on'); setTimeout(() => { s.box.remove(); s.ring.remove(); }, 180); removeEventListener('resize', place); document.removeEventListener('scroll', place, true); s.end && s.end(!!ok); }
+  function stop(ok) { if (!S) return; const s = S; S = null; document.body.classList.remove('touring'); s.box.classList.remove('on'); s.ring.classList.remove('on'); setTimeout(() => { s.box.remove(); s.ring.remove(); }, 180); removeEventListener('resize', place); document.removeEventListener('scroll', place, true); s.end && s.end(!!ok); }
   function place() {
     if (!S) return; const e = S.at; if (!e || !e.isConnected) { stop(); return; } const r = e.getBoundingClientRect(), b = S.box, w = b.offsetWidth, h = b.offsetHeight, pad = r.width > innerWidth - 24 ? -3 : 3;
     const L = Math.max(4, r.left - pad), T = Math.max(4, r.top - pad); S.ring.style.cssText = `left:${L}px;top:${T}px;width:${Math.min(innerWidth - 4, r.right + pad) - L}px;height:${Math.min(innerHeight - 4, r.bottom + pad) - T}px`;
@@ -19,7 +19,7 @@
   }
   window.TOUR = (steps, o) => {
     stop(); if (window.RAIL_OPEN || document.querySelector('.rail.open')) railToggle(false); const box = document.createElement('div'), ring = document.createElement('i'); box.className = 'tour'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Hướng dẫn'); ring.className = 'tour-r'; document.body.append(ring, box);
-    S = { steps, i: 0, box, ring, ...(o || {}) }; addEventListener('resize', place); document.addEventListener('scroll', place, true); step(0);
+    S = { steps, i: 0, box, ring, ...(o || {}) }; document.body.classList.add('touring'); addEventListener('resize', place); document.addEventListener('scroll', place, true); step(0);
   };
   window.TOUR.stop = stop;
   document.addEventListener('keydown', e => { if (S && e.key === 'Escape') stop(); });

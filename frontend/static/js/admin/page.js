@@ -5,7 +5,7 @@
   const open0 = window.openDrawer, close0 = window.closeDrawer;
   window.openDrawer = function (html) {
     open0(html); const B = bg(), a = adm(); B.classList.toggle('pp', a); if (!a) return; const d = document.getElementById('drawer'); d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
-    const h = B.querySelector('.dw-hdr'); if (h && st.length > 1) h.insertAdjacentHTML('afterbegin', `<button type="button" class="icon-btn pg-back" onclick="pgBack()" aria-label="Quay lại">${ic('arrow-left', 17)}</button>`);
+    const h = B.querySelector('.dw-hdr'); if (h && st.length > 1) h.insertAdjacentHTML('afterbegin', `<button type="button" class="bkb pg-back" onclick="pgBack()" aria-label="Quay lại">${ic('arrow-left', 18)}</button>`);
     label(B);
   };
   window.closeDrawer = function () { st = []; close0(); };

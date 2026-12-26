@@ -306,3 +306,39 @@ def test_lookup_uses_index(mb):
     for q in (f"{am.SEE} WHERE {am.TABS['reply']} ORDER BY {am.ORDER['reply']} LIMIT 80",):
         plan = [r["detail"] for r in db.q("EXPLAIN QUERY PLAN " + q, (0,))]
         assert not any(x == "SCAN b" or x.startswith("SCAN b ") for x in plan), plan
+
+
+def test_one_row_per_person(mb, monkeypatch):
+    """Một người một dòng (D-293): mở ra đủ mọi thư, đọc và xóa áp dụng cho cả người đó, thư báo của web không lẫn vào."""
+    from app.integrations import mailer
+
+    c, box, _, _ = mb
+    t = c.get("/api/admin/marketing/templates").json()["items"][0]["id"]
+    no = iter(range(9))
+    monkeypatch.setattr(senders, "smtp_send", lambda row, to, *_: f"<thu{next(no)}>")
+    for _ in range(3):
+        assert c.post("/api/admin/marketing/templates/test", json={"tid": t, "to": "a0@x.vn"}).json()["ok"]
+    db.ex("UPDATE box_threads SET last_at=last_at-100")
+    db.ex("UPDATE box_msgs SET at=at-100")
+    n = db.one("SELECT COUNT(*) n FROM box_threads WHERE peer='a0@x.vn'")["n"]
+    R = [r for r in c.get(M + "/threads?f=all").json()["rows"] if r["peer"] == "a0@x.vn"]
+    assert n >= 2 and len(R) == 1 and R[0]["n"] == n
+    d = c.get(f"{M}/threads/{R[0]['id']}").json()
+    assert len(d["msgs"]) == n and all(m["subject"] for m in d["msgs"])
+    box["inbox"][2] = eml("a0@x.vn", "Re: Báo giá", "Cho hỏi", "<o1>", "<mk-a0@x.vn>")
+    sync()
+    q = lambda f: [r["peer"] for r in c.get(f"{M}/threads?f={f}").json()["rows"]]  # noqa: E731
+    assert q("wait") == ["a0@x.vn"] and c.get(M + "/state").json()["counts"] == {"unread": 1, "wait": 1}
+    c.post(M + "/compose", json={"acc": db.one("SELECT id FROM sender_accounts")["id"], "to": "a0@x.vn", "subject": "Khác", "text": "Mình trả lời ở đây"})
+    db.ex("UPDATE box_threads SET last_at=last_at+100 WHERE subject='Khác'")
+    assert q("wait") == [], "đã viết cho khách ở cuộc thư khác thì không còn chờ phản hồi"
+    top = next(r for r in c.get(M + "/threads?f=all").json()["rows"] if r["peer"] == "a0@x.vn")
+    assert top["unread"] == 1
+    c.get(f"{M}/threads/{top['id']}")
+    assert mailbox.badge() == 0, "đọc một người là đọc mọi cuộc thư của họ"
+    monkeypatch.setattr(mailer, "cfg", lambda: {"user": "Web@gmail.com"})
+    box["inbox"][3] = eml("Một nghìn <web@gmail.com>", "Đang họp", "Phòng đang mở", "<o2>")
+    sync()
+    assert "web@gmail.com" not in q("all")
+    c.post(M + "/act", json={"ids": [top["id"]], "act": "delete"})
+    assert "a0@x.vn" not in q("all") and db.one("SELECT COUNT(*) n FROM box_threads WHERE peer='a0@x.vn'")["n"] == 0

@@ -41,6 +41,7 @@ def _send_sync(user: str, pw: str, from_name: str, to: str, subject: str, html_b
     m["Subject"] = subject
     m["From"] = formataddr((from_name or user, user))
     m["To"] = to
+    m["Auto-Submitted"] = "auto-generated"  # thư máy: hộp thư khác không tự trả lời, Hộp thư của web cũng bỏ qua
     m.set_content(text_body or re.sub("<[^>]+>", "", html_body))
     m.add_alternative(html_body, subtype="html")
     for cid, path in (images or {}).items():  # ảnh nằm trong thư, không phụ thuộc web có mở ra ngoài hay không

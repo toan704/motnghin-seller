@@ -1301,9 +1301,7 @@ body.guest #promoBanner { width: calc(100% - 48px); max-width: 1192px; margin: 1
 .g-head h2 { margin: 0; font-size: 16px; font-weight:600; }
 .g-head .g-cnt { margin-left: auto; font-size: 13px; color: var(--muted); font-weight: 500; }
 .g-head.is-plat { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 14px; }
-.g-back { display: inline-flex; align-items: center; gap: 2px; margin-left: -6px; height: 32px; padding: 0 8px 0 4px; border: 0; border-radius: 8px; background: none; color: var(--text-2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color .15s ease, color .15s ease; }
 @media (hover: hover){
-.g-back:hover { background: var(--surface-tint); color: var(--text); }
 }
 .g-ph { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .g-hl { width: 52px; height: 52px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); display: grid; place-items: center; flex: none; }

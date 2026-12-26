@@ -70,10 +70,20 @@ def ensure() -> None:
             _done["fts"] = True
         except sqlite3.OperationalError:
             _done["fts"] = False  # máy thiếu FTS5: tìm bằng cách dò chữ, chậm hơn nhưng vẫn đúng
+        for a in _sys():  # thư báo của chính web lỡ gom vào từ bản trước: ẩn đi (trash=2), không xóa
+            c.execute("UPDATE box_threads SET trash=2 WHERE peer=? AND trash=0", (a,))
         c.commit()
     finally:
         c.close()
     _done["path"] = str(config.DB_PATH)
+
+
+def _sys() -> List[str]:
+    """Địa chỉ web dùng để gửi thư báo (đơn hàng, lịch, nhắc việc). Thư từ đó là thư máy, không phải khách."""
+    from app.integrations import mailer
+
+    u = str(mailer.cfg().get("user") or "").strip().lower()
+    return [u] if u else []
 
 
 def _fold(s: str) -> str:
@@ -192,7 +202,7 @@ def _name(s: str) -> str:
 def _known(aid: int, h: Dict[str, Any], out: bool, strict: bool = False) -> Optional[Dict[str, Any]]:
     """Thư này thuộc luồng nào, hoặc là thư mới. None là thư máy gửi, bỏ qua không lưu. strict: chỉ nhận thư nối với thư mình đã gửi."""
     who = h["to"][1] if out else h["addr"]
-    if not who or re.match(r"(mailer-daemon|postmaster)@", who) or senders.STOP in h["subject"]:
+    if not who or re.match(r"(mailer-daemon|postmaster)@", who) or senders.STOP in h["subject"] or (not out and who in _sys()):
         return None
     refs = h["refs"][-30:]
     ph = ",".join("?" * len(refs))
@@ -207,6 +217,8 @@ def _known(aid: int, h: Dict[str, Any], out: bool, strict: bool = False) -> Opti
         ) if own else None
         if lg:
             return {"thread": 0, "about": lg["tpl"], "contact": lg["contact_id"], "run": lg["run"]}
+        if h["auto"]:  # thư báo của web đi từ một Gmail cũng nằm trong kho
+            return None
         old = db.one("SELECT id, subject FROM box_threads WHERE acc_id=? AND peer=? ORDER BY last_at DESC LIMIT 1", (aid, who))
         con = db.one("SELECT id FROM contacts WHERE email=?", (who,))
         return {"thread": old["id"]} if old and refs and same(old) else {"thread": 0, "contact": con["id"] if con else 0}
@@ -248,6 +260,8 @@ def _put(aid: int, h: Dict[str, Any], b: Dict[str, Any], k: Dict[str, Any], out:
         c.execute("UPDATE box_msgs SET files=?, html=?, quote=? WHERE id=?", (json.dumps(fs, ensure_ascii=False), new[:900_000], quote[:900_000], i))
         if not out:
             c.execute("UPDATE box_threads SET unread=unread+?, done=CASE WHEN ? THEN done ELSE 0 END, trash=CASE WHEN ? THEN trash ELSE 0 END WHERE id=?", (int(not h["auto"] and not h.get("seen")), h["auto"], h["auto"], t))
+        elif not c.execute("SELECT 1 FROM box_msgs m JOIN box_threads x ON x.id=m.thread_id WHERE x.peer=? AND m.self=0 AND m.at>? LIMIT 1", (who, h["at"])).fetchone():
+            c.execute("UPDATE box_threads SET unread=0 WHERE peer=?", (who,))  # đã phản hồi từ Gmail hay điện thoại
     touch(t)
     return t
 
@@ -549,8 +563,8 @@ async def _one(row: Dict[str, Any]) -> None:
     finally:
         _busy.discard(row["id"])
     for t in dict.fromkeys(x for x in got if x > 0):
-        x = db.one("SELECT id, name, subject, last_text FROM box_threads WHERE id=?", (t,))
-        live("new", thread=t, name=x["name"], text=x["last_text"][:120] or x["subject"])
+        x = db.one("SELECT id, peer, name, subject, last_text FROM box_threads WHERE id=?", (t,))
+        live("new", thread=t, peer=x["peer"], name=x["name"], text=x["last_text"][:120] or x["subject"])
     if any(x < 0 for x in got):
         live("list")
 
@@ -627,19 +641,18 @@ async def loop() -> None:
 
 def badge() -> int:
     ensure()
-    return db.one(f"SELECT COUNT(*) n FROM box_threads t WHERE {FOLDERS['unread']}")["n"]
+    return db.one(f"SELECT COUNT(DISTINCT t.peer) n FROM box_threads t WHERE {FOLDERS['unread']}")["n"]
 
 
 def state() -> Dict[str, Any]:
     ensure()
     from app.services.zalo import hub
 
-    cols = ", ".join(f"COALESCE(SUM({FOLDERS[k]}),0) {k}" for k in ("unread", "wait"))
     sy = {r["acc_id"]: r for r in db.q("SELECT * FROM box_sync")}
     acc = [{"id": r["id"], "email": senders.email(r), "error": (sy.get(r["id"]) or {}).get("error", ""), "can": r["status"] in ("active", "paused")} for r in senders.all_rows() if r["status"] != "stored"]
     runs = db.q("SELECT k.id, k.name, COUNT(*) n FROM box_threads t JOIN campaigns k ON k.id=t.campaign_id WHERE t.trash=0 AND t.got>0 GROUP BY k.id ORDER BY k.id DESC LIMIT 200")
     lot = db.q("SELECT o.id, o.name, x.n FROM (SELECT z.lot_id i, COUNT(*) n FROM box_threads t CROSS JOIN lot_contacts z ON z.contact_id=t.contact_id WHERE t.trash=0 AND t.got>0 GROUP BY z.lot_id) x JOIN email_lots o ON o.id=x.i ORDER BY o.id DESC")
-    return {"counts": db.one(f"SELECT {cols} FROM box_threads t"), "accounts": acc, "runs": runs, "lots": lot, "quick": hub.quick(), "at": max((r["ok_at"] for r in sy.values()), default=0)}
+    return {"counts": {"unread": badge(), "wait": threads({"f": "wait"}, size=0)["total"]}, "accounts": acc, "runs": runs, "lots": lot, "quick": hub.quick(), "at": max((r["ok_at"] for r in sy.values()), default=0)}
 
 
 def _where(d: Any) -> Tuple[str, List[Any]]:
@@ -662,14 +675,27 @@ def _where(d: Any) -> Tuple[str, List[Any]]:
     return w, a
 
 
+def _top(d: Any) -> Tuple[str, List[Any]]:
+    """Mỗi người một dòng: chỉ giữ cuộc thư mới nhất của họ trong những cuộc đang lọc (D-293).
+
+    Cần phản hồi thì xét trên mọi cuộc thư: mình vừa viết ở cuộc khác nghĩa là đã phản hồi.
+    """
+    w, a = _where(d)
+    whole = str(d.get("f") or "") == "wait" and not str(d.get("q") or "").strip()
+    wx, ax = ("x.trash=0", []) if whole else (re.sub(r"\bt\.", "x.", w), a)
+    return f"{w} AND NOT EXISTS(SELECT 1 FROM box_threads x WHERE x.peer=t.peer AND (x.last_at, x.id)>(t.last_at, t.id) AND {wx})", [*a, *ax]
+
+
 def threads(d: Any, before: int = 0, size: int = 50) -> Dict[str, Any]:
     ensure()
-    w, a = _where(d)
+    w, a = _top(d)
     tot = db.one(f"SELECT COUNT(*) n FROM box_threads t WHERE {w}", tuple(a))["n"]
+    if not size:
+        return {"total": tot, "rows": []}
     if before:
         w += " AND (t.last_at, t.id) < (SELECT last_at, id FROM box_threads WHERE id=?)"
         a.append(before)
-    rows = db.q(f"SELECT t.*, (SELECT u.picture FROM users u WHERE u.email=t.peer AND u.email<>'' LIMIT 1) pic, (SELECT COUNT(*) FROM box_msgs m WHERE m.thread_id=t.id) n FROM box_threads t WHERE {w} ORDER BY t.last_at DESC, t.id DESC LIMIT ?", (*a, min(400, max(10, size))))
+    rows = db.q(f"SELECT t.id, t.acc_id, t.contact_id, t.campaign_id, t.peer, t.name, t.subject, t.last_at, t.last_text, t.last_self, t.got, t.sent, t.files, (SELECT u.picture FROM users u WHERE u.email=t.peer AND u.email<>'' LIMIT 1) pic, (SELECT COUNT(*) FROM box_threads y JOIN box_msgs m ON m.thread_id=y.id WHERE y.peer=t.peer AND y.trash=0) n, (SELECT SUM(y.unread) FROM box_threads y WHERE y.peer=t.peer AND y.trash=0) unread FROM box_threads t WHERE {w} ORDER BY t.last_at DESC, t.id DESC LIMIT ?", (*a, min(400, max(10, size))))
     return {"total": tot, "rows": rows}
 
 
@@ -686,13 +712,18 @@ def _msg(m: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def detail(i: int) -> Dict[str, Any]:
+    """Mọi thư qua lại với người của cuộc thư này, ở mọi Gmail. Phản hồi thì đi đúng cuộc thư i."""
     t = thread(i)
+    every = db.q("SELECT id, subject, campaign_id, unread, trash FROM box_threads WHERE peer=? AND (trash=0 OR id=?) ORDER BY last_at DESC", (t["peer"], i))
+    t["unread"], t["campaign_id"] = sum(x["unread"] for x in every), t["campaign_id"] or next((x["campaign_id"] for x in every if x["campaign_id"]), 0)
+    subj = {x["id"]: x["subject"] for x in every}
+    ms = db.q(f"SELECT * FROM (SELECT * FROM box_msgs WHERE thread_id IN ({','.join('?' * len(subj))}) ORDER BY at DESC, id DESC LIMIT 200) ORDER BY at, id", tuple(subj))
     acc = db.one("SELECT * FROM sender_accounts WHERE id=?", (t["acc_id"],))
     con = db.one("SELECT id, email, status, send_count FROM contacts WHERE id=? OR email=? ORDER BY id=? DESC LIMIT 1", (t["contact_id"], t["peer"], t["contact_id"]))
     lot = db.q("SELECT o.id, o.name FROM lot_contacts z JOIN email_lots o ON o.id=z.lot_id WHERE z.contact_id=? ORDER BY o.id DESC", (con["id"],)) if con else []
     run = db.one("SELECT id, name FROM campaigns WHERE id=?", (t["campaign_id"],)) if t["campaign_id"] else None
     usr = db.one("SELECT id, username, full_name, picture, balance FROM users WHERE lower(email)=? AND email<>''", (t["peer"],))
-    return {"thread": t, "acc": {"id": t["acc_id"], "email": senders.email(acc) if acc else "", "name": acc["from_name"] if acc else "", "ok": bool(acc and acc["status"] != "stored")}, "contact": con, "lots": lot, "run": run, "user": usr, "msgs": [_msg(m) for m in db.q("SELECT * FROM box_msgs WHERE thread_id=? ORDER BY at, id", (i,))]}
+    return {"thread": t, "acc": {"id": t["acc_id"], "email": senders.email(acc) if acc else "", "name": acc["from_name"] if acc else "", "ok": bool(acc and acc["status"] != "stored")}, "contact": con, "lots": lot, "run": run, "user": usr, "msgs": [{**_msg(m), "subject": subj[m["thread_id"]]} for m in ms]}
 
 
 ACTS = {"read": "unread=0", "unread": "unread=MAX(unread,1)"}
@@ -702,7 +733,7 @@ def act(ids: List[int], a: str, every: Any = None) -> int:
     """Thao tác trên các thư đã chọn, hoặc mọi thư đang lọc (every là bộ lọc)."""
     ensure()
     if every is not None:
-        w, arg = _where(every)
+        w, arg = _top(every)
         pick = f"SELECT t.id FROM box_threads t WHERE {w}"
     else:
         arg = [int(i) for i in ids if str(i).isdigit()][:1000]
@@ -711,6 +742,8 @@ def act(ids: List[int], a: str, every: Any = None) -> int:
         raise BizError(400, "Chưa chọn thư nào")
     if a not in ACTS and a != "delete":
         raise BizError(404, "Không có thao tác này")
+    if a != "unread":  # một dòng là một người: đọc hay xóa thì áp dụng cho mọi cuộc thư với người đó
+        pick = f"SELECT id FROM box_threads WHERE trash=0 AND peer IN (SELECT peer FROM box_threads WHERE id IN ({pick}))"
     gone: List[int] = []
     with db.tx() as c:
         if a == "delete":  # chỉ mất ở đây, thư gốc trong Gmail vẫn còn

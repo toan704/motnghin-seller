@@ -1111,7 +1111,34 @@ Trang khách trên PC: bốn nút nằm góc phải trên trang Cửa hàng, có
 ## D-292 Hộp thư đủ mọi thư, hai dòng một thư, Gmail vào Spam thì tự ngừng (26/12 17:53)
 - Mọi thư đã gửi đều hiện ở Hộp thư: thư đợt gửi, Gửi thử, soạn trong web, soạn thẳng trong Gmail hay điện thoại. Thư do người viết tới là lấy, kể cả người chưa có trong kho; thư máy gửi (noreply, bản tin, mã đăng nhập) thì không tải nội dung. Thay phần "chỉ lấy thư của khách" của D-237.
 - Mỗi Gmail hai đường nghe, hộp đến và Đã gửi. Một thư hỏng định dạng không được chặn các thư sau. Đã đọc trên điện thoại thì ở đây cũng là đã đọc.
-- PC ba cột: mục thư, danh sách, nội dung. Mỗi thư hai dòng: khách nói sau cùng thì hiện lời khách, mình gửi sau cùng thì hiện icon gửi và tiêu đề. Chia theo ngày. Ô tìm nằm đầu danh sách. Chỉ danh sách cuộn; Đợt gửi và Gmail cũng chỉ cuộn bảng.
+- PC hai khung: danh sách, nội dung (D-296). Mỗi thư hai dòng: khách nói sau cùng thì hiện lời khách, mình gửi sau cùng thì hiện icon gửi và tiêu đề. Chia theo ngày. Ô tìm nằm đầu danh sách. Chỉ danh sách cuộn; Đợt gửi và Gmail cũng chỉ cuộn bảng.
 - Đang gõ thì dữ liệu mới không được vẽ đè: ô phản hồi, ô trong bảng Gmail, hộp soạn thư. Thư đang soạn được nhớ, tải lại trang thì mở lại. `devreload.js` chờ rảnh tay mới tải lại trang.
 - Spam: thấy thư của một Gmail trong kho nằm ở mục Spam của Gmail khác trong kho, hoặc Google trả lại, từ chối vì nghi thư rác, thì Gmail đó ngừng gửi và đợt đang dùng nó tạm dừng, không đẩy phần còn lại sang Gmail khác. Cột Thư vào trong tab Gmail: Hộp chính, Spam, Chưa rõ. Không xem được hộp Spam của khách.
 - Kiểm: `mailbox_check.py`, `test_spam_stops_that_gmail`, `test_new_person_seen_on_phone_and_broken_mail`, `test_try_mail_shows_in_box`.
+
+## D-293 (26/12) Menu điện thoại hai lớp, tự lên bản mới, thư báo của web không vào Hộp thư
+- Menu iPhone một cột như cũ. Bấm Quản trị thì menu ở nguyên và đổi sang danh sách quản trị; bấm logo về danh sách thường; đang trong quản trị mở menu là ra thẳng danh sách quản trị. Dài hơn màn thì cuộn bên trong.
+- Mọi máy đang mở web tự lên bản mới qua `/api/ver`; đang gõ, đang đính tệp, đang mở hộp hoặc đang họp thì chờ.
+- Thư web tự gửi (báo đơn, báo họp) không gom vào Hộp thư.
+- Kiểm tra: `mailbox_check.py`, `test_mailbox.py`.
+
+## D-294 (26/12) Âm thanh họp: Opus 48 kHz, chống hú
+- Tiếng đi bằng Opus từng gói 20 ms, nối liền nhau; không dùng mulaw khi trình duyệt có WebCodecs.
+- Chia sẻ âm thanh hệ thống: loại tiếng của chính trang họp; trình duyệt không loại được thì hạ tiếng hệ thống khi có người khác đang nói.
+- Kiểm tra: `test_room.py`, `room_check.py`.
+
+## D-295 (26/12) Một tên lớp CSS chỉ thuộc một màn; chat HĐQT gọn
+- Không đặt luật trần cho tên lớp đã có ở màn khác. Thêm lớp mới thì chạy `python3 ai/kit/clash_check.py`, phải ra 0.
+- Trong chat HĐQT, cuộc họp đã xong và việc đã xong chỉ là một dòng mảnh giữa khung; các cuộc họp liền nhau gộp một dòng. Bấm mới hiện popup: mỗi cuộc một dòng giờ, ai tham gia, bao lâu. Thẻ đang mở chỉ có ảnh xếp chồng, không ghi tên.
+- Trang một đợt gửi: thông tin là hàng ô nhãn trên, giá trị dưới, có đường kẻ tách khỏi tiêu đề.
+
+## D-296 (26/12) Hộp thư cùng khuôn với Zalo và Hỗ trợ, thư hiện đủ, soạn thư khác nhắn tin
+- Danh sách, đầu khung, bong bóng dùng lớp `.sp`, `.zl`; không vẽ khuôn riêng. Mỗi người một dòng, mở ra thấy mọi thư với người đó.
+- Thư có trình bày hiện nguyên cả thư trong hộp trắng, không rút gọn, không cuộn lồng. Thư chữ ngắn là bong bóng.
+- Dưới khung là Phản hồi và Chuyển tiếp; bấm Phản hồi mở khung soạn thư có thanh định dạng, dòng Đến và Từ, nút Hủy và Gửi. Không dùng ô nhắn tin cho thư.
+- Chữ cái trong ảnh đại diện lấy từ tên đang hiện, như Zalo.
+- Kiểm tra: `mailbox_check.py`.
+
+## D-297 (26/12) Nút quay lại: một kiểu
+- Mọi màn dùng lớp `.bkb` với mũi tên trần `arrow-left`, không viền, không nền. Riêng trang danh mục ở cửa hàng là "‹ Danh mục".
+

@@ -73,7 +73,7 @@
   }
   function head() {
     const h = $id('zlH'), t = V.th; if (!h || !t) return; const a = acc(t.acc_id) || {};
-    kit.put(h, `<button type="button" class="sp-ib sp-back" data-k="back" aria-label="Quay lại">${ic('arrow-left', 18)}</button>${face(t.avatar, t.kind, 36)}<div class="sp-ho"><div class="sp-h1"><span class="ellip" data-noi18n>${esc(t.name)}</span></div><div class="sp-h2 muted"><span class="ellip" data-noi18n>${t.kind ? `<span>${num(t.total)} thành viên</span>` : esc(tel((V.info && V.info.person || {}).phone)) || 'Khách Zalo'}</span></div></div>${a.id ? `<div class="zl-me" data-tip="Hội thoại này nằm trên Zalo ${esc(a.name)}">${own(a, 24)}<span class="ellip" data-noi18n>${esc(a.name)}</span></div>` : ''}<div class="zl-ha">${act('info', 'info', 'Thông tin khách', V.show ? 'on' : '')}</div>`);
+    kit.put(h, `<button type="button" class="bkb sp-back" data-k="back" aria-label="Quay lại">${ic('arrow-left', 18)}</button>${face(t.avatar, t.kind, 36)}<div class="sp-ho"><div class="sp-h1"><span class="ellip" data-noi18n>${esc(t.name)}</span></div><div class="sp-h2 muted"><span class="ellip" data-noi18n>${t.kind ? `<span>${num(t.total)} thành viên</span>` : esc(tel((V.info && V.info.person || {}).phone)) || 'Khách Zalo'}</span></div></div>${a.id ? `<div class="zl-me" data-tip="Hội thoại này nằm trên Zalo ${esc(a.name)}">${own(a, 24)}<span class="ellip" data-noi18n>${esc(a.name)}</span></div>` : ''}<div class="zl-ha">${act('info', 'info', 'Thông tin khách', V.show ? 'on' : '')}</div>`);
   }
   const link = s => esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" data-tap-ok target="_blank" rel="noopener noreferrer">$1</a>').replace(/\n/g, '<br>');
   function body(m) {

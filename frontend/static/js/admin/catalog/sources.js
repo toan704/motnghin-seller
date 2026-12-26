@@ -98,7 +98,7 @@
 
   CP.mountSources = el => {
     sel = CP.selection(() => bulk());
-    el.innerHTML = `<div class="card cp-card cp-sg"><div class="cp-hdr"><button type="button" class="cp-act ed-bk" data-back aria-label="Quay lại Sản phẩm" data-tip="Quay lại">${ic('arrow-left', 18)}</button><h2>Nguồn</h2><span class="ed-cnt" id="cpSCount"></span><div class="cp-search">${ic('search', 16)}<input id="cpSQ" type="text" placeholder="Tìm mặt hàng" aria-label="Tìm mặt hàng" autocomplete="off"></div><div class="cp-cbs" id="cpSCb"></div>
+    el.innerHTML = `<div class="card cp-card cp-sg"><div class="cp-hdr"><button type="button" class="bkb ed-bk" data-back aria-label="Quay lại Sản phẩm" data-tip="Quay lại">${ic('arrow-left', 18)}</button><h2>Nguồn</h2><span class="ed-cnt" id="cpSCount"></span><div class="cp-search">${ic('search', 16)}<input id="cpSQ" type="text" placeholder="Tìm mặt hàng" aria-label="Tìm mặt hàng" autocomplete="off"></div><div class="cp-cbs" id="cpSCb"></div>
 <div class="cp-tools"><button type="button" class="btn btn-ghost" data-guard>${ic('shield-check', 16)}<span>Quy tắc</span></button><button type="button" class="btn ed-add" data-conn>${ic('link', 16)}<span>Kết nối</span></button></div></div>
 <div class="cp-warnbar" id="cpSWarn" hidden>${ic('circle-alert', 16)}<span></span><button type="button" data-conn>Xem</button></div><div class="cp-grid"><div class="cp-gh" id="cpSHead"></div><div class="cp-gb" id="cpSBody"></div></div>
 <div class="cp-bulk" id="cpSBulk"><b id="cpSSel"></b><span class="cp-fill"></span><button type="button" class="btn btn-primary" data-b="attach">${ic('plus', 16)}Gắn vào sản phẩm</button><button type="button" class="cp-act" data-b="clear" aria-label="Bỏ chọn">${ic('x', 16)}</button></div></div>`;

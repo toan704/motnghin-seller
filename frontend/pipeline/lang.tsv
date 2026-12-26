@@ -4693,3 +4693,25 @@ Bỏ qua một thư không đọc được	Skipped an unreadable message	ข้�
 Bỏ qua một thư không cất được	Skipped a message that could not be stored	ข้ามอีเมลที่บันทึกไม่ได้
 Gmail vào Spam, ngừng gửi	Gmail landing in spam, stopped	Gmail เข้าสแปม หยุดส่ง
 Thiếu mật khẩu	No password	ไม่มีรหัสผ่าน
+Khách gửi tới	From customers	จากลูกค้า
+Lọc theo đợt gửi, lô, Gmail	Filter by campaign, batch, Gmail	กรองตามรอบส่ง ล็อต Gmail
+Chọn nhiều	Select	เลือกหลายรายการ
+Người trước	Previous person	คนก่อนหน้า
+Người sau	Next person	คนถัดไป
+Xóa thư với ¤ người?	Delete messages with ¤ people?	ลบข้อความกับ ¤ คน?
+Xóa thư với người này?	Delete messages with this person?	ลบข้อความกับคนนี้?
+Cả ¤	All ¤	ทั้งหมด ¤
+Bỏ lọc ¤	Clear filter ¤	ล้างตัวกรอง ¤
+¤ cuộc họp	¤ calls	ประชุม ¤ ครั้ง
+Việc đã xong	Finished task	งานที่เสร็จแล้ว
+Chưa có khách nào gửi thư tới	No customer has written yet	ยังไม่มีลูกค้าส่งอีเมลมา
+Bản nháp: 	Draft: 	ร่าง: 
+Mở cả thư	Open full email	เปิดอีเมลทั้งหมด
+Chọn một người	Select a person	เลือกบุคคล
+Thư đi và về ở Gmail này	Sent and received by this Gmail	ส่งและรับด้วย Gmail นี้
+Đợt gửi, lô, khách trên web	Campaign, batch, web customer	รอบส่ง ล็อต ลูกค้าเว็บ
+Thao tác với thư	Message actions	จัดการอีเมล
+Nhập phản hồi, gửi từ ¤	Write a reply, sent from ¤	พิมพ์ตอบกลับ ส่งจาก ¤
+Ảnh trong thư	Image in email	รูปในอีเมล
+Tổng tệp đính kèm tối đa 25 MB	Attachments are limited to 25 MB in total	ไฟล์แนบรวมสูงสุด 25 MB
+Xem kèm thư trước đó	View with earlier email	ดูพร้อมอีเมลก่อนหน้า

@@ -24,7 +24,7 @@
   };
 
   CP.mailTpl = async (kinds, done) => {
-    const m = CP.page(document.querySelector('#adm-cfg > .card'), 'mle', `<div class="modal-hdr"><button type="button" class="cp-act ed-bk" data-x aria-label="Quay lại" data-tip="Quay lại">${ic('arrow-left', 18)}</button><div class="ttl"></div></div><div class="ed-b"><div class="ed-l">${CP.skel(6)}</div><div class="ed-r"></div></div><div class="cp-mf"></div>`);
+    const m = CP.page(document.querySelector('#adm-cfg > .card'), 'mle', `<div class="modal-hdr"><button type="button" class="bkb ed-bk" data-x aria-label="Quay lại" data-tip="Quay lại">${ic('arrow-left', 18)}</button><div class="ttl"></div></div><div class="ed-b"><div class="ed-l">${CP.skel(6)}</div><div class="ed-r"></div></div><div class="cp-mf"></div>`);
     let D; try { D = await load(); } catch (e) { m.close(true); CP.fail(e); return; }
     let k = kinds[0], X, S, base, n = 0, wide = innerWidth > 900, last = 'body';
     const it = q => D.items.find(x => x.kind === q);
