@@ -11,7 +11,7 @@ from app.core import config, security
 from app.core import database as db
 from app.core.errors import BizError
 from app.integrations import mailer
-from app.services import geo
+from app.services import geo, origin
 from app.services.notify import notify
 
 router = APIRouter()
@@ -82,6 +82,7 @@ async def register(r: Request):
         "INSERT INTO users(username, pass_hash, pass_plain, phone, email, created_at) VALUES(?,?,?,?,?,?)",
         (name, security.hash_password(pw), security.seal(pw), phone[:20], email, db.now()),
     )
+    origin.mark(r, uid, email)
     nu = db.one("SELECT * FROM users WHERE id=?", (uid,))
     mailer.fire(nu, "welcome", "Tạo tài khoản thành công", [f"Tài khoản của bạn: {name}"], rows=[("Tài khoản", name)])
     notify("newuser", f"<b>Khách mới</b>\n{name}" + (f", {phone}" if phone else ""))
@@ -166,6 +167,7 @@ async def login_google(r: Request):
             "INSERT INTO users(username, pass_hash, note, email, email_verified, created_at, full_name, picture) VALUES(?,?,?,?,1,?,?,?)",
             (name, security.hash_password(secrets.token_urlsafe(24)), "google:" + email, email, db.now(), gname, gpic),
         )
+        origin.mark(r, uid, email)
         u = db.one("SELECT * FROM users WHERE id=?", (uid,))
         notify("newuser", f"<b>Khách mới (Google)</b>\n{email}")
         mailer.fire(u, "welcome", "Tạo tài khoản thành công", [f"Bạn đã đăng nhập bằng Google: {email}"], rows=[("Tài khoản", email)])

@@ -3,7 +3,7 @@
   if (!ADM.some(x => x[0] === 'biz')) { const i = ADM.findIndex(x => x[0] === 'tx'); ADM.splice(i < 0 ? ADM.length : i + 1, 0, ['biz', 'Kinh doanh', 'trend']); }
   if (!RANGE_TABS.includes('biz')) RANGE_TABS.push('biz');
   let R = null, RC = {}, view = 'ov', met = 'rev', q = '', F = { prod: '', user: '' }, sortBy = { prod: 'profit', user: 'rev', sup: 'cost' };
-  const TABS = [['ov', 'Tổng quan'], ['prod', 'Sản phẩm'], ['user', 'Khách hàng'], ['sup', 'Nguồn hàng'], ['cash', 'Dòng tiền'], ['share', 'Làm việc nhóm']];
+  const TABS = [['ov', 'Tổng quan'], ['prod', 'Sản phẩm'], ['user', 'Khách hàng'], ['sup', 'Nguồn hàng'], ['cash', 'Dòng tiền']];
   const OLD = { trend: 'ov', issue: 'ov', inc: 'sup', src: 'sup', hist: 'sup', price: 'prod', bonus: 'cash', aud: 'user' };
   const $1 = s => document.querySelector('#adm-biz ' + s), pct = v => v == null ? '—' : fmtPct(v), n0 = v => fmtN(v || 0);
   const sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v)), tone = v => v < 0 ? 'bad' : v > 0 ? 'ok' : '';
@@ -136,11 +136,11 @@
     const tp = box.querySelector('.bz-tp'); box.onpointermove = box.onpointerdown = e => { const q = e.target.closest('.cg'); if (!q) return; const i = +q.dataset.i, x = d[i]; tp.hidden = false; tp.innerHTML = `<small>${lab(x.t)}</small><span>Nạp <b class="tnum">${fmt(x.topup)}</b></span><span>Nhập <b class="tnum">${fmt(x.cost)}</b></span>`; tp.style.transform = `translate(${Math.max(0, Math.min(W - tp.offsetWidth, l + g * (i + .5) - tp.offsetWidth / 2))}px,0)`; }; box.onpointerleave = () => { tp.hidden = true; };
   }
 
-  const V = { ov: [ov, ovMount], prod: [prod], user: [user], sup: [sup], cash: [cash, cashMount], share: [() => teamHtml(), () => teamMount()] };
+  const V = { ov: [ov, ovMount], prod: [prod], user: [user], sup: [sup], cash: [cash, cashMount] };
   function draw(anim) {
     const T1 = document.getElementById('bizTabs'), m = document.getElementById('bizMain'); if (!T1 || !m) return;
     T1.querySelectorAll('button').forEach(b => { const on = b.dataset.v === view; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); if (!R) { m.innerHTML = CP.skel(7); return; }
-    const y = m.scrollTop; m.dataset.v = view; const w = document.getElementById('drpWrap'); if (w && S.adm === 'biz') w.style.display = view === 'share' ? 'none' : ''; const g = document.querySelector('#adm-biz .adm-tools'); if (g) g.style.display = view === 'share' ? 'none' : ''; m.innerHTML = V[view][0](); V[view][1] && V[view][1](); if (anim) { m.scrollTop = 0; m.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: 'ease-out' }); } else m.scrollTop = y;
+    const y = m.scrollTop; m.dataset.v = view; m.innerHTML = V[view][0](); V[view][1] && V[view][1](); if (anim) { m.scrollTop = 0; m.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: 'ease-out' }); } else m.scrollTop = y;
   }
   const table = () => { const t = document.getElementById('bzT'); if (t) t.innerHTML = view === 'prod' ? prodRows() : userRows(); };
   window.bizDraw = () => { if (R) draw(); };
@@ -148,7 +148,7 @@
   window.bizSort = k => { sortBy[view] = k; view === 'sup' ? draw() : table(); };
   window.bizPick = (v, f) => { const same = view === v; F[v] = same && F[v] === f ? '' : f; if (!same) { q = ''; view = v; } draw(!same); if (same) return; };
   window.bizFilter = f => { F.prod = f; draw(); };
-  window.bizView = (v, f) => { v = OLD[v] || v; if (!V[v]) v = 'ov'; const ch = v !== view; if (ch) q = ''; view = v; if (f != null && F[v] != null && (v === 'prod' ? PF : UF)[f]) F[v] = f; draw(ch); };
+  window.bizView = (v, f) => { if (v === 'share') { teamSub('money'); return; } v = OLD[v] || v; if (!V[v]) v = 'ov'; const ch = v !== view; if (ch) q = ''; view = v; if (f != null && F[v] != null && (v === 'prod' ? PF : UF)[f]) F[v] = f; draw(ch); };
   window.bizQs = () => qs({ from: secs(RANGE.from), to: secs(RANGE.to) });
   let seq = 0;
   async function load() {

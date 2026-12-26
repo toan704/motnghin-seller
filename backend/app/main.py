@@ -107,7 +107,6 @@ async def _startup() -> None:
     from app.services import starter
 
     starter.ensure()
-    starter.mails()
     from app.services import team
 
     team.adopt_admins()

@@ -196,6 +196,11 @@ def sellable(r: Dict[str, Any]) -> bool:
     return not (pr.get("on_cost_up") == "hide" and r["low_margin"])
 
 
+def listed(r: Dict[str, Any]) -> bool:
+    """Bật là khách thấy, kể cả khi chưa có nguồn hay đang hết hàng (D-260). Mua được hay không thì hỏi `sellable`."""
+    return r["status"] == "active" and bool(r["enabled"])
+
+
 def badges(raw: Any) -> List[Dict[str, str]]:
     try:
         arr = json.loads(raw) if isinstance(raw, str) else raw or []
@@ -264,8 +269,10 @@ def sold_show(r: Dict[str, Any], now: Optional[int] = None) -> int:
 
 
 def public_product(r: Dict[str, Any]) -> Dict[str, Any]:
-    price = r["retail_price"]
+    ok = sellable(r)
+    price = r["retail_price"] if ok else None
     return {
+        "soon": 0 if ok else 1,  # đang bật nhưng chưa bán được: khách thấy chữ Sắp có, không thấy giá
         "id": r["id"],
         "sku": r["sku"],
         "name": r["name"],
@@ -276,9 +283,9 @@ def public_product(r: Dict[str, Any]) -> Dict[str, Any]:
         "accent": r.get("accent") or "",
         "icon": r.get("icon") or "",
         "price": price,
-        "orig": r.get("retail_original") or 0,
-        "retail_price": r["retail_price"],
-        "stock": min(_shown(r), 999),
+        "orig": (r.get("retail_original") or 0) if ok else 0,
+        "retail_price": price,
+        "stock": min(_shown(r), 999) if ok else 0,
         "max_qty": r["max_qty"],
         "need": r.get("need") or 0,
         "warranty_days": r["warranty_days"],

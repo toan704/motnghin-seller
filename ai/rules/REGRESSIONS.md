@@ -225,3 +225,9 @@ Triệu chứng: `.sp-os` cao 220px làm hàng thứ 4 bị cắt, phía dưới
 | 2026-12-25 | Nhiều khách đăng nhập cùng lúc bị báo thử quá nhiều | Sau Cloudflare mọi khách chung địa chỉ 127.0.0.1 nên chung hạn mức | `grep -rn 'client.host' backend/app` | `test_ip_behind_tunnel` |
 | 2026-12-25 | Dọn dữ liệu làm tài khoản đã giao quay lại kho bán, tạo lại sản phẩm giá cũ | `commercial.run` đặt `sold_ref=NULL` và gọi `ensure_catalog` | `grep -n sold_ref backend/app/services/commercial.py` | `test_wipe` so nguyên `local_stock` |
 | 2026-12-25 | Sản phẩm "Link Join Canva" nằm ở danh mục Link | Lấy từ đầu tiên của tên | `guess_category` | `test_brand_category_and_tidy` |
+| 2026-12-26 | Dải tab trên điện thoại không vuốt tới mục cuối | dải dài hơn màn nhưng lề âm và căn giữa giữ chỗ, chuột không kéo được | `ai/kit/strip_check.py` vuốt, kéo, lăn thật ở 320 đến 768 | bộ xử lý chung cuối `core/motion.js`, `touch-action: pan-x pan-y` |
+| 2026-12-26 | Chữ trạng thái Gmail đè lên cụm nút | câu lỗi dài trong cột hẹp không xuống dòng | xem ảnh 1440, 820 | lỗi rút còn vài chữ, cột cho xuống dòng |
+| 2026-12-26 | Tên người gãy từng chữ ở tablet | `overflow-wrap: anywhere` cho cột co về rất hẹp | `grep -n "overflow-wrap: anywhere" frontend/pipeline/*.css` ở ô tên | `break-word`, bớt cột ở 768 đến 1280 |
+| 2026-12-26 | Nút sao chép email nằm dưới ô chọn trên điện thoại | luật chừa lề bị luật khác cùng độ ưu tiên đè | đo `padding` ô đầu ở 390 | luật gắn `tr[data-id]` |
+| 2026-12-26 | Gmail bị Google giữ thì cứ 8 giây lại đăng nhập | `rest()` không dời `next_probe_at` | `test_busy_waits` | dời cùng `rest_until` |
+| 2026-12-26 | Mẫu thư đã sửa giá bị xóa khi nâng cấp | chỉ so tiêu đề và đoạn đầu | `test_edited_template_kept` | so cả nội dung, lưu bảng `email_templates_v17` |

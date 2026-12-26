@@ -1,4 +1,4 @@
-"""Bộ sản phẩm gốc CapCut và Canva (D-245): có sẵn tên, mô tả, bảo hành. Gắn nguồn vào là khách thấy và mua được, chưa gắn thì khách không thấy.
+"""Bộ sản phẩm gốc CapCut và Canva (D-245): có sẵn tên, mô tả, bảo hành. Đang bật thì khách thấy ngay, chưa có nguồn thì hiện Sắp có (D-260).
 Tạo đúng một lần; sản phẩm thật đã có cùng tên thì bỏ qua, đã xóa thì không tạo lại."""
 
 from app.core import database as db
@@ -13,6 +13,7 @@ PRODUCTS = [
     ("CAPCUT-14D", "CapCut Pro 14 ngày", "Hai tuần dùng Pro, vừa cho một đợt làm nội dung.", _CAPCUT, 14),
     ("CAPCUT-1M", "CapCut Pro 1 tháng", "Gói một tháng cho người dựng video thường xuyên.", _CAPCUT, 30),
     ("CAPCUT-1Y", "CapCut Pro 1 năm", "Dùng cả năm, không phải gia hạn từng tháng.", _CAPCUT, 30),
+    ("CANVA-14D", "Canva Pro 14 ngày", "Hai tuần dùng Pro, vừa cho một đợt thuyết trình hoặc sự kiện.", _CANVA, 14),
     ("CANVA-1M", "Canva Pro 1 tháng", "Gói một tháng cho slide, poster, bài đăng mạng xã hội.", _CANVA, 30),
     ("CANVA-1Y", "Canva Pro 1 năm", "Dùng cả năm học hoặc cả năm làm việc.", _CANVA, 30),
 ]
@@ -36,7 +37,7 @@ def ensure() -> int:
 
 
 _ALSO = {"capcut": "Có hiệu ứng, bộ lọc, mẫu Pro và xuất video 4K không dính logo.", "canva": "Có kho ảnh, phông chữ, mẫu Pro, xóa nền ảnh và đổi cỡ thiết kế một chạm."}
-# tên mẫu, tiêu đề thư, lời mở đầu
+# Tám mẫu dạng phiếu báo giá của bản trước: chỉ còn để nhận ra mẫu chưa ai sửa khi đổi sang thư viết tay (letters.py)
 MAILS = [
     ("Canva Pro 14 ngày", "Canva Pro 14 ngày cho đợt làm slide tới", "Hai tuần dùng đủ bản Pro, vừa cho một đợt thuyết trình hoặc chạy sự kiện."),
     ("Canva Pro 1 tháng", "Canva Pro 1 tháng, nhận ngay sau khi thanh toán", "Một tháng thoải mái làm slide, poster và bài đăng."),
@@ -47,29 +48,3 @@ MAILS = [
     ("CapCut Pro 6 tháng", "CapCut Pro 6 tháng, dùng trọn một kỳ học", "Sáu tháng liền không phải gia hạn."),
     ("CapCut Pro 1 năm", "CapCut Pro 1 năm, dựng video cả năm", "Mua một lần dùng cả năm, đăng video đều không lo gián đoạn."),
 ]
-
-
-def mails() -> int:
-    """Tám mẫu thư CapCut và Canva, thêm đúng một lần. Dòng giá gắn với sản phẩm nên lúc gửi luôn đúng giá đang bán."""
-    import json
-
-    from app.services.marketing import design, schema
-
-    schema.ensure()
-    if db.one("SELECT starter FROM marketing_settings WHERE id=1")["starter"]:
-        return 0
-    prod = {merge_key(r["name"]): r["id"] for r in db.q("SELECT id, name FROM products WHERE sku NOT LIKE 'THU-%' AND status<>'archived' ORDER BY id DESC")}
-    have = {merge_key(r["name"]) for r in db.q("SELECT name FROM email_templates")}
-    n = 0
-    for name, subj, lead in MAILS:
-        k = merge_key(name)
-        if k in have:
-            continue
-        app = "capcut" if k.startswith("capcut") else "canva"
-        pid = prod.get(k, 0)
-        items = [{"pid": pid, "icon": "tag", "name": "" if pid else name, "price": "" if pid else "Xem trên web"}, {"icon": "zap", "name": "Giao hàng", "price": "Ngay sau khi thanh toán"}, {"icon": "shield-check", "name": "Bảo hành", "price": "Đổi mới khi lỗi"}]
-        d = {"title": name, "logo": f"/static/img/mail/p-{app}.png", "body": f"{lead} {_ALSO[app]}", "items": items, "social": True, "btn": design.CTA}
-        db.ex("INSERT INTO email_templates(name, subject, body_html, data, updated_at) VALUES(?,?,'',?,?)", (name, subj, json.dumps(design.clean(d), ensure_ascii=False), db.now()))
-        n += 1
-    db.ex("UPDATE marketing_settings SET starter=1 WHERE id=1")
-    return n

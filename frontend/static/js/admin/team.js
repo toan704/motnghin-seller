@@ -1,8 +1,8 @@
 'use strict';
 (function () {
   const p2 = n => String(n).padStart(2, '0'), iso = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`, day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }, dm = s => s.slice(8) + '/' + s.slice(5, 7), $id = i => document.getElementById(i);
-  let D = null, Y, M, sub = { lich: 'cal', viec: 'task' }[LS.get('rs_team', 'dot')] || 'money', open = '', at = 0; { const n = new Date(); Y = n.getFullYear(); M = n.getMonth(); }
-  const on = () => !!document.querySelector('#bizMain[data-v="share"]'), act = () => D.members.filter(m => m.active), mem = id => D.members.find(m => m.id === id) || { id, name: 'Đã rời nhóm' }, today = () => iso(new Date());
+  let D = null, Y, M, sub = { lich: 'cal', viec: 'task', dot: 'money' }[LS.get('rs_team', 'chat')] || 'chat', open = '', at = 0; { const n = new Date(); Y = n.getFullYear(); M = n.getMonth(); }
+  const on = () => window.S && S.tab === 'admin' && S.adm === 'team' && !!$id('tmMain'), act = () => D.members.filter(m => m.active), mem = id => D.members.find(m => m.id === id) || { id, name: 'Đã rời nhóm' }, today = () => iso(new Date());
   const cells = () => { const o = (new Date(Y, M, 1).getDay() + 6) % 7, n = Math.ceil((o + new Date(Y, M + 1, 0).getDate()) / 7) * 7; return Array.from({ length: n }, (_, i) => new Date(Y, M, 1 - o + i)); };
   const load = async () => { const c = cells(), t = new Date(); let a = c[0], b = c[c.length - 1]; if (t > b || t < a) { a = t < a ? t : a; b = t > b ? t : b; if ((b - a) / 864e5 > 60) { a = c[0]; b = c[c.length - 1]; } } try { D = await API.get(`/api/admin/team?d1=${iso(a)}&d2=${iso(b)}`); at = Date.now(); paint(); if (open && $id('modalTeam')?.classList.contains('open')) dayBody(); } catch (e) { toast(e.message, 1); } };
   const has = d => D.events.filter(e => e.d1 <= d && e.d2 >= d), meets = d => has(d).filter(e => e.kind === 'meet').sort((a, b) => a.at.localeCompare(b.at)), st = (d, id) => has(d).find(e => e.kind !== 'meet' && e.who.includes(id));
@@ -10,10 +10,18 @@
   const one = l => l.length === 1 ? `<span class="x" data-noi18n>${esc(l[0].name)}</span>` : '';
   const send = async (p, msg) => { try { const r = await p; if (msg) toast(msg); return r; } catch (e) { toast(e.message, 1); return null; } };
 
-  window.teamHtml = () => `<div class="tm-h"><div class="tm-seg" role="tablist" aria-label="Mục">${[['money', 'wallet', 'Góp và chia'], ['task', 'circle-check', 'Giao việc'], ['cal', 'calendar', 'Lịch họp']].map(([k, i, t]) => `<button type="button" role="tab" aria-selected="${sub === k}" class="${sub === k ? 'on' : ''}" onclick="teamSub('${k}')">${ic(i, 15)}<span>${t}</span></button>`).join('')}</div><span class="cp-fill"></span><button type="button" class="btn btn-ghost btn-sm" onclick="teamWho()">${ic('users', 15)}<span>Người trong nhóm</span></button></div>${sub === 'money' ? `<div class="bk" id="bkBox">${bookHtml()}</div>` : sub === 'task' ? `<div class="tk" id="tkBox">${CP.skel(5)}</div>` : `<div class="tm" id="tmBox">${CP.skel(6)}</div>`}`;
-  window.teamMount = () => { if (sub === 'money') { bookMount(); return; } if (sub === 'task') { taskMount(); return; } if (D) paint(); if (Date.now() - at > 3000) load(); };
-  window.teamSub = k => { if (sub === k) return; sub = k; LS.set('rs_team', { cal: 'lich', task: 'viec' }[k] || 'dot'); bizDraw(); const m = $id('bizMain'); if (m) m.scrollTop = 0; };
-  window.teamLive = w => { at = 0; if (!on()) return; if (sub === 'cal') load(); else if (sub === 'task') { if (w === 'task') taskLoad(); } else if (w === 'book') bookLoad(); };
+  const TABS = [['chat', 'message-circle', 'Trao đổi'], ['task', 'circle-check', 'Giao việc'], ['money', 'wallet', 'Góp và chia'], ['cal', 'calendar', 'Lịch họp']];
+  const html = () => sub === 'chat' ? '' : sub === 'money' ? `<div class="bk" id="bkBox">${bookHtml()}</div>` : sub === 'task' ? `<div class="tk" id="tkBox">${CP.skel(5)}</div>` : `<div class="tm" id="tmBox">${CP.skel(6)}</div>`;
+  function show() {
+    const m = $id('tmMain'); if (!m) return; m.dataset.v = sub; m.scrollTop = 0; $id('tmTabs').querySelectorAll('button').forEach(b => { const o = b.dataset.v === sub; b.classList.toggle('on', o); b.setAttribute('aria-selected', o); }); m.innerHTML = html();
+    if (sub === 'chat') chatMount(m); else if (sub === 'money') bookMount(); else if (sub === 'task') taskMount(); else { if (D) paint(); if (Date.now() - at > 3000) load(); }
+  }
+  window.teamSub = (k, x) => { if (!on()) { sub = k; go('admin', 'team'); } else if (sub !== k) { sub = k; show(); } LS.set('rs_team', { cal: 'lich', task: 'viec', money: 'dot' }[k] || 'chat'); try { history.replaceState(null, '', '#admin/team'); } catch (e) { } if (x) x(); };
+  window.teamTab = () => sub;
+  if (!ADM.some(x => x[0] === 'team')) { const i = ADM.findIndex(x => x[0] === 'zalo'); ADM.splice(i < 0 ? ADM.length : i + 1, 0, ['team', 'Làm việc nhóm', 'users-round']); }
+  function mount() { let d = $id('adm-team'); if (d) return d; d = document.createElement('div'); d.className = 'adm-sub'; d.id = 'adm-team'; ($id('adm-zalo') || $id('adm-users')).after(d); d.innerHTML = `<div class="card bz tmp"><div class="card-hdr"><h2>Làm việc nhóm</h2><div class="adm-tools"><button type="button" class="btn btn-ghost" onclick="teamWho()">${ic('users', 16)}<span>Người trong nhóm</span></button></div></div><div class="utabs bz-t" id="tmTabs" role="tablist" aria-label="Làm việc nhóm">${TABS.map(([k, i, t]) => `<button type="button" role="tab" data-v="${k}" onclick="teamSub('${k}')"><span>${t}</span></button>`).join('')}</div><div class="bz-m" id="tmMain"></div></div>`; return d; }
+  const prev = window.admShow; window.admShow = admShow = async function (s) { mount(); await prev.apply(this, arguments); if (s !== 'team') return; await need(); if (on()) show(); try { renderAdmTabs(); } catch (e) { } };
+  window.teamLive = (w, m) => { at = 0; if (window.chatLive) chatLive(w, m); if (!on() || sub === 'chat') return; if (sub === 'cal') load(); else if (sub === 'task') { if (w === 'task') taskLoad(); } else if (w === 'book') bookLoad(); };
 
   function paint() {
     const B = $id('tmBox'); if (!on() || sub !== 'cal' || !D || !B) return; const t0 = today(), n = new Date(), L = act();
@@ -53,7 +61,7 @@
     const q = $id('tpQ').value.trim(), n = ++seq, d = await send(API.get('/api/admin/team/accounts?q=' + encodeURIComponent(q))); if (!d || n !== seq || !$id('tpR')) return;
     kit.put($id('tpR'), d.rows.length ? `<h4 class="tm-h4">${q ? 'Tìm thấy' : 'Quản trị chưa vào nhóm'}</h4>` + d.rows.map(x => acc(x, `<button type="button" class="btn btn-ghost btn-sm" onclick="teamJoin(${x.id},this)">${ic(tie ? 'link' : 'user-plus', 15)}${tie ? 'Gắn' : 'Thêm'}</button>`)).join('') : q ? '<p class="tm-0">Không có tài khoản nào khớp.</p>' : '');
   };
-  const again = async () => { D = null; at = 0; await load(); if (!D) await need(); if (sub === 'money') bookLoad(); if (sub === 'task') taskMount(); };
+  const again = async () => { D = null; at = 0; await load(); if (!D) await need(); if (sub === 'money') bookLoad(); if (sub === 'task') taskMount(); if (sub === 'chat' && window.chatSide) chatSide(); };
   window.teamTie = id => { tie = tie === id ? 0 : id; const q = $id('tpQ'); q.placeholder = tie ? `Tìm tài khoản của ${mem(id).name}` : 'Tìm tài khoản để thêm'; q.value = ''; who(); find(); q.focus(); };
   window.teamJoin = async (u, b) => { b.disabled = true; if (!await send(API.post('/api/admin/team/member', { user: u, id: tie }), tie ? 'Đã gắn tài khoản' : 'Đã thêm vào nhóm')) { b.disabled = false; return; } if (tie) teamTie(tie); $id('tpQ').value = ''; await again(); who(); find(); };
   window.teamPerson = id => {

@@ -17,10 +17,10 @@ from typing import Any, Dict, List, Optional
 from app.core import database as db
 from app.core import site
 from app.core.errors import BizError
-from app.services.marketing import dedup, design, importer, lots, pool, render, schema, senders
+from app.services.marketing import dedup, design, importer, letter, lots, pool, render, schema, senders
 
 MAX_ATTEMPTS = 3  # lần đầu + tối đa 2 lần thử lại cho lỗi tạm thời
-RATES = (20, 40, 60)  # thư mỗi giờ mỗi Gmail: chậm, vừa, nhanh
+RATES = (10, 20, 40, 60)  # thư mỗi giờ mỗi Gmail
 RATE = 40
 BAD_MIN, BAD_PCT = 30, 8  # gửi từ 30 thư mà hỏng từ 8% thì tự dừng để giữ uy tín cho Gmail
 MAX_TARGET = 100_000
@@ -32,7 +32,7 @@ _made: Dict[int, tuple] = {}
 # ---------- bắt đầu một lượt gửi ----------
 
 
-PREFS = ("hour_from", "hour_to", "rate", "gap_days", "skip_same")
+PREFS = ("hour_from", "hour_to", "rate", "daily_max", "max_gmails")
 
 
 def prefs() -> Dict[str, int]:
@@ -44,11 +44,11 @@ def prefs() -> Dict[str, int]:
 def save_prefs(d: Dict[str, Any], actor: str) -> Dict[str, int]:
     """Lưu cài đặt chung và áp ngay cho các đợt chưa xong."""
     o = options({k: d[k] for k in PREFS if k in d})
-    db.ex("UPDATE marketing_settings SET hour_from=?, hour_to=?, rate=?, gap_days=?, skip_same=?, updated_at=? WHERE id=1", (*(int(o[k]) for k in PREFS), db.now()))
+    db.ex("UPDATE marketing_settings SET hour_from=?, hour_to=?, rate=?, daily_max=?, max_gmails=?, updated_at=? WHERE id=1", (*(int(o[k]) for k in PREFS), db.now()))
     db.ex("UPDATE campaigns SET hour_from=?, hour_to=?, rate_per_hour=? WHERE status IN ('running','paused')", (o["hour_from"], o["hour_to"], o["rate"]))
     if "warmup" in d:
         senders.set_warmup(d["warmup"])
-    db.audit(actor, "marketing.settings", "", f"{o['hour_from']}h đến {o['hour_to']}h, {o['rate']} thư mỗi giờ")
+    db.audit(actor, "marketing.settings", "", f"{o['hour_from']}h đến {o['hour_to']}h, {o['rate']} thư mỗi giờ, {o['daily_max']} thư mỗi ngày, {o['max_gmails'] or 'mọi'} Gmail")
     return prefs()
 
 
@@ -67,7 +67,8 @@ def options(d: Dict[str, Any]) -> Dict[str, Any]:
     if h1 <= h0:
         raise BizError(400, "Giờ ngừng gửi phải sau giờ bắt đầu")
     rate = num("rate", p["rate"], 1, 60)
-    times = d.get("times") if isinstance(d.get("times"), list) else [0, 1, 2, 3]
+    # Mặc định chỉ gửi người chưa nhận thư nào. Người đã nhận chỉ được gửi lại khi quản trị tự chọn ở hộp hỏi (D-258)
+    times = d["times"] if isinstance(d.get("times"), list) else [0, 1, 2, 3] if d.get("resend") else [0]
     start_at = num("start_at", 0, 0, 4_000_000_000)
     if start_at > db.now() + 60 * 86400:
         raise BizError(400, "Chỉ hẹn trước tối đa 60 ngày")
@@ -82,8 +83,8 @@ def options(d: Dict[str, Any]) -> Dict[str, Any]:
         "hour_from": h0,
         "hour_to": h1,
         "rate": rate,
-        "gap_days": num("gap_days", p["gap_days"], 0, 3650),
-        "skip_same": bool(d.get("skip_same", p["skip_same"])),
+        "daily_max": num("daily_max", p["daily_max"], 5, senders.LIMIT_GMAIL),
+        "max_gmails": num("max_gmails", p["max_gmails"], 0, 2000),
     }
 
 
@@ -160,8 +161,11 @@ def start(d: Dict[str, Any], actor: str) -> Dict[str, Any]:
     if not any(r["status"] == "active" for r in rows) or not (o["start_at"] or any(senders.usable(r) for r in rows)):
         raise BizError(400, "Không có tài khoản Gmail nào gửi được lúc này: đang lỗi, tạm dừng hoặc hết hạn mức hôm nay")
     seek = o | {"emails": got["emails"] if got else None, "scope": d.get("scope")}
-    if not pool.target_count(seek)["ready"]:
-        raise BizError(400, "Không còn email nào gửi được: đã nhận thư gần đây, đã nhận mẫu này, đang nằm trong đợt khác hoặc đã hủy nhận")
+    k = pool.target_count(seek)
+    if not k["ready"]:
+        if k["again"]:
+            raise BizError(409, f"Cả {k['again']} người này đều đã nhận thư. Chọn gửi lại nếu muốn tiếp tục", "again")
+        raise BizError(400, "Không còn email nào gửi được: đang nằm trong đợt khác, đã hủy nhận hoặc địa chỉ hỏng")
     if got:  # cất vào kho thành một lô mang tên admin rồi gửi đúng danh sách vừa dán
         name = lots.clean(d.get("lot")) or time.strftime("Danh sách %H:%M %d/%m", time.localtime())
         lid = importer.run({**d, "lot": name}, actor)["lot"]
@@ -200,7 +204,7 @@ def eta(n: int, rows: List[Dict[str, Any]], rate: int = RATE, h0: int = 0, h1: i
         a, b = max(now, day + h0 * 3600), day + h1 * 3600
         hours = max(0.0, (b - a) / 3600)
         # hôm nay chỉ còn phần chưa dùng; ngày sau tính đủ hạn mức
-        caps = [senders.left(r) if day == today0 else min(r["daily_quota"], r.get("cap", r["daily_quota"]) or r["daily_quota"]) for r in act]
+        caps = [senders.left(r) if day == today0 else senders.per_day(r) for r in act]
         can = lambda h: sum(min(x, rate * h) for x in caps)  # noqa: B023, E731
         if can(hours) >= n:
             lo, hi = 0.0, hours
@@ -239,7 +243,7 @@ def forecast(runs: List[Dict[str, Any]], rows: List[Dict[str, Any]]) -> Dict[int
         x = grp.setdefault(k, [0, 0.0, 0.0])
         x[0] += 1
         x[1] += senders.left(g)
-        x[2] += min(g["daily_quota"], g.get("cap", g["daily_quota"]) or g["daily_quota"])
+        x[2] += senders.per_day(g)
     left, out, now, step = [float(r["n"]) for r in runs], {}, time.time(), 1800
     day, room = _midnight(now), {k: x[1] for k, x in grp.items()}
     for i in range(60 * 48):
@@ -310,9 +314,10 @@ def _view(r: Dict[str, Any], rows: List[Dict[str, Any]], fc: Dict[int, int]) -> 
         "hours": [r["hour_from"], r["hour_to"]],
         "template": r["tpl_name"] or r["name"],
         "times": o.get("times", [0]),
+        "resend": bool(set(o.get("times", [0])) - {0}),
         "lots": _lots(o),
         "by": r["created_by"],
-        "set": {"template_id": r["template_id"], "times": o.get("times", [0]), "lots": o.get("lots", []), "senders": sids, "gap": o.get("gap_days", 7), "same": int(o.get("skip_same", True))},
+        "set": {"template_id": r["template_id"], "times": o.get("times", [0]), "lots": o.get("lots", []), "senders": sids},
         "target": r["target_count"],
         "sent": r["stats_sent"],
         "failed": r["stats_failed"],
@@ -346,7 +351,7 @@ def logs(cid: int, status: str = "", before: int = 0, size: int = 60) -> Dict[st
         w += " AND l.id<?"
         a.append(before)
     rows = db.q(
-        f"SELECT l.id, l.status, l.error_message, l.attempts, l.sent_at, l.not_before, l.sender_account_id sid, COALESCE(c.email,'(đã xóa khỏi kho)') email, COALESCE(c.send_count,0) times, "
+        f"SELECT l.id, l.status, l.error_message, l.attempts, l.sent_at, l.not_before, l.sender_account_id sid, COALESCE(c.email,'(đã xóa khỏi kho)') email, COALESCE(c.send_count,0) times, COALESCE(c.name,'') name, (SELECT u.picture FROM users u WHERE u.email=c.email AND u.email<>'' LIMIT 1) pic, "
         "(SELECT b.id FROM box_threads b WHERE b.contact_id=l.contact_id AND +b.campaign_id=l.campaign_id AND b.got>0 AND b.trash=0 ORDER BY b.last_at DESC LIMIT 1) mail FROM campaign_logs l "
         f"LEFT JOIN contacts c ON c.id=l.contact_id WHERE l.id IN (SELECT l.id FROM campaign_logs l WHERE {w} ORDER BY l.id DESC LIMIT ?) ORDER BY l.id DESC",
         (*a, min(200, max(10, size))),
@@ -549,9 +554,10 @@ async def _send_one(camp: Dict[str, Any], tpl: Dict[str, Any], s: Dict[str, Any]
     if not c["unsub_token"]:
         c["unsub_token"] = schema.new_token()
         db.ex("UPDATE contacts SET unsub_token=? WHERE id=?", (c["unsub_token"], ct))
-    m = render.render(tpl, render.values(c, c["org_name"], {}))
+    m = render.render(tpl, render.values(c, c["org_name"], {}, s["from_name"]), cid)
+    files = await asyncio.to_thread(letter.attachments, m["files"]) if m["files"] else []
     try:
-        mid = await asyncio.to_thread(senders.smtp_send, s, c["email"], m["subject"], m["html"], m["text"], render.unsub_url(c["unsub_token"]))
+        mid = await asyncio.to_thread(senders.smtp_send, s, c["email"], m["subject"], m["html"], m["text"], render.unsub_url(c["unsub_token"]), *([files] if files else []))
     except senders.SendError as e:
         _on_fail(s, lg, cid, e)
         return False
@@ -566,6 +572,12 @@ async def _send_one(camp: Dict[str, Any], tpl: Dict[str, Any], s: Dict[str, Any]
             "UPDATE sender_accounts SET sent_today=sent_today+1, quota_day=?, last_used_at=?, fail_streak=0, last_error=CASE WHEN status='active' THEN '' ELSE last_error END WHERE id=?",
             (senders.today(), t, s["id"]),
         )
+    try:  # thư đã đi rồi: ghi vào Hộp thư lỗi thì bỏ qua, lần đọc mục Đã gửi sẽ bù
+        from app.services.marketing import mailbox
+
+        await asyncio.to_thread(mailbox.log_sent, s, c, camp, m, mid, files, t)
+    except Exception as e:
+        db.audit("system", "mailbox.log_sent", str(lid), str(e)[:160])
     return True
 
 
@@ -575,6 +587,9 @@ def _on_fail(s: Dict[str, Any], lg: Dict[str, Any], cid: int, e: "senders.SendEr
     if k == "auth":
         senders.mark_error(sid, e)
         _release_log(lid)  # lỗi của tài khoản gửi, không tính lần thử của email
+    elif k == "busy":
+        senders.rest(sid, e)
+        _release_log(lid)
     elif k == "quota":
         db.ex("UPDATE sender_accounts SET rest_until=?, last_error=? WHERE id=?", (db.now() + 86400, e.msg, sid))  # Google mở lại trong vòng 24 giờ
         _release_log(lid)

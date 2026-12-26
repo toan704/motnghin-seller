@@ -12,7 +12,7 @@ import server
 from app.core import database as db
 from app.core import security
 from app.core.errors import BizError
-from app.services.marketing import design, inbox, oauth, pool, queue, render, schema, senders
+from app.services.marketing import design, inbox, letter, letters, mailbox, oauth, pool, queue, render, schema, senders
 
 B = "/api/admin/marketing"
 PW = "abcd efgh ijkl mnop"
@@ -22,11 +22,11 @@ PW = "abcd efgh ijkl mnop"
 def mk(client, monkeypatch):  # noqa: F811
     security.limiter.hits.clear()
     schema.ensure()
-    for t in ("campaign_logs", "campaigns", "contacts", "sender_accounts", "import_logs", "email_lots"):
+    for t in ("campaign_logs", "campaigns", "contacts", "sender_accounts", "import_logs", "email_lots", "contact_gone", "box_threads", "box_msgs"):
         db.ex(f"DELETE FROM {t}")
     queue._next.clear()
     senders.set_warmup(True)
-    db.ex("UPDATE marketing_settings SET hour_from=0, hour_to=24, rate=40, gap_days=7, skip_same=1 WHERE id=1")
+    db.ex("UPDATE marketing_settings SET hour_from=0, hour_to=24, rate=40, daily_max=500, max_gmails=0 WHERE id=1")
     senders._hist["t"] = 0
     monkeypatch.setattr(inbox, "fetch", lambda row, since: ([], []))
     sent, fail = [], {}
@@ -39,6 +39,7 @@ def mk(client, monkeypatch):  # noqa: F811
         sent.append({"by": row["label"], "to": to, "subject": subject, "html": html, "unsub": unsub})
 
     monkeypatch.setattr(senders, "smtp_send", fake)
+    monkeypatch.setattr(mailbox, "probe", lambda row: "")
     monkeypatch.setattr(senders, "probe", lambda row: fail.get("probe:" + row["label"]))
     c = TestClient(server.app)
     assert c.post("/api/auth/login", json={"username": "admin", "password": "admin123"}).status_code == 200
@@ -170,7 +171,7 @@ def test_run_sends_each_email_once(mk):
     assert r2["target"] == 15  # kho còn bao nhiêu lấy bấy nhiêu
     _work()
     assert len({x["to"] for x in sent}) == len(sent) == 25
-    assert _start(c, 1, 400)["error"].startswith("Không còn email")
+    assert _start(c, 1, 409)["code"] == "again"
 
 
 def test_run_needs_gmail_and_count(mk):
@@ -306,10 +307,12 @@ def test_paste_and_send(mk):
     assert c.get(B + "/contacts?lot=u:admin").json()["total"] == 3 and c.get(B + "/contacts?lot=u:khac").json()["total"] == 0
     _work()
     assert sorted(x["to"] for x in sent) == ["a0@x.vn", "moi1@y.vn", "moi2@y.vn"]
-    # dán lại đúng danh sách đó: không gửi trùng, không tạo lô rác
+    # dán lại đúng danh sách đó: không tự gửi trùng, không tạo lô rác, muốn gửi lại thì phải nói rõ
     n = len(c.get(B + "/lots").json()["lots"])
-    assert c.post(B + "/runs/check", json=q).json()["ready"] == 0
-    assert "Không còn" in c.post(B + "/runs", json=q).json()["error"] and len(c.get(B + "/lots").json()["lots"]) == n
+    k = c.post(B + "/runs/check", json=q).json()
+    assert (k["ready"], k["fresh"], k["again"]) == (0, 0, 3) and c.post(B + "/runs/check", json={**q, "resend": True}).json()["ready"] == 3
+    x = c.post(B + "/runs", json=q)
+    assert x.status_code == 409 and x.json()["code"] == "again" and len(c.get(B + "/lots").json()["lots"]) == n
     # thêm vào lô đã có chỉ gửi đúng người vừa dán
     r = c.post(B + "/runs", json={"template_id": T[0]["id"], "text": "moi3@y.vn", "lot": "danh sách của a"}).json()["run"]
     assert r["target"] == 1
@@ -324,7 +327,7 @@ def test_send_ticked_rows_and_old_run(mk):
     r = c.post(B + "/runs", json={"template_id": T[0]["id"], "pick": {"ids": ids}}).json()["run"]
     assert r["target"] == 2
     _work()
-    q = {"template_id": T[1]["id"], "gap_days": 0, "pick": {"run": r["id"]}}
+    q = {"template_id": T[1]["id"], "resend": True, "pick": {"run": r["id"]}}
     assert c.post(B + "/runs/check", json=q).json()["ready"] == 2
     assert c.post(B + "/runs", json=q).json()["run"]["target"] == 2
     assert c.post(B + "/runs/check", json={"template_id": T[0]["id"], "pick": {"all": True, "tab": "never", "q": "a"}}).json()["ready"] == 3
@@ -336,11 +339,11 @@ def test_shared_settings(mk):
     _add(c, 4)
     _gmail()
     r = _start(c, 2)
-    s = c.put(B + "/settings", json={"hour_from": 8, "hour_to": 17, "rate": 20, "gap_days": 30, "warmup": False}).json()["set"]
-    assert (s["hour_from"], s["hour_to"], s["rate"], s["gap_days"], s["skip_same"], s["warmup"]) == (8, 17, 20, 30, 1, 0)
+    s = c.put(B + "/settings", json={"hour_from": 8, "hour_to": 17, "rate": 20, "daily_max": 60, "max_gmails": 3, "warmup": False}).json()["set"]
+    assert (s["hour_from"], s["hour_to"], s["rate"], s["daily_max"], s["max_gmails"], s["warmup"]) == (8, 17, 20, 60, 3, 0)
     assert queue.detail(r["id"])["hours"] == [8, 17] and queue.detail(r["id"])["rate"] == 20, "đợt đang chạy theo ngay cài đặt mới"
     n = _start(c, 1)
-    assert n["hours"] == [8, 17] and n["rate"] == 20 and n["set"]["gap"] == 30
+    assert n["hours"] == [8, 17] and n["rate"] == 20
     assert c.put(B + "/settings", json={"hour_from": 9, "hour_to": 8}).status_code == 400
     k = c.post(B + "/runs/check", json={"template_id": 1}).json()
     h = time.localtime().tm_hour
@@ -412,12 +415,9 @@ def test_groups_and_times(mk):
     k = c.get(B + "/overview").json()
     assert (k["never"], k["sent"], k["times"]) == (2, 4, {"0": 2, "1": 4, "2": 0, "3": 0})
     T = render.templates()
-    q = {"count": 9, "template_id": T[0]["id"], "times": [0, 1]}
-    p = c.post(B + "/runs/check", json=q).json()
-    assert (p["group"], p["recent"], p["same"], p["ready"], p["take"]) == (6, 4, 0, 2, 2)  # vừa gửi xong nên phải đủ ngày nghỉ
-    p = c.post(B + "/runs/check", json={**q, "gap_days": 0}).json()
-    assert (p["recent"], p["same"], p["ready"]) == (0, 4, 2)  # đã nhận chính mẫu này
-    q = {"times": [1], "gap_days": 0, "template_id": T[1]["id"]}
+    p = c.post(B + "/runs/check", json={"count": 9, "template_id": T[0]["id"]}).json()
+    assert (p["fresh"], p["again"], p["ready"], p["take"]) == (2, 4, 2, 2)  # mặc định chỉ người mới
+    q = {"times": [1], "template_id": T[1]["id"]}
     r = _start(c, 3, **q)
     assert r["target"] == 3 and c.get(B + "/contacts?tab=wait").json()["total"] == 3
     _work()
@@ -427,7 +427,7 @@ def test_groups_and_times(mk):
     assert len(x) == 3 and x[0]["send_count"] == 2 and x[0]["template"] == T[1]["name"]
     h = c.get(f"{B}/contacts/{x[0]['id']}/history").json()["rows"]
     assert [y["name"] for y in h] == [T[1]["name"], T[0]["name"]] and h[0]["sender"] == "s1@gmail.com"
-    assert "Không còn" in _start(c, 1, 400, times=[3])["error"] and _start(c, 1, 400, times=[])["error"]
+    assert "đã nhận thư" in _start(c, 1, 409, times=[3])["error"] and _start(c, 1, 400, times=[])["error"]
     csv = c.get(B + "/contacts/export?tab=sent&times=2").content.decode("utf-8-sig").splitlines()
     assert len(csv) == 4 and csv[0].startswith("Email,Tên,Lô,Tình trạng,Số lần gửi")
 
@@ -463,6 +463,31 @@ def test_warmup_and_google_limit(mk):
         senders.save({"daily_quota": 501}, i)
     queue._on_fail(senders.get(i), {"id": 0, "contact_id": 0, "attempts": 0}, 0, senders.SendError("quota", "Hết hạn mức"))
     assert not senders.usable(senders.live()[0]) and senders.listing()[0]["rest_until"] > db.now()
+
+
+def test_daily_max_and_bench(mk):
+    """Trần chung mỗi ngày và số Gmail gửi cùng lúc; Gmail dự phòng tự vào thay khi Gmail phía trước hỏng."""
+    a, b, _ = _gmail("s1"), _gmail("s2"), _gmail("s3")
+    senders.set_warmup(False)
+    db.ex("UPDATE marketing_settings SET daily_max=100, max_gmails=2 WHERE id=1")
+    assert [(x["cap"], bool(x.get("bench"))) for x in senders.live()] == [(100, False), (100, False), (0, True)]
+    assert [senders.per_day(x) for x in senders.live()] == [100, 100, 0]
+    senders.mark_error(a, senders.SendError("auth", "sai"))
+    assert [x["cap"] for x in senders.live()][1:] == [100, 100]
+    senders.mark_error(b, senders.SendError("busy", "tạm giữ"))
+    x = senders.get(b)
+    assert x["status"] == "active" and x["rest_until"] > db.now() + 600, "Google giữ tạm thì nghỉ, không coi là hỏng"
+
+
+def test_deleted_contact_not_sent_twice(mk):
+    c, sent, _ = mk
+    _add(c, 2)
+    _gmail()
+    _start(c, 2)
+    _work()
+    c.post(B + "/contacts/delete", json={"all": True, "tab": "all"})
+    _add(c, 3)
+    assert c.post(B + "/runs/check", json={"template_id": 1}).json()["fresh"] == 1, "xóa rồi nhập lại vẫn nhớ đã gửi"
 
 
 def test_guard_stops_bad_list(mk):
@@ -557,7 +582,7 @@ def test_template_bill(mk):
     m = render.render(render.template(t["id"]), render.values(None, "", {}))
     assert "Canva & Pro: 5.000đ" in m["text"] and "Xem thêm tại: http" in m["text"] and "{{" not in m["text"]
     P = "/templates"
-    assert "{{ten}}" in c.post(B + P, json={"subject": "s", "data": {"body": "Chào {{ten}}"}}).json()["error"]
+    assert "{{la}}" in c.post(B + P, json={"subject": "s", "data": {"body": "Chào {{la}}"}}).json()["error"]
     assert c.post(B + P, json={"subject": "s", "data": {}}).status_code == 400
     assert c.post(B + P, json={"subject": "s", "data": {"title": "x", "btn": "a", "url": "javascript:alert(1)"}}).status_code == 400
     x = {"subject": "Thử", "data": d, "to": "toi@x.vn"}
@@ -593,7 +618,7 @@ def test_parse_gmail_lines():
         "b@gmail.com\tmatkhau9\tkp2@x.vn\t+84 912 345 678\n"
         "c@gmail.com abcd efgh ijkl mnop Shop hai\nd@gmail.com 0988777666"
     )
-    assert p[0] == {"email": "a@gmail.com", "pw": "Mk@123", "password": "abcd efgh ijkl mnop", "remail": "kp@x.vn", "rphone": "0912345678", "label": "Kho 1"}
+    assert p[0] == {"email": "a@gmail.com", "pw": "Mk@123", "password": "abcd efgh ijkl mnop", "remail": "kp@x.vn", "totp": "", "rphone": "0912345678", "label": "Kho 1"}
     assert (p[1]["pw"], p[1]["remail"], p[1]["rphone"], p[1]["password"]) == ("matkhau9", "kp2@x.vn", "+84 912 345 678", "")
     assert (p[2]["password"], p[2]["pw"], p[2]["label"]) == ("abcd efgh ijkl mnop", "", "Shop hai")
     assert p[3]["pw"] == "0988777666"  # ô đầu sau Gmail là mật khẩu, kể cả khi giống số điện thoại
@@ -628,7 +653,7 @@ def test_gmail_vault(mk):
             pytest.importorskip("openpyxl")
         f = c.get(f"{S}/export?kind={kind}").content
         back = c.post(S + "/parse", json={"filename": "k." + kind, "data_b64": base64.b64encode(f).decode()}).json()["rows"]
-        assert back[0] == {"email": "a@gmail.com", "pw": "BiMat#1", "password": "", "remail": "kp@x.vn", "rphone": "0912345678", "label": "Kho 1"} and back[1]["password"] == PW
+        assert back[0] == {"email": "a@gmail.com", "pw": "BiMat#1", "password": "", "totp": "", "remail": "kp@x.vn", "rphone": "0912345678", "label": "Kho 1"} and back[1]["password"] == PW
     assert db.one("SELECT 1 FROM audit WHERE action='marketing.sender_export'") and "BiMat" not in str(db.q("SELECT * FROM audit"))
     assert c.put(f"{S}/{a['id']}", json={"status": "active"}).status_code == 400
     # nhập lại cùng Gmail: chỉ điền thêm ô mới, ô trống giữ nguyên
@@ -645,6 +670,79 @@ def test_gmail_vault(mk):
     assert c.post(S + "/bulk", json={"ids": ids, "action": "delete"}).json()["changed"] == 2 and not c.get(S).json()["items"]
 
 
+def test_totp():
+    assert senders.totp_key("abcd 2345 abcd 2345") == "ABCD2345ABCD2345" and senders.totp_key("otpauth://totp/a?secret=ABCD2345ABCD2345&issuer=G") == "ABCD2345ABCD2345" and senders.totp_key("") == ""
+    with pytest.raises(BizError):
+        senders.totp_key("123")
+    K = "abcd 2345 efgh 2345 ijkl 2345 mnop 2345"
+    row = {"vault_enc": security.seal('{"pw": "matkhau + 2fa: %s"}' % K)}
+    v = senders._vault(row)
+    assert v["pw"].startswith("matkhau") and v["totp"] == K.replace(" ", "").upper(), "mã 2FA nằm chung ô mật khẩu tự tách ra"
+    p = senders.parse(f"a@gmail.com|Mk@1|abcd efgh ijkl mnop|{K.upper()}|kp@x.vn")
+    assert (p[0]["pw"], p[0]["password"], p[0]["totp"], p[0]["remail"]) == ("Mk@1", "abcd efgh ijkl mnop", K.upper(), "kp@x.vn")
+
+
+def test_check_covers_reading(mk, monkeypatch):
+    """Nút Kiểm tra thử cả gửi lẫn đọc: gửi được mà đọc hỏng vẫn báo hỏng, tốt thì xóa luôn cảnh báo cũ."""
+    monkeypatch.undo()
+    i = _gmail()
+    mailbox.ensure()
+    db.ex("INSERT OR REPLACE INTO box_sync(acc_id, error, fails) VALUES(?,'lỗi cũ',9)", (i,))
+    assert senders.listing()[0]["read_error"] == "lỗi cũ"
+    monkeypatch.setattr(senders, "probe", lambda row: None)
+
+    class Ok:
+        def select(self, *a, **k):
+            return "OK", [b"1"]
+
+        def logout(self):
+            pass
+
+    def bad(row):
+        raise OSError("timed out")
+
+    monkeypatch.setattr(mailbox, "_imap", bad)
+    assert not senders.test(i)["ok"] and senders.listing()[0]["read_error"] == mailbox.RETRY
+    monkeypatch.setattr(mailbox, "_imap", lambda row: Ok())
+    assert senders.test(i) == {"ok": True, "error": ""} and senders.listing()[0]["read_error"] == ""
+    for n in range(3):  # mạng chập chờn: lần thứ ba mới báo
+        mailbox.note(i, OSError("timed out"))
+        assert bool(senders.listing()[0]["read_error"]) == (n == 2)
+    db.ex("DELETE FROM box_sync")
+
+
+def test_letters(mk, monkeypatch):
+    c, sent, _ = mk
+    monkeypatch.setattr(letter, "prices", lambda: [{"sku": "CAPCUT7D", "name": "CapCut Pro 7 ngày", "price": "12.000đ"}])
+    T = [t for t in render.templates() if t["data"].get("style") == "letter"]
+    assert len(T) >= len(letters.LETTERS) and len({t["group"] for t in T}) >= 5
+    for t in T:
+        assert "{{" not in t["html"] and "Báo giá" not in t["html"] and "<img" not in t["html"] and t["html"].count("Hủy nhận thư") == 1, t["name"]
+        assert not design.review(t["subject"], t["data"]), t["name"]
+        assert "cùng trường" not in t["html"], "không nhận vơ là người quen"
+    i = c.post(B + "/templates", json={"name": "A", "subject": "{{ten}} ơi, gói 7 ngày {{gia:CAPCUT-7D}}", "data": {"style": "letter", "html": '<p onclick="x()" style="color:red;position:fixed">Chào {{ten}}, giá {{gia:CAPCUT-7D}}<script>alert(1)</script></p><img src="x" onerror="y"><a href="javascript:a">b</a><p>{{nguoi_gui}}</p>'}}).json()["item"]
+    h = i["data"]["html"]
+    assert not any(x in h for x in ("onclick", "script", "position", "onerror", "javascript", "<img")) and "color:red" in h
+    f = c.post(B + "/templates/files", json={"name": "bang gia.pdf", "data": base64.b64encode(b"%PDF").decode()}).json()["file"]
+    assert c.post(B + "/templates/files", json={"name": "a.exe", "data": "YQ=="}).status_code == 400
+    c.put(f"{B}/templates/{i['id']}", json={"name": "A", "subject": i["subject"], "data": {**i["data"], "files": [f]}})
+    c.post(B + "/contacts/import", json={"text": "Nguyễn Văn An, an@x.vn\nb@x.vn"})
+    db.ex("UPDATE contacts SET name='Nguyễn Văn An' WHERE email='an@x.vn'")
+    g = _gmail()
+    senders.save({"from_name": "Minh"}, g)
+    got = []
+    monkeypatch.setattr(senders, "smtp_send", lambda row, to, subject, html, text, unsub, extra=(): got.append((to, subject, html, text, [x["name"] for x in extra])) or f"<l-{to}>")
+    _start(c, 2, template_id=i["id"])
+    _work()
+    x = {g[0]: g for g in got}
+    assert x["an@x.vn"][1] == "An ơi, gói 7 ngày 12.000đ" and "Chào bạn, giá 12.000đ" in x["b@x.vn"][2] and "Minh" in x["an@x.vn"][2] and x["an@x.vn"][4] == ["bang gia.pdf"]
+    assert "unsub/" in x["an@x.vn"][3]
+    r = c.get("/api/admin/mailbox/threads?f=sent").json()["rows"]
+    assert {t["peer"] for t in r} == {"an@x.vn", "b@x.vn"}, "thư đợt gửi có ngay trong mục Đã gửi"
+    m = c.get(f"/api/admin/mailbox/threads/{r[0]['id']}").json()["msgs"][0]
+    assert m["self"] and "unsub/" not in m["html"] + m["text"] and m["files"][0]["name"] == "bang gia.pdf"
+
+
 def test_stored_gmail_does_not_send(mk):
     c, _, _ = mk
     _add(c, 1)
@@ -658,7 +756,7 @@ def test_upgrade_old_templates():
     i = db.ex("INSERT INTO email_templates(name, subject, body_html, body_text, data, updated_at) VALUES('Cũ','Tiêu đề',?,'','',1)", (old,))
     schema._done["path"] = ""
     t = next(x for x in render.templates() if x["id"] == i)
-    assert t["name"] == "Cũ" and [b.get("text") for b in t["data"]["blocks"][1:3]] == ["Tiêu đề", "Chào bạn,\n\nTự sửa rồi"]
+    assert t["name"] == "Cũ" and [b.get("text") for b in t["data"]["blocks"][1:3]] == ["Tiêu đề", "Chào bạn,\n\nTự sửa rồi"]  # chưa mất chữ nào
     db.ex("DELETE FROM email_templates WHERE id=?", (i,))
 
 
@@ -667,6 +765,7 @@ def test_classify():
 
     k = lambda e: senders.classify(e).kind  # noqa: E731
     assert k(smtplib.SMTPAuthenticationError(535, b"5.7.8")) == "auth"
+    assert k(smtplib.SMTPAuthenticationError(454, b"4.7.0 Too many login attempts")) == "busy", "Google giữ tạm không phải sai mật khẩu"
     assert k(smtplib.SMTPRecipientsRefused({"a": (550, b"5.1.1 user unknown")})) == "recipient"
     assert k(smtplib.SMTPDataError(550, b"5.4.5 Daily user sending limit exceeded")) == "quota"
     assert k(smtplib.SMTPServerDisconnected("x")) == "conn"

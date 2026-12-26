@@ -26,7 +26,7 @@
   const run = async (p, msg) => { try { D = await p; at = Date.now(); no = D.round.end ? D.round.no : 0; draw(); if (msg) toast(msg); return D; } catch (e) { toast(e.message, 1); if (e.code === 'changed') bookLoad(); return null; } };
   window.bookLoad = async () => { await teamNeed(); return run(API.get('/api/admin/team/book' + (no ? '?no=' + no : ''))); };
   window.bookMount = () => { pick(); if (Date.now() - at > 3000) bookLoad(); };
-  window.bookGo = n => { no = n; bookLoad(); const m = $id('bizMain'); if (m) m.scrollTop = 0; };
+  window.bookGo = n => { no = n; bookLoad(); const m = $id('tmMain'); if (m) m.scrollTop = 0; };
   window.bookKind = k => { kind = k; clear(); who = ''; draw(); };
   window.bookAdd = async () => {
     const a = parseN($id('bkA').value), n = $id('bkN').value.trim(), miss = (t, i) => { toast(t, 1); const e = $id(i); (e.querySelector && e.querySelector('button') || e).focus(); };

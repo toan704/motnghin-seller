@@ -547,6 +547,7 @@ function initDD() {
   ddInit('pSort', [{ value: 'sold', label: 'Bán chạy' }, { value: 'name', label: 'Tên A–Z' }, { value: 'm', label: 'Biên cao' }, { value: 'pa', label: 'Giá thấp' }, { value: 'pd', label: 'Giá cao' }, { value: 'stk', label: 'Tồn thấp' }], 'sold', po); DD.pSort.filter = false; ddRender('pSort');
   ddInit('uGrp', [{ value: '', label: 'Nhóm' }, ...GROUPS], '', renderUsers);
   ddInit('uSt', [{ value: '', label: 'Trạng thái' }, { value: 'online', label: 'Đang trực tuyến' }, { value: 'offline', label: 'Ngoại tuyến' }, { value: 'blocked', label: 'Đã khóa' }], '', renderUsers);
+  ddInit('uFr', [{ value: '', label: 'Đến từ' }, { value: 'gmail', label: 'Gmail' }, { value: 'web', label: 'Tự đến' }], '', renderUsers);
   ddInit('uSort', [{ value: 'new', label: 'Mới nhất' }, { value: 'bal', label: 'Số dư cao' }, { value: 'n', label: 'Nhiều đơn' }, { value: 'spent', label: 'Chi tiêu cao' }], 'new', renderUsers); DD.uSort.filter = false; ddRender('uSort');
   ddInit('xMatch', [{ value: '', label: 'Khớp' }, { value: 'order', label: 'Đơn hàng' }, { value: 'wallet', label: 'Ví' }, { value: 'none', label: 'Chưa khớp' }], '', renderTx);
 }

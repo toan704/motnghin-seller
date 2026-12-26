@@ -182,30 +182,26 @@ def scope_sql(o: Dict[str, Any]) -> Tuple[str, tuple]:
 
 
 def target_sql(o: Dict[str, Any]) -> Tuple[str, tuple]:
-    """Điều kiện nhận thư của một lượt: đúng nhóm số lần gửi, đủ ngày nghỉ, chưa nhận chính mẫu này."""
+    """Điều kiện nhận thư của một lượt: còn nhận thư, không nằm trong đợt khác, đúng nhóm số lần đã gửi."""
     w = f"c.status NOT IN {_SUP} AND c.locked_by_campaign_id IS NULL AND {times_sql(o['times'])}"
     lw, la = scope_sql(o)
-    w += lw
-    a: List[Any] = [*la]
-    if o["gap_days"]:
-        w += " AND (c.send_count=0 OR COALESCE(c.last_sent_at,0)<=?)"
-        a.append(db.now() - o["gap_days"] * 86400)
-    if o["skip_same"]:
-        w += " AND NOT (c.send_count>0 AND EXISTS (SELECT 1 FROM campaign_logs l JOIN campaigns k ON k.id=l.campaign_id WHERE l.contact_id=c.id AND l.status='sent' AND k.template_id=?))"
-        a.append(o["template_id"])
-    return w, tuple(a)
+    return w + lw, tuple(la)
 
 
 def target_count(o: Dict[str, Any]) -> Dict[str, int]:
-    """Từ nhóm đã chọn, còn lại bao nhiêu sau mỗi bước lọc."""
-    n = lambda x: db.one("SELECT COUNT(*) n FROM contacts c WHERE " + (q := target_sql(x))[0], q[1])["n"]  # noqa: E731
-    grp = n({**o, "gap_days": 0, "skip_same": False})
-    rest = n({**o, "skip_same": False}) if o["gap_days"] else grp
-    ok = n(o) if o["skip_same"] else rest
+    """Danh sách đã chọn có bao nhiêu người mới, bao nhiêu người đã từng nhận thư, bao nhiêu người không gửi được."""
     lw, la = scope_sql(o)
-    x = db.one(f"SELECT COUNT(*) n, COALESCE(SUM(c.status IN {_SUP}),0) bad, COALESCE(SUM(c.status NOT IN {_SUP} AND c.locked_by_campaign_id IS NOT NULL),0) busy FROM contacts c WHERE 1=1{lw}", la)
+    free = f"c.status NOT IN {_SUP} AND c.locked_by_campaign_id IS NULL"
+    x = db.one(
+        f"SELECT COUNT(*) n, COALESCE(SUM({free} AND c.send_count=0),0) fresh, COALESCE(SUM({free} AND c.send_count>0),0) again, COALESCE(SUM({free} AND {times_sql(o['times'])}),0) ok, "
+        f"COALESCE(SUM(c.status IN {_SUP}),0) bad, COALESCE(SUM(c.status NOT IN {_SUP} AND c.locked_by_campaign_id IS NOT NULL),0) busy FROM contacts c WHERE 1=1{lw}",
+        la,
+    )
     new = len(o["emails"]) - x["n"] if o.get("emails") is not None else 0  # chưa có trong kho thì chắc chắn gửi được
-    return {"group": grp + new, "recent": grp - rest, "same": rest - ok, "ready": ok + new, "bad": x["bad"], "busy": x["busy"]}
+    old = [r["n"] for r in db.q("SELECT n FROM contact_gone WHERE email IN (SELECT value FROM json_each(?)) AND email NOT IN (SELECT email FROM contacts)", (json.dumps(o["emails"]),))] if new else []  # đã xóa khỏi kho nhưng từng nhận thư
+    new -= len(old)
+    back = sum(min(n, 3) in o["times"] for n in old)
+    return {"fresh": x["fresh"] + new, "again": x["again"] + len(old), "ready": x["ok"] + back + (new if 0 in o["times"] else 0), "bad": x["bad"], "busy": x["busy"]}
 
 
 def pick_for(c, campaign_id: int, o: Dict[str, Any], n: int) -> List[int]:

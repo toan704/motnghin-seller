@@ -11,7 +11,7 @@ SH = pathlib.Path(sys.argv[sys.argv.index('--shots') + 1]) if '--shots' in sys.a
 if SH: SH.mkdir(parents=True, exist_ok=True)
 A = [('dash', "go('admin','dash')", ''), ('bizov', Z, "pickRange('30d');bizView('ov')"), ('bizprod', Z, "bizView('prod')"), ('bizuser', Z, "bizView('user')"), ('bizsup', Z, "bizView('sup')"), ('bizcash', Z, "bizView('cash')"),
      ('orders', "go('admin','orders')", "pickRange('30d')"), ('tx', "go('admin','tx')", ''), ('users', "go('admin','users')", ''), ('sup', "go('admin','sup')", "document.querySelectorAll('#spListA .sp-i')[1]?.click()"), ('products', "go('admin','products')", ''), ('ds-nguon', "go('admin','products')", "document.querySelector('#adm-products .cp-cb').click()"), ('ds-khach', "go('admin','orders')", "document.querySelector('#adm-orders .c-dd-btn').click()"), ('cfg', "go('admin','cfg')", ''), ('notifs', "go('notifs')", ''),
-     ('p-src', Z, "bzDrill('sup',SUPS.find(s=>s.name=='Kho Sao Mai').id)"), ('p-wal', Z, 'srcWallets()'), ('p-user', Z, f"bzDrill('user',{U})"), ('p-info', "go('admin','users')", f"userInfo({U})"),
+     ('p-src', Z, "bzDrill('sup',(SUPS.find(s=>s.name=='Kho Sao Mai')||SUPS[1]).id)"), ('p-wal', Z, 'srcWallets()'), ('p-user', Z, f"bzDrill('user',{U})"), ('p-info', "go('admin','users')", f"userInfo({U})"),
      ('p-order', "go('admin','orders')", "openOrder((await API.get('/api/admin/orders?from=0&to=1999999999&size=200')).rows.sort((a,b)=>b.qty-a.qty)[0].code,true)")]
 C = [('shop', "go('shop')", ''), ('history', "go('history')", ''), ('support', "go('support')", "document.querySelectorAll('.sp-l .sp-i')[0]?.click()"), ('topup', "go('topup')", ''), ('api', "go('api')", "apiTo('order')"), ('account', "go('account')", '')]
 JS = r"""() => { const out = []; for (const m of document.querySelectorAll('.cp-pop.open, .c-dd.open .c-dd-menu')) { const M = m.getBoundingClientRect(), q = m.querySelector('input'); if (q && q.offsetWidth && q.parentElement.offsetHeight < 30) out.push('CAT ô tìm trong danh sách chọn bị ép'); for (const s of m.querySelectorAll('.cp-mi, .c-dd-item')) { const r = document.createRange(); r.selectNodeContents(s); if (s.offsetWidth && r.getBoundingClientRect().right > M.right - 4 && ![...s.querySelectorAll('*')].some(x => getComputedStyle(x).textOverflow === 'ellipsis')) { out.push('CAT mục dài ' + s.innerText.slice(0, 30)); break; } } }
@@ -29,7 +29,7 @@ JS = r"""() => { const out = []; for (const m of document.querySelectorAll('.cp-
 bad = n = 0
 with sync_playwright() as p:
     st = {}
-    for r, u, q in (('a', 'admin', 'admin123'), ('c', 'thu_nhieudon', 'Test1234!')):
+    for r, u, q in (('a', 'admin', 'admin123'), ('c', os.environ.get('CUS','thu_tatca'), 'Test1234!')):
         x = p.request.new_context(base_url=B); x.post('/api/auth/login', data={'username': u, 'password': q}); st[r] = x.storage_state()
     br = p.chromium.launch()
     for w, h in ((1700, 920), (1366, 768), (820, 1180), (393, 852)):

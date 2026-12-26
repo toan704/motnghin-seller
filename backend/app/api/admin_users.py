@@ -1,14 +1,16 @@
 import json
 import secrets
+from typing import Any, Dict
 
 from fastapi import APIRouter, Request
 
 from app.api.account import user_stats
 from app.api.deps import body, day_range_opt, need_admin, to_int
+from app.core import config, security
 from app.core import database as db
-from app.core import security
 from app.core.errors import BizError
 from app.core.events import bus
+from app.services import origin, share
 from app.services.notify import notify
 from app.services.wallet import bonus_pct
 
@@ -18,6 +20,7 @@ router = APIRouter()
 @router.get("/api/admin/users")
 async def adm_users(r: Request):
     need_admin(r)
+    origin.ensure()
     a, b = day_range_opt(r)
     rows = db.q(
         "WITH o AS (SELECT user_id,\n"
@@ -29,9 +32,9 @@ async def adm_users(r: Request):
         "  SUM(CASE WHEN kind='topup' AND created_at BETWEEN ? AND ? THEN amount ELSE 0 END) dep,\n"
         "  SUM(CASE WHEN kind='bonus' AND created_at BETWEEN ? AND ? THEN amount ELSE 0 END) bonus\n"
         "  FROM wallet_tx WHERE kind IN ('topup','bonus') GROUP BY user_id)\n"
-        "SELECT u.id, u.username, u.email, u.full_name, u.picture, u.phone, u.role, u.balance, u.blocked, u.war_off, u.note, u.created_at, u.last_seen, u.last_login,\n"
+        "SELECT u.id, u.username, u.email, u.full_name, u.picture, u.phone, u.role, u.balance, u.blocked, u.war_off, u.note, u.created_at, u.last_seen, u.last_login, u.came, k.name came_name,\n"
         "  COALESCE(o.orders,0) orders, COALESCE(o.fails,0) fails, COALESCE(o.spent,0) spent, COALESCE(w.dep,0) dep, COALESCE(w.bonus,0) bonus, o.last_order last_order\n"
-        "FROM users u LEFT JOIN o ON o.user_id=u.id LEFT JOIN w ON w.user_id=u.id ORDER BY u.id DESC",
+        "FROM users u LEFT JOIN o ON o.user_id=u.id LEFT JOIN w ON w.user_id=u.id LEFT JOIN campaigns k ON k.id=u.came_run ORDER BY u.id DESC",
         (a, b) * 5,
     )
     return {"ok": True, "users": rows}
@@ -40,8 +43,9 @@ async def adm_users(r: Request):
 @router.get("/api/admin/users/{uid}")
 async def adm_user(uid: int, r: Request):
     need_admin(r)
+    origin.ensure()
     u = db.one(
-        "SELECT id, username, email, full_name, picture, phone, role, balance, blocked, war_off, note, created_at, last_seen, last_login, last_ip, login_count, pass_changed, pass_plain FROM users WHERE id=?",
+        "SELECT id, username, email, full_name, picture, phone, role, balance, blocked, war_off, note, created_at, last_seen, last_login, last_ip, login_count, pass_changed, pass_plain, came, (SELECT name FROM campaigns WHERE id=came_run) came_name FROM users WHERE id=?",
         (uid,),
     )
     if not u:
@@ -68,19 +72,41 @@ async def adm_user_create(r: Request):
     name = str(d.get("username", "")).strip().lower()
     if len(name) < 3 or db.one("SELECT 1 FROM users WHERE username=?", (name,)):
         raise BizError(400, "Tài khoản trống hoặc đã tồn tại")
-    pw = str(d.get("password") or secrets.token_urlsafe(8))
+    boss = d.get("role") == "admin"
+    pw = str(d.get("password") or "").strip() or secrets.token_urlsafe(8)
+    least = 8 if boss else 6
+    if not least <= len(pw) <= 64:
+        raise BizError(400, f"Mật khẩu {'quản trị ' if boss else ''}từ {least} đến 64 ký tự")
     uid = db.ex(
-        "INSERT INTO users(username, pass_hash, pass_plain, phone, created_at) VALUES(?,?,?,?,?)",
-        (name, security.hash_password(pw), security.seal(pw), str(d.get("phone", ""))[:20], db.now()),
+        "INSERT INTO users(username, pass_hash, pass_plain, phone, role, created_at) VALUES(?,?,?,?,?,?)",
+        (name, security.hash_password(pw), "" if boss else security.seal(pw), str(d.get("phone", ""))[:20], "admin" if boss else "user", db.now()),
     )
-    db.audit(a["username"], "user.create", name)
+    if boss:
+        if d.get("team"):
+            share.member_add(uid)
+        notify("security", f"<b>Thêm quản trị</b>\n{a['username']} tạo tài khoản quản trị {name}")
+    db.audit(a["username"], "admin.add" if boss else "user.create", name)
+    bus.publish("admin", {"what": "users"}, admin_only=True)
     return {"ok": True, "id": uid, "password": pw}
+
+
+def _admin_guard(a: Dict[str, Any], uid: int) -> Dict[str, Any]:
+    """Tài khoản cần sửa. Quản trị không tự khóa hay tự đặt lại mật khẩu của chính mình ở đây, tránh mất đường vào."""
+    u = db.one("SELECT id, username, role FROM users WHERE id=?", (uid,))
+    if not u:
+        raise BizError(404, "Không tìm thấy tài khoản")
+    if u["role"] == "admin" and u["id"] == a["id"]:
+        raise BizError(400, "Đây là tài khoản bạn đang dùng, đổi mật khẩu ở mục Tài khoản")
+    if u["username"] == config.ADMIN_USER.strip().lower():
+        raise BizError(403, "Tài khoản chủ web chỉ chủ tự đổi được")
+    return u
 
 
 @router.put("/api/admin/users/{uid}")
 async def adm_user_put(uid: int, r: Request):
     a = need_admin(r)
     d = await body(r)
+    u = _admin_guard(a, uid) if "blocked" in d else db.one("SELECT role FROM users WHERE id=?", (uid,)) or {}
     sets, args = ([], [])
     for k in ("phone", "note"):
         if k in d:
@@ -95,7 +121,9 @@ async def adm_user_put(uid: int, r: Request):
         if d["blocked"]:
             db.ex("DELETE FROM sessions WHERE user_id=?", (uid,))
     if sets:
-        db.ex(f"UPDATE users SET {', '.join(sets)} WHERE id=? AND role<>'admin'", tuple(args + [uid]))
+        db.ex(f"UPDATE users SET {', '.join(sets)} WHERE id=?", tuple(args + [uid]))
+    if u.get("role") == "admin" and "blocked" in d:
+        notify("security", f"<b>{'Khóa' if d['blocked'] else 'Mở khóa'} quản trị</b>\n{a['username']} với tài khoản {u['username']}")
     db.audit(a["username"], "user.update", str(uid), json.dumps(dict(d.items()), ensure_ascii=False)[:200])
     bus.publish("me", {"what": "profile"}, user_id=uid)
     return {"ok": True}
@@ -128,15 +156,17 @@ async def adm_user_wallet(uid: int, r: Request):
 async def adm_user_reset(uid: int, r: Request):
     a = need_admin(r)
     d = await body(r)
+    u = _admin_guard(a, uid)
+    boss, least = u["role"] == "admin", 8 if u["role"] == "admin" else 6
     pw = str(d.get("password") or "").strip()
-    if pw and (not 6 <= len(pw) <= 64):
-        raise BizError(400, "Mật khẩu từ 6 đến 64 ký tự")
+    if pw and (not least <= len(pw) <= 64):
+        raise BizError(400, f"Mật khẩu từ {least} đến 64 ký tự")
     pw = pw or secrets.token_urlsafe(7)
     db.ex(
-        "UPDATE users SET pass_hash=?, pass_plain=?, pass_changed=? WHERE id=? AND role<>'admin'",
-        (security.hash_password(pw), security.seal(pw), db.now(), uid),
+        "UPDATE users SET pass_hash=?, pass_plain=?, pass_changed=? WHERE id=?",
+        (security.hash_password(pw), "" if boss else security.seal(pw), db.now(), uid),
     )
     db.ex("DELETE FROM sessions WHERE user_id=?", (uid,))
     db.audit(a["username"], "user.reset_password", str(uid))
-    notify("security", f"<b>Đặt lại mật khẩu</b>\n{a['username']} đặt lại cho khách #{uid}")
+    notify("security", f"<b>Đặt lại mật khẩu</b>\n{a['username']} đặt lại cho {u['username']}")
     return {"ok": True, "password": pw}

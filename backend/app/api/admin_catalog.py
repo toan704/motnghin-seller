@@ -15,7 +15,7 @@ from app.core.errors import BizError
 from app.core.events import bus
 from app.core.text import strip_accents
 from app.services import guard, pricing, srcspec
-from app.services.catalog import ROUTES, TRIAL_SKU, can_see, catalog, guess_category, merge_key, pretty_title, route, sellable, show_mode
+from app.services.catalog import ROUTES, TRIAL_SKU, can_see, catalog, guess_category, listed, merge_key, pretty_title, route, sellable, show_mode
 from app.services.supplier_sync import LIVE, sync_supplier
 
 router = APIRouter()
@@ -102,7 +102,8 @@ def _row(r: Dict[str, Any], p: Dict[str, Any], t: int) -> Dict[str, Any]:
         ),
         "sold": int(r.get("sold") or 0),
         "trial": int(str(r["sku"]).startswith(TRIAL_SKU)),
-        "seen": int(sellable(r) and can_see(r, None)),
+        "seen": int(listed(r) and can_see(r, None)),
+        "soon": int(listed(r) and not sellable(r)),
         "risk": sum(1 for s in r["sources"] if s["enabled"] and s["present"] and s["sup_enabled"] and s["guard"]["fl"]),
         "trust": act["trust"] if act else None,
         "loss": 1 if act is None and any(_reason(s, price) == "loss" for s in r["sources"]) else 0,

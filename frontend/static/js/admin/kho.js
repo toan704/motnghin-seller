@@ -98,6 +98,12 @@
   function tabs() {
     $('#khTabs').innerHTML = TABS.filter(t => GRP[K.grp].includes(t[0])).map(([k, l, i]) => { return `<button type="button" role="tab" class="${K.tab === k ? 'on' : ''}" onclick="khTab('${k}')">${ic(i, 14)}<span>${l}</span></button>`; }).join('');
   }
+  window.supOnly = async function (id) {
+    let p; try { p = await API.get(`/api/admin/suppliers/${id}/only`); } catch (e) { toast(e.message, 1); return; }
+    const CP = window.CP, nm = l => l.map(x => `<span data-noi18n>${esc(x)}</span>`).join(', '), sec = (i, c, t, l) => l.length ? `<section class="on-s"><h4 class="${c}">${ic(i, 16)}<span>${t}</span><b class="tnum">${l.length}</b></h4><p>${nm(l)}</p></section>` : '', live = p.drop.filter(x => !x.hid), old = p.drop.length - live.length;
+    const m = CP.modal('mk-md on-m', `${CP.mhdr(`Chỉ giữ <span data-noi18n>${esc(p.keep.name)}</span>`)}<div class="mk-mb">${sec('trash-2', 'bad', 'Xóa nguồn', p.suppliers.map(s => s.name))}${sec('trash-2', 'bad', 'Xóa sản phẩm', live.map(x => x.name))}${sec('unlink', 'wa', 'Gỡ món gắn nhầm', p.wrong.map(x => `${x.title} khỏi ${x.name}`))}${sec('pen-line', 'bl', 'Đổi tên cho gọn', p.rename.map(x => `${x.old} thành ${x.name}`))}${sec('link', 'ok', 'Gắn vào sản phẩm', p.join.map(x => `${x.title} vào ${x.name}`))}${sec('plus', 'ok', 'Tạo sản phẩm mới', p.make.map(x => x.name))}${sec('package', 'wa', 'Thôi lấy hàng ở Kho riêng', p.local)}<p class="mk-h">${old ? `Dọn luôn ${old} sản phẩm đã xóa trước đây. ` : ''}${p.money ? `Các nguồn bị xóa còn ${fmt(p.money)} trong ví. ` : ''}Có bản lưu trước khi xóa.</p></div><div class="cp-mf"><button type="button" class="btn btn-ghost no" data-x>${ic('x', 16)}<span>Hủy</span></button><span class="cp-fill"></span><button type="button" class="btn btn-primary" id="onOk">${ic('check', 16)}<span>Xóa và chỉ giữ nguồn này</span></button></div>`), b = m.q('#onOk');
+    b.onclick = async () => { b.disabled = true; try { const r = await API.post(`/api/admin/suppliers/${id}/only`); m.close(true); toast(`Đã bỏ ${r.suppliers} nguồn và ${r.drop} sản phẩm`); await Promise.all([loadSuppliers(), loadProducts()]); K.sid = id; draw(); refresh(); } catch (e) { b.disabled = false; toast(e.message, 1); } };
+  };
   window.khGroup = function (g) { K.grp = g; if (!GRP[g].includes(K.tab)) K.tab = GRP[g][0]; K.q = ''; K.lim = 80; if (!$('#khRoot')) khMount(); draw(); refresh(); };
   window.khTab = function (k) { K.tab = k; K.grp = GRP.cmp.includes(k) ? 'cmp' : 'led'; K.q = ''; K.lim = 80; draw(); refresh(); if (window.renderRail) renderRail(); };
   window.khCur = () => K.tab; window.KHT = TABS;
@@ -107,7 +113,7 @@
   }
   function actsHtml() {
     const s = SUPS.find(x => x.id === K.sid);
-    return `<div class="kh-ra">${s ? `<span class="kh-on">${sw(s.enabled, `khEnable(${s.id},${s.enabled ? 0 : 1})`, 'Bật nguồn')}</span>` : ''}<span class="c-dd kh-rd" id="cfg_route" data-tip="Khi sản phẩm có nhiều nguồn"></span><button type="button" class="btn kh-b ok" onclick="khAll(true)">${ic('check', 14)}Lấy hết</button><button type="button" class="btn kh-b bad" onclick="khAll(false)">${ic('x', 14)}Bỏ hết</button>${s ? `<button type="button" class="btn kh-b ac" onclick="openSup(${s.id})">${ic('edit', 14)}Sửa</button><button type="button" class="btn kh-b bad" onclick="supDel(${s.id})">${ic('trash-2', 14)}Xóa</button>` : ''}</div>`;
+    return `<div class="kh-ra">${s ? `<span class="kh-on">${sw(s.enabled, `khEnable(${s.id},${s.enabled ? 0 : 1})`, 'Bật nguồn')}</span>` : ''}<span class="c-dd kh-rd" id="cfg_route" data-tip="Khi sản phẩm có nhiều nguồn"></span><button type="button" class="btn kh-b ok" onclick="khAll(true)">${ic('check', 14)}Lấy hết</button><button type="button" class="btn kh-b bad" onclick="khAll(false)">${ic('x', 14)}Bỏ hết</button>${s ? `<button type="button" class="btn kh-b ac" onclick="openSup(${s.id})">${ic('edit', 14)}Sửa</button><button type="button" class="btn kh-b bad" onclick="supOnly(${s.id})">${ic('circle-check', 14)}Chỉ giữ nguồn này</button><button type="button" class="btn kh-b bad" onclick="supDel(${s.id})">${ic('trash-2', 14)}Xóa</button>` : ''}</div>`;
   }
   function paintChips() { const c = $('#khChips'); if (c) { c.innerHTML = ''; c.hidden = true; } }
   const tg = (on, fn, lbl) => `<button type="button" class="kh-tg ${on ? 'on' : ''}" aria-pressed="${!!on}" onclick="${fn}">${lbl}</button>`;

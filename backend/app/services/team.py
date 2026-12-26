@@ -104,7 +104,7 @@ def mark(who: int, day: Any, kind: str, note: str = "") -> None:
             c.execute(ins, (kind, json.dumps([who]), s, s, note.strip()[:60], db.now()))
 
 
-def meet(d: Dict[str, Any]) -> None:
+def meet(d: Dict[str, Any]) -> int:
     _init()
     day, at, note = _day(d.get("day")).isoformat(), str(d.get("at") or "").strip(), str(d.get("note") or "").strip()[:200]
     if at and not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", at):
@@ -120,6 +120,7 @@ def meet(d: Dict[str, Any]) -> None:
     else:
         eid = db.ex("INSERT INTO team_events(kind, who, d1, d2, at, note, created_at) VALUES('meet','[]',?,?,?,?,?)", (day, day, at, note, db.now()))
     _told(db.one("SELECT * FROM team_events WHERE id=?", (eid,)), "Đổi lịch họp" if old else "Lịch họp mới")
+    return 0 if old else eid
 
 
 def meet_del(eid: int) -> None:
@@ -148,7 +149,7 @@ def tasks() -> List[Dict[str, Any]]:
 
 def task_save(d: Dict[str, Any], actor: str) -> int:
     tasks()
-    title = " ".join(str(d.get("title") or "").split())[:200]
+    title = re.sub(r"\n{3,}", "\n\n", "\n".join(x.rstrip() for x in str(d.get("title") or "").replace("\r", "").split("\n"))).strip()[:4000]  # giữ xuống dòng: việc dài viết được nhiều ý
     ok = {m["id"] for m in _all()}
     who = [i for i in d.get("who") or [] if i in ok]
     due = _day(d["due"]).isoformat() if d.get("due") else ""
@@ -166,7 +167,7 @@ def task_save(d: Dict[str, Any], actor: str) -> int:
         tid = db.ex("INSERT INTO team_tasks(title, who, due, by, created_at) VALUES(?,?,?,?,?)", (title, json.dumps(who), due, actor, db.now()))
     new = [i for i in who if not old or i not in json.loads(old["who"])]
     if new:
-        notify("team_new", f"<b>Việc mới</b>\n{title}. Giao cho {_names(new)}{', hạn ' + _dm(due) if due else ''}", people=[m for m in _all() if m["id"] in new])
+        notify("team_new", f"<b>Việc mới từ {actor}</b>\n{title}\n\nGiao cho {_names(new)}{', hạn ' + _dm(due) if due else ''}", subject=f"Việc mới: {title.splitlines()[0][:80]}", people=[m for m in _all() if m["id"] in new])
     return tid
 
 

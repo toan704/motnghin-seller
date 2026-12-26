@@ -40,7 +40,7 @@
   shopList = function () {
     let l = filterRows(SHOP, $('#shopQ')?.value, ['name', 'cat', 'desc']); if (S.plat) l = l.filter(p => pfOf(p).k === S.plat);
     const s = ddVal('shopSort');
-    if (s === 'pa') l.sort((a, b) => a.price - b.price); else if (s === 'pd') l.sort((a, b) => b.price - a.price); else if (s === 'name') l.sort((a, b) => a.name.localeCompare(b.name, 'vi')); else l.sort((a, b) => b.sold - a.sold);
+    if (s === 'pa') l.sort((a, b) => (a.price || 1e15) - (b.price || 1e15)); else if (s === 'pd') l.sort((a, b) => (b.price || -1) - (a.price || -1)); else if (s === 'name') l.sort((a, b) => a.name.localeCompare(b.name, 'vi')); else l.sort((a, b) => b.sold - a.sold);
     return l.filter(p => p.stock > 0).concat(l.filter(p => p.stock <= 0));
   };
   imgOf = function (p) { if (!p.icon && !pfOf(p).d && !imgBy[pfOf(p).k] && p.img) imgBy[pfOf(p).k] = p.img; return `<span class="g-lg">${prodLogo(p, 30)}</span>`; };
@@ -50,7 +50,7 @@
   rowHtml = function (p) {
     if (view() !== 'list') return _row(p);
     const out = p.stock <= 0;
-    return `<button type="button" class="sl-row ${out ? 'out' : ''}" data-id="${p.id}" onclick="openBuy(${p.id})"><span class="sl-lg">${prodLogo(p, 22)}</span><span class="sl-n"><span>${esc(p.name)}</span>${(p.badges || []).length ? `<span class="sl-b">${p.badges.slice(0, 2).map(b => chipHtml(b, 1)).join('')}</span>` : ''}</span>${window.gdMark ? gdMark(p.guides) : ''}<span class="sl-s tnum">${out ? 'Hết hàng' : stockLbl(p.stock)}</span><span class="sl-p tnum">${fmt(p.price)}${p.orig ? `<s>${fmt(p.orig)}</s>` : ''}</span>${out ? '<span class="sl-go off">Hết</span>' : `<span class="sl-go">${ic('shopping-cart', 15)}Mua</span>`}</button>`;
+    return `<button type="button" class="sl-row ${out ? 'out' : ''}" data-id="${p.id}" onclick="openBuy(${p.id})"><span class="sl-lg">${prodLogo(p, 22)}</span><span class="sl-n"><span>${esc(p.name)}</span>${(p.badges || []).length ? `<span class="sl-b">${p.badges.slice(0, 2).map(b => chipHtml(b, 1)).join('')}</span>` : ''}</span>${window.gdMark ? gdMark(p.guides) : ''}<span class="sl-s tnum">${out ? outT(p) : stockLbl(p.stock)}</span><span class="sl-p tnum">${p.price ? fmt(p.price) : ''}${p.orig ? `<s>${fmt(p.orig)}</s>` : ''}</span>${out ? `<span class="sl-go off">${p.soon ? 'Sắp có' : 'Hết'}</span>` : `<span class="sl-go">${ic('shopping-cart', 15)}Mua</span>`}</button>`;
   };
   const top = () => { const m = document.querySelector('#view-shop .shop-main'); if (m) m.scrollTop = 0; window.scrollTo(0, 0); };
 

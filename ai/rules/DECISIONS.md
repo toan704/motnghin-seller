@@ -984,3 +984,23 @@ Trang khách trên PC: bốn nút nằm góc phải trên trang Cửa hàng, có
 - `services/ready.py` chỉ đọc: mật khẩu mặc định, bán lỗ do thưởng nạp, giá theo nguồn rẻ bất thường, ví nguồn thiếu, chưa bảo hành, chưa mô tả, tên viết tắt, ngân hàng, kênh báo, https.
 ## D-257 (25/12) Sau Cloudflare
 - Lấy địa chỉ thật của khách khi yêu cầu tới từ cloudflared trên cùng máy; cookie tự bật Secure khi khách vào bằng https.
+## D-258 (26/12) Marketing: thư viết tay, một lần mỗi người
+- Mẫu thư là thư thường, văn phong thân mật; không khung quảng cáo, không mạo nhận quen biết hay cùng trường, giá lấy từ sản phẩm đang bán. Trình soạn có định dạng, liên kết, ảnh, tệp.
+- Mỗi email chỉ nhận một lần; danh sách toàn người đã nhận thì hỏi trước khi gửi lại (409 `again`). Xóa rồi nhập lại vẫn nhớ. Kiểm: `test_marketing.py`.
+- Mỗi Gmail mặc định 100 thư mỗi ngày, giữ một kết nối cho nhiều thư, bị Google tạm giữ thì nghỉ 15 phút. Gmail lỗi thì cả dòng chữ đỏ; "Kiểm tra" thử cả gửi lẫn đọc.
+- Hộp thư chỉ có Tất cả, Hộp thư đến, Cần phản hồi, Đã gửi. Không gắn sao, lưu trữ, thùng rác. Kiểm: `test_mailbox.py`.
+- Gmail bỏ Đăng nhập Google và Chỉ lưu (thay phần đó của D-249).
+- Bảng: tiêu đề cột một hai chữ (Đợt, Trạng thái, Đã gửi, Phản hồi, Lỗi, Xong); hôm nay chỉ ghi giờ; lỗi vài chữ. Người gửi, người nhận có ảnh: lấy ảnh tài khoản trên web, không có thì dùng hình vẽ.
+## D-259 (26/12) Tài khoản
+- Danh sách có cả quản trị. Tạo được user hoặc quản trị kèm mật khẩu; mật khẩu quản trị từ 8 ký tự và không lưu bản đọc được. Không tự khóa chính mình. Giao dịch ngân hàng chưa khớp xóa được sau khi xác nhận và không tính vào số nào; đã cộng tiền khách thì không xóa.
+## D-260 (26/12) Bật là hiện
+- Sản phẩm bật thì trang chủ thấy ngay, chưa có nguồn hay hết hàng thì ghi "Sắp có". Nguồn hàng có nút "Chỉ giữ nguồn này", có xác nhận và bản lưu.
+## D-261 (26/12) Làm việc nhóm là một thẻ riêng
+- Tab Trao đổi, Giao việc, Góp và chia, Lịch họp. Ghi thu chi ngay trong khung chat và vào đúng sổ. Báo việc về email từng người. Đang đứng ở trang nhóm thì không bật khung thông báo nhóm. Kiểm: `test_teamchat.py`.
+## D-262 (26/12) Ô chọn không viền cam
+- Ô chọn giữ khung chữ nhật viền xám; khi chọn chỉ đổi nền nhạt và màu chữ, viền không đổi. Ô chỉ số có màu ngay từ đầu, bấm không đổi nền.
+## D-263 (26/12) Dải ngang phải tới được mục cuối
+- Dải tab, dải lọc dài hơn màn: tay vuốt, chuột kéo và lăn chuột đều cuộn; kéo không tính là bấm. Một bộ xử lý chung ở `core/motion.js`. Kiểm: `strip_check.py` (320, 360, 390, 768).
+## D-264 (26/12) Khách đến từ đâu, bấm đâu trong thư cũng mở web
+- Trang Khách hàng có cột và bộ lọc "Đến từ": Gmail (rê chuột thấy đợt nào) hoặc Tự đến. Ghi một lần lúc tạo tài khoản, không đổi về sau.
+- Lúc gửi, mọi chỗ trong thư thành liên kết tới `/g/<số đợt>`; đường dẫn không mang email người nhận. Giữ nguyên dòng Hủy nhận thư và liên kết chủ tự gắn tới Zalo, Facebook. Mã ở `services/origin.py`, `marketing/wholelink.py`. Kiểm: `test_v18.py`.

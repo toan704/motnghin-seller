@@ -2,6 +2,9 @@ from fastapi import APIRouter, Request
 
 from app.api.deps import body, day_range, need_admin
 from app.core import database as db
+from app.core.errors import BizError
+from app.core.events import bus
+from app.core.text import fmt
 from app.services.wallet import match_bank_tx
 
 router = APIRouter()
@@ -67,4 +70,21 @@ async def adm_bank_ignore(bid: int, r: Request):
     a = need_admin(r)
     db.ex("UPDATE bank_tx SET status='ignored' WHERE id=? AND status='unmatched'", (bid,))
     db.audit(a["username"], "bank.ignore", str(bid))
+    return {"ok": True}
+
+
+@router.delete("/api/admin/bank/{bid}")
+async def adm_bank_del(bid: int, r: Request):
+    """Xóa một giao dịch khỏi bảng và mọi số liệu. Mã được nhớ lại để lần đọc ngân hàng sau không tự nhập lại."""
+    a = need_admin(r)
+    with db.tx() as c:
+        b = c.execute("SELECT * FROM bank_tx WHERE id=?", (bid,)).fetchone()
+        if not b:
+            raise BizError(404, "Giao dịch này đã được xóa")
+        if b["status"] == "matched":
+            raise BizError(400, "Giao dịch đã cộng tiền cho khách nên không xóa được")
+        c.execute("INSERT OR IGNORE INTO bank_seen(tx_id) VALUES(?)", (b["tx_id"],))
+        c.execute("DELETE FROM bank_tx WHERE id=?", (bid,))
+    db.audit(a["username"], "bank.del", b["tx_id"], f"{fmt(b['amount'])} {b['content'][:80]}")
+    bus.publish("admin", {"what": "bank"}, admin_only=True)
     return {"ok": True}

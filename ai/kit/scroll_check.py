@@ -7,10 +7,10 @@ Dùng: BASE=http://127.0.0.1:8090 python3 ai/kit/scroll_check.py"""
 import os, sys
 from playwright.sync_api import sync_playwright
 B = os.environ.get('BASE', 'http://127.0.0.1:8090'); Z = "go('admin','biz')"
-U = "(await API.get('/api/admin/users?from=0')).users.find(x=>x.username=='thu_nhieudon').id"
+U = "(await API.get('/api/admin/users?from=0')).users.filter(x=>x.username!='admin').sort((a,b)=>(b.orders||0)-(a.orders||0))[0].id"
 A = [('tong quan', "go('admin','dash')", ''), ('don hang', "go('admin','orders')", "pickRange&&pickRange('30d')"), ('giao dich', "go('admin','tx')", "pickRange('30d')"), ('khach hang', "go('admin','users')", ''), ('san pham', "go('admin','products')", ''),
      ('kd san pham', Z, "pickRange('30d');bizView('prod')"), ('kd khach', Z, "bizView('user')"), ('kd nguon', Z, "bizView('sup')"),
-     ('popup nguon', Z, "bzDrill('sup',SUPS.find(s=>s.name=='Kho Sao Mai').id)"), ('popup vi nguon', Z, 'srcWallets()'), ('popup khach', Z, f"bzDrill('user',{U})"), ('popup thong tin khach', "go('admin','users')", f"userInfo({U})"),
+     ('popup nguon', Z, "bzDrill('sup',(SUPS.find(s=>s.name=='Kho Sao Mai')||SUPS[1]).id)"), ('popup vi nguon', Z, 'srcWallets()'), ('popup khach', Z, f"bzDrill('user',{U})"), ('popup thong tin khach', "go('admin','users')", f"userInfo({U})"),
      ('popup don', "go('admin','orders')", "openOrder((await API.get('/api/admin/orders?from=0&to=1999999999&size=300')).rows.sort((a,b)=>b.qty-a.qty)[0].code,true)")]
 C = [('nap tien', "go('topup')", ''), ('lich su', "go('history')", ''), ('api', "go('api')", "apiTo('order')")]
 JS = """async () => { const out = [], over = document.querySelector('.drawer-bg.open > .drawer, .modal-bg.open > .modal'), root = over || document.querySelector('.view.active');
@@ -24,7 +24,7 @@ JS = """async () => { const out = [], over = document.querySelector('.drawer-bg.
 bad = n = 0
 with sync_playwright() as p:
     st = {}
-    for r, u, q in (('a', 'admin', 'admin123'), ('c', 'thu_nhieudon', 'Test1234!')):
+    for r, u, q in (('a', 'admin', 'admin123'), ('c', os.environ.get('CUS','thu_tatca'), 'Test1234!')):
         x = p.request.new_context(base_url=B); x.post('/api/auth/login', data={'username': u, 'password': q}); st[r] = x.storage_state()
     br = p.chromium.launch()
     for w, h in ((1700, 920), (1366, 768), (1024, 768), (393, 852)):

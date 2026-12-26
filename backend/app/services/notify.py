@@ -27,7 +27,7 @@ def _link(event: str) -> str:
     b = site.base()
     if not site.is_public(re.sub(r"^https?://", "", b)):
         return ""
-    return f"\n\n{b}/#{'admin/biz' if event.startswith('team_') else _GO.get(event, 'admin/dash')}"
+    return f"\n\n{b}/#{'admin/team' if event.startswith('team_') else _GO.get(event, 'admin/dash')}"
 
 
 def _tg_safe(text: str) -> str:

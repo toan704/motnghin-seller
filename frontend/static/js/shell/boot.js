@@ -13,6 +13,7 @@ initDD = function () {
   ddInit('oSt', [{ value: '', label: 'Trạng thái' }, ...ST_OPTS], '', oo);
   ddInit('oSort', [{ value: 'new', label: 'Mới nhất' }, { value: 'oldest', label: 'Cũ nhất' }, { value: 'amt', label: 'Tiền cao' }, { value: 'pro', label: 'Lãi cao' }], 'new', oo); DD.oSort.filter = false; ddRender('oSort');
   ddInit('uSt', [{ value: '', label: 'Trạng thái' }, { value: 'online', label: 'Đang trực tuyến' }, { value: 'offline', label: 'Ngoại tuyến' }, { value: 'blocked', label: 'Đã khóa' }], '', renderUsers);
+  ddInit('uFr', [{ value: '', label: 'Đến từ' }, { value: 'gmail', label: 'Gmail' }, { value: 'web', label: 'Tự đến' }], '', renderUsers);
   ddInit('uSort', [{ value: 'new', label: 'Mới nhất' }, { value: 'bal', label: 'Số dư cao' }, { value: 'n', label: 'Nhiều đơn' }, { value: 'spent', label: 'Chi tiêu cao' }], 'new', renderUsers); DD.uSort.filter = false; ddRender('uSort');
   ddInit('xMatch', [{ value: '', label: 'Khớp' }, { value: 'order', label: 'Đơn hàng' }, { value: 'wallet', label: 'Ví' }, { value: 'none', label: 'Chưa khớp' }], '', renderTx);
 };

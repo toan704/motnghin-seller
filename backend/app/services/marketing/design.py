@@ -15,6 +15,7 @@ from app.core.errors import BizError
 from app.core.text import fmt
 from app.services import mailtpl
 from app.services.content import public_contacts
+from app.services.marketing import letter
 
 FONT, INK, SUB, LINE, BRAND = mailtpl.FONT, mailtpl.INK, mailtpl.SUB, "#d5dbe3", mailtpl.BRAND
 MAX_ROWS, MAX_BLOCKS = 12, 30
@@ -87,6 +88,8 @@ def _rows(rows: Any) -> List[Dict[str, Any]]:
 
 
 def clean(d: Any) -> Dict[str, Any]:
+    if letter.is_letter(d):
+        return letter.clean(d)
     d = d if isinstance(d, dict) else {}
     out: Dict[str, Any] = {"color": str(d.get("color") or "").lower() if COLOR.fullmatch(str(d.get("color") or "").lower()) else BRAND, "blocks": []}
     for b in (d["blocks"] if isinstance(d.get("blocks"), list) else _flat(d))[:MAX_BLOCKS]:
@@ -120,6 +123,8 @@ def clean(d: Any) -> Dict[str, Any]:
 
 
 def empty(d: Dict[str, Any]) -> bool:
+    if letter.is_letter(d):
+        return letter.empty(d)
     return not any(b.get("text") or b.get("src") or b.get("rows") or b.get("code") for b in d["blocks"])
 
 
@@ -155,6 +160,8 @@ def _host(u: str) -> str:
 
 def build(d: Dict[str, Any], subject: str, edit: bool = False) -> Dict[str, str]:
     """Trả {html, text} còn chừa {{web}} và {{unsubscribe_url}} để điền theo từng người nhận."""
+    if letter.is_letter(d):
+        return letter.build(d)
     blocks = _live(d["blocks"], edit)
     if len(blocks) == 1 and blocks[0]["t"] == "html" and (PAGE.search(blocks[0]["code"]) or not edit):
         return {"html": blocks[0]["code"], "text": ""}
@@ -277,6 +284,8 @@ def attach(h: str) -> Any:
 
 def review(subject: str, d: Dict[str, Any]) -> List[str]:
     """Những điểm dễ bị xếp vào thư rác hoặc hiện lỗi, để người gửi sửa trước. Dựa trên hướng dẫn gửi thư của Gmail."""
+    if letter.is_letter(d):
+        return letter.review(subject, d)
     b = build(d, subject)
     words = " ".join(str(x.get(k) or "") for x in d["blocks"] for k in ("text", "code")) + " ".join(r["name"] + " " + r["price"] for x in d["blocks"] for r in x.get("rows", []))
     out, al = [], [c for c in subject if c.isalpha()]

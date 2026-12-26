@@ -5,7 +5,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 B = os.environ.get("BASE", "http://127.0.0.1:8090")
-P = [("Kinh doanh", "go('admin','biz');bizView('share')", "#bizTabs"), ("Marketing", "go('admin','marketing')", "#mkTabs"), ("Cấu hình", "go('admin','cfg')", ".cf-s"), ("Hỗ trợ", "go('sup')", ".utabs")]
+P = [("Kinh doanh", "go('admin','biz')", "#bizTabs"), ("Marketing", "go('admin','marketing')", "#mkTabs"), ("Cấu hình", "go('admin','cfg')", ".cf-s"), ("Hỗ trợ", "go('sup')", ".utabs")]
 bad = n = 0
 with sync_playwright() as p:
     br = p.chromium.launch(args=["--no-sandbox"])

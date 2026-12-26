@@ -8,6 +8,7 @@ import json
 import re
 import smtplib
 import ssl
+import threading
 import time
 from email.message import EmailMessage
 from email.utils import formataddr, make_msgid
@@ -28,7 +29,7 @@ MAX_ADD = 500
 
 
 class SendError(Exception):
-    """kind: auth | quota | recipient | other_perm | temp | conn"""
+    """kind: auth | busy | quota | recipient | other_perm | temp | conn"""
 
     def __init__(self, kind: str, msg: str):
         super().__init__(msg)
@@ -48,9 +49,28 @@ def _creds(row: Dict[str, Any]) -> Dict[str, Any]:
 
 def _vault(row: Dict[str, Any]) -> Dict[str, str]:
     try:
-        return json.loads(security.unseal(row.get("vault_enc") or "") or "{}")
+        k = json.loads(security.unseal(row.get("vault_enc") or "") or "{}")
     except ValueError:
         return {}
+    if not k.get("totp"):  # bản trước chưa có ô 2FA nên mã hay nằm chung ô mật khẩu
+        m = _IN_PW.search(k.get("pw") or "")
+        if m:
+            k["pw"], k["totp"] = k["pw"][: m.start()].strip(), re.sub(r"\s+", "", m.group(1)).upper()
+    return k
+
+
+_IN_PW = re.compile(r"[\s|/,;-]*\b2\s?fa\b\s*[:=]?\s*((?:[a-z2-7]{4}\s?){4,16})\s*$", re.I)
+TOTP = re.compile(r"[A-Z2-7]{16,64}")
+
+
+def totp_key(v: Any) -> str:
+    """Khóa 2FA: nhận cả chuỗi có khoảng trắng lẫn đường dẫn otpauth trong mã QR."""
+    s = str(v or "").strip()
+    m = re.search(r"[?&]secret=([^&\s]+)", s, re.I)
+    s = re.sub(r"^2\s?fa\s*[:=]?|[\s-]+|=+$", "", m.group(1) if m else s, flags=re.I).upper()
+    if s and not TOTP.fullmatch(s):
+        raise BizError(400, "Mã 2FA là chuỗi chữ và số Google cho khi bật xác minh, từ 16 ký tự")
+    return s
 
 
 def view(r: Dict[str, Any]) -> Dict[str, Any]:
@@ -66,6 +86,7 @@ def view(r: Dict[str, Any]) -> Dict[str, Any]:
         "email": em,
         "pw": k.get("pw", ""),
         "password": _spaced(c.get("password", "")),
+        "totp": k.get("totp", ""),
         "remail": k.get("remail", ""),
         "rphone": k.get("rphone", ""),
         "label": "" if r["label"] == em else r["label"],
@@ -75,6 +96,7 @@ def view(r: Dict[str, Any]) -> Dict[str, Any]:
         "cap": cap,
         "sent_today": sent,
         "left_today": left(r),
+        "bench": bool(r.get("bench")),
         "rest_until": r["rest_until"] if r["rest_until"] > db.now() else 0,
         "last_error": r["last_error"],
         "last_used_at": r["last_used_at"],
@@ -131,21 +153,29 @@ def set_warmup(on: Any) -> None:
 
 def live() -> List[Dict[str, Any]]:
     """Mọi Gmail kèm `cap`: số thư được gửi hôm nay sau khi tính tăng dần và trần 24 giờ của Google."""
-    warm, h, out = warmup(), _history(), []
+    st = db.one("SELECT warmup, daily_max, max_gmails FROM marketing_settings WHERE id=1")
+    warm, h, out, on = bool(st["warmup"]), _history(), [], 0
     for r in all_rows():
         r = roll_day(r)
         x = h.get(r["id"]) or {"days": 0, "h24": 0}
         cap = min(r["daily_quota"], RAMP[min(x["days"], len(RAMP) - 1)]) if warm and x["days"] < len(RAMP) else r["daily_quota"]
         top = LIMIT_GMAIL if r["provider"] != "gmail_oauth" or r["daily_quota"] <= LIMIT_GMAIL else LIMIT_WORK
         old = max(0, x["h24"] - r["sent_today"])  # thư gửi tối qua vẫn nằm trong 24 giờ
-        r["cap"] = max(0, min(cap, top - old))
+        r["cap"] = max(0, min(cap, st["daily_max"], top - old))
+        r["day"] = min(r["daily_quota"], st["daily_max"])
+        if r["status"] == "active" and r["rest_until"] <= db.now():
+            on += 1
+            if st["max_gmails"] and on > st["max_gmails"]:  # dự phòng: chỉ vào thay khi Gmail phía trước lỗi hoặc phải nghỉ
+                r["bench"], r["cap"], r["day"] = True, 0, 0
         out.append(r)
     return out
 
 
 def listing() -> List[Dict[str, Any]]:
     run = {r["id"]: r["name"] for r in db.q("SELECT id, name FROM campaigns WHERE status='running'")}
-    return [{**view(r), "run": run.get(r["run_id"], "")} for r in live()]
+    box = {r["acc_id"]: r["error"] for r in db.q("SELECT acc_id, error FROM box_sync WHERE error<>''")}
+    pic = {r["e"]: r["picture"] for r in db.q("SELECT lower(email) e, picture FROM users WHERE email<>'' AND picture<>''")}
+    return [{**(v := view(r)), "pic": pic.get(v["email"], ""), "run": run.get(r["run_id"], ""), "read_error": box.get(r["id"], "") if r["status"] != "stored" else ""} for r in live()]
 
 
 _mail: Dict[str, str] = {}
@@ -168,11 +198,16 @@ def brief(rows: List[Dict[str, Any]], size: int = 60) -> Dict[str, Any]:
     for r in rows:
         if r["status"] == "stored":
             continue
-        st = "err" if r["status"] == "error" else "off" if r["status"] != "active" else "rest" if not usable(r) else "run" if r["run_id"] in run else "idle"
+        st = "err" if r["status"] == "error" else "off" if r["status"] != "active" else "bench" if r.get("bench") else "rest" if not usable(r) else "run" if r["run_id"] in run else "idle"
         out.append({"id": r["id"], "email": email(r), "st": st, "run": run.get(r["run_id"], "") if st == "run" else "", "run_id": r["run_id"] if st == "run" else 0, "sent": r["sent_today"] if r["quota_day"] == today() else 0, "cap": r["cap"]})
-    order = {"run": 0, "idle": 1, "err": 2, "rest": 3, "off": 4}
+    order = {"run": 0, "idle": 1, "err": 2, "rest": 3, "bench": 4, "off": 5}
     out.sort(key=lambda x: (order[x["st"]], x["run_id"], x["id"]))
     return {"n": {k: sum(1 for x in out if x["st"] == k) for k in order}, "rows": out[:size]}
+
+
+def per_day(r: Dict[str, Any]) -> int:
+    """Số thư một ngày của những ngày sau, để tính lúc nào xong."""
+    return min(r.get("day", r["daily_quota"]), r["daily_quota"], r.get("cap") or r["daily_quota"])
 
 
 def left(r: Dict[str, Any]) -> int:
@@ -189,6 +224,8 @@ def _vault_in(d: Dict[str, Any], old: Dict[str, str]) -> Dict[str, str]:
     k = dict(old)
     if d.get("pw") is not None:
         k["pw"] = str(d["pw"]).strip()[:200]
+    if d.get("totp") is not None:
+        k["totp"] = totp_key(d["totp"])
     if d.get("remail") is not None:
         k["remail"] = str(d["remail"]).strip().lower()
         if k["remail"] and not EMAIL_RE.match(k["remail"]):
@@ -222,7 +259,7 @@ def save(d: Dict[str, Any], sid: int = 0) -> Dict[str, Any]:
             raise BizError(400, "Mật khẩu ứng dụng gồm đúng 16 chữ cái do Google cấp")
     k = _vault_in(d, _vault(old) if old else {})
     try:
-        quota = int(d.get("daily_quota") if d.get("daily_quota") not in (None, "") else old.get("daily_quota", 400))
+        quota = int(d.get("daily_quota") if d.get("daily_quota") not in (None, "") else old.get("daily_quota", LIMIT_GMAIL))
     except (TypeError, ValueError) as e:
         raise BizError(400, "Hạn mức ngày phải là số") from e
     if not 1 <= quota <= (LIMIT_WORK if old.get("provider") == "gmail_oauth" else LIMIT_GMAIL):
@@ -261,10 +298,12 @@ def classify(e: Exception) -> SendError:
         return e
     s = str(e)
     low = s.lower()
+    if isinstance(e, smtplib.SMTPAuthenticationError) and 400 <= int(e.smtp_code or 0) < 500 or "too many login" in low:
+        return SendError("busy", "Google tạm giữ, tự thử lại")
     if isinstance(e, smtplib.SMTPAuthenticationError) or "535" in s or "username and password not accepted" in low:
-        return SendError("auth", "Sai email hoặc mật khẩu ứng dụng, cần đăng nhập lại")
+        return SendError("auth", "Sai mật khẩu ứng dụng")
     if any(k in low for k in ("daily user sending", "sending limit", "5.4.5", "quota exceeded", "rate limit", "too many messages")):
-        return SendError("quota", "Nhà cung cấp báo hết hạn mức gửi trong ngày")
+        return SendError("quota", "Hết hạn mức gửi trong ngày")
     code = getattr(e, "smtp_code", None)
     if isinstance(e, smtplib.SMTPRecipientsRefused):
         vals = [v[0] for v in e.recipients.values()] or [0]
@@ -277,7 +316,7 @@ def classify(e: Exception) -> SendError:
             return SendError("recipient", "Hộp thư không tồn tại hoặc từ chối nhận")
         return SendError("other_perm", f"Máy chủ nhận từ chối ({code})")
     if isinstance(e, (smtplib.SMTPServerDisconnected, smtplib.SMTPConnectError, TimeoutError, ConnectionError, OSError, ssl.SSLError)):
-        return SendError("conn", "Mất kết nối tới máy chủ gửi thư")
+        return SendError("conn", "Mất kết nối")
     return SendError("temp", s[:120] or "Lỗi gửi thư")
 
 
@@ -307,7 +346,7 @@ def _open(c: Dict[str, Any]) -> smtplib.SMTP:
     return s
 
 
-def smtp_send(row: Dict[str, Any], to: str, subject: str, html: str, text: str, unsub_url: str) -> str:
+def smtp_send(row: Dict[str, Any], to: str, subject: str, html: str, text: str, unsub_url: str, extra: Any = ()) -> str:
     """Chạy trong luồng riêng. Trả mã thư để nhận ra khi khách trả lời. Ném SendError đã phân loại."""
     c = _creds(row)
     m = EmailMessage()
@@ -324,12 +363,54 @@ def smtp_send(row: Dict[str, Any], to: str, subject: str, html: str, text: str, 
     for cid, p in files.items():
         kind = {"jpg": "jpeg"}.get(p.suffix[1:].lower(), p.suffix[1:].lower())
         m.get_payload()[1].add_related(p.read_bytes(), "image", kind, cid=f"<{cid}>", filename=p.name, disposition="inline")
-    try:
-        with _open(c) as s:
-            s.send_message(m)
-    except Exception as e:
-        raise classify(e) from e
+    for f in extra:
+        a, _, b = f["type"].partition("/")
+        m.add_attachment(f["b"], maintype=a, subtype=b or "octet-stream", filename=f["name"])
+    deliver(row["id"], c, m)
     return m["Message-ID"]
+
+
+# Giữ kết nối vài phút để thư sau khỏi đăng nhập lại: đăng nhập dồn dập là lý do hay gặp nhất khiến Google chặn một Gmail (D-258)
+HOLD = 280
+_conn: Dict[int, Any] = {}
+_locks: Dict[int, Any] = {}
+
+
+def _alive(sid: int, c: Dict[str, Any]) -> Any:
+    x = _conn.pop(sid, None)
+    if not x:
+        return None
+    s, at, key = x
+    try:
+        if time.time() - at < HOLD and key == (c.get("username"), c.get("password")) and s.noop()[0] == 250:
+            return s
+    except (smtplib.SMTPException, OSError):
+        pass
+    s.close()
+    return None
+
+
+def deliver(sid: int, c: Dict[str, Any], m: EmailMessage) -> None:
+    """Gửi một thư bằng kết nối đang mở, hết hạn thì mở lại. Mỗi Gmail chỉ một thư tại một lúc."""
+    with _locks.setdefault(sid, threading.Lock()):
+        s = None
+        try:
+            s = _alive(sid, c) or _open(c)
+            s.send_message(m)
+        except Exception as e:
+            if s:
+                s.close()
+            raise classify(e) from e
+        _conn[sid] = (s, time.time(), (c.get("username"), c.get("password")))
+
+
+def sweep_conn() -> None:
+    """Đóng các kết nối để không quá lâu."""
+    for sid, (s, at, _) in list(_conn.items()):
+        if time.time() - at > HOLD:
+            with _locks.setdefault(sid, threading.Lock()):
+                if _conn.get(sid, (None, 0))[1] == at:
+                    _conn.pop(sid)[0].close()
 
 
 def probe(row: Dict[str, Any]) -> Optional[SendError]:
@@ -351,17 +432,23 @@ def test(sid: int) -> Dict[str, Any]:
     err = probe(r)
     if err:
         mark_error(sid, err)
+        if err.kind in ("busy", "conn", "temp"):
+            return {"ok": False, "error": err.msg}
     else:
         db.ex("UPDATE sender_accounts SET status=CASE WHEN status='error' THEN 'active' ELSE status END, last_error='', fail_streak=0 WHERE id=?", (sid,))
-    return {"ok": err is None, "error": err.msg if err else ""}
+    from app.services.marketing import mailbox
+
+    read = mailbox.probe(r)  # gửi được mà không đọc được thư thì vẫn là chưa ổn, báo cùng một chỗ
+    return {"ok": not err and not read, "error": err.msg if err else read}
 
 
 APP_PASS = re.compile(r"(?:[a-z]{4}[ -]?){3}[a-z]{4}", re.I)
 PHONE = re.compile(r"(?:\+?84|0)[\d .-]{8,13}")
-COLS = ("email", "pw", "password", "remail", "rphone", "label")
+COLS = ("email", "pw", "password", "totp", "remail", "rphone", "label")
 HEAD = {
     "email": r"^(gmail|email|e-?mail|tài khoản|tai khoan|user.*|địa chỉ.*)$",
     "password": r".*(ứng dụng|ung dung|app).*",
+    "totp": r".*(2\s?fa|totp|secret|xác (thực|minh)|xac (thuc|minh)).*",
     "remail": r".*(mail|email).*(khôi phục|khoi phuc|recovery|phụ).*|recovery.*mail.*|(khôi phục|khoi phuc).*mail.*",
     "rphone": r".*(sđt|sdt|điện thoại|dien thoai|phone|số).*",
     "pw": r"^(mật khẩu.*|mat khau.*|pass.*|mk)$",
@@ -385,7 +472,7 @@ def _head(cells: List[str]) -> Dict[int, str]:
         return {}
     out: Dict[int, str] = {}
     for i, x in enumerate(cells):
-        for k in ("password", "remail", "rphone", "email", "pw", "label"):
+        for k in ("password", "totp", "remail", "rphone", "email", "pw", "label"):
             if k not in out.values() and re.match(HEAD[k], x.strip().lower()):
                 out[i] = k
                 break
@@ -414,6 +501,8 @@ def parse(text: Any) -> List[Dict[str, str]]:
                     r["remail"] = x
                 elif APP_PASS.fullmatch(x) and not r["password"]:
                     r["password"] = x
+                elif not r["totp"] and (re.match(r"2\s?fa\b", x, re.I) or (len(re.sub(r"\s", "", x)) >= 20 and TOTP.fullmatch(re.sub(r"\s", "", x).upper()) and x.upper() != x.lower() and (x == x.upper() or x == x.lower()))):
+                    r["totp"] = re.sub(r"^2\s?fa\s*[:=]?\s*", "", x, flags=re.I)
                 elif PHONE.fullmatch(x) and not r["rphone"] and (r["pw"] or r["password"]):
                     r["rphone"] = x
                 elif not r["pw"] and not r["label"] and " " not in x and not r["password"]:
@@ -475,7 +564,7 @@ def bulk(ids: List[int], act: str, d: Dict[str, Any]) -> int:
     return n
 
 
-EXPORT = (("Gmail", "email"), ("Mật khẩu", "pw"), ("Mật khẩu ứng dụng", "password"), ("Email khôi phục", "remail"), ("SĐT khôi phục", "rphone"), ("Ghi chú", "label"))
+EXPORT = (("Gmail", "email"), ("Mật khẩu", "pw"), ("Mật khẩu ứng dụng", "password"), ("2FA", "totp"), ("Email khôi phục", "remail"), ("SĐT khôi phục", "rphone"), ("Ghi chú", "label"))
 
 
 def export(kind: str) -> bytes:
@@ -495,10 +584,21 @@ def roll_day(r: Dict[str, Any]) -> Dict[str, Any]:
 
 def mark_error(sid: int, e: SendError) -> None:
     """Sai mật khẩu thì chờ người sửa, không tự đăng nhập lại (thử sai nhiều lần Google sẽ khóa). Lỗi mạng thì 10 phút sau tự thử."""
-    nxt = NEVER_AGAIN if e.kind == "auth" else db.now() + PROBE_EVERY
+    if e.kind == "busy":
+        rest(sid, e)
+        return
+    r = db.one("SELECT last_used_at, next_probe_at, status FROM sender_accounts WHERE id=?", (sid,)) or {}
+    again = e.kind == "auth" and r.get("status") != "error" and (r.get("last_used_at") or 0) > db.now() - 7 * 86400  # mới gửi được đó thì thử lại đúng một lần, phòng Google báo nhầm
+    nxt = db.now() + 1800 if again else NEVER_AGAIN if e.kind == "auth" else db.now() + PROBE_EVERY
     db.ex("UPDATE sender_accounts SET status=CASE WHEN status='paused' THEN status ELSE 'error' END, last_error=?, next_probe_at=? WHERE id=?", (e.msg, nxt, sid))
 
 
+def rest(sid: int, e: SendError, sec: int = 900) -> None:
+    """Google giữ tạm thì Gmail nghỉ một lát rồi tự chạy tiếp, không coi là hỏng."""
+    db.ex("UPDATE sender_accounts SET rest_until=MAX(rest_until,?), next_probe_at=MAX(next_probe_at,?), last_error=? WHERE id=?", (db.now() + sec, db.now() + sec, e.msg, sid))
+
+
 def probe_due() -> None:
+    sweep_conn()
     for r in db.q("SELECT * FROM sender_accounts WHERE status='error' AND next_probe_at<=?", (db.now(),)):
         test(r["id"])

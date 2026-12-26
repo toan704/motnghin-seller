@@ -31,7 +31,7 @@ def _goods(add) -> List[Dict[str, Any]]:
         add("bad", "Chưa có sản phẩm nào khách mua được", "Gắn nguồn cho sản phẩm rồi bật bán.", "products")
     bare = [p for p in rows if not p["sources"]]
     if bare:
-        add("warn", f"{len(bare)} sản phẩm chưa gắn nguồn", _names(bare) + ". Khách chưa thấy các món này.", pid(bare))
+        add("warn", f"{len(bare)} sản phẩm chưa gắn nguồn", _names(bare) + ". Khách đang thấy chữ Sắp có, chưa mua được.", pid(bare))
     w = db.get_section("wallet")
     bonus = max([float(w.get("bonus_default") or 0)] + [float(t.get("pct") or 0) for t in w.get("tiers") or []])
     lose = [p for p in live if p["cost"] and p["retail_price"] / (1 + bonus / 100) <= p["cost"]]

@@ -85,7 +85,7 @@
   window.nfFilter = k => { NF.filter = k; paintPanel(); paintPage(); };
 
   function target(n) {
-    if (isA()) { const L = { sources: () => { go('admin', 'products'); setTimeout(() => CP.setView('sources'), 60); }, team: () => { go('admin', 'biz'); bizView('share'); teamSub(n.ref === 'team_fund' ? 'money' : 'cal'); }, log: () => { go('admin', 'cfg'); cfgGo('audit', 'log'); } }; if (L[n.link]) L[n.link](); else if (n.link) go('admin', n.link); return; }
+    if (isA()) { const L = { sources: () => { go('admin', 'products'); setTimeout(() => CP.setView('sources'), 60); }, team: () => teamSub(n.ref === 'team_fund' ? 'money' : 'chat'), log: () => { go('admin', 'cfg'); cfgGo('audit', 'log'); } }; if (L[n.link]) L[n.link](); else if (n.link) go('admin', n.link); return; }
     if (n.link === 'support') { go('support'); } else if (n.link) go(n.link);
   }
   window.nfOpen = id => {
@@ -106,7 +106,7 @@
 
   function toastBox() { let b = document.getElementById('nfToasts'); if (!b) { document.body.insertAdjacentHTML('beforeend', '<div class="nf-toasts" id="nfToasts" aria-live="polite"></div>'); b = document.getElementById('nfToasts'); } return b; }
   function popup(n, opt) {
-    if (!NF.prefs.popup) return; const t0 = Date.now(); if (n.id && n.grp === 'cost') return;
+    if (!NF.prefs.popup) return; const t0 = Date.now(); if (n.id && (n.grp === 'cost' || n.grp === 'team' && S.tab === 'admin' && S.adm === 'team')) return;
     const b = toastBox(), g = gInfo(n.grp), el = document.createElement('div'); el.className = 'nf-t';
     el.innerHTML = `<button type="button" class="nf-tb" aria-label="${esc(n.title)}"><span class="nf-ic g-${esc(n.grp)}">${ic(g[2], 16)}</span><span class="nf-tx"><b>${esc(n.title)}</b>${n.body ? `<span>${esc(n.body)}</span>` : ''}${opt && opt.cta ? `<small>${esc(opt.cta)}</small>` : ''}</span></button><button type="button" class="nf-x" aria-label="Đóng">${ic('x', 14)}</button>`;
     const kill = () => { el.classList.remove('in'); setTimeout(() => el.remove(), 220); };

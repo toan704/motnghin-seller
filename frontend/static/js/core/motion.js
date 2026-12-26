@@ -61,3 +61,13 @@
   document.addEventListener('scroll', e => { if (e.target.matches && e.target.matches(Q)) set(e.target); }, { capture: true, passive: true });
   document.addEventListener('click', () => { if (innerWidth <= 900) setTimeout(all, 240); }); addEventListener('resize', all); setTimeout(all, 1500);
 })();
+
+(function () {
+  const strip = t => { for (let e = t; e && e !== document.body; e = e.parentElement) { if (e.scrollWidth - e.clientWidth > 3 && e.clientHeight < 90 && /auto|scroll/.test(getComputedStyle(e).overflowX) && !e.matches('input,textarea')) return e; } return null; };
+  let d = null, off = 0;
+  document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button || e.target.closest('input,textarea,[contenteditable="true"]')) return; const s = strip(e.target); d = s && { s, x: e.clientX, l: s.scrollLeft, on: false }; });
+  document.addEventListener('pointermove', e => { if (!d) return; if (!(e.buttons & 1)) { d = null; return; } const k = e.clientX - d.x; if (!d.on && Math.abs(k) < 6) return; d.on = true; d.s.scrollLeft = d.l - k; });
+  document.addEventListener('pointerup', () => { if (d && d.on) off = Date.now(); d = null; });
+  document.addEventListener('click', e => { if (Date.now() - off < 60) { e.stopPropagation(); e.preventDefault(); } }, true);
+  document.addEventListener('wheel', e => { if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || e.ctrlKey) return; const s = strip(e.target); if (!s) return; const m = s.scrollWidth - s.clientWidth, n = Math.max(0, Math.min(m, s.scrollLeft + e.deltaY)); if (n === s.scrollLeft) return; e.preventDefault(); s.scrollLeft = n; }, { passive: false });
+})();

@@ -11,7 +11,7 @@ SEE = "()=>{const P=" + POP + ",s=getComputedStyle(P);return s.backdropFilter.in
 ok = n = 0
 with sync_playwright() as p:
     br = p.chromium.launch()
-    for u, w, steps in (("admin", "admin123", ["go('admin','biz');bizView('sup')|#bizMain tbody tr"]), ("thu_baohanh", "Test1234!", ["go('shop')|.pcard"])):
+    for u, w, steps in (("admin", "admin123", ["go('admin','biz');bizView('sup')|#bizMain tbody tr"]), ("thu_tatca", "Test1234!", ["go('shop')|.pcard"])):
         c = br.new_context()
         assert c.request.post(B + "/api/auth/login", data={"username": u, "password": w}).ok
         for size in ((390, 800), (820, 1100), (1280, 800)):

@@ -198,6 +198,12 @@ CREATE TABLE IF NOT EXISTS box_sync (
   error TEXT NOT NULL DEFAULT ''
 );
 CREATE TRIGGER IF NOT EXISTS tr_box_del AFTER DELETE ON box_threads BEGIN DELETE FROM box_msgs WHERE thread_id=OLD.id; END;
+-- Xóa một email khỏi kho rồi nhập lại vẫn nhớ đã gửi mấy lần, để lần gửi đầu không bao giờ trùng người cũ
+CREATE TABLE IF NOT EXISTS contact_gone (email TEXT PRIMARY KEY, n INTEGER NOT NULL, at INTEGER);
+CREATE TRIGGER IF NOT EXISTS tr_ct_gone AFTER DELETE ON contacts WHEN OLD.send_count>0 BEGIN INSERT OR REPLACE INTO contact_gone(email, n, at) VALUES(OLD.email, OLD.send_count, OLD.last_sent_at); END;
+CREATE TRIGGER IF NOT EXISTS tr_ct_back AFTER INSERT ON contacts WHEN EXISTS(SELECT 1 FROM contact_gone WHERE email=NEW.email) BEGIN
+  UPDATE contacts SET send_count=(SELECT n FROM contact_gone WHERE email=NEW.email), last_sent_at=(SELECT at FROM contact_gone WHERE email=NEW.email), status=CASE WHEN status='never_sent' THEN 'sent' ELSE status END WHERE id=NEW.id;
+  DELETE FROM contact_gone WHERE email=NEW.email; END;
 CREATE TRIGGER IF NOT EXISTS tr_ct_lot AFTER DELETE ON contacts BEGIN DELETE FROM lot_contacts WHERE contact_id=OLD.id; END;
 CREATE TRIGGER IF NOT EXISTS tr_lot_del AFTER DELETE ON email_lots BEGIN DELETE FROM lot_contacts WHERE lot_id=OLD.id; END;
 """
@@ -222,9 +228,14 @@ ADDED = [
     ("marketing_settings", "rate", "INTEGER NOT NULL DEFAULT 40"),
     ("marketing_settings", "gap_days", "INTEGER NOT NULL DEFAULT 7"),
     ("marketing_settings", "skip_same", "INTEGER NOT NULL DEFAULT 1"),
+    ("box_sync", "fails", "INTEGER NOT NULL DEFAULT 0"),
     ("email_lots", "owner", "TEXT NOT NULL DEFAULT ''"),
     ("contacts", "name", "TEXT NOT NULL DEFAULT ''"),
     ("marketing_settings", "starter", "INTEGER NOT NULL DEFAULT 0"),
+    ("marketing_settings", "letters", "INTEGER NOT NULL DEFAULT 0"),
+    ("marketing_settings", "daily_max", "INTEGER NOT NULL DEFAULT 100"),
+    ("marketing_settings", "max_gmails", "INTEGER NOT NULL DEFAULT 0"),
+    ("marketing_settings", "box_sent", "INTEGER NOT NULL DEFAULT 0"),
 ]
 
 # Mẫu có sẵn, sửa trong tab Mẫu thư: (tên, tiêu đề thư, các ô của phiếu báo giá)
@@ -277,31 +288,19 @@ def new_token() -> str:
 
 def _templates(c) -> None:
     """Nạp mẫu có sẵn lần đầu; mẫu của bản cũ (chữ thường hoặc HTML) chuyển sang các ô của phiếu báo giá, giữ nội dung đã sửa."""
-    from app.services.marketing import design, render
+    from app.services.marketing import design, letters, render
 
     have = {r[1] for r in c.execute("PRAGMA table_info(email_templates)")}
     for col in ("body_text", "data"):
         if col not in have:
             c.execute(f"ALTER TABLE email_templates ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
-    if not c.execute("SELECT 1 FROM email_templates LIMIT 1").fetchone():
-        for name, subj, d in SAMPLE_TEMPLATES:
-            c.execute("INSERT INTO email_templates(name, subject, body_html, data, updated_at) VALUES(?,?,'',?,?)", (name, subj, json.dumps(design.clean(d), ensure_ascii=False), db.now()))
     for i, subj, h, text in c.execute("SELECT id, subject, body_html, body_text FROM email_templates WHERE data=''").fetchall():
         text = text or render.to_text(h)
         kh, kt = hashlib.md5(h.encode()).hexdigest(), hashlib.md5(text.encode()).hexdigest()
         k = _OLD.index(kh) if kh in _OLD else _OLD_TEXT.index(kt) if kt in _OLD_TEXT else -1
         name, subj, d = SAMPLE_TEMPLATES[k] if k >= 0 else ("", subj, {"title": subj[:90], "body": text, "btn": "Xem chi tiết và tham khảo thêm tại"})
         c.execute("UPDATE email_templates SET subject=?, data=?, name=CASE WHEN ?<>'' THEN ? ELSE name END WHERE id=?", (subj, json.dumps(design.clean(d), ensure_ascii=False), name, name, i))
-
-
-def _logo(c) -> None:
-    """Mẫu Canva làm từ trước chưa có logo sản phẩm thì thêm một lần; mẫu đã lưu lại sau đó (có ô logo) thì không đụng tới."""
-    for i, data in c.execute("SELECT id, data FROM email_templates WHERE data LIKE '%anva%' AND data NOT LIKE '%\"logo\"%'").fetchall():
-        d = json.loads(data)
-        for b in d.get("blocks", []):
-            if b.get("t") == "title" and "canva" in str(b.get("text")).lower():
-                b["logo"] = "/static/img/mail/p-canva.png"
-        c.execute("UPDATE email_templates SET data=? WHERE id=?", (json.dumps(d, ensure_ascii=False), i))
+    letters.ensure(c)
 
 
 def ensure() -> None:
@@ -325,7 +324,8 @@ def ensure() -> None:
         c.execute("CREATE INDEX IF NOT EXISTS ix_cl_msgid ON campaign_logs(msgid) WHERE msgid<>''")
         c.execute("INSERT OR IGNORE INTO marketing_settings(id, cooldown_days, default_priority_mode, updated_at) VALUES(1, 30, 'never_first', ?)", (db.now(),))
         _templates(c)
-        _logo(c)
+        if c.execute("SELECT 1 FROM box_threads WHERE trash=1 LIMIT 1").fetchone():  # không còn thùng rác nên thư cũ trong đó hiện lại ở Tất cả (D-258)
+            c.execute("UPDATE box_threads SET trash=0, unread=0 WHERE trash=1")
         # Khóa còn sót của chiến dịch đã dừng (tắt máy giữa chừng) thì nhả
         c.execute(
             "UPDATE contacts SET locked_by_campaign_id=NULL WHERE locked_by_campaign_id IS NOT NULL "

@@ -13,7 +13,7 @@ from app.core import security
 from app.core.errors import BizError
 from app.core.events import bus
 from app.integrations import suppliers
-from app.services import srcspec, supwallet
+from app.services import onlysrc, srcspec, supwallet
 from app.services.analytics import part_rows, wallet_days
 from app.services.supplier_sync import LIVE, sync_supplier
 
@@ -206,6 +206,18 @@ async def adm_supplier_del(sid: int, r: Request):
     db.audit(a["username"], "supplier.delete", str(sid))
     bus.publish("catalog")
     return {"ok": True}
+
+
+@router.get("/api/admin/suppliers/{sid}/only")
+async def adm_supplier_only(sid: int, r: Request):
+    need_admin(r)
+    return {"ok": True, **onlysrc.plan(sid)}
+
+
+@router.post("/api/admin/suppliers/{sid}/only")
+async def adm_supplier_only_do(sid: int, r: Request):
+    a = need_admin(r)
+    return {"ok": True, **onlysrc.run(sid, a["username"])}
 
 
 @router.post("/api/admin/live")

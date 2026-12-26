@@ -8,7 +8,7 @@ from app.core import database as db
 from app.core.errors import BizError
 from app.core.events import bus
 from app.services import content as ct
-from app.services.catalog import catalog, sellable
+from app.services.catalog import catalog, listed
 
 router = APIRouter()
 
@@ -22,7 +22,7 @@ def _done(a, act: str, pid, info: str = "") -> None:
 async def product_guides(pid: int, r: Request):
     u = me(r)
     p = next(iter(catalog(pid)), None)
-    if not p or not (sellable(p) or (u and (u["role"] == "admin" or ct.bought(u["id"], pid)))):
+    if not p or not (listed(p) or (u and (u["role"] == "admin" or ct.bought(u["id"], pid)))):
         raise BizError(404, "Không tìm thấy sản phẩm")
     return {"ok": True, "guides": [ct.view(g, ct.can_open(g, u)) for g in ct.guides(pid)]}
 

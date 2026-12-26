@@ -31,7 +31,7 @@ function aOrd(o) {
   return { id: o.code, ts: ms(o.created_at), user: o.username || '', uname: o.full_name || '', upic: o.picture || '', pid: o.product_id, pname: o.product_name, qty: o.qty, delivered: o.delivered, price: o.unit_price, total: o.total, refund: o.refund || 0,
     costTotal: o.cost_total || 0, pay: 'PAID', st: STMAP[o.status] || 'DONE', via: o.channel || 'web', acc: o.accounts || [], email: o.email || '', err: o.error || '', ref: o.client_ref || '', src: (o.source || [''])[0] || '', srcs: (o.source || ['', []])[1] || [], raw: o };
 }
-function aShop(p) { return { orig: p.orig || 0, id: p.id, sku: p.sku, name: p.name, cat: p.category, price: p.price, retail: p.retail_price, stock: p.stock, maxq: p.max_qty, need: p.need || 0, sold: p.sold || 0, desc: p.description || '', img: p.image || '', badges: p.badges || [], accent: p.accent || '', icon: p.icon || '', guides: p.guides || [], war: p.warranty_days || 0 }; }
+function aShop(p) { return { soon: p.soon || 0, orig: p.orig || 0, id: p.id, sku: p.sku, name: p.name, cat: p.category, price: p.price, retail: p.retail_price, stock: p.stock, maxq: p.max_qty, need: p.need || 0, sold: p.sold || 0, desc: p.description || '', img: p.image || '', badges: p.badges || [], accent: p.accent || '', icon: p.icon || '', guides: p.guides || [], war: p.warranty_days || 0 }; }
 function aProd(p) {
   const srcs = p.sources || [], first = srcs.find(s => s.usable) || srcs[0] || {};
   return { id: p.id, war: p.warranty_days || 0, sku: p.sku, name: p.name, cat: p.category, cost: p.cost || 0, prev: (p.cost || 0) - (p.cost_delta || 0), stock: p.stock || 0, show: !!p.enabled && p.status === 'active', isNew: p.status === 'review', gone: !!p.gone && p.status === 'active', archived: p.status === 'archived',
@@ -39,7 +39,7 @@ function aProd(p) {
     rprice: p.retail_price, hist: [p.cost, p.cost], sold: p.sold_real ?? p.sold ?? 0, soldShow: p.sold_show ?? p.sold ?? 0, soldMode: p.sold_mode || 'real', soldBase: p.sold_base || 0, soldMin: p.sold_min || 0, soldMax: p.sold_max || 0, soldRhythm: p.sold_rhythm || 'even', sources: srcs, code: first.code || '', up: first.title || '', maxq: p.max_qty, desc: p.description || '', img: p.image || '', badges: p.badges || '[]', accent: p.accent || '', icon: p.icon || '', low: !!p.low_margin, nsrc: srcs.length, created: ms(p.created_at) };
 }
 function aUser(u) {
-  return { id: u.id, name: u.username, phone: u.phone || '', bal: u.balance, blocked: !!u.blocked, warOff: !!u.war_off, online: u.last_seen && (Date.now() / 1000 - u.last_seen) < 300, login: u.last_login ? u.last_login * 1000 : 0, role: u.role, n: u.orders || 0, fail: u.fails || 0, spent: u.spent || 0, dep: u.dep || 0, keys: u.keys || 0, created: ms(u.created_at), last: ms(u.last_order), note: u.note || '', picture: u.picture || '', gname: u.full_name || '', email: u.email || '', login: ms(u.last_login) };
+  return { id: u.id, name: u.username, phone: u.phone || '', bal: u.balance, blocked: !!u.blocked, warOff: !!u.war_off, online: u.last_seen && (Date.now() / 1000 - u.last_seen) < 300, login: u.last_login ? u.last_login * 1000 : 0, role: u.role, n: u.orders || 0, fail: u.fails || 0, spent: u.spent || 0, dep: u.dep || 0, keys: u.keys || 0, created: ms(u.created_at), last: ms(u.last_order), note: u.note || '', picture: u.picture || '', gname: u.full_name || '', came: u.came || '', cameName: u.came_name || '', email: u.email || '', login: ms(u.last_login) };
 }
 function aTx(b) {
   const m = b.status === 'matched' ? (!String(b.ref || '').startsWith('MN') ? 'wallet' : 'order') : b.status === 'ignored' ? 'ignored' : 'none';
@@ -180,7 +180,7 @@ function connectStream() {
     if (m.type === 'me') later('me', async () => { await loadMe().catch(() => { }); applyMe(); renderBuy(); if (S.tab === 'history') { await loadMine().catch(() => { }); renderHist(); } if (S.tab === 'topup') { await loadMine().catch(() => { }); if (typeof tpHist === 'function') tpHist(); } }, 120);
     if (m.type === 'mail') { if (window.mailLive) mailLive(m); return; }
     if (m.type === 'zalo') { if (window.zaloLive) zaloLive(m); return; }
-    if (m.type === 'team' && window.teamLive) later('team', () => teamLive(m.what), 150);
+    if (m.type === 'team' && window.teamLive) later('team' + m.what, () => teamLive(m.what, m), m.what === 'chat' ? 20 : 150);
     if (m.type === 'admin' && ME && ME.role === 'admin') { later('adm', admRun, 300); if (window.ordLive) later('ordl', ordLive, 250); }
   };
 }

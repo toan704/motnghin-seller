@@ -6,9 +6,9 @@ import sys
 from playwright.sync_api import sync_playwright
 
 B = os.environ.get("BASE", "http://127.0.0.1:8090")
-U = "(await API.get('/api/admin/users?from=0')).users.find(x=>x.username=='thu_nhieudon').id"
+U = "(await API.get('/api/admin/users?from=0')).users.filter(x=>x.username!='admin').sort((a,b)=>(b.orders||0)-(a.orders||0))[0].id"
 A = [("Tổng quan", "go('admin','dash')", ""), ("Kinh doanh", "go('admin','biz')", "pickRange('30d');bizView('tq')"), ("KD Sản phẩm", "go('admin','biz')", "bizView('prod')"), ("KD Khách", "go('admin','biz')", "bizView('user')"), ("KD Nguồn", "go('admin','biz')", "bizView('sup')"),
-     ("Popup ví nguồn", "go('admin','biz')", "bzDrill('sup',SUPS.find(s=>s.name=='Kho Sao Mai').id)"), ("Popup khách", "go('admin','biz')", f"bzDrill('user',{U})"), ("Ví các nguồn", "go('admin','biz')", "srcWallets()"),
+     ("Popup ví nguồn", "go('admin','biz')", "bzDrill('sup',(SUPS.find(s=>s.name=='Kho Sao Mai')||SUPS[1]).id)"), ("Popup khách", "go('admin','biz')", f"bzDrill('user',{U})"), ("Ví các nguồn", "go('admin','biz')", "srcWallets()"),
      ("Đơn hàng", "go('admin','orders')", "pickRange('30d')"), ("Popup đơn", "go('admin','orders')", "document.querySelector('#adm-orders tr.clickable').click()"), ("Giao dịch", "go('admin','tx')", "pickRange('30d')"), ("Khách hàng", "go('admin','users')", ""), ("Thông tin khách", "go('admin','users')", f"userInfo({U})"),
      ("Hỗ trợ", "go('admin','sup')", "document.querySelector('.sp-l .sp-i').click()"), ("Sản phẩm", "go('admin','products')", ""), ("Nguồn", "go('admin','products')", "CP.setView('sources')")] + [(f"Cấu hình {k}", "go('admin','cfg')", f"cfgGo('{k}')") for k in ("shop", "bank", "wallet", "ops", "buy", "tg", "audit")]
 C = [("Cửa hàng", "go('shop')", ""), ("Mua", "go('shop')", "document.querySelector('.pcard').click()"), ("Lịch sử", "go('history')", ""), ("Chi tiết đơn", "go('history')", "document.querySelector('#hBody tr.clickable').click()"), ("Hỗ trợ", "go('support')", "document.querySelector('.sp-l .sp-i').click()"), ("Nạp tiền", "go('topup')", ""), ("API", "go('api')", ""), ("Tài khoản", "go('account')", "")]
@@ -24,7 +24,7 @@ n, bad = 0, []
 with sync_playwright() as p:
     br = p.chromium.launch()
     st = {}
-    for r, u, q in (("a", "admin", "admin123"), ("c", "thu_nhieudon", "Test1234!")):
+    for r, u, q in (("a", "admin", "admin123"), ("c", os.environ.get('CUS','thu_tatca'), "Test1234!")):
         x = p.request.new_context(base_url=B)
         assert x.post("/api/auth/login", data={"username": u, "password": q}).ok
         st[r] = x.storage_state()

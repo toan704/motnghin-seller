@@ -9,7 +9,7 @@ from app.api.deps import body, limit, me, to_int
 from app.core import config, site
 from app.core import database as db
 from app.core.events import bus
-from app.services.catalog import can_see, catalog, public_product, sellable
+from app.services.catalog import can_see, catalog, listed, public_product
 from app.services.content import guide_marks, help_conf, public_contacts
 
 router = APIRouter()
@@ -137,7 +137,7 @@ async def products(r: Request):
     now = time.monotonic()
     if _PROD_CACHE["v"] != bus.version or now - _PROD_CACHE["t"] > 1.0:
         gm = guide_marks()
-        _PROD_CACHE.update(t=now, v=bus.version, items=[{**public_product(p), "guides": gm.get(p["id"], [])} for p in catalog() if sellable(p)])
+        _PROD_CACHE.update(t=now, v=bus.version, items=[{**public_product(p), "guides": gm.get(p["id"], [])} for p in catalog() if listed(p)])
     u = me(r)
     return {"ok": True, "products": [p for p in _PROD_CACHE["items"] if can_see(p, None if u and u.get("role") == "admin" else u)], "v": bus.version}
 

@@ -246,6 +246,13 @@ D:978 D-254 (25/12) Dọn dữ liệu để bán thật (thay D-177, D-190 phầ
 D:981 D-255 (25/12) Mật khẩu quản trị
 D:983 D-256 (25/12) Rà trước khi bán
 D:985 D-257 (25/12) Sau Cloudflare
+D:987 D-258 (26/12) Marketing: thư viết tay, một lần mỗi người
+D:994 D-259 (26/12) Tài khoản
+D:996 D-260 (26/12) Bật là hiện
+D:998 D-261 (26/12) Làm việc nhóm là một thẻ riêng
+D:1000 D-262 (26/12) Ô chọn không viền cam
+D:1002 D-263 (26/12) Dải ngang phải tới được mục cuối
+D:1004 D-264 (26/12) Khách đến từ đâu, bấm đâu trong thư cũng mở web
 R:7 2026-12-07  Popup chi tiết khách trên mobile bị cắt nhãn bên trái
 R:8 2026-12-07  Popup hoàn tiền: ô nhập lệch trái, nút Hoàn đỏ đậm khác nút c…
 R:9 2026-12-07  Nội dung chuyển khoản thiếu tên khách

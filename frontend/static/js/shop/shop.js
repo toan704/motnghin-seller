@@ -188,10 +188,12 @@ retry = async function (id) { const b = event.currentTarget; b.disabled = true; 
 S.cat = ''; S.q = {};
 shopList = function () {
   let l = filterRows(SHOP, $('#shopQ')?.value, ['name', 'cat', 'desc'], { cat: S.cat }); const s = ddVal('shopSort');
-  if (s === 'pa') l.sort((a, b) => a.price - b.price); else if (s === 'pd') l.sort((a, b) => b.price - a.price); else if (s === 'name') l.sort((a, b) => a.name.localeCompare(b.name, 'vi')); else l.sort((a, b) => b.sold - a.sold);
+  if (s === 'pa') l.sort((a, b) => cheap(a) - cheap(b)); else if (s === 'pd') l.sort((a, b) => dear(b) - dear(a)); else if (s === 'name') l.sort((a, b) => a.name.localeCompare(b.name, 'vi')); else l.sort((a, b) => b.sold - a.sold);
   return l.filter(p => p.stock > 0).concat(l.filter(p => p.stock <= 0));
 };
 stockLbl = n => n <= 0 ? 'Hết' : 'Còn ' + fmtN(n);
+window.outT = p => p.soon ? 'Sắp có' : 'Hết hàng';
+const cheap = p => p.price || 1e15, dear = p => p.price || -1;
 const capOf = p => p.maxq || 20;
 const qOf = p => Math.max(1, Math.min(S.q[p.id] || 1, Math.max(1, maxQtyOf(p))));
 function renderCats() {
@@ -250,21 +252,21 @@ afterBuy = function () { loadShop().then(() => { renderShop(); renderBuy(); }); 
 var curP = null;
 rowHtml = function (p) {
   const out = p.stock <= 0, h = catHue(p.cat);
-  return `<button class="pcard ${out ? 'out' : ''}" style="--pc:${esc((window.pfOf && pfOf(p).c) || '')}" data-id="${p.id}" onclick="openBuy(${p.id})"><div class="pc-img">${imgOf(p)}${out ? '<span class="pc-out">Hết hàng</span>' : ''}</div>
+  return `<button class="pcard ${out ? 'out' : ''}" style="--pc:${esc((window.pfOf && pfOf(p).c) || '')}" data-id="${p.id}" onclick="openBuy(${p.id})"><div class="pc-img">${imgOf(p)}${out ? `<span class="pc-out">${outT(p)}</span>` : ''}</div>
     <div class="pc-body"><div class="pc-name">${esc(p.name)}</div><div class="pc-desc">${esc(p.desc || 'Giao tự động ngay sau khi mua.')}</div>
-    <div class="pc-foot"><span class="pc-price">${fmt(p.price)}</span><span class="pc-st tnum">${stockLbl(p.stock)}</span></div><span class="pc-btn">${out ? 'Hết hàng' : 'Mua'}</span></div></button>`;
+    <div class="pc-foot"><span class="pc-price">${p.price ? fmt(p.price) : outT(p)}</span><span class="pc-st tnum">${p.soon ? '' : stockLbl(p.stock)}</span></div><span class="pc-btn">${out ? outT(p) : 'Mua'}</span></div></button>`;
 };
 redrawRow = function () { };
 function buyView(p) {
   const out = p.stock <= 0, q = qOf(p), tot = p.price * q, bal = S.me ? S.me.bal : 0, cap = Math.min(p.stock, capOf(p));
-  const btn = CFG.shop.maint ? `<button class="btn btn-ghost" disabled>Đang bảo trì</button>` : out ? `<button class="btn btn-ghost" disabled>Hết hàng</button>` : !S.me ? `<button class="btn btn-primary" onclick="closeModal('modalBuy');openAuth('login')">${ic('login', 15)}Đăng nhập để mua</button>` : tot > bal ? `<button class="btn btn-primary" onclick="buyTop(${tot - bal})">${ic('wallet', 15)}Nạp thêm ${fmt(tot - bal)}</button>` : `<button class="btn btn-primary" id="buyGo" onclick="buyNow()">${ic('cart', 15)}Mua ngay</button>`;
+  const btn = CFG.shop.maint ? `<button class="btn btn-ghost" disabled>Đang bảo trì</button>` : out ? S.me && PUB.ops && PUB.ops.wait ? (S.waits || []).includes(p.id) ? `<button class="btn btn-ghost" disabled>${ic('check', 15)}Sẽ báo khi có hàng</button>` : `<button class="btn btn-primary" onclick="waitFor(${p.id}).then(()=>curP===${p.id}&&buyView(shopOf(curP)))">${ic('bell', 15)}Báo khi có hàng</button>` : `<button class="btn btn-ghost" disabled>${outT(p)}</button>` : !S.me ? `<button class="btn btn-primary" onclick="closeModal('modalBuy');openAuth('login')">${ic('login', 15)}Đăng nhập để mua</button>` : tot > bal ? `<button class="btn btn-primary" onclick="buyTop(${tot - bal})">${ic('wallet', 15)}Nạp thêm ${fmt(tot - bal)}</button>` : `<button class="btn btn-primary" id="buyGo" onclick="buyNow()">${ic('cart', 15)}Mua ngay</button>`;
   const old = $('#buyBody2 .gv-s'), keep = old && +old.dataset.p === p.id ? old.innerHTML : '';
   $('#buyBody2').innerHTML = `<div class="bv">${kit.close("closeModal('modalBuy')", 'b-close')}
-    <div class="bv-b"><div class="bv-h"><div><h2>${esc(p.name)}</h2><div class="bv-c">${esc(p.cat)}</div><div class="bv-m tnum"><span class="${out ? 'no' : 'ok'}">${stockLbl(p.stock)}</span>${p.sold > 0 ? `<span>Đã bán ${soldFmt(p.sold)}</span>` : ''}${p.war ? `<span class="war">${ic('shield-check', 14)}Bảo hành ${p.war} ngày</span>` : ''}</div></div></div>
+    <div class="bv-b"><div class="bv-h"><div><h2>${esc(p.name)}</h2><div class="bv-c">${esc(p.cat)}</div><div class="bv-m tnum"><span class="${out ? 'no' : 'ok'}">${p.soon ? 'Sắp có' : stockLbl(p.stock)}</span>${p.sold > 0 ? `<span>Đã bán ${soldFmt(p.sold)}</span>` : ''}${p.war ? `<span class="war">${ic('shield-check', 14)}Bảo hành ${p.war} ngày</span>` : ''}</div></div></div>
       <p class="bv-d">${esc(p.desc || (p.need ? 'Kích hoạt trên email của bạn sau khi thanh toán bằng ví.' : 'Tài khoản được cấp tự động sau khi thanh toán bằng ví.'))}</p>
       <div class="gv-s" data-p="${p.id}" ${keep ? '' : 'hidden'}>${keep}</div>
       ${out || !p.need || !S.me ? '' : `<div class="fg"><label for="bqMail">Email cần kích hoạt</label><input id="bqMail" class="inp no-ico" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="ban@gmail.com" value="${esc(buyMail())}" oninput="S.mail=this.value"></div>`}</div>
-    <div class="bv-f"><div class="bv-r"><div class="b-price tnum">${fmt(p.price)}<small> / ${p.need ? 'email' : 'tài khoản'}</small></div>${out || p.need ? '' : `<div class="bv-q"><span>Số lượng</span><div class="qty"><button onclick="qtyModal(-1)" ${q <= 1 ? 'disabled' : ''} aria-label="Giảm">${ic('minus', 13)}</button><input id="bqIn" value="${q}" inputmode="numeric" aria-label="Số lượng" onchange="qtyModal(0,this.value)"><button onclick="qtyModal(1)" aria-label="Tăng">${ic('plus', 13)}</button></div></div>`}</div>
+    <div class="bv-f"><div class="bv-r"><div class="b-price tnum">${p.price ? `${fmt(p.price)}<small> / ${p.need ? 'email' : 'tài khoản'}</small>` : 'Sắp có'}</div>${out || p.need ? '' : `<div class="bv-q"><span>Số lượng</span><div class="qty"><button onclick="qtyModal(-1)" ${q <= 1 ? 'disabled' : ''} aria-label="Giảm">${ic('minus', 13)}</button><input id="bqIn" value="${q}" inputmode="numeric" aria-label="Số lượng" onchange="qtyModal(0,this.value)"><button onclick="qtyModal(1)" aria-label="Tăng">${ic('plus', 13)}</button></div></div>`}</div>
       ${out ? '' : `<div class="bv-s"><div><span>Tạm tính</span><b class="tnum">${fmt(tot)}</b></div>${S.me ? `<div><span>Số dư ví</span><b class="tnum">${fmt(bal)}</b></div>` : ''}</div>`}
       ${btn}</div></div>`;
   if (!keep && (p.guides || []).length && window.gdFill) gdFill($('#buyBody2 .gv-s'), p.id);

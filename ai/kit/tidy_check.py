@@ -21,7 +21,7 @@ return o}"""
 D=collections.defaultdict(dict); IC=collections.defaultdict(lambda:collections.defaultdict(set)); fail=[]
 with sync_playwright() as p:
     br=p.chromium.launch(); st={}
-    for r,u,q in(('a','admin','admin123'),('c','thu_nhieudon','Test1234!')):
+    for r,u,q in(('a','admin','admin123'),('c',os.environ.get('CUS','thu_tatca'),'Test1234!')):
         x=p.request.new_context(base_url=B); x.post('/api/auth/login',data={'username':u,'password':q}); st[r]=x.storage_state()
     os.makedirs('/tmp/shot',exist_ok=True)
     for w,h in((1440,860),(820,1180),(390,844)):

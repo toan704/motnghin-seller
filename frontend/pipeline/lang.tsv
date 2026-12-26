@@ -4311,3 +4311,136 @@ Ví nguồn không đủ tiền mua hàng	Source wallet cannot cover orders	ก�
 ¤ sản phẩm chưa có mô tả	¤ products without a description	สินค้า ¤ รายการไม่มีคำอธิบาย
 ¤ sản phẩm đang ghi không bảo hành	¤ products marked as no warranty	สินค้า ¤ รายการไม่มีการรับประกัน
 ¤ tên sản phẩm còn chữ viết tắt của nguồn	¤ product names still use source shorthand	ชื่อสินค้า ¤ รายการยังมีคำย่อของแหล่ง
+Khóa quản trị ¤?	Lock admin ¤?	ล็อกผู้ดูแล ¤ ไหม
+Tài khoản ¤ bị đăng xuất khỏi mọi thiết bị.	¤ is signed out of every device.	บัญชี ¤ จะออกจากระบบทุกอุปกรณ์
+Đã tạo tài khoản quản trị	Admin account created	สร้างบัญชีผู้ดูแลแล้ว
+Tạo giúp	Generate	สร้างให้
+Vào nhóm làm việc luôn	Add to the team too	เพิ่มเข้าทีมด้วย
+Gỡ món gắn nhầm	Remove wrong items	เอารายการที่ผูกผิดออก
+Thôi lấy hàng ở Kho riêng	Stop using own stock	เลิกใช้คลังส่วนตัว
+Bỏ tệp ¤	Remove file ¤	ลบไฟล์ ¤
+Bỏ định dạng	Clear formatting	ล้างรูปแบบ
+Bớt thụt	Decrease indent	ลดการเยื้อง
+Chèn ảnh	Insert image	แทรกรูป
+Chưa tải được tệp	Could not upload the file	อัปโหลดไฟล์ไม่ได้
+Chữ hiện ra	Text to show	ข้อความที่แสดง
+Căn giữa	Center	จัดกลาง
+Căn lề	Align	จัดแนว
+Căn phải	Align right	ชิดขวา
+Căn trái	Align left	ชิดซ้าย
+Cỡ chữ	Text size	ขนาดตัวอักษร
+Danh sách số	Numbered list	รายการลำดับเลข
+Gạch chân	Underline	ขีดเส้นใต้
+Gạch ngang	Strikethrough	ขีดฆ่า
+Kích thước gốc	Original size	ขนาดเดิม
+Làm lại	Redo	ทำซ้ำ
+Lớn	Large	ใหญ่
+Nghiêng	Italic	ตัวเอียง
+Nhập địa chỉ dạng https://	Enter an address starting with https://	ใส่ที่อยู่ที่ขึ้นต้นด้วย https://
+Nhỏ	Small	เล็ก
+Phông chữ	Font	แบบอักษร
+Rất lớn	Extra large	ใหญ่มาก
+Thường	Normal	ปกติ
+Thụt vào	Increase indent	เพิ่มการเยื้อง
+Trích dẫn	Quote	อ้างอิง
+Tên người gửi	Sender name	ชื่อผู้ส่ง
+Tên người nhận	Recipient name	ชื่อผู้รับ
+Tổng tệp đính kèm tối đa 15 MB	Attachments can total up to 15 MB	ไฟล์แนบรวมได้ไม่เกิน 15 MB
+Vừa	Medium	กลาง
+Đang tải lên	Uploading	กำลังอัปโหลด
+Đậm	Bold	ตัวหนา
+Định dạng	Formatting	รูปแบบ
+Chưa gửi thư nào	No sent mail yet	ยังไม่ได้ส่งจดหมาย
+Khách phản hồi là thư hiện ngay ở đây.	Customer replies show up here right away.	เมื่อลูกค้าตอบ จดหมายจะแสดงที่นี่ทันที
+Thư gốc trong Gmail vẫn còn.	The original stays in Gmail.	จดหมายต้นฉบับยังอยู่ใน Gmail
+Bắt đầu lúc ¤	Starts at ¤	เริ่มเวลา ¤
+Chưa có Gmail nào gửi được	No Gmail can send yet	ยังไม่มี Gmail ที่ส่งได้
+Chưa đặt tên miền nên liên kết trong thư chưa mở được	No domain set, so links in the letter will not open	ยังไม่ได้ตั้งโดเมน ลิงก์ในจดหมายจึงเปิดไม่ได้
+Cài đặt gửi	Sending settings	ตั้งค่าการส่ง
+Gmail gửi cùng lúc	Gmails at once	Gmail ที่ส่งพร้อมกัน
+Gmail mới tăng dần	Warm up new Gmails	Gmail ใหม่ค่อยๆ เพิ่ม
+Gửi cả hai	Send to both	ส่งทั้งสองกลุ่ม
+Gửi lại danh sách này	Send to this list again	ส่งรายชื่อนี้อีกครั้ง
+Gửi tiếp lúc ¤	Resumes at ¤	ส่งต่อเวลา ¤
+Gửi ¤, hôm nay còn ¤ thư.	Sends ¤, ¤ left today.	ส่ง ¤ วันนี้เหลือ ¤ ฉบับ
+Gửi từ ¤ đến ¤, hôm nay còn ¤ thư.	Sends from ¤ to ¤, ¤ left today.	ส่งตั้งแต่ ¤ ถึง ¤ วันนี้เหลือ ¤ ฉบับ
+Không còn email nào gửi được	No email left to send to	ไม่เหลืออีเมลที่ส่งได้
+Mẫu thư ¤	Template ¤	แม่แบบ ¤
+Thư kế tiếp sau ¤ giây	Next letter in ¤ seconds	ฉบับถัดไปใน ¤ วินาที
+Thời lượng	Duration	ระยะเวลา
+người mới	new people	คนใหม่
+¤ giây	¤ seconds	¤ วินาที
+đã từng nhận	received before	เคยได้รับแล้ว
+Đã từng nhận	Received before	เคยได้รับแล้ว
+Thư mỗi giờ	Letters per hour	จดหมายต่อชั่วโมง
+Thư mỗi ngày	Letters per day	จดหมายต่อวัน
+thư mỗi ngày	letters per day	จดหมายต่อวัน
+Chưa có email	No email yet	ยังไม่มีอีเมล
+Không tồn tại	Does not exist	ไม่มีอยู่จริง
+Lỗi lần trước	Failed last time	ครั้งก่อนผิดพลาด
+Đã hủy nhận	Unsubscribed	ยกเลิกรับแล้ว
+Chưa bật IMAP	IMAP is off	ยังไม่เปิด IMAP
+Chưa có mật khẩu	No password	ยังไม่มีรหัสผ่าน
+Cả ¤ Gmail gửi và đọc thư tốt	All ¤ Gmails send and read fine	Gmail ทั้ง ¤ บัญชีส่งและอ่านได้ดี
+Dán cả danh sách, mỗi dòng một Gmail, tự xếp đúng cột.	Paste a list, one Gmail per line. Columns sort themselves.	วางทั้งรายการ บรรทัดละหนึ่ง Gmail ระบบจัดคอลัมน์ให้
+Dự phòng	Spare	สำรอง
+Gửi và đọc thư đều tốt	Sending and reading both work	ส่งและอ่านได้ดี
+Hết hạn mức	Limit reached	ครบโควตา
+Hết lượt	Done for today	ครบจำนวนวันนี้
+Khóa 2FA	2FA key	คีย์ 2FA
+Lỗi gửi	Send error	ส่งผิดพลาด
+Mã 2FA	2FA code	รหัส 2FA
+Sai mật khẩu ứng dụng	Wrong app password	รหัสผ่านแอปผิด
+Sẵn sàng	Ready	พร้อม
+Tên gửi	Sender name	ชื่อผู้ส่ง
+Tạm nghỉ	Resting	พักชั่วคราว
+Đã lưu, gửi và đọc thư đều tốt	Saved, sending and reading both work	บันทึกแล้ว ส่งและอ่านได้ดี
+Đến ¤	Until ¤	ถึง ¤
+Kiểm tra gửi và đọc thư	Test sending and reading	ทดสอบการส่งและอ่าน
+Chép mã	Copy code	คัดลอกรหัส
+Chép mã 2FA của ¤	Copy 2FA code of ¤	คัดลอกรหัส 2FA ของ ¤
+Không có mẫu nào khớp.	No matching template.	ไม่พบแม่แบบที่ตรงกัน
+Viết như đang trò chuyện với bạn bè	Write as if talking to a friend	เขียนเหมือนคุยกับเพื่อน
+chưa có	none yet	ยังไม่มี
+Báo về	Notify at	แจ้งไปที่
+Chưa có email, chỉ báo trong web	No email, notified on the web only	ไม่มีอีเมล แจ้งในเว็บเท่านั้น
+Đã giao. ¤ chưa có email nên chỉ báo trong web	Assigned. ¤ has no email, notified on the web only	มอบหมายแล้ว ¤ ไม่มีอีเมล แจ้งในเว็บเท่านั้น
+Ai trả	Paid by	ใครจ่าย
+Buổi họp đã hủy	Meeting cancelled	ยกเลิกประชุมแล้ว
+Chưa có ai	Nobody yet	ยังไม่มีใคร
+Chưa có tin nhắn nào	No messages yet	ยังไม่มีข้อความ
+Ghi chú, không bắt buộc	Note, optional	หมายเหตุ ไม่บังคับ
+Ghi góp, chi	Record money	บันทึกเงินเข้าออก
+Ghi thành khoản chi	Record as spending	บันทึกเป็นรายจ่าย
+Giao thành việc	Turn into a task	เปลี่ยนเป็นงาน
+Khoản này cũng mất khỏi sổ góp và chia.	It is also removed from the book.	รายการนี้จะหายจากสมุดบัญชีด้วย
+Khoản này đã xóa	Entry deleted	ลบรายการนี้แล้ว
+Khoản tiền chỉ kèm được ảnh	Money entries accept images only	รายการเงินแนบได้เฉพาะรูป
+Không còn việc nào	No tasks left	ไม่มีงานเหลือ
+Mọi người đã xem	Seen by everyone	ทุกคนเห็นแล้ว
+Mở Giao việc	Open Tasks	เปิดงาน
+Mở Góp và chia	Open Money	เปิดบัญชีร่วม
+Rút	Withdraw	ถอน
+Thôi ghi tiền	Stop recording money	เลิกบันทึกเงิน
+Việc này đã xóa	Task deleted	ลบงานนี้แล้ว
+Xem sổ	Open book	ดูสมุดบัญชี
+Đánh dấu đã xong	Mark as done	ทำเครื่องหมายว่าเสร็จ
+Đã xong: ¤	Done: ¤	เสร็จแล้ว: ¤
+¤ lớn hơn 25 MB	¤ is larger than 25 MB	¤ ใหญ่กว่า 25 MB
+Đã sao chép ảnh	Image copied	คัดลอกรูปแล้ว
+Sắp có	Coming soon	เร็วๆ นี้
+Thân mật	Friendly	เป็นกันเอง
+Sinh viên	Students	นักศึกษา
+Ngắn gọn	Short	สั้นกระชับ
+Có ích trước	Helpful first	มีประโยชน์ก่อน
+Khách cũ	Past customers	ลูกค้าเก่า
+Mẫu cũ	Old templates	แม่แบบเก่า
+vốn đợt này	this round's capital	ทุนรอบนี้
+¤ mới, ¤ cập nhật	¤ new, ¤ updated	ใหม่ ¤ อัปเดต ¤
+¤ mới, ¤ trùng, ¤ sai	¤ new, ¤ duplicate, ¤ invalid	ใหม่ ¤ ซ้ำ ¤ ผิด ¤
+Sai mật khẩu	Wrong password	รหัสผ่านผิด
+Tối đa ¤ thư mỗi ngày	Up to ¤ letters per day	สูงสุด ¤ ฉบับต่อวัน
+Tối đa	Up to	สูงสุด
+Đến từ	From	มาจาก
+Tự đến	Direct	มาเอง
+Chưa ghi được khách đến từ đâu	Could not record where the customer came from	บันทึกที่มาของลูกค้าไม่ได้

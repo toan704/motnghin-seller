@@ -35,7 +35,8 @@ def test_trial(client):  # noqa: F811
     assert real.post("/api/orders", json={"product_id": ids["THU-02"], "qty": 1}).status_code == 404
     u = TestClient(server.app)
     assert u.post("/api/auth/login", json={"username": "thu_tatca", "password": trial_data.PASSWORD}).status_code == 200
-    assert "THU-02" in sku(u) and "THU-10" not in sku(u) and "THU-11" not in sku(u)
+    soon = {p["sku"]: p["soon"] for p in u.get("/api/products").json()["products"]}
+    assert not soon["THU-02"] and soon.get("THU-10", 1) and soon.get("THU-11", 1), "bật mà chưa bán được thì hiện Sắp có"
     other = next(i for s, i in ids.items() if not s.startswith("THU-"))
     r = u.post("/api/orders", json={"product_id": other, "qty": 1})
     assert r.status_code in (403, 404)

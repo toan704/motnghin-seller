@@ -1,18 +1,19 @@
 from fastapi import APIRouter, Request, Response
+from fastapi.responses import FileResponse
 
-from app.api.deps import body, need_admin, to_int
+from app.api.deps import body, limit, need_admin, to_int
 from app.core import database as db
 from app.core.events import bus
 from app.core.errors import BizError
 from app.integrations import mailer
 from app.integrations.payments import payment_client
-from app.services import book, mailtpl, share, team
+from app.services import book, mailtpl, share, team, teamchat
 
 router = APIRouter()
 
 
-def _tell(what: str) -> None:
-    bus.publish("team", {"what": what}, admin_only=True)
+def _tell(what: str, by: int = 0) -> None:
+    bus.publish("team", {"what": what, "by": by}, admin_only=True)
 
 
 @router.get("/api/admin/team")
@@ -35,7 +36,7 @@ async def team_mark(r: Request):
 async def team_meet(r: Request):
     a = need_admin(r)
     d = await body(r)
-    team.meet(d)
+    teamchat.card(a["id"], "meet", team.meet(d))
     db.audit(a["username"], "team.event", str(d.get("note") or ""), str(d.get("day") or ""))
     _tell("event")
     return {"ok": True}
@@ -60,7 +61,9 @@ async def team_tasks(r: Request):
 async def team_task_put(r: Request):
     a = need_admin(r)
     d = await body(r)
-    team.task_save(d, a["username"])
+    tid = team.task_save(d, a["username"])
+    if not d.get("id"):
+        teamchat.card(a["id"], "task", tid)
     db.audit(a["username"], "team.task", str(d.get("title") or "")[:80], "")
     _tell("task")
     return {"ok": True, "tasks": team.tasks()}
@@ -80,6 +83,73 @@ async def team_task_del(tid: int, r: Request):
     team.task_del(tid)
     _tell("task")
     return {"ok": True, "tasks": team.tasks()}
+
+
+# ---------- trao đổi (D-261) ----------
+
+C = "/api/admin/team/chat"
+
+
+@router.get(C)
+async def chat_get(r: Request):
+    a = need_admin(r)
+    q = r.query_params
+    return {"ok": True, **teamchat.rows(a["id"], to_int(q.get("before"), 0), q.get("q", ""))}
+
+
+@router.get(C + "/brief")
+async def chat_brief(r: Request):
+    return {"ok": True, **teamchat.brief(need_admin(r)["id"])}
+
+
+@router.get(C + "/unread")
+async def chat_unread(r: Request):
+    return {"ok": True, "n": teamchat.unread(need_admin(r)["id"])}
+
+
+@router.post(C)
+async def chat_say(r: Request):
+    a = need_admin(r)
+    limit(r, "team_chat", 60, 60)
+    teamchat.say(a["id"], await body(r))
+    _tell("chat", a["id"])
+    return {"ok": True, **teamchat.rows(a["id"])}
+
+
+@router.post(C + "/money")
+async def chat_money(r: Request):
+    a = need_admin(r)
+    d = await body(r)
+    teamchat.money(a["id"], {**d, "who": to_int(d.get("who"), 0), "amount": to_int(d.get("amount"), 0)})
+    db.audit(a["username"], "book." + str(d.get("kind")), str(d.get("note") or "")[:80], str(to_int(d.get("amount"), 0)))
+    _tell("chat", a["id"])
+    _tell("book")
+    return {"ok": True, **teamchat.rows(a["id"])}
+
+
+@router.post(C + "/read")
+async def chat_read(r: Request):
+    a = need_admin(r)
+    teamchat.read(a["id"])
+    _tell("seen", a["id"])
+    return {"ok": True}
+
+
+@router.delete(C + "/{i}")
+async def chat_undo(i: int, r: Request):
+    a = need_admin(r)
+    teamchat.undo(a["id"], i)
+    _tell("chat", a["id"])
+    _tell("book")
+    return {"ok": True}
+
+
+@router.get(C + "/{i}/{k}")
+async def chat_file(i: int, k: str, r: Request):
+    need_admin(r)
+    p, f = teamchat.file(i, k)
+    show = f["type"] in teamchat.SHOW and r.query_params.get("dl") != "1"
+    return FileResponse(p, media_type=f["type"] if show else "application/octet-stream", filename=f["name"], content_disposition_type="inline" if show else "attachment", headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "private, max-age=604800"})
 
 
 @router.post("/api/admin/team/ping")
@@ -149,6 +219,7 @@ async def book_add(r: Request):
     d = await body(r)
     kind, amount = str(d.get("kind") or ""), to_int(d.get("amount"), 0)
     bid = book.add(kind, to_int(d.get("who"), 0), amount, str(d.get("note") or ""))
+    teamchat.card(a["id"], "book", bid)
     db.audit(a["username"], "book." + kind, str(d.get("note") or "")[:80], str(amount))
     _tell("book")
     return {"ok": True, "id": bid, **book.view()}

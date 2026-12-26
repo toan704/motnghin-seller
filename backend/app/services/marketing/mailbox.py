@@ -1,5 +1,6 @@
 """Hộp thư chung: gom thư khách trả lời ở mọi Gmail của hệ thống về một chỗ và trả lời lại đúng từ Gmail đó.
 
+Thư của đợt gửi được ghi vào đây ngay lúc gửi, thư khách tới thì Gmail báo tức thì (xem idle.py).
 Chỉ lấy thư của khách: thư trả lời một thư hệ thống đã gửi, hoặc thư từ người đã từng nhận thư của mình.
 Thư riêng khác trong Gmail không đọc, không lưu. Gmail được mở ở chế độ chỉ đọc nên không đổi gì bên Gmail.
 Thư đã trả lời bằng điện thoại cũng hiện ở đây (đọc từ mục Đã gửi). Mỗi thư nhận ra bằng Message-ID nên không trùng.
@@ -29,20 +30,18 @@ from app.core import config
 from app.core import database as db
 from app.core.errors import BizError
 from app.core.events import bus
-from app.services.marketing import dedup, schema, senders
+from app.services.marketing import dedup, design, letter, schema, senders
 
 DIR = Path(config.DATA_DIR) / "mailbox"
 EVERY, SLOW, KEEP_DAYS, LANES = 60, 900, 3, 8  # Gmail gửi hoặc có khách trong 3 ngày đọc mỗi phút, còn lại 15 phút, tám cái một lúc
 MAX_FILE, MAX_ALL, FIRST = 25 * 1024 * 1024, 25 * 1024 * 1024, 14
 FIELDS = "FROM TO SUBJECT DATE MESSAGE-ID IN-REPLY-TO REFERENCES AUTO-SUBMITTED X-GOOGLE-ORIGINAL-MESSAGE-ID"
 FOLDERS = {
-    "inbox": "t.trash=0 AND t.done=0 AND t.got>0",
-    "unread": "t.trash=0 AND t.done=0 AND t.unread>0",
-    "wait": "t.trash=0 AND t.done=0 AND t.got>0 AND t.last_self=0",
-    "star": "t.trash=0 AND t.star=1",
+    "all": "t.trash=0",
+    "inbox": "t.trash=0 AND t.got>0",
+    "unread": "t.trash=0 AND t.unread>0",
+    "wait": "t.trash=0 AND t.got>0 AND t.last_self=0",
     "sent": "t.trash=0 AND t.sent>0",
-    "done": "t.trash=0 AND t.done=1",
-    "trash": "t.trash=1",
 }
 _done: Dict[str, Any] = {"path": "", "fts": False}
 _busy: set = set()
@@ -55,6 +54,9 @@ def ensure() -> None:
     c = db.connect()
     try:
         c.execute("UPDATE box_msgs SET status='failed', error='Web tắt giữa lúc gửi, xem mục Đã gửi trong Gmail trước khi gửi lại' WHERE status='sending'")
+        if not c.execute("SELECT box_sent FROM marketing_settings WHERE id=1").fetchone()[0]:  # bản trước không ghi thư đợt gửi: đọc lại mục Đã gửi một lần để bù
+            c.execute("UPDATE box_sync SET out_uid=0, out_v='', at=0")
+            c.execute("UPDATE marketing_settings SET box_sent=1 WHERE id=1")
         # Thư nhận từ bản trước chưa ghi khách và đợt gửi: nối lại một lần theo địa chỉ
         c.execute("UPDATE box_threads SET contact_id=COALESCE((SELECT id FROM contacts WHERE email=peer),0) WHERE contact_id=0")
         c.execute("UPDATE box_threads SET campaign_id=COALESCE((SELECT campaign_id FROM campaign_logs l WHERE l.contact_id=box_threads.contact_id AND l.status='sent' ORDER BY l.id DESC LIMIT 1),0) WHERE campaign_id=0 AND contact_id<>0 AND got>0")
@@ -192,11 +194,15 @@ def _known(aid: int, h: Dict[str, Any], out: bool) -> Optional[Dict[str, Any]]:
         return None
     refs = h["refs"][-30:]
     ph = ",".join("?" * len(refs))
-    th = db.one(f"SELECT thread_id i FROM box_msgs WHERE acc_id=? AND mid IN ({ph}) ORDER BY id DESC LIMIT 1", (aid, *refs)) if refs else None
-    if th:
+    th = db.one(f"SELECT m.thread_id i, t.peer, t.got FROM box_msgs m JOIN box_threads t ON t.id=m.thread_id WHERE m.acc_id=? AND m.mid IN ({ph}) ORDER BY m.id DESC LIMIT 1", (aid, *refs)) if refs else None
+    if th and (out or th["got"] or th["peer"] == who):  # thư của đợt gửi mà người khác trả lời thay thì mở cuộc thư riêng, để phản hồi về đúng địa chỉ
         return {"thread": th["i"]}
-    if out:
-        return None  # thư gửi đi chỉ lấy khi nối vào luồng đã có
+    if out:  # thư gửi đi chỉ lấy khi nối vào luồng đã có, hoặc là thư của một đợt gửi
+        own = [x for x in (h["mid"], h["was"]) if x]
+        lg = db.one(
+            f"SELECT l.contact_id, k.id run, COALESCE(NULLIF(k.tpl_name,''),k.name) tpl FROM campaign_logs l JOIN campaigns k ON k.id=l.campaign_id WHERE l.msgid<>'' AND l.msgid IN ({','.join('?' * len(own))}) LIMIT 1", tuple(own)
+        ) if own else None
+        return {"thread": 0, "about": lg["tpl"], "contact": lg["contact_id"], "run": lg["run"]} if lg else None
     lg = db.one(f"SELECT l.contact_id, k.id run, COALESCE(NULLIF(k.tpl_name,''),k.name) tpl, k.name FROM campaign_logs l JOIN campaigns k ON k.id=l.campaign_id WHERE l.msgid IN ({ph}) LIMIT 1", tuple(refs)) if refs else None
     if not lg:
         lg = db.one("SELECT c.id contact_id, k.id run, COALESCE(NULLIF(k.tpl_name,''),k.name) tpl, k.name FROM contacts c JOIN campaign_logs l ON l.contact_id=c.id AND l.status='sent' JOIN campaigns k ON k.id=l.campaign_id WHERE c.email=? ORDER BY l.id DESC LIMIT 1", (who,))
@@ -236,6 +242,30 @@ def _put(aid: int, h: Dict[str, Any], b: Dict[str, Any], k: Dict[str, Any], out:
         if not out:
             c.execute("UPDATE box_threads SET unread=unread+?, done=CASE WHEN ? THEN done ELSE 0 END, trash=CASE WHEN ? THEN trash ELSE 0 END WHERE id=?", (int(not h["auto"]), h["auto"], h["auto"], t))
     touch(t)
+    return t
+
+
+def log_sent(acc: Dict[str, Any], con: Dict[str, Any], camp: Dict[str, Any], m: Dict[str, Any], mid: str, files: List[Dict[str, Any]], at: int) -> int:
+    """Thư của đợt gửi vừa đi: cất vào Hộp thư để mục Đã gửi có đủ và thư trả lời nối đúng vào đó."""
+    ensure()
+    me = senders.email(acc)
+    if not mid or db.one("SELECT 1 FROM box_msgs WHERE acc_id=? AND mid=?", (acc["id"], mid)):
+        return 0
+    html = re.sub(r'(?s)<p style="[^"]*">(?:(?!</p>).)*/api/marketing/unsub/.*?</p>', "", m["html"])  # người xem trong web không bấm nhầm hủy nhận của khách
+    text = re.sub(r"\n+[^\n]*/api/marketing/unsub/\S*\s*$", "", m["text"]).strip()
+    with db.tx() as c:
+        t = c.execute(
+            "INSERT INTO box_threads(acc_id, contact_id, campaign_id, peer, name, subject, about) VALUES(?,?,?,?,?,?,?)",
+            (acc["id"], con["id"], camp["id"], con["email"], con.get("name") or con["email"].split("@")[0], _topic(m["subject"]) or "Không có tiêu đề", camp["tpl_name"] or camp["name"]),
+        ).lastrowid
+        i = c.execute(
+            "INSERT INTO box_msgs(thread_id, acc_id, mid, self, addr, name, text, html, at) VALUES(?,?,?,1,?,?,?,?,?)", (t, acc["id"], mid, me, acc["from_name"], text[:200_000], _clean(html)[:900_000], at)
+        ).lastrowid
+        _index(c, i, t, text)
+        if files:
+            c.execute("UPDATE box_msgs SET files=? WHERE id=?", (json.dumps(_save(i, [{**f, "size": len(f["b"])} for f in files]), ensure_ascii=False), i))
+    touch(t)
+    live("list")
     return t
 
 
@@ -296,15 +326,18 @@ def _bye(m: Any) -> None:
         m.logout()
 
 
+RETRY = "Mất kết nối"
+
+
 def _why(e: Exception) -> str:
     s = str(e)
     if re.search(r"AUTHENTICATIONFAILED|Invalid credentials|Application-specific|\bLOGIN\b|invalid_grant", s, re.I):
-        return "Gmail không cho đăng nhập đọc thư, kiểm tra lại mật khẩu ứng dụng"
+        return "Sai mật khẩu ứng dụng"
     if re.search(r"IMAP access is disabled|not enabled for IMAP|web browser", s, re.I):
-        return "Gmail này đang tắt IMAP hoặc bị Google chặn, mở Gmail đó kiểm tra"
+        return "Gmail đang tắt IMAP hoặc bị Google chặn"
     if isinstance(e, BizError):
         return e.message[:160]
-    return "Chưa nối được Gmail để đọc thư, sẽ tự thử lại"
+    return RETRY
 
 
 def _scan(m: Any, aid: int, box: str, last: int, uv: str, out: bool) -> Tuple[int, str, List[int]]:
@@ -346,6 +379,35 @@ def _outbox(m: Any) -> str:
     return ""
 
 
+def note(aid: int, e: Exception) -> None:
+    """Ghi lỗi đọc thư. Mạng chập chờn thì hỏng ba lần liền mới báo, sai mật khẩu hay tắt IMAP thì báo ngay."""
+    s, was = _why(e), db.one("SELECT fails, error FROM box_sync WHERE acc_id=?", (aid,)) or {"fails": 0, "error": ""}
+    show = s if s != RETRY or was["fails"] >= 2 else ""
+    db.ex("UPDATE box_sync SET error=?, fails=fails+1 WHERE acc_id=?", (show, aid))
+    if show != was["error"]:
+        live("state")
+
+
+def probe(row: Dict[str, Any]) -> str:
+    """Thử đọc thư ngay, dùng chung cho nút Kiểm tra: được thì tắt cảnh báo cũ và hẹn đọc lại liền, hỏng thì trả lý do."""
+    ensure()
+    db.ex("INSERT OR IGNORE INTO box_sync(acc_id) VALUES(?)", (row["id"],))
+    try:
+        m = _imap(row)
+        try:
+            if m.select("INBOX", readonly=True)[0] != "OK":
+                raise OSError("INBOX")
+        finally:
+            _bye(m)
+    except Exception as e:
+        db.ex("UPDATE box_sync SET error=?, fails=fails+1 WHERE acc_id=?", (_why(e), row["id"]))
+        live("state")
+        return _why(e)
+    db.ex("UPDATE box_sync SET error='', fails=0, at=0 WHERE acc_id=?", (row["id"],))
+    live("state")
+    return ""
+
+
 def sync(row: Dict[str, Any]) -> List[int]:
     """Đọc một Gmail, chạy ở luồng riêng. Trả id luồng có thư khách mới (số âm là đổi nhưng không cần báo)."""
     ensure()
@@ -360,7 +422,7 @@ def sync(row: Dict[str, Any]) -> List[int]:
             if not s["ok_at"]:  # lần đọc đầu lấy cả thư cũ: hiện lên nhưng không báo dồn dập
                 got = [-abs(x) for x in got]
             ou, ov = s["out_uid"], s["out_v"]
-            if db.one("SELECT 1 FROM box_threads WHERE acc_id=? LIMIT 1", (aid,)):
+            if db.one("SELECT 1 FROM box_threads WHERE acc_id=? UNION SELECT 1 FROM campaign_logs WHERE sender_account_id=? AND msgid<>'' LIMIT 1", (aid, aid)):
                 sent = _outbox(m)
                 if sent:
                     ou, ov, g2 = _scan(m, aid, sent, ou, ov, True)
@@ -368,9 +430,9 @@ def sync(row: Dict[str, Any]) -> List[int]:
         finally:
             _bye(m)
     except Exception as e:
-        db.ex("UPDATE box_sync SET error=? WHERE acc_id=?", (_why(e), aid))
+        note(aid, e)
         return []
-    db.ex("UPDATE box_sync SET in_uid=?, in_v=?, out_uid=?, out_v=?, ok_at=?, error='' WHERE acc_id=?", (iu, iv, ou, ov, db.now(), aid))
+    db.ex("UPDATE box_sync SET in_uid=?, in_v=?, out_uid=?, out_v=?, ok_at=?, error='', fails=0 WHERE acc_id=?", (iu, iv, ou, ov, db.now(), aid))
     return got
 
 
@@ -381,12 +443,19 @@ def due(force: bool = False) -> List[Dict[str, Any]]:
     return [
         r
         for r in db.q(
-            "SELECT a.*, COALESCE(s.at,0) sat, COALESCE(s.error,'') serr, (a.last_used_at>? OR EXISTS(SELECT 1 FROM box_threads b WHERE b.acc_id=a.id AND b.last_at>?)) hot FROM sender_accounts a LEFT JOIN box_sync s ON s.acc_id=a.id "
+            "SELECT a.*, COALESCE(s.at,0) sat, COALESCE(s.fails,0) serr, (a.last_used_at>? OR EXISTS(SELECT 1 FROM box_threads b WHERE b.acc_id=a.id AND b.last_at>?)) hot FROM sender_accounts a LEFT JOIN box_sync s ON s.acc_id=a.id "
             "WHERE a.status IN ('active','paused') AND (a.last_used_at>? OR EXISTS(SELECT 1 FROM box_threads b WHERE b.acc_id=a.id)) ORDER BY sat",
             (t - KEEP_DAYS * 86400, t - KEEP_DAYS * 86400, t - 60 * 86400),
         )
-        if r["id"] not in _busy and t - r["sat"] >= (5 if force else SLOW if r["serr"] or not r["hot"] else EVERY)
+        if r["id"] not in _busy and t - r["sat"] >= (5 if force else SLOW if r["serr"] > 5 or not r["hot"] else EVERY)
     ]
+
+
+def watched() -> List[Dict[str, Any]]:
+    """Gmail đang có việc thì giữ một đường nghe riêng, thư tới là biết trong một hai giây."""
+    ensure()
+    t = db.now() - 60 * 86400
+    return db.q("SELECT a.* FROM sender_accounts a WHERE a.status IN ('active','paused') AND (a.last_used_at>? OR EXISTS(SELECT 1 FROM box_threads b WHERE b.acc_id=a.id)) ORDER BY a.last_used_at DESC LIMIT 60", (t,))
 
 
 def live(what: str, **k: Any) -> None:
@@ -434,10 +503,34 @@ def refresh() -> int:
 
 
 async def loop() -> None:
+    from app.services.marketing import idle
+
     await asyncio.sleep(12)
     tasks: set = set()
+    n, main = 0, asyncio.get_running_loop()
+
+    def ring(row: Dict[str, Any]) -> None:
+        """Gmail vừa báo có thư: đọc ngay. Đang đọc dở thì chờ xong rồi đọc lại."""
+
+        async def go() -> None:
+            for _ in range(20):
+                if row["id"] not in _busy:
+                    break
+                await asyncio.sleep(1)
+            await _one(row)
+
+        def put() -> None:
+            k = main.create_task(go())
+            _tasks.add(k)
+            k.add_done_callback(_tasks.discard)
+
+        main.call_soon_threadsafe(put)
+
     while True:
         try:
+            if n % 15 == 0:
+                await asyncio.to_thread(idle.keep, watched(), ring)
+            n += 1
             for r in due()[: max(0, LANES - len(tasks))]:
                 k = asyncio.create_task(_one(r))
                 tasks.add(k)
@@ -494,7 +587,7 @@ def threads(d: Any, before: int = 0, size: int = 50) -> Dict[str, Any]:
     if before:
         w += " AND (t.last_at, t.id) < (SELECT last_at, id FROM box_threads WHERE id=?)"
         a.append(before)
-    rows = db.q(f"SELECT t.*, (SELECT COUNT(*) FROM box_msgs m WHERE m.thread_id=t.id) n FROM box_threads t WHERE {w} ORDER BY t.last_at DESC, t.id DESC LIMIT ?", (*a, min(400, max(10, size))))
+    rows = db.q(f"SELECT t.*, (SELECT u.picture FROM users u WHERE u.email=t.peer AND u.email<>'' LIMIT 1) pic, (SELECT COUNT(*) FROM box_msgs m WHERE m.thread_id=t.id) n FROM box_threads t WHERE {w} ORDER BY t.last_at DESC, t.id DESC LIMIT ?", (*a, min(400, max(10, size))))
     return {"total": tot, "rows": rows}
 
 
@@ -516,11 +609,11 @@ def detail(i: int) -> Dict[str, Any]:
     con = db.one("SELECT id, email, status, send_count FROM contacts WHERE id=? OR email=? ORDER BY id=? DESC LIMIT 1", (t["contact_id"], t["peer"], t["contact_id"]))
     lot = db.q("SELECT o.id, o.name FROM lot_contacts z JOIN email_lots o ON o.id=z.lot_id WHERE z.contact_id=? ORDER BY o.id DESC", (con["id"],)) if con else []
     run = db.one("SELECT id, name FROM campaigns WHERE id=?", (t["campaign_id"],)) if t["campaign_id"] else None
-    usr = db.one("SELECT id, username, full_name, balance FROM users WHERE lower(email)=? AND email<>''", (t["peer"],))
+    usr = db.one("SELECT id, username, full_name, picture, balance FROM users WHERE lower(email)=? AND email<>''", (t["peer"],))
     return {"thread": t, "acc": {"id": t["acc_id"], "email": senders.email(acc) if acc else "", "name": acc["from_name"] if acc else "", "ok": bool(acc and acc["status"] in ("active", "paused"))}, "contact": con, "lots": lot, "run": run, "user": usr, "msgs": [_msg(m) for m in db.q("SELECT * FROM box_msgs WHERE thread_id=? ORDER BY at, id", (i,))]}
 
 
-ACTS = {"read": "unread=0", "unread": "unread=MAX(unread,1)", "star": "star=1", "unstar": "star=0", "done": "done=1, unread=0", "inbox": "done=0, trash=0", "trash": "trash=1, unread=0"}
+ACTS = {"read": "unread=0", "unread": "unread=MAX(unread,1)"}
 
 
 def act(ids: List[int], a: str, every: Any = None) -> int:
@@ -538,9 +631,9 @@ def act(ids: List[int], a: str, every: Any = None) -> int:
         raise BizError(404, "Không có thao tác này")
     gone: List[int] = []
     with db.tx() as c:
-        if a == "delete":  # xóa hẳn chỉ từ thùng rác, thư gốc trong Gmail vẫn còn
-            gone = [x[0] for x in c.execute(f"SELECT m.id FROM box_msgs m JOIN box_threads t ON t.id=m.thread_id WHERE t.trash=1 AND m.files<>'[]' AND t.id IN ({pick})", tuple(arg))]
-            n = c.execute(f"DELETE FROM box_threads WHERE trash=1 AND id IN ({pick})", tuple(arg)).rowcount
+        if a == "delete":  # chỉ mất ở đây, thư gốc trong Gmail vẫn còn
+            gone = [x[0] for x in c.execute(f"SELECT m.id FROM box_msgs m JOIN box_threads t ON t.id=m.thread_id WHERE m.files<>'[]' AND t.id IN ({pick})", tuple(arg))]
+            n = c.execute(f"DELETE FROM box_threads WHERE id IN ({pick})", tuple(arg)).rowcount
         else:
             n = c.execute(f"UPDATE box_threads SET {ACTS[a]} WHERE id IN ({pick})", tuple(arg)).rowcount
     for m in gone:
@@ -576,7 +669,10 @@ def _files_in(d: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 
 def _new(t: Dict[str, Any], d: Dict[str, Any], quote: str, refs: str) -> int:
-    text = str(d.get("text") or "").replace("\r\n", "\n").strip()[:100_000]
+    html = letter.wash(d.get("html")) if d.get("html") else ""
+    text = (letter.plain(html) if html else str(d.get("text") or "")).replace("\r\n", "\n").strip()[:100_000]
+    if not text and "<img" in html:
+        text = "Ảnh"
     files = _files_in(d)
     if not text and not files:
         raise BizError(400, "Nhập nội dung thư")
@@ -585,8 +681,8 @@ def _new(t: Dict[str, Any], d: Dict[str, Any], quote: str, refs: str) -> int:
         raise BizError(400, "Gmail nhận thư này không còn trong hệ thống")
     me = senders.email(acc)
     i = db.ex(
-        "INSERT INTO box_msgs(thread_id, acc_id, mid, self, addr, name, text, quote, refs, status, at) VALUES(?,?,?,1,?,?,?,?,?,'sending',?)",
-        (t["id"], t["acc_id"], make_msgid(domain=me.split("@")[-1]), me, acc["from_name"], text, quote, refs, db.now()),
+        "INSERT INTO box_msgs(thread_id, acc_id, mid, self, addr, name, text, html, quote, refs, status, at) VALUES(?,?,?,1,?,?,?,?,?,?,'sending',?)",
+        (t["id"], t["acc_id"], make_msgid(domain=me.split("@")[-1]), me, acc["from_name"], text, html, quote, refs, db.now()),
     )
     db.ex("UPDATE box_msgs SET files=? WHERE id=?", (json.dumps(_save(i, files), ensure_ascii=False), i))
     with db.tx() as c:
@@ -607,8 +703,6 @@ def _cite(m: Dict[str, Any]) -> str:
 
 def reply(i: int, d: Dict[str, Any]) -> Dict[str, Any]:
     t = thread(i)
-    if t["trash"]:
-        act([i], "inbox")
     ms = db.q("SELECT * FROM box_msgs WHERE thread_id=? AND status='sent' ORDER BY at, id", (i,))
     last = next((m for m in reversed(ms) if not m["self"]), ms[-1] if ms else None)
     refs = " ".join(dict.fromkeys([*(last["refs"].split() if last else []), *([last["mid"]] if last else [])][-20:]))
@@ -634,7 +728,7 @@ def compose(d: Dict[str, Any]) -> Tuple[int, Dict[str, Any]]:
     con = db.one("SELECT id FROM contacts WHERE email=?", (to,))
     t = db.ex("INSERT INTO box_threads(contact_id, acc_id, peer, name, subject, last_at) VALUES(?,?,?,?,?,?)", (con["id"] if con else 0, acc["id"], to, to.split("@")[0], subj, db.now()))
     try:
-        i = _new(thread(t), {**d, "text": d.get("text") or ("Chuyển tiếp thư bên dưới." if q else "")}, q, "")
+        i = _new(thread(t), {**d, "text": d.get("text") or ("Chuyển tiếp thư bên dưới." if q and not letter.plain(str(d.get("html") or "")) else ""), "html": d.get("html") if letter.plain(str(d.get("html") or "")) or "<img" in str(d.get("html") or "") else ""}, q, "")
     except BizError:
         db.ex("DELETE FROM box_threads WHERE id=?", (t,))
         raise
@@ -658,7 +752,10 @@ def build(i: int) -> Tuple[Dict[str, Any], EmailMessage, str]:
     q = _plain(m["quote"])
     e.set_content(m["text"] + ("\n\n" + "\n".join("> " + x for x in q.splitlines()) if q else "") + "\n")
     body = _URL.sub(r'<a href="\1">\1</a>', H.escape(m["text"], quote=False)).replace("\n", "<br>")
-    e.add_alternative(f'<div dir="ltr">{body}</div>{"<br>" + m["quote"] if m["quote"] else ""}', subtype="html")
+    body, pics = design.attach(f'<div dir="ltr" style="{letter.BASE}">{m["html"]}</div>' if m["html"] else f'<div dir="ltr">{body}</div>')
+    e.add_alternative(body + ("<br>" + m["quote"] if m["quote"] else ""), subtype="html")
+    for cid, p in pics.items():
+        e.get_payload()[1].add_related(p.read_bytes(), "image", {"jpg": "jpeg"}.get(p.suffix[1:].lower(), p.suffix[1:].lower()), cid=f"<{cid}>", filename=p.name, disposition="inline")
     for f in json.loads(m["files"]):
         a, _, b = f["type"].partition("/")
         e.add_attachment((DIR / str(i) / str(f["n"])).read_bytes(), maintype=a, subtype=b or "octet-stream", filename=f["name"])
@@ -666,11 +763,7 @@ def build(i: int) -> Tuple[Dict[str, Any], EmailMessage, str]:
 
 
 def _smtp(acc: Dict[str, Any], e: EmailMessage) -> None:
-    try:
-        with senders._open(senders._creds(acc)) as s:
-            s.send_message(e)
-    except Exception as x:
-        raise senders.classify(x) from x
+    senders.deliver(acc["id"], senders._creds(acc), e)
 
 
 async def deliver(i: int) -> Dict[str, Any]:
