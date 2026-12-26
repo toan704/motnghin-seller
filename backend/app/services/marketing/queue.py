@@ -38,7 +38,7 @@ PREFS = ("hour_from", "hour_to", "rate", "daily_max", "max_gmails")
 def prefs() -> Dict[str, int]:
     """Cài đặt dùng chung cho mọi đợt, đặt một lần."""
     schema.ensure()
-    return db.one(f"SELECT {', '.join(PREFS)}, warmup FROM marketing_settings WHERE id=1")
+    return {**db.one(f"SELECT {', '.join(PREFS)}, warmup FROM marketing_settings WHERE id=1"), "ramp": list(senders.RAMP), "top": senders.LIMIT_GMAIL}
 
 
 def save_prefs(d: Dict[str, Any], actor: str) -> Dict[str, int]:

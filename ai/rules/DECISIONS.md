@@ -1142,3 +1142,7 @@ Trang khách trên PC: bốn nút nằm góc phải trên trang Cửa hàng, có
 ## D-297 (26/12) Nút quay lại: một kiểu
 - Mọi màn dùng lớp `.bkb` với mũi tên trần `arrow-left`, không viền, không nền. Riêng trang danh mục ở cửa hàng là "‹ Danh mục".
 
+## D-298 (26/12) Cài đặt gửi: nói rõ là của mỗi Gmail, mở được ngay chỗ thấy số
+- Hai nhóm: Mỗi Gmail (tối đa mỗi ngày, mỗi giờ, Gmail mới tăng dần) và Lịch gửi (giờ gửi, số Gmail gửi cùng lúc). Số thư gõ thẳng, không chỉ chọn mức có sẵn.
+- Dòng Gmail mới tăng dần ghi rõ số từng ngày, vì số trong bảng (ví dụ 0 / 50) là số của hôm nay sau khi tăng dần, nhỏ hơn số đặt.
+- Mở từ Đợt gửi, thẻ Gmail, hoặc bấm vào số thư của một Gmail. Kiểm tra: `mailbox_check.py`.
