@@ -234,7 +234,7 @@ for a, b in [
     ('<th class="num">Tổng</th><th>Kênh</th>', '<th class="num">Tổng</th>'),
     ('<button class="adm-tab" onclick="histTab(\'api\',this)"><span data-ic="key"></span>Đại lý</button>', ""),
     ('<div class="c-dd" id="uGrp"></div>', ""),
-    ('<th>SĐT</th><th>Nhóm</th><th class="num">Đơn</th><th class="num">Số dư</th><th>Trạng thái</th>', '<th class="num">Số dư</th><th class="num">Đơn</th><th class="num">Đã mua</th><th>Hạng</th><th>Đăng nhập gần nhất</th><th>Trạng thái</th>'),
+    ('<th>SĐT</th><th>Nhóm</th><th class="num">Đơn</th><th class="num">Số dư</th><th>Trạng thái</th>', '<th class="num">Số dư</th><th class="num">Đơn</th><th class="num">Đã mua</th><th>Hạng</th><th>Online gần nhất</th><th>Trạng thái</th>'),
     ('<div class="fg"><label>Nhóm</label><div class="c-dd full left" id="uGrpDd"></div></div>', ""),
 ]:
     assert a in h, a[:50]

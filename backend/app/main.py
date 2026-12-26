@@ -20,6 +20,7 @@ from app.api import (
     admin_products,
     admin_reports,
     admin_settings,
+    admin_room,
     admin_team,
     admin_suppliers,
     admin_system,
@@ -120,6 +121,9 @@ async def _startup() -> None:
     from app.services.zalo import hub
 
     hub.boot()
+    from app.services.room import hub as room
+
+    room.boot()
 
 
 for module in (
@@ -132,6 +136,7 @@ for module in (
     webhooks,
     warranty,
     admin_reports,
+    admin_room,
     admin_team,
     admin_system,
     admin_domain,

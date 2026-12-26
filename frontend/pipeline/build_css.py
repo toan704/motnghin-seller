@@ -35,7 +35,7 @@ for ch in t:  # dấu } thừa trong CSS cũ sẽ đóng sớm lớp old, phải
 t = "".join(out) + "}" * depth
 if cut or depth:
     print(f"css cu: bo {cut} dau ngoac thua, them {depth} dau thieu")
-t = "@layer old{\n" + t + "\n}\n" + rd("kit.css") + "\n" + rd("catalog.css") + "\n" + rd("screens.css") + "\n" + rd("polish.css") + "\n" + rd("biz.css") + "\n" + rd("marketing.css") + "\n" + rd("zalo.css") + "\n" + rd("mailbox.css") + "\n" + rd("api.css")
+t = "@layer old{\n" + t + "\n}\n" + rd("kit.css") + "\n" + rd("catalog.css") + "\n" + rd("screens.css") + "\n" + rd("polish.css") + "\n" + rd("biz.css") + "\n" + rd("marketing.css") + "\n" + rd("zalo.css") + "\n" + rd("mailbox.css") + "\n" + rd("api.css") + "\n" + rd("room.css")
 t = re.sub(r"font-size:\s*(10(?:\.\d+)?|11(?:\.\d+)?)px", "font-size:12px", t)
 t = re.sub(r"(?<![-\w])color:\s*var\(--brand\)", "color:var(--brand-hover)", t)  # chữ cam luôn dùng tông chữ, nền cam dùng --brand
 t = re.sub(r"font-size:\s*12\.5px", "font-size:13px", t)
@@ -45,6 +45,7 @@ for f in (OUT / "js" / "app.js", OUT / "index.html"):
     f.write_text(re.sub(r"font-weight:\s*(600|700|800)\b", "font-weight:550", f.read_text(encoding="utf-8")), encoding="utf-8")
 ix = OUT / "index.html"
 ix.write_text(ix.read_text(encoding="utf-8").replace('placeholder="Tìm đơn, khách, sản phẩm"', 'placeholder="Tìm đơn, khách"').replace(">Tất cả<span data-ic=\"chevR\"", ">Xem tất cả<span data-ic=\"chevR\""), encoding="utf-8")
+ix.write_text(re.sub(r'\s*<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>', "", ix.read_text(encoding="utf-8")), encoding="utf-8")  # phông tự lưu ở static/fonts
 ix.write_text(re.sub(r'\s*<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>', "", ix.read_text(encoding="utf-8")), encoding="utf-8")  # phông tự lưu ở static/fonts
 files = [str(p)] + [str(f) for f in sorted((OUT / "js").rglob("*.js")) if f.name != "app.js"]
 subprocess.run(["node", str(HERE / "strip_comments.js"), *files], check=True)

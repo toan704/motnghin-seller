@@ -2,6 +2,11 @@
 
 Dự án motnghin: web bán hàng đại lý (FastAPI + SQLite). Chạy: bấm `start_web.bat`, hoặc `python backend/server.py`.
 
+## Mới nhất (26/12/2026)
+- Marketing viết tay (`marketing/letter.py`, `letters.py`, `wholelink.py`, `idle.py`), khách đến từ đâu (`services/origin.py`), Phòng chung (`services/room/`, `admin/room.js`), Báo lỗi (`services/bugs.py`, `admin/bugs.js`, dữ liệu ở `data/bao-loi`), nói thành chữ (`core/dictate.js`).
+- Chủ dự án nhờ sửa lỗi nhóm báo: đọc `data/bao-loi/*/mo-ta.md` và ảnh trong đó, sửa, thêm kiểm tra, rồi báo lại số lỗi. Không tự đổi trạng thái trong dữ liệu.
+- Ca kiểm: `docs/KE_HOACH_TEST_V18.md`, `docs/KE_HOACH_TEST_PHONG_CHUNG.md`. Máy quét mới: `strip_check.py`, `room_check.py`.
+
 ## Mới nhất (23/12/2026)
 - Việc giao diện: chỉ cần đọc `ai/rules/GU.md`, rồi `ai/rules/CA_KIEM.md`. Luật cũ trái thì bỏ.
 - Kiểm: `python3 ai/kit/gate.py` (nhanh), `--full` trước khi giao. Mở ảnh ở `/tmp/user_view` trước khi báo xong.

@@ -288,7 +288,7 @@ def new_token() -> str:
 
 def _templates(c) -> None:
     """Nạp mẫu có sẵn lần đầu; mẫu của bản cũ (chữ thường hoặc HTML) chuyển sang các ô của phiếu báo giá, giữ nội dung đã sửa."""
-    from app.services.marketing import design, letters, render
+    from app.services.marketing import design, letters, pictures, render
 
     have = {r[1] for r in c.execute("PRAGMA table_info(email_templates)")}
     for col in ("body_text", "data"):
@@ -301,6 +301,7 @@ def _templates(c) -> None:
         name, subj, d = SAMPLE_TEMPLATES[k] if k >= 0 else ("", subj, {"title": subj[:90], "body": text, "btn": "Xem chi tiết và tham khảo thêm tại"})
         c.execute("UPDATE email_templates SET subject=?, data=?, name=CASE WHEN ?<>'' THEN ? ELSE name END WHERE id=?", (subj, json.dumps(design.clean(d), ensure_ascii=False), name, name, i))
     letters.ensure(c)
+    pictures.ensure(c)
 
 
 def ensure() -> None:

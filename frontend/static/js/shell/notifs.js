@@ -5,7 +5,7 @@
   Object.defineProperty(NF, 'prefs', { get() { const n = (window.PUB && PUB.ops && PUB.ops.notif) || {}; return { on: true, popup: n.popup !== false, sound: n.sound !== false, volume: n.volume == null ? 60 : +n.volume, groups: {} }; } });
   const isA = () => !!(ME && ME.role === 'admin');
   const GU = [['order', 'Đơn hàng', 'file'], ['wallet', 'Ví', 'wallet'], ['support', 'Hỗ trợ', 'headset'], ['shop', 'Cửa hàng', 'shopping-bag'], ['account', 'Tài khoản', 'user']];
-  const GA = [['order', 'Đơn hàng', 'file'], ['wallet', 'Ví và nạp tiền', 'wallet'], ['support', 'Hỗ trợ', 'headset'], ['customer', 'Khách hàng', 'users'], ['cost', 'Giá nhập', 'tag'], ['source', 'Nguồn và kho', 'truck'], ['team', 'Làm việc nhóm', 'calendar'], ['sys', 'Bảo mật', 'shield']];
+  const GA = [['order', 'Đơn hàng', 'file'], ['wallet', 'Ví và nạp tiền', 'wallet'], ['support', 'Hỗ trợ', 'headset'], ['customer', 'Khách hàng', 'users'], ['cost', 'Giá nhập', 'tag'], ['source', 'Nguồn và kho', 'truck'], ['team', 'HĐQT', 'calendar'], ['sys', 'Bảo mật', 'shield']];
   const groups = () => isA() ? GA : GU;
   const gInfo = k => groups().concat(GU, GA).find(g => g[0] === k) || [k, 'Khác', 'bell'];
   const ago = t => {
@@ -106,7 +106,7 @@
 
   function toastBox() { let b = document.getElementById('nfToasts'); if (!b) { document.body.insertAdjacentHTML('beforeend', '<div class="nf-toasts" id="nfToasts" aria-live="polite"></div>'); b = document.getElementById('nfToasts'); } return b; }
   function popup(n, opt) {
-    if (!NF.prefs.popup) return; const t0 = Date.now(); if (n.id && (n.grp === 'cost' || n.grp === 'team' && S.tab === 'admin' && S.adm === 'team')) return;
+    if (!NF.prefs.popup || / đang họp$/.test(n.title || '')) return; const t0 = Date.now(); if (n.id && (n.grp === 'cost' || n.grp === 'team' && S.tab === 'admin' && S.adm === 'team')) return;
     const b = toastBox(), g = gInfo(n.grp), el = document.createElement('div'); el.className = 'nf-t';
     el.innerHTML = `<button type="button" class="nf-tb" aria-label="${esc(n.title)}"><span class="nf-ic g-${esc(n.grp)}">${ic(g[2], 16)}</span><span class="nf-tx"><b>${esc(n.title)}</b>${n.body ? `<span>${esc(n.body)}</span>` : ''}${opt && opt.cta ? `<small>${esc(opt.cta)}</small>` : ''}</span></button><button type="button" class="nf-x" aria-label="Đóng">${ic('x', 14)}</button>`;
     const kill = () => { el.classList.remove('in'); setTimeout(() => el.remove(), 220); };

@@ -298,7 +298,8 @@ async def adm_test(what: str, r: Request):
         except Exception as e:
             return {"ok": False, "error": f"Thiếu thư viện cho Auto Bank VCB: {e}"}
         b = s["bank"]
-        return await vcb_client.test_vcb_login(
-            b["vcb_login"], b["vcb_pass"], b["account"], b["omo_key"], device_id=b["vcb_device"]
-        )
+        from app.jobs.scheduler import _poll_lock
+
+        async with _poll_lock:  # không đăng nhập chen ngang lượt đang đọc giao dịch
+            return await vcb_client.test_vcb_login(b["vcb_login"], b["vcb_pass"], b["account"], b["omo_key"], device_id=b["vcb_device"])
     raise BizError(404, "Không hỗ trợ")

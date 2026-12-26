@@ -1004,3 +1004,88 @@ Trang khách trên PC: bốn nút nằm góc phải trên trang Cửa hàng, có
 ## D-264 (26/12) Khách đến từ đâu, bấm đâu trong thư cũng mở web
 - Trang Khách hàng có cột và bộ lọc "Đến từ": Gmail (rê chuột thấy đợt nào) hoặc Tự đến. Ghi một lần lúc tạo tài khoản, không đổi về sau.
 - Lúc gửi, mọi chỗ trong thư thành liên kết tới `/g/<số đợt>`; đường dẫn không mang email người nhận. Giữ nguyên dòng Hủy nhận thư và liên kết chủ tự gắn tới Zalo, Facebook. Mã ở `services/origin.py`, `marketing/wholelink.py`. Kiểm: `test_v18.py`.
+## D-265 (26/12) Phòng chung: một màn cho cả nhóm
+- HĐQT (trước là Làm việc nhóm) có 3 tab: Phòng chung (màn hình máy chủ, nói chuyện, ai có mặt, trao đổi), Công việc (Giao việc, Báo lỗi, Lịch họp), Góp và chia. Thay cách chia tab của D-261.
+- Màn hình máy chủ do chính web chụp, chỉ gửi ô vừa đổi; không ai xem thì không chụp. Tiếng đi qua máy chủ, không cần cài gì.
+- An toàn: chỉ tài khoản chủ web bật chia sẻ và cho phép điều khiển. Bật từ xa phải có người bấm Có ở hộp hỏi trên máy chủ. Mật khẩu quản trị dễ đoán thì không bật được. Quyền điều khiển không nằm trong bộ cấu hình chung. Mọi lần bật, tắt, cho phép đều ghi Nhật ký.
+- Kiểm: `test_room.py`, `ai/kit/room_check.py` (màn hình giả, không đụng chuột phím thật).
+## D-266 (26/12) Báo lỗi
+- Mô tả, chỗ bị lỗi, ảnh; web tự ghi khổ màn, trình duyệt và lỗi mã gần nhất. Mỗi lỗi là một thư mục trong `data/bao-loi/<số>` có `mo-ta.md` và ảnh. Người sửa đọc thẳng thư mục đó hoặc bấm Tải về lấy tệp nén. Sửa xong thì đổi trạng thái, xóa thì chuyển sang `da-xoa`.
+## D-267 (26/12) Nói thành chữ
+- Mọi ô soạn tin (Hỗ trợ hai phía, Zalo, nhóm, báo lỗi) có nút mic, dùng bộ nhận giọng nói của trình duyệt theo ngôn ngữ đang chọn. Khung soạn mới có lớp `.sp-pt` là tự có nút, không viết lại. Trình duyệt không hỗ trợ thì ẩn nút.
+## D-268 (26/12) HĐQT đứng đầu, Góp và chia gọn
+- Làm việc nhóm đổi tên thành HĐQT, icon bắt tay (khác icon Khách hàng), đứng đầu thanh bên, trước Tổng quan.
+- Góp và chia chỉ để xem số từng đợt và tất toán: một dải số, bảng thành viên, các khoản, đợt đã tất toán. Ghi thu chi ở Phòng chung. Đợt đang chạy chỉ hiện ở đây, không nhắc lại ở khung bên của Phòng chung hay trong bảng đợt cũ.
+- Khung bên của Phòng chung: việc cần làm và các quản trị khác vừa làm gì.
+## D-269 (26/12) Ô soạn tin hai tầng, xem trước tệp
+- Hỗ trợ, Zalo, HĐQT dùng chung `.sp-pi`: chữ ở trên cao từ 58px, hàng dưới là nút cộng (gom công cụ), mic, nút gửi. Khung mới chỉ cần đặt nút vào `.sp-pt`, `core/preview.js` tự gom.
+- Tệp chờ gửi gắn `${pv(f)}` là bấm xem được: ảnh, video, âm thanh, PDF, chữ; phím mũi tên để chuyển.
+## D-270 (26/12) Không có ảnh thì dùng hình mặc định của Google
+- Chữ cái đầu của địa chỉ trên nền màu, một địa chỉ một màu ở mọi nơi. Bỏ hình người vẽ sẵn, thay cho luật "không avatar chữ cái". Luôn truyền email làm hạt giống cho `gav()`, không truyền tên.
+## D-271 (26/12) Mẫu thư có hình, danh sách kiểu hội thoại
+- `marketing/pictures.py`: 8 mẫu có ảnh sản phẩm, biểu tượng, giá, nút; thêm một lần. Mẫu viết tay giữ nguyên.
+- Danh sách mẫu: ảnh, tên, tiêu đề, dải lọc theo nhóm; thư xem trong khung trắng giữa màn.
+- Gmail có nút Gửi thử tới địa chỉ tự điền; vừa nối xong thì mở sẵn ô này.
+## D-272 (26/12) Thanh cuộn dọc
+- Mọi bảng và danh sách dài trên máy tính có thanh cuộn dọc mảnh, thấy được. Thay luật "không hiện thanh cuộn" với bảng. Kiểm: `vscroll_check.py`.
+## D-273 (26/12) Nhiều người chia sẻ màn hình
+- Ai trong HĐQT cũng chia sẻ được màn hình của mình từ trình duyệt máy tính; xem lưới tất cả hoặc phóng to một màn. Chỉ màn hình máy chủ điều khiển được. Khóa, đặt lại mật khẩu, đăng xuất là ra khỏi phòng ngay và mất quyền điều khiển.
+## D-274 (26/12) Thẻ sản phẩm một dòng mô tả; màn có bảng dài thì chỉ bảng cuộn
+- Mô tả trên thẻ đúng một dòng ở mọi khổ. Hàng chưa có giá thì không hiện 0đ.
+- Máy tính: khung ngoài đứng yên, chỉ bảng cuộn, đầu bảng luôn thấy. Thêm một lớp bọc quanh bảng thì phải truyền chiều cao xuống. Kiểm: `nest_check.py`.
+- Chữ kiểu in đậm lạ trong tên hàng của nguồn tự về chữ thường khi hiển thị (`plainT` trong `app.js`).
+## D-275 (26/12) Cuộc họp trong Phòng chung giống Google Meet
+- Vào họp có mic ngay, camera tắt sẵn. Mỗi người một ô, đang nói thì viền xanh. Bốn nút tròn ở dưới: mic, camera, chia sẻ màn hình, rời họp. Có người chia sẻ thì màn hình lớn ở trên, ô người thành dải dưới.
+- Chỉ người đang họp xem được camera. Rời họp là tắt camera. Camera 480px, khoảng 12 hình mỗi giây, không ai xem thì không gửi.
+- Thanh trên chỉ hiện người chưa vào họp, không lặp người đã có ô.
+## D-276 (26/12) Cột Online gần nhất, bảng thẳng hàng
+- Khách hàng: cột Online gần nhất lấy lúc rời web, đang mở web thì hiện Đang online và tự đổi không cần tải lại. Cột Trạng thái chỉ còn Hoạt động hoặc Đã khóa.
+- Tên và dòng phụ giống nhau thì chỉ hiện một. Cột nút dồn mép phải, nhãn có biểu tượng cùng tâm với chữ. Kiểm: `row_check.py`.
+- Quản trị đăng nhập thay thì không tính khách đó online.
+## D-277 (26/12) Tài khoản của khách không lặp đơn hàng
+- Bỏ Đơn hàng gần đây, thêm nút Lịch sử cạnh Nạp tiền.
+## D-278 (26/12) Đọc giao dịch Vietcombank
+- Trang trống, trang bảo trì, chặn gọi dồn, mất mạng là chập chờn: tự thử lại, chờ 10, 20, 40, 80, tối đa 120 giây. Dưới 5 phút không báo. Quá 5 phút báo một lần, nối lại được báo một lần.
+- Phiên hết hạn thì đăng nhập lại ngay trong lượt. Ngân hàng từ chối mật khẩu thì ngừng hẳn đến khi sửa, tránh khóa tài khoản.
+- Còn giao dịch mới thì đọc tiếp trang sau; gián đoạn lâu thì đọc lùi tối đa 3 ngày. Một giao dịch lỗi không chặn giao dịch sau.
+## D-279 (26/12) Họp mở từ khung chat, tải lại không mất
+- Nút máy quay ở ô soạn mở họp; dấu cộng có Chia sẻ màn hình (chia sẻ là vào họp luôn). Mỗi cuộc họp để lại một thẻ trong khung chat, họp xong thẻ ghi thời lượng và người tham gia.
+- Mở họp: báo trên web cho mọi quản trị, gửi thư cho người không mở web, 10 phút chỉ báo một lần.
+- Đổi trang vẫn họp: chân thanh bên hiện LIVE, thời gian, ai đang nói, nút mic và nút rời; điện thoại là nút nhỏ trên đầu. Tải lại trang tự vào lại đúng mic, camera. Chia sẻ màn hình từ trình duyệt thì phải bấm lại, trình duyệt bắt buộc vậy. Rớt mạng chờ 40 giây mới coi là họp xong.
+- Chưa vào họp vẫn xem trước được màn hình và camera (ảnh nhỏ mỗi 1,5 giây). Người đang họp thấy ai đang xem trước. Thay ý "chỉ người đang họp xem được camera" của D-275.
+## D-280 (26/12) Thư báo nội bộ một khung chung
+- Đầu thư: ảnh đại diện 40px sát mép trái, thẳng với tựa, bảng và nút; tên và giờ gửi ngay bên cạnh; hình động nhỏ riêng từng loại bên phải (`img/mail/n-*.gif`, vẽ bằng script). Tựa 17px là câu tin đầy đủ kèm giờ hoặc số tiền, bảng không nhắc lại. Lịch họp để giờ lên đầu. Nút nền nhạt chữ cùng màu loại thư, không khối đặc. Không chân thư.
+## D-281 (26/12) Ảnh quản trị theo tên ở mọi nơi
+- `kit.adm(tên)` ra ảnh kèm tên; `gav()` tự nhận ra quản trị nên ở đâu cũng một ảnh, một màu. Đã dùng ở Nhật ký, đợt gửi, việc đã xong, Hỗ trợ, Zalo, HĐQT.
+- Ô soạn tin: phần chữ 44px, hàng nút bên dưới; chưa gõ gì thì không tự giãn.
+## D-282 (26/12) Từ ngữ theo tinh thần đội
+- Không viết "giao việc", "giao cho", "người làm". Viết "công việc mới", "phụ trách", "người tạo". Thư: "Đội ngũ có công việc mới".
+## D-283 (26/12) Mọi việc của đội làm ngay trong ô chat
+- Dưới ô nhập chỉ còn tệp, họp ngay, chia sẻ màn hình, mic. Trên ô nhập là bốn nút có chữ giống hàng Hoàn tiền ở Hỗ trợ: Góp chi, Công việc, Báo lỗi, Lịch họp. Bấm một cái là đổi ô nhập sang việc đó, Enter là xong, để lại thẻ trong chat.
+- Tab Công việc không còn thẻ con: Cần làm, Sắp họp, Lỗi cần sửa. Mỗi mục đúng một dòng: tên, ảnh người phụ trách, nhãn. Chi tiết, sửa, xóa nằm trong popup khi bấm vào. Việc đã xong, lỗi đã sửa thu lại sau một dòng. Lịch tháng mở bằng nút lịch.
+- Đánh dấu xong thì gạch ngang rồi mờ đi.
+- Thêm loại việc mới thì thêm vào `MODE` trong `teamchat.js`.
+
+## D-284 Mục mới đổi màu chữ, thẻ của mọi quản trị một kiểu (26/12 15:02, 15:20)
+- Không gắn nhãn chữ Mới. Việc hoặc lỗi mới trong 24 giờ thì tên đổi màu thương hiệu, mở ra xem là về màu thường (`kit.isNew`, `kit.saw`, nhớ theo từng máy). Trạng thái chỉ là chữ màu, không ô nền: Quá hạn đỏ, Đang sửa vàng, Đã sửa xanh.
+- Thẻ trong ô chat dùng chung một khung trắng rộng 300px dù ai gửi: icon và loại màu, giá trị bên phải, nội dung, dòng cuối là ảnh kèm tên (`kit.adms`).
+- Bốn nút trên ô nhập luôn có icon màu: Góp chi vàng, Công việc xanh dương, Báo lỗi đỏ, Lịch họp tím, kể cả khổ 320.
+- Kiểm: `room_check.py`, `align_check.py`.
+
+## D-285 Họp: một nút Vào họp, giờ và LIVE ở đầu khung (26/12 15:25, 15:30, 15:36)
+- Mỗi màn chỉ một nút Vào họp. Ở Phòng chung nút nằm cuối hàng đầu khung hình, cùng hàng LIVE và giờ. Trang khác: PC có khung xem trước ở chân thanh bên, điện thoại có dải xem trước dưới thanh trên (`roomDock`). Không bật thêm thông báo nổi "đang họp".
+- Giữ luồng: đồng hồ dò trong worker, quá 12 giây không nghe máy chủ thì nối lại; mỗi tab một mã nên nối lại không sinh ghế thừa; tải lại trang tự vào lại; đang chia sẻ màn hình thì trình duyệt hỏi trước khi rời trang.
+- Hiệu ứng đang diễn ra: `kit.wave` (ba vạch sóng), vòng lan quanh ảnh người đang họp. Kiểm: `room_check.py`.
+
+## D-286 HĐQT gọn, ít chữ (26/12 15:43)
+- Trên ô nhập chỉ có bốn nút; không thanh việc, không cột phụ bên phải. Số việc, số lỗi còn lại nằm cạnh icon ở đầu trang.
+- Người trong nhóm là các ảnh ở góc phải tiêu đề, không thêm hàng riêng. Chọn người phụ trách chỉ bằng ảnh.
+- Tên mục "Lịch", không "Lịch họp".
+- Ngày cùng năm thì bỏ năm. Thẻ chat không lặp tên người gửi.
+
+## D-288 HĐQT ba tab: Phòng chung, Lịch, Góp và chia (26/12 16:11, 16:12)
+- Không còn tab Công việc. Công việc và lỗi là hai icon có số ở đầu trang HĐQT, bấm là hiện popup `workOpen`: chuyển Công việc, Báo lỗi, Đã xong; mỗi dòng ô đánh dấu, tên, ảnh người, ngày. Mỗi lúc chỉ một loại.
+- Lịch là lịch tháng đầy màn (`#tmBox`), bấm ngày để xem, thêm họp, đánh dấu rảnh bận.
+- Góp và chia: đợt và khoảng ngày gộp trong một nút kiểu ô chọn ngày; ba thẻ Lợi nhuận, Mỗi người nhận, Góp và chi. Dòng số kiểu icon xám, tên, số có màu ở mép phải (`.bk-li`), chủ dự án khen kiểu này.
+- Tạo việc, báo lỗi, đặt lịch, ghi tiền làm ở Phòng chung.
+- Không dùng thanh trượt `.tm-seg` để đổi mục trong HĐQT; dùng tab gạch chân `.utabs.bz-t` như mọi nơi (26/12 16:19).

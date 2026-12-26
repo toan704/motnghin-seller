@@ -5,7 +5,7 @@ from typing import Any, Dict
 from fastapi import APIRouter, Request
 from fastapi.responses import StreamingResponse
 
-from app.api.deps import body, limit, me, to_int
+from app.api.deps import COOKIE_BACK, body, limit, me, to_int
 from app.core import config, site
 from app.core import database as db
 from app.core.events import bus
@@ -145,10 +145,17 @@ async def products(r: Request):
 @router.get("/api/stream")
 async def stream(r: Request):
     u = me(r)
-    sub = bus.add(u["id"] if u else None, bool(u and u["role"] == "admin"), bool(u and u.get("zalo")))
+    who = u["id"] if u and not r.cookies.get(COOKIE_BACK) else 0  # quản trị đang đăng nhập thay thì không tính là khách online
+
+    def seen(on: bool) -> None:
+        if who and (on or not any(s.user_id == who for s in bus.subs)):
+            db.ex("UPDATE users SET last_seen=? WHERE id=?", (db.now(), who))
+            bus.publish("seen", {"id": who, "on": on}, admin_only=True)
 
     async def gen():
+        sub = bus.add(u["id"] if u else None, bool(u and u["role"] == "admin"), bool(u and u.get("zalo")))
         try:
+            seen(True)
             yield "retry: 3000\n\n"
             while True:
                 if await r.is_disconnected():
@@ -160,6 +167,7 @@ async def stream(r: Request):
                     yield ": ping\n\n"
         finally:
             bus.remove(sub)
+            seen(False)
 
     return StreamingResponse(
         gen(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}

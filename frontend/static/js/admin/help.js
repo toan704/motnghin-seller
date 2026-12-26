@@ -4,7 +4,7 @@
   const load = async () => IX || (IX = (await API.get('/api/admin/help')).tabs);
   const tab = () => S.adm === 'team' ? 'biz' : S.adm === 'products' && document.querySelector('#cpV-s') && document.querySelector('#cpV-s').offsetWidth ? 'src' : S.adm;
   const part = t => {
-    if (S.adm === 'team') return { task: 'task', money: 'money' }[teamTab()] || 'share';
+    if (S.adm === 'team') return { cal: 'share', money: 'money' }[teamTab()] || 'share';
     if (t === 'biz') { const b = document.querySelector('#bizTabs .on'); return b && b.dataset.v; }
     if (t === 'cfg') { const p = document.querySelector('#adm-cfg .cfg-pane.on'), k = p && p.id.slice(5); return k; }
     if (t === 'marketing') { const b = document.querySelector('#mkTabs .on'), v = b && b.dataset.v; return v === 'gmail' ? 'gmail' : 'kho'; }

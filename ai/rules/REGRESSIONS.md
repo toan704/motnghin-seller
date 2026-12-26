@@ -231,3 +231,25 @@ Triệu chứng: `.sp-os` cao 220px làm hàng thứ 4 bị cắt, phía dưới
 | 2026-12-26 | Nút sao chép email nằm dưới ô chọn trên điện thoại | luật chừa lề bị luật khác cùng độ ưu tiên đè | đo `padding` ô đầu ở 390 | luật gắn `tr[data-id]` |
 | 2026-12-26 | Gmail bị Google giữ thì cứ 8 giây lại đăng nhập | `rest()` không dời `next_probe_at` | `test_busy_waits` | dời cùng `rest_until` |
 | 2026-12-26 | Mẫu thư đã sửa giá bị xóa khi nâng cấp | chỉ so tiêu đề và đoạn đầu | `test_edited_template_kept` | so cả nội dung, lưu bảng `email_templates_v17` |
+| 2026-12-26 | Cấu hình lưu bằng `put_section` mà đọc lại thấy rỗng | `get_settings` chỉ trả các mục có trong `DEFAULT_SETTINGS` | `test_only_owner_shares` | đọc thẳng bảng `settings` cho mục riêng |
+| 2026-12-26 | Số 0 hiện thành "−0đ" | ghép dấu trừ vào trước số mà không xét bằng 0 | `grep -rn "'−' + fmt(" frontend/static/js` | dùng hàm có xét dấu `sg()` |
+| 2026-12-26 | Ảnh Google trong bảng Gmail đẩy chữ xuống dòng | CSS chỉ viết cho hình vẽ `.sp-gav`, quên ảnh thật `.sp-pav` | `grep -n "sp-gav" frontend/pipeline/*.css` phải có `sp-pav` đi cùng | viết `:is(.sp-gav, .sp-pav)` |
+| 2026-12-26 | Phòng chung bị dựng lại khi có đơn mới, mất chế độ điều khiển | `show()` ghi đè `innerHTML` mỗi lần `admShow` | `room_check.py` | đang ở phòng thì chỉ cập nhật |
+| 2026-12-26 | Mic vẫn thu sau khi đăng xuất | chỉ đóng đường nối, không tắt luồng mic | `room_check.py`, `test_logout_leaves_room` | `roomQuit()` khi đăng xuất và khi bị ngắt |
+| 2026-12-26 | Màn hình chia sẻ sót ô hình cũ | hàng đợi đầy thì bỏ cả gói hình, giải mã song song vẽ sai thứ tự | `test_room.py` | hình không bao giờ bị bỏ, giải mã nối tiếp |
+| 2026-12-26 | Menu chọn lật lên che mất chính nút bấm ở điện thoại | lệch 1px khi tính chỗ trống nên lật sang phía hẹp hơn | `pop_check.py` | chỉ lật khi phía trên rộng hơn phía dưới, chừa thêm 2px |
+| 2026-12-26 | Bảng nguồn hàng cuộn cả trang | thêm khung `#suT` bọc bảng, luật `.bz-m > .bz-tw` không còn khớp | `nest_check.py` | luật cuộn đặt trên khung bọc và bảng bên trong |
+| 2026-12-26 | Đăng nhập gần nhất sai khi người đó vẫn đang mở web | `aUser` bỏ mất `last_seen`, online tính theo lần gọi `/api/me` | `test_online_follows_open_page` | online lấy theo đường nối đang mở |
+| 2026-12-26 | Nút giỏ hàng che số Đã bán trên thẻ ở điện thoại | hai cụm chung một dòng, chữ không được rút | mắt, ảnh 390 | giá và nút một dòng, tồn kho và đã bán dòng dưới |
+| 2026-12-26 | Cột nút thao tác lệch giữa các dòng | số nút mỗi dòng khác nhau mà cột căn trái | `row_check.py` | căn phải |
+| 2026-12-26 | Báo Expecting value khi đọc Vietcombank | đọc JSON từ trang trống hoặc trang bảo trì, lỗi là báo ngay và gọi tiếp mỗi 5 giây | `test_vcb.py` | `_send` phân loại lỗi, chờ tăng dần, báo sau 5 phút |
+| 2026-12-26 | Ô soạn tin cao vọt khi vừa mở trang | đo chiều cao chữ lúc khung chưa có bề rộng | mắt, `room_check.py` ảnh 1 | chưa có chữ thì để chiều cao tự nhiên |
+| 2026-12-26 | Nút trong khối họp nhảy lên góc trang | trùng tên lớp `.rc-x` của hộp khác | mắt | tên lớp mới phải tìm trong CSS trước khi đặt |
+| 2026-12-26 | Có thể sót tiền khách khi giờ cao điểm hoặc web tắt vài ngày | trang giao dịch sau hỏng mà vẫn tính là đọc xong; vừa mở web chỉ đọc từ hôm qua | `test_vcb.py` | hỏng một trang thì bỏ cả lượt, ghi từ cũ đến mới, vừa mở web đọc lùi 3 ngày |
+| 2026-12-26 | Tải lại trang làm cuộc họp đóng rồi mở lại | cửa sổ mới gửi "chưa vào họp" bị hiểu là người cuối rời | `test_call_card_and_notice` | chỉ đóng ngay khi ghế đó đang họp mà bấm rời |
+| 2026-12-26 | Bấm rời khi còn hỏi quyền mic, bấm Cho phép lại bị kéo vào họp | không nhớ lượt bấm trước khi chờ | rà mã | so số lượt sau mỗi lần chờ quyền |
+| 2026-12-26 | Biểu tượng nằm trên chữ ở bảng ví khách | hai nơi cùng đặt tên lớp `.wk` | mắt | lớp mới đặt tên riêng, tìm trong CSS trước |
+
+## Phòng họp ngắt luồng (26/12)
+- Video camera bị gỡ khỏi trang khi đổi tab con thì tự dừng, người khác thấy hình đứng: `face()` phải bật lại. Hủy hẹn nối lại khi vẫn còn cần thì kẹt "Đang nối lại": `drop()` chỉ chạy khi không cần. Chuỗi HTML chứa giờ hoặc `?t=` làm thanh bên dựng lại liên tục: điền giờ bằng `roomFill`. Kiểm: `room_check.py` (rớt mạng, tải lại, đổi trang).
+

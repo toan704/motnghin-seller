@@ -6,6 +6,7 @@ Thư dựng bằng bảng và kiểu ghi thẳng để Gmail, Outlook, điện t
 
 import html
 import re
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -44,12 +45,9 @@ KINDS: Dict[str, Dict[str, Any]] = {
 # Dòng hiện thành số lớn ở đầu thư, không lặp lại trong bảng
 HOT = {"topup": "Số tiền nạp", "order_fail": "Hoàn vào ví", "w_refund": "Hoàn vào ví"}
 KINDS_ALL: Dict[str, Dict[str, Any]] = dict(KINDS)
-# Thư báo cho chủ shop: cùng khung, không sửa trong Cấu hình
-OWNER = {"ev": "", "name": "Báo cho bạn", "ic": "i-bell", "img": "", "go": "admin", "vars": [], "d": {"subject": "", "title": "", "body": "", "btn": "Mở trang quản trị", "note": ""}}
-KINDS_ALL["owner"] = OWNER
 # Nhãn đầu tiêu đề: nhìn hộp thư là biết loại thư, kể cả khi chủ shop tự sửa tiêu đề
 TAG = {"welcome": "Tài khoản", "order": "Đơn hàng", "order_fail": "Hoàn tiền", "topup": "Nạp tiền", "restock": "Có hàng", "w_reply": "Hỗ trợ", "w_done": "Hỗ trợ", "w_replace": "Bảo hành", "w_refund": "Hoàn tiền", "w_reject": "Bảo hành"}
-OWNER_TAG = {"order": "Đơn hàng", "topup": "Nạp tiền", "expired": "Nạp tiền", "bank": "Ngân hàng", "stock": "Kho hàng", "cost": "Giá nhập", "supplier": "Nguồn hàng", "warranty": "Hỗ trợ", "risk": "Rủi ro", "newuser": "Khách hàng", "security": "Bảo mật", "unmatched": "Tiền chưa khớp", "fail": "Đơn hàng", "short": "Đơn hàng", **dict.fromkeys(("team_new", "team_soon", "team_fund"), "Nhóm")}
+OWNER_TAG = {"order": "Đơn hàng", "topup": "Nạp tiền", "expired": "Nạp tiền", "bank": "Ngân hàng", "stock": "Kho hàng", "cost": "Giá nhập", "supplier": "Nguồn hàng", "warranty": "Hỗ trợ", "risk": "Rủi ro", "newuser": "Khách hàng", "security": "Bảo mật", "unmatched": "Tiền chưa khớp", "fail": "Đơn hàng", "short": "Đơn hàng"}
 FIELDS = {"subject": 120, "title": 90, "body": 1200, "btn": 30, "note": 300}
 COMMON = {"hello": "Chào {ten}.", "about": "", "contact": False, "sticker": True}
 SAMPLE = {"ten": "Minh Anh", "ma": "MN2612221030", "sanpham": "CapCut Pro 30 ngày", "soluong": "1", "tien": "200.000đ", "thuong": "4.000đ", "sodu": "254.000đ", "taikhoan": "minhanh@gmail.com", "madoi": "MN2612221045", "ghichu": "Bạn thử đăng xuất rồi đăng nhập lại giúp chúng tôi nhé."}
@@ -92,9 +90,78 @@ def common() -> Dict[str, Any]:
     return {**COMMON, **clean_common(db.get_section("mail").get("tpl_common") or {})}
 
 
-def owner(subject: str, lines: List[str]) -> Dict[str, Any]:
-    safe = [re.sub(r"[{}]", "", x) for x in lines if x.strip()]
-    return render("owner", {}, None, {"subject": subject, "title": safe[0] if safe else subject, "body": "\n".join(safe[1:])}, {"hello": "", "about": "", "contact": False, "sticker": False})
+# Thư báo nội bộ, một khung chung cho mọi loại: đầu thư có thương hiệu và nhãn, tựa, lời nhắn, bảng hai cột, một nút, chân thư (D-280)
+BLUE, AMBER, RED, VIOLET = "#1d4ed8", "#a15c07", "#c81e1e", "#6d28d9"
+# loại: (nhãn, màu nhãn, nền nhãn, chữ trên nút, trang mở ra)
+TINT = {BLUE: "#eef3ff", GREEN: "#eaf7ef", AMBER: "#fdf4e3", RED: "#fdeeee", VIOLET: "#f4effe", SUB: "#f1f4f7"}
+NOTE: Dict[str, Tuple[str, str, str, str]] = {
+    "task": ("Công việc mới", BLUE, "Xem công việc", "admin/team"),
+    "in": ("Quỹ chung", GREEN, "Xem quỹ", "admin/team"),
+    "out": ("Quỹ chung", AMBER, "Xem quỹ", "admin/team"),
+    "close": ("Chốt sổ", VIOLET, "Xem bảng chia", "admin/team"),
+    "call": ("Đang họp", GREEN, "Vào phòng họp", "admin/team"),
+    "bug": ("Báo lỗi", RED, "Xem lỗi", "admin/team"),
+    "meet": ("Lịch", VIOLET, "Xem lịch", "admin/team"),
+    "order": ("Đơn hàng", BLUE, "Xem đơn", "admin/orders"),
+    "fail": ("Cần xử lý", RED, "Xem đơn", "admin/orders"),
+    "short": ("Cần xử lý", RED, "Xem đơn", "admin/orders"),
+    "topup": ("Nạp tiền", GREEN, "Xem giao dịch", "admin/tx"),
+    "expired": ("Nạp tiền", SUB, "Xem giao dịch", "admin/tx"),
+    "unmatched": ("Chưa khớp", AMBER, "Ghép giao dịch", "admin/tx"),
+    "bank": ("Ngân hàng", RED, "Xem giao dịch", "admin/tx"),
+    "stock": ("Kho hàng", AMBER, "Xem sản phẩm", "admin/products"),
+    "cost": ("Giá nhập", AMBER, "Xem sản phẩm", "admin/products"),
+    "supplier": ("Nguồn hàng", AMBER, "Xem nguồn", "admin/products"),
+    "risk": ("Rủi ro", RED, "Xem sản phẩm", "admin/products"),
+    "warranty": ("Hỗ trợ", BLUE, "Mở yêu cầu", "admin/sup"),
+    "newuser": ("Khách hàng", GREEN, "Xem khách", "admin/users"),
+    "security": ("Bảo mật", RED, "Xem nhật ký", "admin/cfg"),
+}
+
+
+def panel(rs: List[Tuple[str, str]], strong: str = INK) -> str:
+    """Bảng hai cột thẳng mép với tựa: tên mục bên trái, giá trị bên phải, ngăn bằng đường kẻ mảnh."""
+    out = ""
+    for a, b in rs:
+        c = f"padding:8px 0;border-top:1px solid {LINE};font-size:13px;line-height:19px;vertical-align:top"
+        v = f"color:{strong};font-weight:600" if a == "Số tiền" else f"color:{INK};font-weight:500"
+        out += f'<tr><td style="{c};color:{SUB};white-space:nowrap;padding-right:20px">{html.escape(a)}</td><td align="right" style="{c};{v}">{html.escape(b)}</td></tr>'
+    return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:14px 0 0;border-bottom:1px solid {LINE}">{out}</table>'
+
+
+def button(url: str, label: str, color: str = "#c2410c", tint: str = "#fff3ec") -> str:
+    """Nút nền nhạt, chữ cùng màu với loại thư. Không khối đặc."""
+    return f'<table role="presentation" cellpadding="0" cellspacing="0" style="margin:14px 0 0"><tr><td bgcolor="{tint}" style="background:{tint};border-radius:8px"><a href="{html.escape(url, quote=True)}" target="_blank" style="display:block;padding:7px 14px;font-size:13px;line-height:18px;font-weight:600;color:{color};text-decoration:none">{html.escape(label)}&nbsp;&nbsp;&#8594;</a></td></tr></table>'
+
+
+DAYS = ("Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy")
+
+
+def note(event: str, title: str, lines: Any = (), rows: Any = (), preview: bool = False) -> Dict[str, Any]:
+    label, color, btn, go = NOTE.get(event, ("Thông báo", SUB, "Mở trang quản trị", "admin/dash"))
+    e, base, name = html.escape, site.base(), db.get_section("shop").get("name") or "motnghin"
+    url = f"{base}/#{go}"
+    ps = [x.strip() for x in lines if x.strip()]
+    rs = [(a, str(b)) for a, b in rows if b not in (None, "")]
+    lt = time.gmtime(db.now() + 7 * 3600)
+    at = time.strftime("%H:%M", lt) + f", {DAYS[(lt.tm_wday + 1) % 7]} " + time.strftime("%d/%m", lt)
+    art = {"short": "fail"}.get(event, event if event in NOTE else "warranty")
+    src = lambda n: f"/static/img/mail/{n}" if preview else f"cid:{n.split('.')[0]}"  # noqa: E731
+    H = f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td width="40" style="padding:0 11px 0 0"><img src="{src("brand.png")}" width="40" height="40" alt="" style="display:block;border:0;width:40px;height:40px;border-radius:11px"></td><td style="font-size:14px;line-height:20px;font-weight:600;color:{INK}">{e(name)}<div style="font-size:12px;line-height:18px;font-weight:500;color:{SUB}">{at}</div></td><td align="right" width="120"><img src="{src("n-" + art + ".gif")}" width="120" height="64" alt="{e(label)}" style="display:block;border:0;width:120px;height:64px"></td></tr></table>'
+    B = f'<div style="margin:12px 0 0;font-size:12px;line-height:16px;font-weight:600;color:{color}">{e(label)}</div><h1 style="margin:3px 0 0;font-size:17px;line-height:24px;font-weight:600;color:{INK}">{e(title)}</h1>'
+    B += "".join(f'<p style="margin:4px 0 0;font-size:13px;line-height:20px;color:#344054">{e(x)}</p>' for x in ps)
+    B += panel(rs, color) if rs else ""
+    B += button(url, btn, color, TINT[color])
+    pre = ", ".join([*ps[:1], *(f"{a}: {b}" for a, b in rs)]) or at
+    page = f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head><body style="margin:0;padding:0;background:#ffffff;font-family:{FONT}"><div style="display:none;max-height:0;overflow:hidden;opacity:0">{e(pre[:120])}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding:14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:420px"><tr><td style="font-family:{FONT};text-align:left">{H}{B}</td></tr></table></td></tr></table></body></html>'
+    text = "\n".join([title, at, *ps, *(f"{a}: {b}" for a, b in rs), "", f"{btn}: {url}"])
+    return {"html": page, "text": text, "images": {} if preview else {"brand": IMG / "brand.png", "n-" + art: IMG / f"n-{art}.gif"}}
+
+
+def short(t: str, n: int = 60) -> str:
+    """Tiêu đề thư: một dòng, cắt ở khoảng trắng chứ không giữa chữ."""
+    t = re.sub(r"\s+", " ", t).strip()
+    return t if len(t) <= n else t[: n + 1].rsplit(" ", 1)[0].rstrip(" ,.;:") + "…"
 
 
 def fill(t: str, v: Dict[str, Any]) -> str:
@@ -159,36 +226,33 @@ def render(kind: str, data: Optional[Dict[str, Any]] = None, rows: Optional[List
 
     pic = src(k["img"]) if c["sticker"] and k["img"] else ""
     icon = "" if pic else src(k["ic"])  # chỉ đính kèm ảnh có dùng trong thư, nếu không hộp thư sẽ hiện ảnh thừa ở cuối
-    top = f'<img src="{pic}" width="112" alt="" style="display:block;border:0;width:112px;height:auto">' if pic else f'<img src="{icon}" width="52" height="52" alt="" style="display:block;border:0;width:52px;height:52px">' if icon else ""
-    B = f'<div style="padding:0 0 18px">{top}</div>' if top else ""
-    B += f'<h1 style="margin:0;font-size:24px;line-height:32px;font-weight:700;letter-spacing:-.01em;color:{INK}">{e(title)}</h1>'
+    top = f'<img src="{pic}" width="88" alt="" style="display:block;border:0;width:88px;height:auto">' if pic else f'<img src="{icon}" width="52" height="52" alt="" style="display:block;border:0;width:52px;height:52px">' if icon else ""
+    B = f'<div style="padding:0 0 14px">{top}</div>' if top else ""
+    B += f'<h1 style="margin:0;font-size:16px;line-height:23px;font-weight:600;color:{INK}">{e(title)}</h1>'
     if big:
-        B += f'<div style="padding:8px 0 0;font-size:36px;line-height:44px;font-weight:700;letter-spacing:-.02em;color:{GREEN}">+{e(big)}</div>'
-    B += "".join(f'<p style="margin:10px 0 0;font-size:16px;line-height:25px;color:#344054">{e(x)}</p>' for x in ps)
+        B += f'<div style="padding:2px 0 0;font-size:22px;line-height:30px;font-weight:600;letter-spacing:-.01em;color:{GREEN}">+{e(big)}</div>'
+    B += "".join(f'<p style="margin:4px 0 0;font-size:13px;line-height:20px;color:#344054">{e(x)}</p>' for x in ps)
     if quote:
-        B += f'<div style="margin:16px 0 0;padding:14px 16px;background:{SOFT};border-radius:12px;font-size:16px;line-height:25px;color:{INK}">{e(quote[:600])}</div>'
+        B += f'<div style="margin:16px 0 0;padding:12px 16px;background:{SOFT};border-radius:10px;font-size:14px;line-height:22px;color:{INK}">{e(quote[:600])}</div>'
     if rs:
-        cell = f"padding:12px 0;border-bottom:1px solid {LINE};font-size:15px;line-height:22px"
-        B += f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0 0;border-top:1px solid {LINE}">' + "".join(
-            f'<tr><td style="{cell};color:{SUB};white-space:nowrap;padding-right:16px">{e(a)}</td><td align="right" style="{cell};color:{INK};font-weight:600">{e(b)}</td></tr>' for a, b in rs
-        ) + "</table>"
+        B += panel(rs)
     if btn:
-        B += f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:26px 0 0"><tr><td align="center" bgcolor="{BRAND}" style="background:{BRAND};border-radius:12px"><a href="{q(url)}" target="_blank" style="display:block;padding:14px 20px;font-size:16px;line-height:22px;font-weight:700;color:#ffffff;text-decoration:none">{e(btn)}</a></td></tr></table>'
+        B += button(url, btn)
     if note:
-        B += f'<p style="margin:14px 0 0;font-size:14px;line-height:21px;color:{SUB}">{e(note)}</p>'
+        B += f'<p style="margin:14px 0 0;font-size:13px;line-height:20px;color:{SUB}">{e(note)}</p>'
 
     ct = contacts() if c["contact"] else []
     help_ = ""
     own = k["go"] == "support"  # nút chính đã mở khung Hỗ trợ thì không nhắc lại
-    if kind != "owner" and (ct or not own):
+    if ct or not own:
         ics = "".join(f'<td style="padding-left:10px"><a href="{q(u)}" target="_blank" title="{e(a)}"><img src="{src(i)}" width="36" height="36" alt="{e(a)}" style="display:block;border:0;width:36px;height:36px"></a></td>' for a, u, i in ct)
         ask = "Kênh liên hệ khác" if own else f'Cần hỗ trợ? <a href="{q(base)}/#support" target="_blank" style="color:#c2410c;font-weight:600;text-decoration:none">Gửi yêu cầu hỗ trợ</a>'
-        help_ = f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:28px 0 0;border-top:1px solid {LINE}"><tr><td style="padding:18px 0 0;font-size:15px;line-height:22px;color:{SUB}">{ask}</td><td align="right" style="padding:18px 0 0"><table role="presentation" cellpadding="0" cellspacing="0"><tr>{ics}</tr></table></td></tr></table>'
+        help_ = f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:28px 0 0;border-top:1px solid {LINE}"><tr><td style="padding:14px 0 0;font-size:13px;line-height:20px;color:{SUB}">{ask}</td><td align="right" style="padding:18px 0 0"><table role="presentation" cellpadding="0" cellspacing="0"><tr>{ics}</tr></table></td></tr></table>'
     host = re.sub(r"^https?://", "", base)
     ft = " &nbsp; ".join(x for x in [*([f'<a href="{q(base)}" target="_blank" style="color:{SUB};text-decoration:none">{e(host)}</a>'] if site.is_public(host) else []), *(e(str(shop.get(x))) for x in ("company", "address") if shop.get(x))])
     about = fill(c["about"], v)
     foot = f'<p style="margin:22px 0 0;font-size:13px;line-height:20px;color:{SUB}">{e(about) + "<br>" if about else ""}{ft}</p>'
     pre = (big and f"+{big}. ") + (ps[0] if ps else quote or title)
-    page = f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>{e(subject)}</title></head><body style="margin:0;padding:0;background:#ffffff;font-family:{FONT}"><div style="display:none;max-height:0;overflow:hidden;opacity:0">{e(pre[:120])}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td align="center" style="padding:32px 20px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:500px;text-align:left"><tr><td style="font-family:{FONT}">{B}{help_}{foot}</td></tr></table></td></tr></table></body></html>'
+    page = f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>{e(subject)}</title></head><body style="margin:0;padding:0;background:#ffffff;font-family:{FONT}"><div style="display:none;max-height:0;overflow:hidden;opacity:0">{e(pre[:120])}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td align="center" style="padding:20px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;text-align:left"><tr><td style="font-family:{FONT}">{B}{help_}{foot}</td></tr></table></td></tr></table></body></html>'
     text = "\n\n".join([title] + ([f"+{big}"] if big else []) + ps + ([quote] if quote else []) + (["\n".join(f"{a}: {b}" for a, b in rs)] if rs else []) + ([f"{btn}: {url}"] if btn else []) + ([note] if note else []) + ["\n".join([f"Hỗ trợ: {base}/#support"] + [f"{a}: {u}" for a, u, _ in ct] + [name, base])])
     return {"subject": subject, "html": page, "text": text, "images": imgs}

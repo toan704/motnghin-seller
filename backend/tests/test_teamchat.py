@@ -7,7 +7,7 @@ from test_core import client  # noqa: F401
 
 import server
 from app.core import database as db
-from app.services import share
+from app.services import share, teamchat
 
 C = "/api/admin/team/chat"
 PNG = base64.b64encode(base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")).decode()
@@ -20,6 +20,7 @@ def test_team_chat(client):  # noqa: F811
     if not db.one("SELECT 1 FROM share_members WHERE user_id=? AND active=1", (me,)):
         share.member_add(me)
     mid = db.one("SELECT id FROM share_members WHERE user_id=? AND active=1", (me,))["id"]
+    teamchat._init()
     for t in ("team_chat", "team_reads"):
         db.ex(f"DELETE FROM {t}")
     u = client.post("/api/admin/users", json={"username": "ban2", "password": "matkhau-dai-2", "role": "admin"}).json()["id"]

@@ -13,6 +13,7 @@ from app.core.errors import BizError
 from app.integrations import mailer
 from app.services import geo, origin
 from app.services.notify import notify
+from app.services.room import hub as room
 
 router = APIRouter()
 
@@ -20,7 +21,7 @@ router = APIRouter()
 @router.get("/api/me")
 async def api_me(r: Request):
     u = me(r)
-    if u:
+    if u and not r.cookies.get(COOKIE_BACK):
         db.ex("UPDATE users SET last_seen=? WHERE id=?", (db.now(), u["id"]))
     v = user_view(u) if u else None
     if v and r.cookies.get(COOKIE_BACK):
@@ -58,8 +59,7 @@ async def my_profile(r: Request):
         "SELECT username, phone, balance, created_at, last_login, last_seen, login_count, pass_changed FROM users WHERE id=?",
         (u["id"],),
     )
-    last = db.q("SELECT code, product_name, qty, total, status, created_at FROM orders WHERE user_id=? ORDER BY id DESC LIMIT 5", (u["id"],))
-    return {"ok": True, "profile": {**row, **user_stats(u["id"]), "recent": last}}
+    return {"ok": True, "profile": {**row, **user_stats(u["id"])}}
 
 
 @router.post("/api/auth/register")
@@ -200,7 +200,10 @@ async def login_google(r: Request):
 async def logout(r: Request):
     tok = r.cookies.get(COOKIE)
     if tok:
+        u = me(r)
         db.ex("DELETE FROM sessions WHERE token=?", (tok,))
+        if u:
+            room.kick(u["id"], tok)
     resp = JSONResponse({"ok": True})
     resp.delete_cookie(COOKIE)
     resp.delete_cookie(COOKIE_BACK)

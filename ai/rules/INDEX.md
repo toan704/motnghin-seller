@@ -253,6 +253,29 @@ D:998 D-261 (26/12) Làm việc nhóm là một thẻ riêng
 D:1000 D-262 (26/12) Ô chọn không viền cam
 D:1002 D-263 (26/12) Dải ngang phải tới được mục cuối
 D:1004 D-264 (26/12) Khách đến từ đâu, bấm đâu trong thư cũng mở web
+D:1007 D-265 (26/12) Phòng chung: một màn cho cả nhóm
+D:1012 D-266 (26/12) Báo lỗi
+D:1014 D-267 (26/12) Nói thành chữ
+D:1016 D-268 (26/12) HĐQT đứng đầu, Góp và chia gọn
+D:1020 D-269 (26/12) Ô soạn tin hai tầng, xem trước tệp
+D:1023 D-270 (26/12) Không có ảnh thì dùng hình mặc định của Google
+D:1025 D-271 (26/12) Mẫu thư có hình, danh sách kiểu hội thoại
+D:1029 D-272 (26/12) Thanh cuộn dọc
+D:1031 D-273 (26/12) Nhiều người chia sẻ màn hình
+D:1033 D-274 (26/12) Thẻ sản phẩm một dòng mô tả; màn có bảng dài thì chỉ …
+D:1037 D-275 (26/12) Cuộc họp trong Phòng chung giống Google Meet
+D:1041 D-276 (26/12) Cột Online gần nhất, bảng thẳng hàng
+D:1045 D-277 (26/12) Tài khoản của khách không lặp đơn hàng
+D:1047 D-278 (26/12) Đọc giao dịch Vietcombank
+D:1051 D-279 (26/12) Họp mở từ khung chat, tải lại không mất
+D:1056 D-280 (26/12) Thư báo nội bộ một khung chung
+D:1058 D-281 (26/12) Ảnh quản trị theo tên ở mọi nơi
+D:1061 D-282 (26/12) Từ ngữ theo tinh thần đội
+D:1063 D-283 (26/12) Mọi việc của đội làm ngay trong ô chat
+D:1069 D-284 Mục mới đổi màu chữ, thẻ của mọi quản trị một kiểu (26/12 15:…
+D:1075 D-285 Họp: một nút Vào họp, giờ và LIVE ở đầu khung (26/12 15:25, 1…
+D:1080 D-286 HĐQT gọn, ít chữ (26/12 15:43)
+D:1086 D-288 HĐQT ba tab: Phòng chung, Lịch, Góp và chia (26/12 16:11, 16:…
 R:7 2026-12-07  Popup chi tiết khách trên mobile bị cắt nhãn bên trái
 R:8 2026-12-07  Popup hoàn tiền: ô nhập lệch trái, nút Hoàn đỏ đậm khác nút c…
 R:9 2026-12-07  Nội dung chuyển khoản thiếu tên khách
@@ -274,3 +297,4 @@ R:45 R-kh-4 Chuỗi mới không có bản English
 R:48 R-kh-5 Ảnh hướng dẫn lệch giao diện
 R:51 R-kh-6 Danh sách chọn đơn cắt giữa hàng
 R:54 # 2026-12-12 Chuyển máy
+R:253 # Phòng họp ngắt luồng (26/12)

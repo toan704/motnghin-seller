@@ -166,7 +166,7 @@ async def team_ping(r: Request):
         out.append(("Telegram", bool(res.get("ok")), str(res.get("description") or res.get("error") or "")))
     if m["email"]:
         if mailer.ready():
-            t = mailtpl.owner("Tin thử từ lịch nhóm", [f"Chào {m['name']}, từ nay lịch họp sẽ gửi tới đây."])
+            t = mailtpl.note("meet", "Tin thử từ lịch nhóm", [f"Chào {m['name']}, từ nay lịch họp sẽ gửi tới đây."])
             ok, err = await mailer.send(m["email"], "Tin thử từ lịch nhóm", t["html"], t["text"], images=t["images"])
             out.append(("Email", ok, err))
         else:

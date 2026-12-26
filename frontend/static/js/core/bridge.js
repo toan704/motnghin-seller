@@ -39,7 +39,7 @@ function aProd(p) {
     rprice: p.retail_price, hist: [p.cost, p.cost], sold: p.sold_real ?? p.sold ?? 0, soldShow: p.sold_show ?? p.sold ?? 0, soldMode: p.sold_mode || 'real', soldBase: p.sold_base || 0, soldMin: p.sold_min || 0, soldMax: p.sold_max || 0, soldRhythm: p.sold_rhythm || 'even', sources: srcs, code: first.code || '', up: first.title || '', maxq: p.max_qty, desc: p.description || '', img: p.image || '', badges: p.badges || '[]', accent: p.accent || '', icon: p.icon || '', low: !!p.low_margin, nsrc: srcs.length, created: ms(p.created_at) };
 }
 function aUser(u) {
-  return { id: u.id, name: u.username, phone: u.phone || '', bal: u.balance, blocked: !!u.blocked, warOff: !!u.war_off, online: u.last_seen && (Date.now() / 1000 - u.last_seen) < 300, login: u.last_login ? u.last_login * 1000 : 0, role: u.role, n: u.orders || 0, fail: u.fails || 0, spent: u.spent || 0, dep: u.dep || 0, keys: u.keys || 0, created: ms(u.created_at), last: ms(u.last_order), note: u.note || '', picture: u.picture || '', gname: u.full_name || '', came: u.came || '', cameName: u.came_name || '', email: u.email || '', login: ms(u.last_login) };
+  return { id: u.id, name: u.username, phone: u.phone || '', bal: u.balance, blocked: !!u.blocked, warOff: !!u.war_off, online: !!u.online, seen: ms(u.last_seen || u.last_login), role: u.role, n: u.orders || 0, fail: u.fails || 0, spent: u.spent || 0, dep: u.dep || 0, keys: u.keys || 0, created: ms(u.created_at), last: ms(u.last_order), note: u.note || '', picture: u.picture || '', gname: u.full_name || '', came: u.came || '', cameName: u.came_name || '', email: u.email || '', login: ms(u.last_login) };
 }
 function aTx(b) {
   const m = b.status === 'matched' ? (!String(b.ref || '').startsWith('MN') ? 'wallet' : 'order') : b.status === 'ignored' ? 'ignored' : 'none';
@@ -146,6 +146,7 @@ async function authSubmit() {
   } catch (e) { er.textContent = e.message; er.classList.add('show'); } finally { b.disabled = false; }
 }
 async function doLogout() {
+  window.roomQuit && roomQuit();
   try { await API.post('/api/auth/logout'); } catch (e) { }
   ME = null; S.me = null; ORD = []; LOADED = {}; LOAD.mine = false; MYTOP = []; PRODUCTS = []; USERS = []; MYKEYS = null; applyMe(); await loadShop(); S.sel = S.sel; go('shop'); renderShop(); renderBuy(); 0;
 }
@@ -169,7 +170,7 @@ let focusHook = 0;
 function connectStream() {
   if (!focusHook) { focusHook = 1; const kick = () => { if (!es || !document.hasFocus || document.visibilityState !== 'visible') return; if (es.readyState === 2) connectStream(); else if (es.onmessage) { es.onmessage({ data: '{"type":"me"}' }); if (S.tab === 'shop') es.onmessage({ data: '{"type":"catalog"}' }); if (ME && ME.role === 'admin') es.onmessage({ data: '{"type":"admin"}' }); } }; document.addEventListener('visibilitychange', kick); window.addEventListener('focus', kick); }
   try { if (es) es.close(); es = new EventSource('/api/stream'); } catch (e) { return; }
-  let opened = 0; es.onopen = () => { $('#netBanner').classList.remove('show'); if (opened++) { es.onmessage({ data: '{"type":"me"}' }); es.onmessage({ data: '{"type":"catalog"}' }); if (ME && ME.role === 'admin') es.onmessage({ data: '{"type":"admin"}' }); } };
+  let opened = 0; es.onopen = () => { $('#netBanner').classList.remove('show'); if (opened++) { es.onmessage({ data: '{"type":"me"}' }); es.onmessage({ data: '{"type":"catalog"}' }); if (ME && ME.role === 'admin') { es.onmessage({ data: '{"type":"admin"}' }); if (window.teamLive) ['chat', 'task', 'bug', 'event'].forEach(w => teamLive(w)); } } };
   es.onerror = () => { if (!navigator.onLine) $('#netBanner').classList.add('show'); };
   es.onmessage = ev => {
     let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
@@ -178,6 +179,7 @@ function connectStream() {
     else if (m.type === 'catalog') later('cat', async () => { if (S.tab === 'shop') { await loadShop().catch(() => { }); renderShop(); renderBuy(); } if (ME && ME.role === 'admin') { if (S.tab === 'admin') { if (S.adm === 'products') { window.CP && CP.kick(); } } loadSuppliers().then(updateSupChips).catch(() => { }); } });
     if (m.type === 'me' && m.what === 'topup' && typeof tpCur !== 'undefined' && tpCur && (!m.code || m.code === tpCur.code)) API.get('/api/topups/' + tpCur.code).then(r => { if (r.topup.status === 'paid' && typeof tpDone === 'function') tpDone(r); }).catch(() => { });
     if (m.type === 'me') later('me', async () => { await loadMe().catch(() => { }); applyMe(); renderBuy(); if (S.tab === 'history') { await loadMine().catch(() => { }); renderHist(); } if (S.tab === 'topup') { await loadMine().catch(() => { }); if (typeof tpHist === 'function') tpHist(); } }, 120);
+    if (m.type === 'seen') { const u = USERS.find(x => x.id === m.id); if (u) { u.online = m.on; u.seen = Date.now(); if (S.tab === 'admin' && S.adm === 'users') later('seen', () => renderUsers(), 600); } return; }
     if (m.type === 'mail') { if (window.mailLive) mailLive(m); return; }
     if (m.type === 'zalo') { if (window.zaloLive) zaloLive(m); return; }
     if (m.type === 'team' && window.teamLive) later('team' + m.what, () => teamLive(m.what, m), m.what === 'chat' ? 20 : 150);

@@ -1,5 +1,6 @@
 import asyncio
 import base64
+import contextlib
 import hashlib
 import json
 import os
@@ -16,6 +17,13 @@ from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from . import local_ocr
 
 VCB_PUBLIC_KEY_B64 = "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUFpa3FRckl6WkprVXZIaXNqZnU1WkNOK1RMeS8vNDNDSWM1aEpFNzA5VElLM0hiY0M5dnVjMitQUEV0STZwZVNVR3FPbkZvWU93bDNpOHJSZFNhSzE3RzJSWk4wMU1JcVJJSi82YWM5SDRMMTFkdGZRdFI3S0hxRjdLRDBmajZ2VTRrYjUrMGN3UjNSdW1CdkRlTWxCT2FZRXBLd3VFWTlFR3F5OWJjYjVFaE5HYnh4TmZiVWFvZ3V0VndHNUMxZUtZSXR6YVlkNnRhbzNncTdzd05IN3A2VWRsdHJDcHhTd0ZFdmM3ZG91RTJzS3JQRHA4MDdaRzJkRnNsS3h4bVI0V0hESFdmSDBPcHpyQjVLS1dRTnl6WHhUQlhlbHFyV1pFQ0xSeXBOcTdQKzFDeWZnVFNkUTM1ZmRPN00xTW5pU0JUMVYzM0xkaFhvNzMvOXFENWU1VlFJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0t"
+
+
+HOST = "https://digiapp.vietcombank.com.vn"
+
+
+class VcbBusy(Exception):
+    """Vietcombank chưa phục vụ được lúc này: trả trang trống, trang bảo trì, chặn vì gọi dồn, hoặc mất mạng. Chờ rồi thử lại là được."""
 
 
 class VcbCrypto:
@@ -155,6 +163,25 @@ async def _solve_captcha_vcb(
     }
 
 
+PAGE = 40
+
+
+def _incoming(rows: Any) -> List[Dict[str, Any]]:
+    """Chỉ lấy tiền vào."""
+    out: List[Dict[str, Any]] = []
+    for tx in rows or []:
+        if str(tx.get("CD")) != "+":
+            continue
+        amt = int(re.sub("[^\\d]", "", str(tx.get("Amount") or "0")) or 0)
+        if amt <= 0:
+            continue
+        ref, note = str(tx.get("Reference") or tx.get("SeqNo") or ""), str(tx.get("Description") or "")
+        day, at = tx.get("PostingDate", ""), tx.get("PostingTime", "")
+        tx_id = f"VCB_{ref}" if ref else f"VCB_{day}_{at}_{amt}_{hashlib.md5(note.encode('utf-8')).hexdigest()[:8]}"
+        out.append({"transaction_id": tx_id, "amount": amt, "content": note, "gate": "VIETCOMBANK", "raw_note": f"{day} {at}"})
+    return out
+
+
 class BuiltinVcbClient:
     def __init__(self) -> None:
         self.crypto = VcbCrypto()
@@ -167,11 +194,35 @@ class BuiltinVcbClient:
         self.last_error: str = ""
         self.last_ok_at: int = 0
         self.cooldown_until: float = 0.0
+        self.fails = 0  # số lần liên tiếp chưa đọc được
+        self.stop_for: Any = None  # tài khoản, mật khẩu ngân hàng đã từ chối: không tự thử lại, tránh bị khóa
 
     def _client(self) -> httpx.AsyncClient:
         if self.http is None or self.http.is_closed:
             self.http = httpx.AsyncClient(timeout=18.0)
         return self.http
+
+    async def reset(self) -> None:
+        self.session_id = None
+        c, self.http = self.http, None
+        if c is not None:
+            with contextlib.suppress(Exception):
+                await c.aclose()
+
+    async def _send(self, method: str, path: str, **kw: Any) -> httpx.Response:
+        try:
+            x = await self._client().request(method, HOST + path, **kw)
+        except httpx.TimeoutException:
+            raise VcbBusy("Vietcombank trả lời quá chậm") from None
+        except httpx.HTTPError:
+            raise VcbBusy("Không kết nối được Vietcombank") from None
+        if x.status_code in (403, 429):
+            raise VcbBusy(f"Vietcombank đang chặn vì gọi quá nhiều (mã {x.status_code})")
+        if x.status_code >= 500:
+            raise VcbBusy(f"Vietcombank đang bảo trì hoặc quá tải (mã {x.status_code})")
+        if not x.content:
+            raise VcbBusy("Vietcombank trả về trang trống")
+        return x
 
     def _headers(self, login_id: str) -> Dict[str, str]:
         lim = hashlib.sha256((login_id + "1236q93-@u9").encode("utf-8")).hexdigest()
@@ -187,12 +238,15 @@ class BuiltinVcbClient:
 
     async def _post(self, path: str, body: Dict[str, Any], login_id: str) -> Dict[str, Any]:
         enc_body = self.crypto.encrypt_request(body)
-        r = await self._client().post(
-            f"https://digiapp.vietcombank.com.vn{path}", json=enc_body, headers=self._headers(login_id)
-        )
-        jd = r.json()
-        if "d" in jd and "k" in jd:
-            return self.crypto.decrypt_response(jd)
+        x = await self._send("POST", path, json=enc_body, headers=self._headers(login_id))
+        try:
+            jd = x.json()
+            if isinstance(jd, dict) and "d" in jd and "k" in jd:
+                jd = self.crypto.decrypt_response(jd)
+        except ValueError:  # trang bảo trì, hoặc gói mã hóa bị cắt giữa chừng
+            raise VcbBusy("Vietcombank trả về trang bảo trì thay vì dữ liệu") from None
+        if not isinstance(jd, dict):
+            raise VcbBusy("Vietcombank trả về dữ liệu lạ")
         return jd
 
     async def login(
@@ -207,9 +261,9 @@ class BuiltinVcbClient:
         max_attempts = 4 if omo_key else 2
         for attempt in range(max_attempts):
             cap_tok = str(uuid.uuid4())
-            cr = await self._client().get(
-                f"https://digiapp.vietcombank.com.vn/utility-service/v2/captcha/MASS/{cap_tok}"
-            )
+            cr = await self._send("GET", f"/utility-service/v2/captcha/MASS/{cap_tok}")
+            if cr.content[:1] in (b"<", b"{"):
+                raise VcbBusy("Vietcombank chưa gửi ảnh mã kiểm tra")
             cap_b64 = base64.b64encode(cr.content).decode("ascii")
             cap_res = await _solve_captcha_vcb(cap_b64, omo_key, attempt=attempt, on_omo_event=on_omo_event)
             if not cap_res.get("ok"):
@@ -253,49 +307,32 @@ class BuiltinVcbClient:
                 self.last_ok_at = int(time.time())
                 self.cooldown_until = 0.0
                 return {"ok": True, "balance": cap_res.get("balance")}
-            if "mã kiểm tra" in des.lower() and attempt + 1 < max_attempts:
+            if "mã kiểm tra" in des.lower() and "mật khẩu" not in des.lower() and attempt + 1 < max_attempts:
                 continue
             if code == "20231":
                 self.last_error = "VCB (20231): Trình duyệt chưa xác thực. Hãy đăng nhập https://vcbdigibank.vietcombank.com.vn/ 1 lần trên trình duyệt này (xác thực OTP), rồi bấm 'Lấy Browser ID' và Lưu."
-                self.cooldown_until = time.time() + 120
+                self.cooldown_until = time.time() + 600
                 return {"ok": False, "error": self.last_error, "code": code, "need_browser_verify": True}
             self.last_error = f"VCB ({code}): {des}" if des else f"Mã lỗi VCB: {code}"
+            if "mã kiểm tra" not in des.lower() and any(w in des.lower() for w in ("mật khẩu", "khóa", "khoá", "không đúng", "không chính xác")):
+                self.stop_for = (login_id, password)  # thử tiếp mật khẩu sai là ngân hàng khóa tài khoản
+                self.last_error += ". Đã ngừng thử để tránh bị khóa, sửa lại rồi bấm Thử kết nối"
             self.cooldown_until = time.time() + 90
             return {"ok": False, "error": self.last_error, "code": code}
         self.last_error = f"Giải mã captcha VCB thất bại {max_attempts} lần liên tiếp"
         self.cooldown_until = time.time() + 60
         return {"ok": False, "error": self.last_error}
 
-    async def fetch_transactions(
-        self,
-        login_id: str,
-        password: str,
-        account: str,
-        omo_key: str,
-        device_id: str = "",
-        on_omo_event: Optional[Callable[[str, str, str, float, str], Any]] = None,
-        on_bank_error: Optional[Callable[[str], Any]] = None,
-    ) -> List[Dict[str, Any]]:
-        if not self.session_id or self._last_login_id != login_id:
-            if time.time() < self.cooldown_until:
-                return []
-            lr = await self.login(login_id, password, omo_key, device_id=device_id, on_omo_event=on_omo_event)
-            if not lr.get("ok"):
-                if on_bank_error and lr.get("error"):
-                    on_bank_error(str(lr["error"]))
-                return []
-        today_str = time.strftime("%d/%m/%Y")
-        yesterday_str = time.strftime("%d/%m/%Y", time.localtime(time.time() - 86400))
-        browser_id = (device_id or "").strip() or hashlib.md5(login_id.encode("utf-8")).hexdigest()
-        res = await self._post(
+    async def _page(self, login_id: str, account: str, browser_id: str, since: str, page: int) -> Dict[str, Any]:
+        return await self._post(
             "/bank-service/v1/transaction-history",
             {
                 "accountNo": account,
                 "accountType": "D",
-                "fromDate": yesterday_str,
-                "toDate": today_str,
-                "pageIndex": 0,
-                "lengthInPage": 40,
+                "fromDate": since,
+                "toDate": time.strftime("%d/%m/%Y"),
+                "pageIndex": page,
+                "lengthInPage": PAGE,
                 "mid": 14,
                 "lang": "vi",
                 "user": login_id,
@@ -312,43 +349,70 @@ class BuiltinVcbClient:
             },
             login_id,
         )
-        if str(res.get("code")) != "00":
-            self.session_id = None
-            self.last_error = str(res.get("des") or f"VCB session expired ({res.get('code')})")
-            return []
-        self.last_ok_at = int(time.time())
-        self.last_error = ""
-        out: List[Dict[str, Any]] = []
-        for tx in res.get("transactions") or []:
-            if str(tx.get("CD")) != "+":
-                continue
-            amt_raw = re.sub("[^\\d]", "", str(tx.get("Amount") or "0"))
-            amt = int(amt_raw or 0)
-            if amt <= 0:
-                continue
-            ref = str(tx.get("Reference") or tx.get("SeqNo") or "")
-            desc_txt = str(tx.get("Description") or "")
-            desc_h = hashlib.md5(desc_txt.encode("utf-8")).hexdigest()[:8]
-            tx_id = (
-                f"VCB_{ref}" if ref else f"VCB_{tx.get('PostingDate', '')}_{tx.get('PostingTime', '')}_{amt}_{desc_h}"
-            )
-            out.append(
-                {
-                    "transaction_id": tx_id,
-                    "amount": amt,
-                    "content": desc_txt,
-                    "gate": "VIETCOMBANK",
-                    "raw_note": f"{tx.get('PostingDate', '')} {tx.get('PostingTime', '')}",
-                }
-            )
-        return out
 
+    async def fetch_transactions(
+        self,
+        login_id: str,
+        password: str,
+        account: str,
+        omo_key: str,
+        device_id: str = "",
+        on_omo_event: Optional[Callable[[str, str, str, float, str], Any]] = None,
+        on_bank_error: Optional[Callable[[str], Any]] = None,
+        seen: Optional[Callable[[str], bool]] = None,
+    ) -> List[Dict[str, Any]]:
+        """seen: giao dịch đã ghi rồi. Trang nào còn giao dịch mới thì đọc tiếp trang sau, để giờ cao điểm không sót."""
+        if self.stop_for:
+            if self.stop_for == (login_id, password):
+                return []
+            self.stop_for, self.cooldown_until = None, 0.0  # đã sửa tài khoản hoặc mật khẩu thì thử lại ngay
+        if time.time() < self.cooldown_until:
+            return []
+        browser_id = (device_id or "").strip() or hashlib.md5(login_id.encode("utf-8")).hexdigest()
+        # đọc từ hôm qua; vừa mở web hoặc gián đoạn lâu hơn thì lùi đến 3 ngày, bằng hạn khớp lệnh nạp
+        back = min(3, max(1, int((time.time() - self.last_ok_at) // 86400) + 1)) if self.last_ok_at else 3
+        since = time.strftime("%d/%m/%Y", time.localtime(time.time() - back * 86400))
+        res: Dict[str, Any] = {}
+        for turn in range(2):
+            if not self.session_id or self._last_login_id != login_id:
+                lr = await self.login(login_id, password, omo_key, device_id=device_id, on_omo_event=on_omo_event)
+                if not lr.get("ok"):
+                    if on_bank_error and lr.get("error"):
+                        on_bank_error(str(lr["error"]))
+                    return []
+            res = await self._page(login_id, account, browser_id, since, 0)
+            if str(res.get("code")) == "00":
+                break
+            self.session_id = None  # phiên hết hạn: đăng nhập lại ngay trong lượt này, khách khỏi chờ thêm
+            if turn:
+                raise VcbBusy(str(res.get("des") or f"Vietcombank chưa cho đọc giao dịch (mã {res.get('code')})"))
+        out = _incoming(res.get("transactions"))
+        page, rows = 1, res.get("transactions") or []
+        while seen and len(rows) >= PAGE and page < 50 and (not _incoming(rows) or any(not seen(t["transaction_id"]) for t in _incoming(rows))):
+            res = await self._page(login_id, account, browser_id, since, page)
+            if str(res.get("code")) != "00":  # đọc dở thì bỏ cả lượt, lượt sau đọc lại đủ, không để sót trang sau
+                self.session_id = None
+                raise VcbBusy("Vietcombank ngắt khi đang đọc giao dịch")
+            rows = res.get("transactions") or []
+            out += _incoming(rows)
+            page += 1
+        self.last_ok_at, self.last_error, self.fails = int(time.time()), "", 0
+        return out[::-1]  # ghi từ cũ đến mới: lỡ dừng giữa chừng thì trang đầu vẫn còn cái chưa ghi, lượt sau đọc tiếp
+
+    async def busy(self, why: str) -> None:
+        """Chờ lâu dần giữa các lần thử: 10, 20, 40 giây, tối đa 2 phút. Từ lần thứ hai thì nối lại từ đầu."""
+        self.fails += 1
+        self.last_error = why
+        self.cooldown_until = max(self.cooldown_until, time.time() + min(120, 10 * 2 ** (self.fails - 1)))
+        if self.fails >= 2:
+            await self.reset()
 
     def status_dict(self) -> Dict[str, Any]:
         return {
             "connected": bool(self.session_id),
             "last_ok_at": self.last_ok_at,
             "last_error": self.last_error,
+            "fails": self.fails,
             "cooldown_left": max(0, int(self.cooldown_until - time.time())),
         }
 
@@ -365,25 +429,27 @@ async def poll_vcb_once(
     device_id: str = "",
     on_omo_event: Optional[Callable[[str, str, str, float, str], Any]] = None,
     on_bank_error: Optional[Callable[[str], Any]] = None,
+    seen: Optional[Callable[[str], bool]] = None,
 ) -> None:
     if not (login_id and password and account):
         return
+    v = _vcb_singleton
     try:
-        items = await _vcb_singleton.fetch_transactions(
-            login_id.strip(),
-            password,
-            account.strip(),
-            omo_key.strip(),
-            device_id=device_id,
-            on_omo_event=on_omo_event,
-            on_bank_error=on_bank_error,
+        items = await v.fetch_transactions(
+            login_id.strip(), password, account.strip(), omo_key.strip(), device_id=device_id, on_omo_event=on_omo_event, on_bank_error=on_bank_error, seen=seen
         )
-        for p in items:
-            await on_payment(p)
+    except VcbBusy as e:
+        await v.busy(str(e))
+        return
     except Exception as e:
-        _vcb_singleton.last_error = f"Lỗi đọc giao dịch: {str(e)[:160]}"
-        if on_bank_error:
-            on_bank_error(_vcb_singleton.last_error)
+        await v.busy(f"Chưa đọc được giao dịch ({type(e).__name__})")
+        return
+    for p in items:
+        try:
+            await on_payment(p)
+        except Exception as e:  # một giao dịch lỗi không được chặn các giao dịch sau
+            if on_bank_error:
+                on_bank_error(f"Chưa ghi được giao dịch {p['transaction_id']}: {str(e)[:120]}")
 
 
 async def test_vcb_login(
@@ -397,10 +463,13 @@ async def test_vcb_login(
     if not (login_id and password and account):
         return {"ok": False, "error": "Vui lòng nhập đủ Số tài khoản, Tên đăng nhập Bank và Mật khẩu Bank"}
     try:
-        _vcb_singleton.cooldown_until = 0.0
+        _vcb_singleton.cooldown_until, _vcb_singleton.stop_for = 0.0, None
         res = await _vcb_singleton.login(
             login_id.strip(), password, omo_key.strip(), device_id=device_id, on_omo_event=on_omo_event
         )
+        _vcb_singleton.fails = 0 if res.get("ok") else _vcb_singleton.fails
         return res
+    except VcbBusy as exc:
+        return {"ok": False, "error": f"{exc}, thử lại sau ít phút"}
     except Exception as exc:
         return {"ok": False, "error": str(exc)}

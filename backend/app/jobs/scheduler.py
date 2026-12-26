@@ -1,6 +1,6 @@
 import asyncio
 import time
-from typing import Dict
+from typing import Any, Dict, List
 
 from app.core import database as db
 from app.integrations import suppliers
@@ -61,6 +61,31 @@ BANK_ERR: Dict[str, str] = {"msg": ""}
 _poll_lock = asyncio.Lock()
 
 
+_down: Dict[str, Any] = {"at": 0, "told": False}
+BANK_WAIT = 300  # ngân hàng chập chờn dưới 5 phút thì tự nối lại, không làm phiền
+
+
+def _bank_health(v: Any, bad: List[str]) -> None:
+    """Chập chờn ngắn thì im lặng tự thử lại. Gián đoạn quá 5 phút mới báo một lần, nối lại được thì báo xong."""
+    now = db.now()
+    hard = [m for m in bad if v.stop_for or "20231" in m or m.startswith("Chưa ghi được")]
+    if hard:  # phải có người xử lý thì báo ngay
+        BANK_ERR["msg"] = hard[-1]
+        _down["at"], _down["told"] = _down["at"] or now, True
+        notify("bank", f"<b>Cần xem lại kết nối Vietcombank</b>\n{hard[-1][:200]}", cooldown=1800)
+    elif not v.last_error:
+        if _down["told"]:
+            notify("bank", "<b>Vietcombank đã đọc lại được</b>\nTiền khách chuyển trong lúc gián đoạn đã được đọc bù")
+        BANK_ERR["msg"], _down["at"], _down["told"] = "", 0, False
+    elif not v.stop_for and not BANK_ERR["msg"]:
+        _down["at"] = _down["at"] or now
+        if now - _down["at"] >= BANK_WAIT:
+            BANK_ERR["msg"] = v.last_error
+            if not _down["told"]:
+                _down["told"] = True
+                notify("bank", f"<b>Vietcombank đang gián đoạn</b>\n{v.last_error}. Web tự nối lại, tiền khách chuyển sẽ được đọc bù")
+
+
 async def bank_poll_loop() -> None:
     while True:
         try:
@@ -73,11 +98,11 @@ async def bank_poll_loop() -> None:
                     BANK_ERR["msg"] = f"Thiếu thư viện cho Auto Bank VCB: {e}. Cài: pip install cryptography pillow ddddocr"
                     notify("bank", f"<b>Auto Bank VCB không chạy</b>\n{BANK_ERR['msg'][:200]}", cooldown=1800)
                 else:
-                    BANK_ERR["msg"] = ""
+                    v = vcb_client._vcb_singleton
+                    bad: List[str] = []
 
                     def _err(m: str) -> None:
-                        BANK_ERR["msg"] = m
-                        notify("bank", f"<b>Lỗi kết nối Auto Bank VCB</b>\n{m[:200]}", cooldown=1800)
+                        bad.append(m)
 
                     async with _poll_lock:
                         await vcb_client.poll_vcb_once(
@@ -88,7 +113,11 @@ async def bank_poll_loop() -> None:
                             on_payment,
                             device_id=b.get("vcb_device", ""),
                             on_bank_error=_err,
+                            seen=lambda x: bool(db.one("SELECT 1 FROM bank_tx WHERE tx_id=? UNION SELECT 1 FROM bank_seen WHERE tx_id=?", (x, x))),
                         )
+                    _bank_health(v, bad)
+            else:
+                BANK_ERR["msg"], _down["at"], _down["told"] = "", 0, False  # đã tắt hoặc đổi ngân hàng thì bỏ báo lỗi cũ
         except Exception as e:
             notify("bank", f"<b>Lỗi đọc giao dịch ngân hàng</b>\n{str(e)[:120]}", cooldown=1800)
         pending = db.one("SELECT 1 FROM topups WHERE status='pending'")

@@ -8,3 +8,5 @@ pillow>=10
 ddddocr>=1.5
 # Marketing: nhập email từ file Excel
 openpyxl>=3.1
+# Phòng chung của nhóm: màn hình máy chủ và nói chuyện
+websockets>=12

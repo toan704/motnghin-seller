@@ -118,3 +118,27 @@ def test_customer_origin(mk):  # noqa: F811
     assert "set-cookie" not in d.get("/g/abc", follow_redirects=False).headers
     u = {x["username"]: x for x in mk[0].get("/api/admin/users").json()["users"]}
     assert u["tuthu@gmail.com"]["came"] == "gmail" and u["tuden@gmail.com"]["came"] == ""
+
+
+def test_try_from_one_gmail(mk):  # noqa: F811
+    c, sent, _ = mk
+    _gmail("mot")
+    hai = _gmail("hai")
+    t = render.templates()[0]["id"]
+    r = c.post("/api/admin/marketing/templates/test", json={"acc": hai, "tid": t, "to": "toi@x.vn"})
+    assert r.status_code == 200, r.text
+    assert sent and "hai" in str(sent[-1]) and "toi@x.vn" in str(sent[-1])
+    assert c.post("/api/admin/marketing/templates/test", json={"acc": 99999, "tid": t, "to": "toi@x.vn"}).status_code == 400
+
+
+def test_online_follows_open_page(client):  # noqa: F811
+    from app.core.events import bus
+
+    client.post("/api/auth/login", json={"username": "admin", "password": "admin123"})
+    me = db.one("SELECT id FROM users WHERE username='admin'")["id"]
+    f = lambda: next(u for u in client.get("/api/admin/users").json()["users"] if u["id"] == me)["online"]  # noqa: E731
+    assert not f()
+    s = bus.add(me, True)
+    assert f()
+    bus.remove(s)
+    assert not f()

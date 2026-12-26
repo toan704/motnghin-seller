@@ -135,7 +135,7 @@ def add(kind: str, who: int, amount: int, note: str) -> int:
         raise BizError(400, "Ghi chi cho việc gì")
     bid = db.ex("INSERT INTO team_book(round_id, kind, member_id, amount, note, at) VALUES(?,?,?,?,?,?)", (share._open()["id"], kind, who, amount, note, db.now()))
     head = f"{m['name']} góp {fmt(amount)}" if kind == "in" else f"Chi {fmt(amount)}"
-    _tell(head, (note + ". " if note else "") + (f"{m['name']} trả trước." if kind == "out" and m else ""))
+    _tell(head, (note + ". " if note else "") + (f"{m['name']} trả trước." if kind == "out" and m else ""), {"event": kind, "title": f"{m['name']} vừa góp {fmt(amount)}" if kind == "in" else f"Quỹ vừa chi {fmt(amount)}", "rows": [("Nội dung", note), ("Người trả", "" if kind == "in" else m["name"] if m else "Tiền chung")]})
     return bid
 
 
@@ -211,7 +211,7 @@ def close(actor: str, total: Optional[int]) -> Dict[str, Any]:
             raise BizError(400, "Vừa có người tất toán rồi")
         c.execute("INSERT INTO share_rounds(no, start_at) VALUES(?,?)", (r["no"] + 1, now))
     db.audit(actor, "share.close", f"Đợt {r['no']}", str(s["total"]))
-    _tell(f"Đã tất toán đợt {r['no']}", ", ".join(f"{m['name']} {fmt(m['amount'])}" for m in s["members"]))
+    _tell(f"Đã tất toán đợt {r['no']}", ", ".join(f"{m['name']} {fmt(m['amount'])}" for m in s["members"]), {"event": "close", "title": f"Đợt {r['no']} đã chốt, đây là phần mỗi người", "rows": [(m["name"], fmt(m["amount"])) for m in s["members"]]})
     return view(r["no"])
 
 
@@ -232,5 +232,5 @@ def reopen(actor: str, no: int) -> Dict[str, Any]:
     return view()
 
 
-def _tell(title: str, text: str) -> None:
-    notify("team_fund", f"<b>{title}</b>\n{text}", people=share.people(True))
+def _tell(title: str, text: str, card: Dict[str, Any]) -> None:
+    notify("team_fund", f"<b>{title}</b>\n{text}", people=share.people(True), card=card)

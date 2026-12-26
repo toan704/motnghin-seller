@@ -220,7 +220,7 @@
     el.innerHTML = r ? `<div class="sp-rpi"><div class="sp-rpt"><b>Phản hồi ${r.from === 'admin' ? 'Hỗ trợ' : (adm() ? 'khách' : 'bạn')}</b><span class="ellip muted">${esc(r.text) || 'Tệp đính kèm'}</span></div><button class="sp-ib" onclick="supReply(0)" aria-label="Bỏ phản hồi">${ic('x', 14)}</button></div>` : '';
   }
   function trayHtml(files, rm) {
-    return files.map(f => `<div class="sp-tf ${f.st === 'err' ? 'er' : ''}">${f.img && f.url ? `<img src="${f.url}" alt="">` : `<span class="sp-tfi">${ic('file-text', 16)}</span>`}<span class="sp-tfn"><b class="ellip">${esc(f.name)}</b><small class="muted tnum">${f.st === 'up' ? 'Đang tải' : f.st === 'err' ? esc(f.err || 'Lỗi') : bytes(f.size)}</small></span><button class="sp-ib" onclick="${rm}(${f.k})" aria-label="Bỏ tệp">${ic('x', 14)}</button></div>`).join('');
+    return files.map(f => `<div class="sp-tf ${f.st === 'err' ? 'er' : ''}" ${pv(f)}>${f.img && f.url ? `<img src="${f.url}" alt="">` : `<span class="sp-tfi">${ic('file-text', 16)}</span>`}<span class="sp-tfn"><b class="ellip">${esc(f.name)}</b><small class="muted tnum">${f.st === 'up' ? 'Đang tải' : f.st === 'err' ? esc(f.err || 'Lỗi') : bytes(f.size)}</small></span><button class="sp-ib" onclick="${rm}(${f.k})" aria-label="Bỏ tệp">${ic('x', 14)}</button></div>`).join('');
   }
   function paintTray() {
     const el = document.getElementById('spTray'); if (!el || typeof SP.sel !== 'number') return; const D = draft(SP.sel);
@@ -325,7 +325,7 @@
     const c = byId(SP.sel); if (!c || !isOpenSt(c)) return; const D = draft(c.id);
     arr.forEach(f => {
       const er = check(f); if (er) { toast(f.name + ': ' + er, 1); return; } if (D.files.length >= 6) { toast('Tối đa 6 tệp mỗi tin nhắn', 1); return; }
-      const it = { k: ++UID, name: f.name, size: f.size, img: isImg(f.name), url: isImg(f.name) ? URL.createObjectURL(f) : '', st: 'up' }; D.files.push(it);
+      const it = { k: ++UID, name: f.name, size: f.size, img: isImg(f.name), url: isImg(f.name) ? URL.createObjectURL(f) : '', st: 'up', file: f }; D.files.push(it);
       upload(c.id, f).then(r => { it.id = r.id; it.st = 'ok'; }).catch(e => { it.st = 'err'; it.err = e.message; toast(e.message, 1); }).finally(() => { if (SP.sel === c.id) paintTray(); });
     });
     paintTray();

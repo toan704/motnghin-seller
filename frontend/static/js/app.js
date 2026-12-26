@@ -7,7 +7,8 @@ var fmtN = n => Number(n).toLocaleString('vi-VN');
 var fmt = n => fmtN(n) + 'đ';
 var sgn = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
 var parseN = s => Number(String(s).replace(/[^\d-]/g, '')) || 0;
-var esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+var FANCY = /[\u{1D400}-\u{1D7FF}\u{1F130}-\u{1F149}\uFF01-\uFF5E]/gu, plainT = s => { s = String(s ?? ''); return FANCY.test(s) ? s.replace(FANCY, c => c.normalize('NFKC')) : s; };
+var esc = s => plainT(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 var clone = o => JSON.parse(JSON.stringify(o));
 var sod = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
 var dmy = t => { const d = new Date(t); return pad(d.getDate()) + '/' + pad(d.getMonth() + 1); };
@@ -546,7 +547,7 @@ function initDD() {
   ddInit('pStk', [{ value: '', label: 'Tồn kho' }, { value: 'in', label: 'Còn hàng' }, { value: 'low', label: 'Sắp hết' }, { value: 'out', label: 'Hết hàng' }, { value: 'hide', label: 'Đang ẩn' }, { value: 'new', label: 'Mới / hết nguồn' }], '', po);
   ddInit('pSort', [{ value: 'sold', label: 'Bán chạy' }, { value: 'name', label: 'Tên A–Z' }, { value: 'm', label: 'Biên cao' }, { value: 'pa', label: 'Giá thấp' }, { value: 'pd', label: 'Giá cao' }, { value: 'stk', label: 'Tồn thấp' }], 'sold', po); DD.pSort.filter = false; ddRender('pSort');
   ddInit('uGrp', [{ value: '', label: 'Nhóm' }, ...GROUPS], '', renderUsers);
-  ddInit('uSt', [{ value: '', label: 'Trạng thái' }, { value: 'online', label: 'Đang trực tuyến' }, { value: 'offline', label: 'Ngoại tuyến' }, { value: 'blocked', label: 'Đã khóa' }], '', renderUsers);
+  ddInit('uSt', [{ value: '', label: 'Trạng thái' }, { value: 'online', label: 'Đang online' }, { value: 'offline', label: 'Không online' }, { value: 'blocked', label: 'Đã khóa' }], '', renderUsers);
   ddInit('uFr', [{ value: '', label: 'Đến từ' }, { value: 'gmail', label: 'Gmail' }, { value: 'web', label: 'Tự đến' }], '', renderUsers);
   ddInit('uSort', [{ value: 'new', label: 'Mới nhất' }, { value: 'bal', label: 'Số dư cao' }, { value: 'n', label: 'Nhiều đơn' }, { value: 'spent', label: 'Chi tiêu cao' }], 'new', renderUsers); DD.uSort.filter = false; ddRender('uSort');
   ddInit('xMatch', [{ value: '', label: 'Khớp' }, { value: 'order', label: 'Đơn hàng' }, { value: 'wallet', label: 'Ví' }, { value: 'none', label: 'Chưa khớp' }], '', renderTx);

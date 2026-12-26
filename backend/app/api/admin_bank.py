@@ -28,6 +28,8 @@ def bank_link() -> dict:
         s = v.status_dict()
     except Exception as e:
         return {"mode": "err", "text": f"Thiếu thư viện: {e}"}
+    if s["last_error"] and s["fails"]:  # chập chờn ngắn, web đang tự nối lại
+        return {"mode": "wait", "text": s["last_error"] + ", đang tự thử lại"}
     if s["last_error"]:
         return {"mode": "err", "text": s["last_error"]}
     if s["last_ok_at"]:

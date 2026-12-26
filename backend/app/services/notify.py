@@ -3,7 +3,7 @@ import contextlib
 import html
 import re
 import time
-from typing import Any, Dict, Sequence
+from typing import Any, Dict, Optional, Sequence
 
 from app.core import site
 from app.core import database as db
@@ -35,8 +35,8 @@ def _tg_safe(text: str) -> str:
     return t.replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>")
 
 
-def notify(event: str, text: str, cooldown: int = 0, subject: str = "", key: str = "", people: Sequence[Dict[str, Any]] = ()) -> None:
-    """people: thành viên nhóm liên quan, ai có email hay Telegram riêng thì nhận thêm bản gửi thẳng."""
+def notify(event: str, text: str, cooldown: int = 0, subject: str = "", key: str = "", people: Sequence[Dict[str, Any]] = (), card: Optional[Dict[str, Any]] = None) -> None:
+    """card: phần riêng của thư theo loại (event, title, lines, rows, big của mailtpl.note), không có thì lấy từ text. people: thành viên nhóm liên quan, ai có email hay Telegram riêng thì nhận thêm bản gửi thẳng."""
     k = key or event + text[:40]
     if cooldown and time.time() - _tg_last.get(k, 0) < cooldown:
         return
@@ -64,11 +64,11 @@ def notify(event: str, text: str, cooldown: int = 0, subject: str = "", key: str
     if mails:
         plain = re.sub("</?b>", "", text)
         ls = [x for x in plain.split("\n") if x.strip()]
-        sub = subject or (ls[0] + (f": {ls[1]}" if len(ls) > 1 else ""))[:90]
+        sub = mailtpl.short(subject or (ls[0] + (f": {ls[1]}" if len(ls) > 1 else "")), 78)
         tag = mailtpl.OWNER_TAG.get(event)
         if tag and not sub.startswith("["):
             sub = f"[{tag}] {sub}"
-        m = mailtpl.owner(sub, plain.split("\n"))
+        m = mailtpl.note(**card) if card else mailtpl.note(event, ls[0], ls[1:])
         for to in mails:
             loop.create_task(mailer.send(to, sub, m["html"], m["text"], images=m["images"]))
 

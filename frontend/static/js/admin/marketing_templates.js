@@ -4,16 +4,20 @@
   let L = null, ed = false, id = 0, E = null, was = '', q0 = '', R = null, H = null, last = 'body';
   const price = s => { const k = s.toUpperCase(), p = (MK.prices || []).find(x => x.sku.toUpperCase() === k); return p || (MK.alias || {})[k] || null; };
   const val = () => ({ name: $id('mt_name').value.trim(), subject: H.val(), data: { style: 'letter', group: E.data.group, html: R.html(), files: R.files } }), dirty = () => !!(ed && R && JSON.stringify(val()) !== was);
-  const G = () => [...new Set(L.map(t => t.group))]; let cur = 0;
-  const row = t => `<button type="button" class="mt-r ${t.id === cur ? 'on' : ''}" data-i="${t.id}" aria-pressed="${t.id === cur}"><b data-noi18n>${esc(t.name)}</b><small data-noi18n>${esc(t.show)}</small></button>`;
+  const ORD = ['Có hình', 'Thân mật', 'Sinh viên', 'Ngắn gọn', 'Có ích trước', 'Khách cũ', 'Của bạn', 'Mẫu cũ'], G = () => [...new Set(L.map(t => t.group))].sort((a, b) => (ORD.indexOf(a) + 1 || 6.5) - (ORD.indexOf(b) + 1 || 6.5)); let cur = 0, gr = '';
+  const ICN = { 'Có hình': ['image', 'bl'], 'Thân mật': ['message-circle', 'ok'], 'Sinh viên': ['graduation-cap', 'vi'], 'Ngắn gọn': ['zap', 'wa'], 'Có ích trước': ['lightbulb', 'te'], 'Khách cũ': ['heart', 'pk'] };
+  const pic = t => { const m = /\/static\/img\/mail\/p-[\w.-]+/.exec(t.data.html), k = ICN[t.group] || ['file-text', 'mu'], x = /capcut/i.test(t.data.html), y = /canva/i.test(t.data.html); return m || x !== y ? `<span class="mt-i0"><img src="${m ? m[0] : `/static/img/mail/p-${x ? 'capcut' : 'canva'}.png`}" alt="" loading="lazy"></span>` : `<span class="mt-i0 ${k[1]}">${ic(k[0], 19)}</span>`; };
+  const row = t => `<button type="button" class="mt-r ${t.id === cur ? 'on' : ''}" data-i="${t.id}" aria-pressed="${t.id === cur}">${pic(t)}<span class="mt-x"><b data-noi18n>${esc(t.name)}</b><small data-noi18n>${esc(t.show)}</small></span>${t.sent ? `<i class="tnum" data-tip="Đã gửi">${num(t.sent)}</i>` : ''}</button>`;
+  const hits = () => { const W = CP.words(q0); return L.filter(t => (!gr || t.group === gr) && (!W.length || CP.hit(CP.norm(t.name + ' ' + t.show), W))).sort((a, b) => (ORD.indexOf(a.group) + 1 || 6.5) - (ORD.indexOf(b.group) + 1 || 6.5) || a.id - b.id); };
   function table() {
     ed = false; R = null; const m = $id('mkMain'); m.classList.remove('ed'); $id('mkTools').innerHTML = MK.V.mau.tools(); if (!L.length) { m.innerHTML = CP.empty('Chưa có mẫu thư', '', MK.btn('new', 'plus', 'Mẫu mới')); return; }
-    if (!L.some(t => t.id === cur)) cur = L[0].id; const W = CP.words(q0);
-    m.innerHTML = `<div class="mt-2"><nav class="mt-n1" aria-label="Các mẫu thư">${G().map(g => { const l = L.filter(t => t.group === g && (!W.length || CP.hit(CP.norm(t.name + ' ' + t.show), W))); return l.length ? `<h4>${esc(g)}</h4>${l.map(row).join('')}` : ''; }).join('') || '<p class="tm-0">Không có mẫu nào khớp.</p>'}</nav><section class="mt-pv" id="mtV"></section></div>`; view();
+    if (gr && !L.some(t => t.group === gr)) gr = ''; const l = hits(); if (!l.some(t => t.id === cur)) cur = (l[0] || L[0]).id;
+    m.innerHTML = `<div class="mt-2"><nav class="mt-n1" aria-label="Các mẫu thư"><div class="bz-ch mt-g" role="tablist">${['', ...G()].map(g => `<button type="button" role="tab" aria-selected="${gr === g}" class="${gr === g ? 'on' : ''}" data-g="${esc(g)}">${g ? esc(g) : 'Tất cả'}</button>`).join('')}</div><div class="mt-l">${l.map(row).join('') || '<p class="tm-0">Không có mẫu nào khớp.</p>'}</div></nav><section class="mt-pv" id="mtV"></section></div>`; view();
+    const o = m.querySelector('.mt-g .on'), g = o && o.parentNode; if (g) g.scrollLeft = o.offsetLeft - (g.clientWidth - o.offsetWidth) / 2;
   }
   function view() {
     const t = L.find(x => x.id === cur), v = $id('mtV'); if (!v || !t) return;
-    v.innerHTML = `<header><h3 data-noi18n>${esc(t.show)}</h3><span class="cp-fill"></span>${MK.act('copy', 'copy', 'Nhân bản', 'bl')}${MK.act('rm', 'trash-2', 'Xóa', 'bad')}${MK.btn('ed', 'pen-line', 'Sửa')}${MK.btn('go', 'send', 'Dùng mẫu này', 'btn-primary')}</header>${t.sent || t.data.files.length ? `<p class="mt-st tnum">${t.sent ? `<span>${ic('send', 14)}${num(t.sent)} đã gửi</span>` : ''}${t.replied ? `<span class="vi">${ic('reply', 14)}${num(t.replied)} phản hồi</span>` : ''}${t.data.files.map(f => `<span data-noi18n>${ic('paperclip', 14)}${esc(f.name)}</span>`).join('')}</p>` : ''}<div class="mt-w"><div class="mk-lt"></div></div>`;
+    v.innerHTML = `<header><h3 data-noi18n>${esc(t.show)}</h3><span class="cp-fill"></span>${MK.act('copy', 'copy', 'Nhân bản', 'bl')}${MK.act('rm', 'trash-2', 'Xóa', 'bad')}${MK.btn('ed', 'pen-line', 'Sửa')}${MK.btn('go', 'send', 'Dùng mẫu này', 'btn-primary')}</header><div class="mt-w"><article class="mt-m"><div class="mt-f">${gav('/static/logo.png', 36, MK.me || 'm')}<span><b data-noi18n>${esc(MK.me || '')}</b><small>tới người nhận</small></span>${t.sent || t.replied ? `<em class="tnum">${t.sent ? `<span>${ic('send', 14)}${num(t.sent)}</span>` : ''}${t.replied ? `<span class="vi">${ic('reply', 14)}${num(t.replied)}</span>` : ''}</em>` : ''}</div><div class="mk-lt"></div>${t.data.files.length ? `<div class="mt-a">${t.data.files.map(f => `<span class="rt-a" ${pv(f.src ? f : Object.assign(f, { src: '/api/admin/marketing/templates/files/' + f.id }))}>${ic('paperclip', 14)}<b data-noi18n>${esc(f.name)}</b></span>`).join('')}</div>` : ''}</article></div>`;
     MK.frame(v.querySelector('.mk-lt'), t.html);
   }
   const sync = () => { const b = $id('mtS'); if (b) b.disabled = !dirty() || R.busy(); };
@@ -35,7 +39,7 @@
     key() { },
     input(e) { if (e.target.id === 'mt_name') sync(); else if (e.target.id === 'mtQ') { q0 = e.target.value; const p = e.target.selectionStart; table(); const n = $id('mtQ'); n.focus(); n.setSelectionRange(p, p); } },
     click(e) {
-      const q = s => e.target.closest(s), i = q('[data-i]'), k = q('[data-k]'), v = q('.mt-i [data-v]');
+      const q = s => e.target.closest(s), i = q('[data-i]'), k = q('[data-k]'), v = q('.mt-i [data-v]'), g = q('.mt-g [data-g]'); if (g) { gr = g.dataset.g; table(); return; }
       if (v) { (last === 'head' ? H : R).insert(v.dataset.v); sync(); return; }
       if (i) { cur = +i.dataset.i; if (innerWidth <= 767) { editor(L.find(x => x.id === cur)); return; } $id('mkMain').querySelectorAll('.mt-r').forEach(b => { const on = +b.dataset.i === cur; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); view(); return; } if (!k || k.closest('.rt')) return;
       if (k.closest('.mt-pv')) { act(k.dataset.k, L.find(x => x.id === cur)); return; }

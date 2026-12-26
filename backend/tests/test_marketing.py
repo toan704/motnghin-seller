@@ -717,7 +717,7 @@ def test_letters(mk, monkeypatch):
     T = [t for t in render.templates() if t["data"].get("style") == "letter"]
     assert len(T) >= len(letters.LETTERS) and len({t["group"] for t in T}) >= 5
     for t in T:
-        assert "{{" not in t["html"] and "Báo giá" not in t["html"] and "<img" not in t["html"] and t["html"].count("Hủy nhận thư") == 1, t["name"]
+        assert "{{" not in t["html"] and "Báo giá" not in t["html"] and ("<img" in t["html"]) == (t["group"] == "Có hình") and t["html"].count("Hủy nhận thư") == 1, t["name"]
         assert not design.review(t["subject"], t["data"]), t["name"]
         assert "cùng trường" not in t["html"], "không nhận vơ là người quen"
     i = c.post(B + "/templates", json={"name": "A", "subject": "{{ten}} ơi, gói 7 ngày {{gia:CAPCUT-7D}}", "data": {"style": "letter", "html": '<p onclick="x()" style="color:red;position:fixed">Chào {{ten}}, giá {{gia:CAPCUT-7D}}<script>alert(1)</script></p><img src="x" onerror="y"><a href="javascript:a">b</a><p>{{nguoi_gui}}</p>'}}).json()["item"]

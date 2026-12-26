@@ -26,13 +26,14 @@ function renderRail() {
   const nm = ($('#brandName') || {}).textContent || 'motnghin';
   const isA = typeof isAdmin === 'function' && isAdmin();
   const bal = ME ? (S.me ? S.me.bal : ME.balance) || 0 : 0;
+  const dock = window.roomDock ? roomDock() : '', mob = innerWidth <= 900; document.body.classList.toggle('on-air', !!dock);
   let h = `<div class="rl-top"><div class="rl-brand" onclick="railToggle(false);go('shop')" role="link" tabindex="0"><img src="/static/logo.png?v=48" alt=""><span>${esc(nm)}</span></div>`;
   if (ME) h += `<button class="rl-topbal" onclick="railToggle(false);go('topup')" aria-label="Nạp tiền">${ic('wallet', 15)}<b class="tnum">${fmt(bal)}</b><i>${ic('plus', 12)}</i></button>`;
   const tt = ME ? '' : `<div class="rl-tools rl-tools-top"><button class="rl-tool" onclick="toggleTheme();tbarRender();renderRail()" aria-label="Sáng, tối">${ic(document.documentElement.getAttribute('data-theme') === 'dark' ? 'sun' : 'moon', 16)}</button><div class="lang-w"></div></div>`;
-  h += `${tt}${ME && window.nfBell ? nfBell('rl-mbell') : ''}<button class="rl-burger" onclick="railToggle()" aria-label="Menu" aria-expanded="${RAIL_OPEN}">${RAIL_OPEN ? ic('x', 20) : BURGER}</button></div><div class="rl-panel">`;
+  h += `${tt}${ME && window.nfBell ? nfBell('rl-mbell') : ''}<button class="rl-burger" onclick="railToggle()" aria-label="Menu" aria-expanded="${RAIL_OPEN}">${RAIL_OPEN ? ic('x', 20) : BURGER}</button></div>${mob ? dock : ''}<div class="rl-panel">`;
   h += '<nav class="rl-nav">';
   if (adm) {
-    const G = [['', ['dash', 'biz']], ['Bán hàng', ['orders', 'tx', 'users', 'marketing', 'sup', 'zalo', 'team']], ['Kho hàng', ['products']], ['Hệ thống', ['cfg']]], one = k => { const x = ADM.find(a => a[0] === k); return x ? it(S.adm === k, x[2], x[1], `go('admin','${k}')`, badge[k]) : ''; }, in_ = G.flatMap(g => g[1]);
+    const G = [['', ['team', 'dash', 'biz']], ['Bán hàng', ['orders', 'tx', 'users', 'marketing', 'sup', 'zalo']], ['Kho hàng', ['products']], ['Hệ thống', ['cfg']]], one = k => { const x = ADM.find(a => a[0] === k); return x ? it(S.adm === k, x[2], x[1], `go('admin','${k}')`, badge[k]) : ''; }, in_ = G.flatMap(g => g[1]);
     h += G.map(([t, l], i) => (t ? `<div class="rl-g">${t}</div>` : '') + l.map(one).join('') + (i === 2 ? ADM.filter(a => !in_.includes(a[0])).map(a => one(a[0])).join('') : '')).join('');
   } else {
     h += it(S.tab === 'shop', 'bag', 'Cửa hàng', "go('shop')");
@@ -48,6 +49,7 @@ function renderRail() {
     if (ME) h += `<div class="rl-bal" onclick="go('topup')" role="button" tabindex="0"><span class="rl-bl">Số dư ví</span><b class="tnum">${fmt(bal)}</b></div>`;
     else h += `<button class="btn btn-primary btn-sm rl-login" onclick="railToggle(false);openAuth('login')">${ic('login', 14)}Đăng nhập</button>`;
   }
+  if (!mob) h += dock;
   if (ME && adm) h += `<div class="rl-atools"><button class="tb-ic" onclick="toggleTheme();tbarRender();renderRail()" aria-label="Sáng, tối" data-tip="Sáng, tối">${ic(document.documentElement.getAttribute('data-theme') === 'dark' ? 'sun' : 'moon', 16)}</button>${window.supBell ? supBell('tb-ic') : ''}<div class="lang-w"></div></div>`;
   if (ME) h += `<div class="rl-user ${S.tab === 'account' ? 'on' : ''}"><button class="rl-uin" onclick="railToggle(false);go('account')" data-tip="Tài khoản">${ic('user', 15)}<span>Tài khoản</span></button><button class="rl-out" onclick="doLogout()" aria-label="Đăng xuất" data-tip="Đăng xuất">${ic('logout', 15)}</button></div>`;
   h += `<div class="rl-tools"><button class="rl-tool" onclick="toggleTheme();tbarRender();renderRail()" aria-label="Sáng, tối">${ic(document.documentElement.getAttribute('data-theme') === 'dark' ? 'sun' : 'moon', 16)}</button>${window.supBell ? supBell('rl-tool') : ''}<div class="lang-w"></div></div>`;
@@ -57,7 +59,7 @@ function renderRail() {
   const gb = $('#gBrand span'); if (gb) gb.textContent = nm;
   const sig = h.replace(/class="rl on /g, 'class="rl  '), nav = r.querySelector('.rl-nav');
   if (r._sig === sig && nav) { const on = [...h.matchAll(/class="rl (on)? /g)].map(m => !!m[1]); nav.querySelectorAll('.rl').forEach((b, i) => { b.classList.toggle('on', !!on[i]); }); railSync(); }
-  else { r.innerHTML = h; r._sig = sig; railSync(); if (window.langRender) langRender(); }
+  else { r.innerHTML = h; r._sig = sig; railSync(); if (window.langRender) langRender(); if (window.roomFill) roomFill(); }
   if (window.kitInd) kitInd();
 }
 const _rail_go = go; go = function () { RAIL_OPEN = false; _rail_go.apply(this, arguments); renderRail(); };

@@ -6,7 +6,7 @@ import time
 from typing import Any, Dict, List
 
 from fastapi import APIRouter, Request
-from fastapi.responses import HTMLResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, Response
 
 from app.api.deps import body, limit, need_admin, to_int
 from app.core import database as db
@@ -273,6 +273,14 @@ async def mk_tpl_products(r: Request):
     return {"ok": True, "items": design.products()}
 
 
+@router.get(P + "/templates/files/{fid}")
+async def mk_tpl_file_see(fid: str, r: Request):
+    """Xem lại tệp đính kèm trước khi gửi."""
+    need_admin(r)
+    p = letter.file_path(fid)
+    return FileResponse(p, media_type="application/octet-stream", headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "private, max-age=3600"})
+
+
 @router.post(P + "/templates/files")
 async def mk_tpl_file(r: Request):
     """Cất một tệp đính kèm của mẫu thư, gửi kèm theo từng thư."""
@@ -305,12 +313,17 @@ async def mk_tpl_test(r: Request):
     to = dedup.norm(d.get("to"))
     if not dedup.valid(to):
         raise BizError(400, "Địa chỉ nhận thử không đúng")
-    t = render.check(d)
-    m = render.render(render.compile_(t["subject"], t["data"]), render.values(None, "", {}), 0)
-    files = letter.attachments(m["files"])
-    s = next((x for x in senders.live() if senders.usable(x)), None)
+    acc = to_int(d.get("acc"), 0)
+    s = next((x for x in senders.all_rows() if x["id"] == acc and x["status"] != "stored"), None) if acc else next((x for x in senders.live() if senders.usable(x)), None)
     if not s:
-        raise BizError(400, "Chưa có tài khoản Gmail nào gửi được")
+        raise BizError(400, "Gmail này chưa có mật khẩu ứng dụng" if acc else "Chưa có tài khoản Gmail nào gửi được")
+    if d.get("tid"):
+        tpl = render.template(to_int(d.get("tid"), 0))
+    else:
+        t = render.check(d)
+        tpl = render.compile_(t["subject"], t["data"])
+    m = render.render(tpl, render.values(None, "", {}, s["from_name"]), 0)
+    files = letter.attachments(m["files"])
     try:
         await asyncio.to_thread(senders.smtp_send, s, to, m["subject"], m["html"], m["text"], "", *([files] if files else []))
     except senders.SendError as e:

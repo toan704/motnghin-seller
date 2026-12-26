@@ -208,6 +208,12 @@ def file_add(name: Any, data: Any) -> Dict[str, Any]:
     return {"id": i, "name": n, "size": len(b)}
 
 
+def file_path(fid: str) -> Path:
+    if not _FID.fullmatch(fid) or not (DIR / fid).is_file():
+        raise BizError(404, "Tệp không còn")
+    return DIR / fid
+
+
 def attachments(files: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     out = []
     for f in files or []:

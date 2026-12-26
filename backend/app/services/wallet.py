@@ -88,7 +88,7 @@ def credit_topup(t: Dict[str, Any], amount: int, tx_ref: str, actor: str = "bank
         {"tien": fmt(amount), "thuong": fmt(bonus) if bonus else "", "sodu": fmt(u["balance"]), "ma": t["code"]},
         [("Số tiền nạp", fmt(amount)), ("Thưởng", fmt(bonus) if bonus else ""), ("Mã giao dịch", t["code"]), ("Số dư ví", fmt(u["balance"]))],
     )
-    notify("topup", f"<b>Nạp tiền</b>\n{u['username']}: {fmt(amount)}" + (f" + thưởng {fmt(bonus)}" if bonus else ""))
+    notify("topup", f"<b>Nạp tiền</b>\n{u['username']}: {fmt(amount)}" + (f" + thưởng {fmt(bonus)}" if bonus else ""), card={"event": "topup", "title": f"{u['username']} vừa nạp {fmt(amount)}", "rows": [("Thưởng thêm", fmt(bonus) if bonus else "")]})
     bus.publish("me", {"what": "topup", "code": t["code"]}, user_id=t["user_id"])
     bus.publish("admin", {"what": "bank"}, admin_only=True)
     return amount + bonus
@@ -129,7 +129,7 @@ async def on_payment(p: Dict[str, Any]) -> None:
                 return
             _release_bank(bid)
             continue
-    notify("unmatched", f"<b>Tiền vào chưa khớp</b>\n{fmt(amount)}\n{content[:80]}")
+    notify("unmatched", f"<b>Tiền vào chưa khớp</b>\n{fmt(amount)}\n{content[:80]}", card={"event": "unmatched", "title": f"{fmt(amount)} chưa rõ của khách nào", "rows": [("Nội dung chuyển", content[:120])]})
     bus.publish("admin", {"what": "bank"}, admin_only=True)
 
 

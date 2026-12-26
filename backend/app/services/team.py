@@ -1,4 +1,4 @@
-"""Làm việc nhóm (D-231, D-252): giao việc cho tài khoản trong nhóm; lịch ai rảnh, ai bận, họp lúc nào."""
+"""HĐQT (D-231, D-252): giao việc cho tài khoản trong nhóm; lịch ai rảnh, ai bận, họp lúc nào."""
 
 import json
 import re
@@ -8,7 +8,7 @@ from typing import Any, Dict, List
 
 from app.core import database as db
 from app.core.errors import BizError
-from app.services import share
+from app.services import mailtpl, share
 from app.services.notify import notify
 
 KINDS = ("meet", "free", "busy")
@@ -49,7 +49,7 @@ def _told(e: Dict[str, Any], head: str) -> None:
     today = time.strftime("%Y-%m-%d", _local(db.now()))
     if e["kind"] == "meet" and e["d1"] >= today:
         day = "hôm nay" if e["d1"] == today else _dm(e["d1"])
-        notify("team_new", f"<b>{head}</b>\n{e['note'] or 'Họp nhóm'}. {e['at'] + ' ' if e['at'] else ''}{day}", people=_all())
+        notify("team_new", f"<b>{head}</b>\n{e['note'] or 'Họp nhóm'}. {e['at'] + ' ' if e['at'] else ''}{day}", people=_all(), card={"event": "meet", "title": f"{e['at']} {day}: {e['note'] or 'Họp nhóm'}".strip(), "lines": [{"Lịch họp mới": "Cả đội sắp xếp vào đúng giờ nhé.", "Đổi lịch họp": "Lịch vừa đổi sang giờ này.", "Hủy họp": "Buổi họp này đã hủy."}.get(head, "")]})
 
 
 def tick(now: int = 0) -> int:
@@ -62,7 +62,7 @@ def tick(now: int = 0) -> int:
         left, k = int(e["at"][:2]) * 60 + int(e["at"][3:]) - mins, f"{e['id']}:s:{today}"
         if 0 < left <= before and not db.one("SELECT 1 FROM team_sent WHERE k=?", (k,)):
             db.ex("INSERT OR IGNORE INTO team_sent(k, at) VALUES(?,?)", (k, now))
-            notify("team_soon", f"<b>Sắp họp</b>\n{e['note'] or 'Họp nhóm'}. {e['at']}, còn {left} phút.", people=_all())
+            notify("team_soon", f"<b>Sắp họp</b>\n{e['note'] or 'Họp nhóm'}. {e['at']}, còn {left} phút.", people=_all(), card={"event": "meet", "title": f"{e['at']} họp: {e['note'] or 'Họp nhóm'}", "lines": [f"Còn {left} phút nữa bắt đầu."]})
             n += 1
     db.ex("DELETE FROM team_sent WHERE at<?", (now - 40 * 86400,))
     return n
@@ -119,7 +119,7 @@ def meet(d: Dict[str, Any]) -> int:
             db.ex("DELETE FROM team_sent WHERE k LIKE ?", (f"{eid}:%",))  # đổi giờ thì nhắc lại theo giờ mới
     else:
         eid = db.ex("INSERT INTO team_events(kind, who, d1, d2, at, note, created_at) VALUES('meet','[]',?,?,?,?,?)", (day, day, at, note, db.now()))
-    _told(db.one("SELECT * FROM team_events WHERE id=?", (eid,)), "Đổi lịch họp" if old else "Lịch họp mới")
+    _told(db.one("SELECT * FROM team_events WHERE id=?", (eid,)), "Đổi lịch" if old else "Lịch mới")
     return 0 if old else eid
 
 
@@ -156,7 +156,7 @@ def task_save(d: Dict[str, Any], actor: str) -> int:
     if not title:
         raise BizError(400, "Nhập việc cần làm")
     if not who:
-        raise BizError(400, "Chọn người làm")
+        raise BizError(400, "Chọn người phụ trách")
     tid = d.get("id") if isinstance(d.get("id"), int) else 0
     old = db.one("SELECT * FROM team_tasks WHERE id=?", (tid,)) if tid else None
     if tid and not old:
@@ -167,7 +167,7 @@ def task_save(d: Dict[str, Any], actor: str) -> int:
         tid = db.ex("INSERT INTO team_tasks(title, who, due, by, created_at) VALUES(?,?,?,?,?)", (title, json.dumps(who), due, actor, db.now()))
     new = [i for i in who if not old or i not in json.loads(old["who"])]
     if new:
-        notify("team_new", f"<b>Việc mới từ {actor}</b>\n{title}\n\nGiao cho {_names(new)}{', hạn ' + _dm(due) if due else ''}", subject=f"Việc mới: {title.splitlines()[0][:80]}", people=[m for m in _all() if m["id"] in new])
+        notify("team_new", f"<b>Công việc mới</b>\n{title}\n\nPhụ trách: {_names(new)}{', hạn ' + _dm(due) if due else ''}", subject="Công việc mới: " + mailtpl.short(title.splitlines()[0]), people=[m for m in _all() if m["id"] in new], card={"event": "task", "title": title.splitlines()[0], "lines": title.splitlines()[1:], "rows": [("Hạn", _dm(due) if due else ""), ("Phụ trách", _names(new)), ("Người tạo", actor)]})
     return tid
 
 

@@ -14,7 +14,7 @@ from typing import Any, Dict, List, Tuple
 from app.core import config
 from app.core import database as db
 from app.core.errors import BizError
-from app.services import book, share, team
+from app.services import book, bugs, share, team
 
 DIR = Path(config.DATA_DIR) / "teamchat"
 MAX_FILE, MAX_FILES, MAX_TEXT = 25 * 1024 * 1024, 10, 8000
@@ -25,6 +25,7 @@ _done = {"path": ""}
 def _init() -> None:
     team.tasks()
     book._init()
+    bugs._init()
     if _done["path"] == str(config.DB_PATH):
         return
     db.ex("CREATE TABLE IF NOT EXISTS team_chat (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, kind TEXT NOT NULL DEFAULT 'text', ref INTEGER NOT NULL DEFAULT 0, text TEXT NOT NULL DEFAULT '', files TEXT NOT NULL DEFAULT '[]', reply INTEGER NOT NULL DEFAULT 0, gone INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL)")
@@ -95,6 +96,23 @@ def card(uid: int, kind: str, ref: int) -> None:
         _put(uid, kind, "", ref)
 
 
+def call_open(uid: int) -> int:
+    """Mở cuộc họp thì để lại một thẻ trong khung trao đổi, họp xong thẻ này ghi thời lượng và người tham gia."""
+    _init()
+    return _put(uid, "call", json.dumps({"end": 0, "who": [uid]}))
+
+
+def call_save(i: int, who: List[int], end: int = 0) -> None:
+    db.ex("UPDATE team_chat SET text=? WHERE id=?", (json.dumps({"end": end, "who": who}), i))
+
+
+def call_left() -> Any:
+    """Cuộc họp còn dang dở khi web khởi động lại."""
+    _init()
+    m = db.one("SELECT id, user_id, at, text FROM team_chat WHERE kind='call' AND gone=0 ORDER BY id DESC LIMIT 1")
+    return {**m, **json.loads(m["text"])} if m and not json.loads(m["text"])["end"] else None
+
+
 def undo(uid: int, i: int) -> None:
     _init()
     m = db.one("SELECT * FROM team_chat WHERE id=?", (i,))
@@ -118,10 +136,10 @@ def unread(uid: int) -> int:
     return db.one("SELECT COUNT(*) n FROM team_chat WHERE id>? AND user_id<>? AND gone=0", (r["msg_id"] if r else 0, uid))["n"]
 
 
-def _refs(rows: List[Dict[str, Any]]) -> Dict[Tuple[str, int], Any]:
-    ids = {k: [r["ref"] for r in rows if r["kind"] == k] for k in ("book", "task", "meet")}
+def _refs(rows: List[Dict[str, Any]]) -> Dict[Any, Any]:
+    ids = {k: [r["ref"] for r in rows if r["kind"] == k] for k in ("book", "task", "meet", "bug")}
     q = lambda sql, k: db.q(sql.format(",".join("?" * len(ids[k]))), tuple(ids[k])) if ids[k] else []  # noqa: E731
-    out: Dict[Tuple[str, int], Any] = {}
+    out: Dict[Any, Any] = {}
     pics: Dict[int, List[int]] = {}
     for p in q("SELECT id, book_id FROM team_pics WHERE book_id IN ({}) ORDER BY id", "book"):
         pics.setdefault(p["book_id"], []).append(p["id"])
@@ -130,6 +148,14 @@ def _refs(rows: List[Dict[str, Any]]) -> Dict[Tuple[str, int], Any]:
     names = {m["id"]: m["name"] for m in share.people()}
     for t in q("SELECT id, title, who, due, done_at FROM team_tasks WHERE id IN ({})", "task"):
         out[("task", t["id"])] = {**t, "who": [names[i] for i in json.loads(t["who"]) if i in names]}
+    for x in q("SELECT id, text, place, status, files FROM team_bugs WHERE id IN ({})", "bug"):
+        out[("bug", x["id"])] = {**x, "files": json.loads(x["files"])}
+    calls = [r for r in rows if r["kind"] == "call" and not r["gone"]]
+    if calls:
+        nm = {u["id"]: u["name"] for u in db.q("SELECT u.id, " + share.NAME + " name FROM users u WHERE u.role='admin'")}
+        for r in calls:
+            c = json.loads(r["text"])
+            out[("call", 0, r["id"])] = {"end": c["end"], "who": [nm[i] for i in c["who"] if i in nm]}
     for e in q("SELECT id, d1, at, note FROM team_events WHERE id IN ({})", "meet"):
         out[("meet", e["id"])] = e
     return out
@@ -142,7 +168,7 @@ def rows(uid: int, before: int = 0, q: str = "", size: int = 50) -> Dict[str, An
         w += " AND id<?"
         a.append(before)
     if q.strip():
-        w += " AND gone=0 AND text LIKE ? ESCAPE '!'"
+        w += " AND gone=0 AND kind<>'call' AND text LIKE ? ESCAPE '!'"
         a.append("%" + re.sub(r"([!%_])", r"!\1", q.strip()) + "%")
     r = db.q(f"SELECT * FROM team_chat WHERE {w} ORDER BY id DESC LIMIT ?", (*a, size + 1))
     more, r = len(r) > size, r[:size][::-1]
@@ -153,10 +179,10 @@ def rows(uid: int, before: int = 0, q: str = "", size: int = 50) -> Dict[str, An
     for m in r:
         u, p = who.get(m["user_id"]) or {"name": "Đã xóa", "pic": ""}, old.get(m["reply"])
         out.append({
-            "id": m["id"], "me": m["user_id"] == uid, "uid": m["user_id"], "name": u["name"], "pic": u["pic"], "kind": m["kind"], "text": m["text"], "at": m["at"], "gone": m["gone"],
+            "id": m["id"], "me": m["user_id"] == uid, "uid": m["user_id"], "name": u["name"], "pic": u["pic"], "kind": m["kind"], "text": "" if m["kind"] == "call" else m["text"], "at": m["at"], "gone": m["gone"],
             "files": [{k: f[k] for k in ("k", "name", "type", "size")} for f in json.loads(m["files"])],
-            "ref": ref.get((m["kind"], m["ref"])) if m["kind"] != "text" else None,
-            "quote": {"id": p["id"], "name": (who.get(p["user_id"]) or {"name": ""})["name"], "text": "Tin đã thu hồi" if p["gone"] else p["text"][:160] or "Tệp đính kèm"} if p else None,
+            "ref": ref.get(("call", 0, m["id"]) if m["kind"] == "call" else (m["kind"], m["ref"])) if m["kind"] != "text" else None,
+            "quote": {"id": p["id"], "name": (who.get(p["user_id"]) or {"name": ""})["name"], "text": "Tin đã thu hồi" if p["gone"] else "Cuộc họp" if p["kind"] == "call" else p["text"][:160] or "Tệp đính kèm"} if p else None,
         })
     seen = db.q("SELECT r.user_id uid, r.msg_id id, " + share.NAME + " name, u.picture pic FROM team_reads r JOIN users u ON u.id=r.user_id WHERE r.user_id<>? AND u.role='admin'", (uid,))
     return {"rows": out, "more": more, "seen": seen, "unread": unread(uid)}
@@ -172,9 +198,10 @@ def file(i: int, k: str) -> Tuple[Path, Dict[str, Any]]:
 
 
 def brief(uid: int) -> Dict[str, Any]:
-    """Tóm tắt bên cạnh khung trao đổi: tiền của đợt đang chạy và việc còn phải làm."""
+    """Số việc và số lỗi còn lại, hiện cạnh icon ở đầu trang."""
     _init()
-    r = book.view()["round"]
+    team.tasks()
     me = db.one("SELECT id FROM share_members WHERE user_id=? AND active=1", (uid,))
-    todo = [t for t in team.tasks() if not t["done_at"]]
-    return {"round": {k: r[k] for k in ("no", "start", "put", "spend", "profit", "pot")}, "members": r["members"], "todo": todo[:30], "me": me["id"] if me else 0}
+    n = db.one("SELECT COUNT(*) c FROM team_tasks WHERE done_at=0")
+    b = sum(1 for x in bugs.rows() if x["status"] != "done")
+    return {"n": n["c"] if n else 0, "bugs": b, "me": me["id"] if me else 0}

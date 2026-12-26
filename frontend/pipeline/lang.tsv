@@ -4444,3 +4444,227 @@ Tối đa	Up to	สูงสุด
 Đến từ	From	มาจาก
 Tự đến	Direct	มาเอง
 Chưa ghi được khách đến từ đâu	Could not record where the customer came from	บันทึกที่มาของลูกค้าไม่ได้
+Chưa sửa	Open	ยังไม่แก้
+Không có lỗi nào.	No bugs.	ไม่มีข้อผิดพลาด
+Lỗi gì, bấm gì thì bị	What went wrong, what did you press	เกิดอะไรขึ้น กดอะไรแล้วเป็น
+Lỗi ở đâu	Where	เกิดที่ไหน
+Trạng thái: ¤	Status: ¤	สถานะ: ¤
+Đang sửa	Fixing	กำลังแก้
+Đổi trạng thái	Change status	เปลี่ยนสถานะ
+Ảnh đính kèm	Attached images	รูปที่แนบ
+Báo lỗi	Report bug	แจ้งข้อผิดพลาด
+Báo thành lỗi	Report as bug	แจ้งเป็นข้อผิดพลาด
+Đã ghi lỗi	Bug saved	บันทึกแล้ว
+Xóa báo lỗi	Delete report	ลบรายงาน
+Xóa báo lỗi này?	Delete this report?	ลบรายงานนี้ไหม
+Mô tả lỗi	Bug description	อธิบายข้อผิดพลาด
+Bật mic	Unmute	เปิดไมค์
+Tắt mic	Mute	ปิดไมค์
+Nói chuyện	Talk	พูดคุย
+Rời trò chuyện	Leave call	ออกจากการพูดคุย
+Chia sẻ màn hình	Share screen	แชร์หน้าจอ
+Tắt chia sẻ	Stop sharing	หยุดแชร์
+Tắt chia sẻ màn hình?	Stop sharing the screen?	หยุดแชร์หน้าจอไหม
+Đang chia sẻ màn hình	Sharing the screen	กำลังแชร์หน้าจอ
+Đã tắt chia sẻ	Sharing stopped	หยุดแชร์แล้ว
+Cho phép	Allow	อนุญาต
+Cho ¤ điều khiển máy chủ?	Let ¤ control the server?	ให้ ¤ ควบคุมเครื่องแม่ข่ายไหม
+Cho điều khiển máy chủ	Allow control of the server	อนุญาตให้ควบคุมเครื่องแม่ข่าย
+Thôi cho điều khiển	Stop allowing control	เลิกอนุญาตให้ควบคุม
+Chờ máy chủ	Waiting for the server	รอเครื่องแม่ข่าย
+Không tìm thấy mic	No microphone found	ไม่พบไมค์
+Màn hình máy chủ	Server screen	หน้าจอเครื่องแม่ข่าย
+Mọi người thôi xem và thôi điều khiển máy chủ.	Everyone stops viewing and controlling the server.	ทุกคนจะหยุดดูและหยุดควบคุมเครื่องแม่ข่าย
+Mở web bằng địa chỉ https mới dùng được mic	The microphone needs an https address	ต้องเปิดเว็บด้วย https จึงใช้ไมค์ได้
+Người này dùng được chuột và bàn phím của máy như đang ngồi tại chỗ.	This person can use the mouse and keyboard as if sitting there.	คนนี้ใช้เมาส์และคีย์บอร์ดของเครื่องได้เหมือนนั่งอยู่ตรงนั้น
+Điều khiển	Control	ควบคุม
+Thôi điều khiển	Stop control	เลิกควบคุม
+Trình duyệt đang chặn mic, bấm biểu tượng ổ khóa cạnh địa chỉ web để cho phép	The browser blocks the microphone. Click the lock next to the address to allow it	เบราว์เซอร์บล็อกไมค์ กดรูปกุญแจข้างที่อยู่เว็บเพื่ออนุญาต
+trong phòng	in the room	อยู่ในห้อง
+vắng mặt	away	ไม่อยู่
+đang bật mic	speaking	เปิดไมค์อยู่
+đang nghe	listening	กำลังฟัง
+đang mở web	online	เปิดเว็บอยู่
+¤, trong phòng	¤, in the room	¤ อยู่ในห้อง
+¤, vắng mặt	¤, away	¤ ไม่อยู่
+¤, đang bật mic	¤, mic on	¤ เปิดไมค์อยู่
+¤, đang nghe	¤, listening	¤ กำลังฟัง
+¤, đang mở web	¤, online	¤ เปิดเว็บอยู่
+¤ thôi điều khiển máy chủ	¤ no longer controls the server	¤ เลิกควบคุมเครื่องแม่ข่ายแล้ว
+¤ điều khiển được máy chủ	¤ can control the server	¤ ควบคุมเครื่องแม่ข่ายได้
+Ẩn màn hình	Hide screen	ซ่อนหน้าจอ
+Hiện màn hình	Show screen	แสดงหน้าจอ
+Gõ vào máy chủ	Type on the server	พิมพ์บนเครื่องแม่ข่าย
+Bàn phím	Keyboard	คีย์บอร์ด
+Quyền điều khiển máy chủ	Server control permission	สิทธิ์ควบคุมเครื่องแม่ข่าย
+Công việc	Work	งาน
+Phòng chung	Shared room	ห้องรวม
+Không kết nối được dịch vụ nhận giọng nói	Could not reach the speech service	เชื่อมต่อบริการแปลงเสียงไม่ได้
+Nói thành chữ	Dictate	พูดเป็นข้อความ
+Máy chủ đang khóa màn hình	The server screen is locked	หน้าจอเครื่องแม่ข่ายล็อกอยู่
+Máy chủ chưa chụp được màn hình	Cannot capture the server screen	จับภาพหน้าจอเครื่องแม่ข่ายไม่ได้
+Trên máy chủ chưa ai bấm Có	Nobody pressed Yes on the server	ยังไม่มีใครกดตกลงที่เครื่องแม่ข่าย
+Bảo hành, thưởng nạp	Warranty, top-up bonus	ประกัน โบนัสเติมเงิน
+Chưa có khoản nào.	No entries yet.	ยังไม่มีรายการ
+Chưa có thành viên.	No members yet.	ยังไม่มีสมาชิก
+Khoản góp và chi	Contributions and spending	เงินสมทบและรายจ่าย
+Đợt đã tất toán	Settled rounds	รอบที่ปิดแล้ว
+Lãi đã chia	Profit shared	กำไรที่แบ่งแล้ว
+Ghi ở Phòng chung	Record in Shared room	บันทึกในห้องรวม
+Vừa làm	Recent activity	กิจกรรมล่าสุด
+Có hình	With images	มีรูปภาพ
+Của bạn	Yours	ของคุณ
+tới người nhận	to the recipient	ถึงผู้รับ
+Màn hình của tôi	My screen	หน้าจอของฉัน
+Màn hình của ¤	Screen of ¤	หน้าจอของ ¤
+Màn hình của	Screen of	หน้าจอของ
+¤ màn hình	¤ screens	¤ หน้าจอ
+Màn hình đang chia sẻ	Shared screens	หน้าจอที่แชร์อยู่
+Trình duyệt không chia sẻ được màn hình	This browser cannot share the screen	เบราว์เซอร์นี้แชร์หน้าจอไม่ได้
+Tắt chia sẻ màn hình máy chủ?	Stop sharing the server screen?	หยุดแชร์หน้าจอเครื่องแม่ข่ายไหม
+Tắt màn hình của tôi	Stop my screen	หยุดแชร์หน้าจอของฉัน
+Tắt màn hình máy chủ	Stop the server screen	หยุดแชร์หน้าจอเครื่องแม่ข่าย
+Đang chia sẻ	Sharing	กำลังแชร์
+đang chia sẻ màn hình	sharing the screen	กำลังแชร์หน้าจอ
+¤, đang chia sẻ màn hình	¤, sharing the screen	¤ กำลังแชร์หน้าจอ
+Xem tất cả màn hình	View all screens	ดูทุกหน้าจอ
+Chia sẻ màn hình máy chủ	Share the server screen	แชร์หน้าจอเครื่องแม่ข่าย
+HĐQT	Board	คณะกรรมการ
+Việc khác	Other	อื่นๆ
+Bấm để xem	Click to preview	กดเพื่อดู
+Xem ¤	View ¤	ดู ¤
+Chưa mở được tệp này	Could not open this file	เปิดไฟล์นี้ไม่ได้
+Không xem trước được loại tệp này	This file type cannot be previewed	ดูตัวอย่างไฟล์ชนิดนี้ไม่ได้
+Tệp trước	Previous file	ไฟล์ก่อนหน้า
+Tệp sau	Next file	ไฟล์ถัดไป
+Thư đi từ Gmail này	Sent from this Gmail	ส่งจาก Gmail นี้
+Đã gửi tới ¤	Sent to ¤	ส่งถึง ¤ แล้ว
+Lỗi gần nhất:	Latest error:	ข้อผิดพลาดล่าสุด:
+¤Thêm ảnh	¤Add image	¤เพิ่มรูป
+tệp	file	ไฟล์
+Vào họp	Join call	เข้าประชุม
+Rời cuộc họp	Leave call	ออกจากการประชุม
+Bật camera	Turn on camera	เปิดกล้อง
+Tắt camera	Turn off camera	ปิดกล้อง
+Camera của ¤	Camera of ¤	กล้องของ ¤
+Cuộc họp	Call	การประชุม
+Điều khiển cuộc họp	Call controls	ปุ่มควบคุมการประชุม
+đang họp	in the call	กำลังประชุม
+¤, đang họp	¤, in the call	¤ กำลังประชุม
+Mở web bằng địa chỉ https mới dùng được camera	Open the site over https to use the camera	เปิดเว็บผ่าน https จึงจะใช้กล้องได้
+Không tìm thấy camera	No camera found	ไม่พบกล้อง
+Camera đang được ứng dụng khác dùng	Another app is using the camera	แอปอื่นกำลังใช้กล้องอยู่
+Trình duyệt đang chặn camera, bấm biểu tượng ổ khóa cạnh địa chỉ web để cho phép	The browser is blocking the camera, click the lock icon next to the address to allow it	เบราว์เซอร์บล็อกกล้องอยู่ กดไอคอนแม่กุญแจข้างที่อยู่เว็บเพื่ออนุญาต
+Online gần nhất	Last online	ออนไลน์ล่าสุด
+Đang online	Online now	ออนไลน์อยู่
+Không online	Offline	ออฟไลน์
+¤ đang online	¤ online	ออนไลน์ ¤ คน
+Camera của	Camera of	กล้องของ
+Lịch sử	History	ประวัติ
+¤Lịch sử	¤History	¤ประวัติ
+Đang nối lại	Reconnecting	กำลังเชื่อมต่อใหม่
+Chưa bật tự động	Not automatic	ยังไม่ได้เปิดอัตโนมัติ
+Đang họp	In a call	กำลังประชุม
+Mở cuộc họp	Open the call	เปิดการประชุม
+Vào	Join	เข้า
+Họp	Call	ประชุม
+Bạn đang nói	You are speaking	คุณกำลังพูด
+¤ đang nói	¤ is speaking	¤ กำลังพูด
+Bạn đang trong cuộc họp	You are already in the call	คุณอยู่ในการประชุมแล้ว
+¤ giờ ¤ phút	¤ h ¤ min	¤ ชม. ¤ นาที
+¤ đang họp	¤ is in a call	¤ กำลังประชุม
+Vào HĐQT để tham gia	Open Board to join	เปิดคณะกรรมการเพื่อเข้าร่วม
+đang xem trước	previewing	กำลังดูตัวอย่าง
+¤, đang xem trước	¤, previewing	¤ กำลังดูตัวอย่าง
+Xem trước ¤	Preview of ¤	ตัวอย่าง ¤
+Xem cuộc họp	View the call	ดูการประชุม
+máy chủ	server	เครื่องแม่ข่าย
+Thêm công việc	Add a task	เพิ่มงาน
+Công việc	Task	งาน
+Mở công việc	Open task	เปิดงาน
+Tạo thành công việc	Turn into a task	สร้างเป็นงาน
+Việc nhóm	Team tasks	งานของทีม
+Phụ trách	Assignee	ผู้รับผิดชอบ
+Đã thêm và báo qua Gmail	Added and emailed	เพิ่มแล้วและแจ้งทาง Gmail
+Đã thêm. ¤ chưa có email nên chỉ báo trong web	Added. ¤ has no email, notified on the site only	เพิ่มแล้ว ¤ ยังไม่มีอีเมล จึงแจ้งในเว็บเท่านั้น
+Chọn người phụ trách	Choose an assignee	เลือกผู้รับผิดชอบ
+Đã góp ¤	Paid in ¤	สมทบแล้ว ¤
+Họp ngay	Meet now	ประชุมเลย
+Góp, chi	Funds	เงินกองกลาง
+Thôi	Cancel	ยกเลิก
+Đã thêm và báo cả đội	Added, team notified	เพิ่มแล้วและแจ้งทีม
+Đã đặt lịch và báo cả đội	Scheduled, team notified	นัดแล้วและแจ้งทีม
+Xong	Done	เสร็จ
+Lỗi cần sửa	Open bugs	ข้อผิดพลาดที่ต้องแก้
+Tải các lỗi về	Download bugs	ดาวน์โหลดข้อผิดพลาด
+Báo lỗi này đã xóa	This report was deleted	รายงานนี้ถูกลบแล้ว
+Xem ảnh lỗi	View bug image	ดูรูปข้อผิดพลาด
+Đổi trạng thái, đang là ¤	Change status, now ¤	เปลี่ยนสถานะ ตอนนี้ ¤
+Hạn	Due	กำหนด
+Viết vài chữ hoặc thêm ảnh	Write a few words or add an image	เขียนสั้นๆ หรือเพิ่มรูป
+Tạo nhanh	Quick create	สร้างด่วน
+Sắp họp	Upcoming meetings	การประชุมที่จะถึง
+Xem lịch tháng	Month calendar	ปฏิทินเดือน
+Đặt lịch họp	Schedule a meeting	นัดประชุม
+Chưa có lịch họp	No meetings planned	ยังไม่มีนัดประชุม
+Không còn việc nào	All done	ไม่มีงานค้าง
+Không có lỗi nào	No bugs	ไม่มีข้อผิดพลาด
+Đã xong ¤	Done ¤	เสร็จแล้ว ¤
+Đã sửa ¤	Fixed ¤	แก้แล้ว ¤
+Người tạo	Created by	ผู้สร้าง
+Người báo	Reported by	ผู้รายงาน
+Ở đâu	Where	ที่ไหน
+Xong lúc	Done at	เสร็จเมื่อ
+Làm lại	Reopen	เปิดใหม่
+Chờ sửa	To fix	รอแก้ไข
+Đang diễn ra	Happening now	กำลังดำเนินการ
+Còn ¤ phút	In ¤ min	อีก ¤ นาที
+Đặt lịch	Schedule	นัดหมาย
+Chưa có lịch	Nothing scheduled	ยังไม่มีนัด
+Lịch mới, đổi, hủy	Schedule added, changed or cancelled	เพิ่ม เปลี่ยน หรือยกเลิกนัด
+Email nhận lịch	Email for schedule	อีเมลรับนัดหมาย
+Lịch mới	New schedule	นัดใหม่
+¤Đang diễn ra	¤Happening now	¤กำลังดำเนินการ
+¤Đang sửa	¤Fixing	¤กำลังแก้
+¤ người đang họp	¤ in the call	¤ คนกำลังประชุม
+Đã nối lại	Reconnected	เชื่อมต่อแล้ว
+Chia sẻ tiếp màn hình?	Resume screen sharing?	แชร์หน้าจอต่อไหม
+Trang vừa tải lại nên màn hình tạm dừng.	The page reloaded, so your screen share paused.	หน้าเพิ่งโหลดใหม่ การแชร์จึงหยุดชั่วคราว
+Công việc và lịch	Tasks and schedule	งานและตารางนัด
+Công việc và lịch, ¤ mục	Tasks and schedule, ¤ items	งานและตารางนัด ¤ รายการ
+Chia sẻ	Share	แชร์
+Quá hạn	Overdue	เลยกำหนด
+¤ đến nay	¤ to now	¤ ถึงตอนนี้
+Chọn đợt	Choose round	เลือกรอบ
+Xem cách tính lãi	See how profit is worked out	ดูวิธีคิดกำไร
+Chưa có khoản nào	No entries yet	ยังไม่มีรายการ
+Chỉ việc của tôi	Only my tasks	เฉพาะงานของฉัน
+Địa chỉ web chưa khớp, không mở được phòng họp	Web address mismatch, the room could not open	ที่อยู่เว็บไม่ตรงกัน เปิดห้องไม่ได้
+Chưa bật được mic, bấm lại lần nữa	The mic did not start, try again	เปิดไมค์ไม่ได้ ลองอีกครั้ง
+¤ quá hạn	¤ overdue	¤ เลยกำหนด
+Đúng hạn	On time	ตรงเวลา
+¤ trong 7 ngày	¤ in 7 days	¤ ใน 7 วัน
+¤ đang sửa	¤ being fixed	กำลังแก้ ¤
+Sắp tới	Upcoming	เร็ว ๆ นี้
+Không có lỗi	No bugs	ไม่มีข้อผิดพลาด
+Không bảo hành	No warranty cost	ไม่มีประกัน
+Bảo hành ¤	Warranty ¤	ประกัน ¤
+Chưa chi	Nothing spent	ยังไม่จ่าย
+Đợt trước ¤	Previous round ¤	รอบก่อน ¤
+Khoản góp, chi	Entry	รายการ
+Chưa có thành viên, bấm để thêm	No members yet, tap to add	ยังไม่มีสมาชิก แตะเพื่อเพิ่ม
+Đang làm	In progress	กำลังทำ
+Ngày	Date	วันที่
+Đã sửa: ¤	Fixed: ¤	แก้แล้ว: ¤
+Bù ¤	Carried ¤	ยกมา ¤
+Lịch sắp tới	Upcoming	นัดที่จะถึง
+Chưa có gì	Nothing yet	ยังไม่มี
+Khoản	Entry	รายการ
+Cách tính lãi	How profit is worked out	วิธีคิดกำไร
+Chọn loại	Choose type	เลือกประเภท
+Chọn phần xem	Choose view	เลือกมุมมอง
+Việc của nhóm	Team work	งานของทีม
+Bù đợt trước	Carried over	ยกมาจากรอบก่อน
+Bảo hành, thưởng	Warranty, bonus	ประกัน โบนัส
+Đợt ¤, ¤ đến nay	Round ¤, ¤ to now	รอบ ¤, ¤ ถึงตอนนี้
+Đợt ¤, ¤ đến ¤	Round ¤, ¤ to ¤	รอบ ¤, ¤ ถึง ¤

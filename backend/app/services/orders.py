@@ -556,7 +556,7 @@ async def _finalize(oid: int, accounts: List[str], cost: int, remaining: int) ->
             key=o["code"],
         )
     if status != "failed" and o["total"] >= 0:
-        notify("order", f"<b>Đơn mới</b>\n{o['code']} {o['product_name']} x{delivered}\n{fmt(o['total'] - refund)}")
+        notify("order", f"<b>Đơn mới</b>\n{o['code']} {o['product_name']} x{delivered}\n{fmt(o['total'] - refund)}", card={"event": "order", "title": f"Đơn mới {fmt(o['total'] - refund)}", "rows": [("Sản phẩm", o["product_name"]), ("Số lượng", delivered), ("Mã đơn", o["code"])]})
     if delivered and o["channel"] != "warranty":
         ou = db.one("SELECT * FROM users WHERE id=?", (o["user_id"],))
         wd = int(db.one("SELECT warranty_days FROM products WHERE id=?", (o["product_id"],))["warranty_days"] or 0) if o["product_id"] else 0

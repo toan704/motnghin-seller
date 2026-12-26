@@ -122,6 +122,36 @@ Kết quả chỉ in chỗ sai. Ảnh từng màn ở `/tmp/user_view`. Kế ho�
 - Sao lưu: tự động mỗi ngày vào `data/backup` (giữ 7 bản); bấm "Sao lưu ngay" ở Cấu hình, tab Nhật ký.
 - Lỗi JS của khách được ghi vào Nhật ký với người làm là `client`.
 
+## HĐQT (làm việc nhóm)
+
+Ba tab: **Phòng chung**, **Công việc** (một bảng gồm công việc, lịch, báo lỗi; bấm ô phía trên để lọc), **Góp và chia**.
+
+- Phòng chung có màn hình máy chủ, nói chuyện bằng mic, danh sách ai đang có mặt và khung trao đổi trên một màn. Không cần cài thêm gì; mic cần mở web bằng https.
+- Chủ web bấm Chia sẻ màn hình. Đang mở web bằng địa chỉ localhost trên máy chủ thì bật ngay, còn lại phải bấm Có ở hộp hỏi hiện trên máy chủ. Bấm vào tên một người để cho hoặc thôi cho điều khiển.
+- Góp chi, công việc, báo lỗi, lịch họp đều bấm biểu tượng ngay dưới ô chat. Tab Công việc chỉ để xem lại.
+- Mở họp bằng nút máy quay trong ô chat; đổi trang hay tải lại vẫn còn trong cuộc họp; người chưa vào thấy LIVE kèm hình xem trước.
+- Vào họp: mic, camera, chia sẻ màn hình, mỗi người một ô như Google Meet. Mic và camera cần địa chỉ https (hoặc localhost).
+- Ai cũng chia sẻ được màn hình của mình từ máy tính; mọi người xem lưới hoặc bấm phóng to từng màn.
+- Mã: `backend/app/services/room/`, `admin/room.js`. Chỉ chụp và điều khiển được khi web chạy trên Windows và máy không khóa màn hình. Cửa sổ mở bằng quyền quản trị viên thì chỉ điều khiển được nếu web cũng chạy bằng quyền đó.
+- Báo lỗi lưu ở `data/bao-loi/<số>/mo-ta.md` kèm ảnh. Khi nhờ sửa, chỉ cần nói "đọc data/bao-loi".
+
+## Khách đến từ đâu
+
+Liên kết trong thư marketing đi qua `/g/<số đợt>`, web ghi nhớ 90 ngày. Khách tạo tài khoản thì cột Đến từ ở trang Khách hàng ghi Gmail hoặc Tự đến. Bấm chỗ nào trong thư cũng mở web, trừ Hủy nhận thư và liên kết tự gắn tới nơi khác.
+
+## Tiêu chuẩn giao diện mới nhất (26/12)
+
+Rút từ các yêu cầu gần đây, luật đầy đủ ở `ai/rules/DECISIONS.md` D-258 đến D-283.
+
+- Ít tab, ít chữ: gom việc cùng loại vào một màn; tiêu đề cột một hai chữ; không câu dặn dò; lỗi vài chữ, câu đủ để ở chú thích.
+- Ô chọn là khung chữ nhật viền xám; khi chọn chỉ đổi nền nhạt và màu chữ, không viền cam. Ô chỉ số có màu sẵn, bấm không đổi nền.
+- Màu theo nghĩa: xanh lá là tốt hoặc tiền vào, đỏ là lỗi, xóa, tắt, vàng là cần để ý, xanh dương là thông tin, cam chỉ cho nút chính và mục đang chọn. Có lỗi thì cả dòng chữ đỏ.
+- Dải tab, dải lọc phải vuốt, kéo, lăn được tới mục cuối. Chữ không gãy giữa từ, không dấu ba chấm, không đè nút.
+- Ô soạn tin hai tầng, tệp chờ gửi bấm xem trước được. Bảng dài có thanh cuộn dọc. Không có ảnh thì dùng hình mặc định của Google.
+- Một con số chỉ hiện ở một chỗ. Màn nào để ghi, màn nào để xem thì tách rõ.
+- Đổi là thấy ngay, không cần F5. Việc nguy hiểm (gửi lại, xóa, điều khiển máy) luôn hỏi một lần và có bản lưu nếu xóa.
+- Trước khi giao: test, lint, máy quét, rồi mở ảnh ở 1440, 820, 390, 320.
+
 ## Phong cách giao diện
 
 Bản đầy đủ và duy nhất: `ai/rules/GU.md`. Tóm tắt:

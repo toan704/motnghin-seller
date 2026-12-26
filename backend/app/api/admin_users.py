@@ -12,6 +12,7 @@ from app.core.errors import BizError
 from app.core.events import bus
 from app.services import origin, share
 from app.services.notify import notify
+from app.services.room import hub as room
 from app.services.wallet import bonus_pct
 
 router = APIRouter()
@@ -37,6 +38,9 @@ async def adm_users(r: Request):
         "FROM users u LEFT JOIN o ON o.user_id=u.id LEFT JOIN w ON w.user_id=u.id LEFT JOIN campaigns k ON k.id=u.came_run ORDER BY u.id DESC",
         (a, b) * 5,
     )
+    here = {s.user_id for s in bus.subs}
+    for x in rows:
+        x["online"] = x["id"] in here
     return {"ok": True, "users": rows}
 
 
@@ -120,6 +124,7 @@ async def adm_user_put(uid: int, r: Request):
         args.append(1 if d["blocked"] else 0)
         if d["blocked"]:
             db.ex("DELETE FROM sessions WHERE user_id=?", (uid,))
+            room.kick(uid, revoke=True)
     if sets:
         db.ex(f"UPDATE users SET {', '.join(sets)} WHERE id=?", tuple(args + [uid]))
     if u.get("role") == "admin" and "blocked" in d:
@@ -167,6 +172,7 @@ async def adm_user_reset(uid: int, r: Request):
         (security.hash_password(pw), "" if boss else security.seal(pw), db.now(), uid),
     )
     db.ex("DELETE FROM sessions WHERE user_id=?", (uid,))
+    room.kick(uid, revoke=True)
     db.audit(a["username"], "user.reset_password", str(uid))
     notify("security", f"<b>Đặt lại mật khẩu</b>\n{a['username']} đặt lại cho {u['username']}")
     return {"ok": True, "password": pw}

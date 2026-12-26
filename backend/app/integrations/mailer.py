@@ -44,7 +44,7 @@ def _send_sync(user: str, pw: str, from_name: str, to: str, subject: str, html_b
     m.set_content(text_body or re.sub("<[^>]+>", "", html_body))
     m.add_alternative(html_body, subtype="html")
     for cid, path in (images or {}).items():  # ảnh nằm trong thư, không phụ thuộc web có mở ra ngoài hay không
-        m.get_payload()[1].add_related(path.read_bytes(), "image", "png", cid=f"<{cid}>", filename=f"{cid}.png", disposition="inline")
+        m.get_payload()[1].add_related(path.read_bytes(), "image", path.suffix[1:], cid=f"<{cid}>", filename=f"{cid}{path.suffix}", disposition="inline")
     ctx = ssl.create_default_context()
     with smtplib.SMTP("smtp.gmail.com", 587, timeout=15) as s:
         s.starttls(context=ctx)
