@@ -115,8 +115,9 @@ class HttpSupplier(Supplier):
             raise SupplierError("network", f"Nguồn đang giới hạn lượt gọi, tự thử lại sau {wait} giây")
         failed = r.status_code >= 400 or (self.ok_key and isinstance(data, dict) and data.get(self.ok_key) is False)
         if failed:
-            msg = str(pick(data, "error", "message", "detail", default=f"HTTP {r.status_code}"))
-            low = msg.lower()
+            er = pick(data, "error", "message", "detail", default=f"HTTP {r.status_code}")
+            msg = str(pick(er, "message", "code", default=er) if isinstance(er, dict) else er)
+            low = (msg + " " + str(pick(er, "code", default=""))).lower()
             if r.status_code in (401, 403):
                 kind = "auth"
             elif r.status_code == 402 or "insufficient" in low or "balance" in low or "số dư" in low:

@@ -130,7 +130,7 @@ def add(kind: str, who: int, amount: int, note: str) -> int:
     m = db.one("SELECT name FROM share_members WHERE id=? AND active=1", (who,)) if who else None
     if (who or kind == "in") and not m:
         raise BizError(400, "Chọn người góp" if kind == "in" else "Người này không còn trong nhóm")
-    note = note.strip()[:120]
+    note = note.replace("\r", "").strip()[:1000]
     if kind == "out" and not note:
         raise BizError(400, "Ghi chi cho việc gì")
     bid = db.ex("INSERT INTO team_book(round_id, kind, member_id, amount, note, at) VALUES(?,?,?,?,?,?)", (share._open()["id"], kind, who, amount, note, db.now()))

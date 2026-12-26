@@ -133,6 +133,11 @@ def button(url: str, label: str, color: str = "#c2410c", tint: str = "#fff3ec") 
     return f'<table role="presentation" cellpadding="0" cellspacing="0" style="margin:14px 0 0"><tr><td bgcolor="{tint}" style="background:{tint};border-radius:8px"><a href="{html.escape(url, quote=True)}" target="_blank" style="display:block;padding:7px 14px;font-size:13px;line-height:18px;font-weight:600;color:{color};text-decoration:none">{html.escape(label)}&nbsp;&nbsp;&#8594;</a></td></tr></table>'
 
 
+def BR(s: str) -> str:
+    """Nội dung gõ nhiều dòng thì trong thư cũng xuống dòng."""
+    return s.replace("\n", "<br>")
+
+
 def note(event: str, title: str, lines: Any = (), rows: Any = (), preview: bool = False) -> Dict[str, Any]:
     label, color, btn, go = NOTE.get(event, ("Thông báo", SUB, "Mở trang quản trị", "admin/dash"))
     e, base, name = html.escape, site.base(), db.get_section("shop").get("name") or "motnghin"
@@ -148,7 +153,7 @@ def note(event: str, title: str, lines: Any = (), rows: Any = (), preview: bool 
     body += "".join(f'<p style="{p};padding:6px 0 0;font-size:15px;line-height:23px;color:#475467">{e(x)}</p>' for x in ps)
     cell = f"padding:9px 0;border-bottom:1px solid {LINE};font-family:{FONT};font-size:14px;line-height:21px;font-weight:400;text-align:left;vertical-align:top"
     hot = {"Số dư", "Số tiền"}
-    tr = "".join(f'<tr><td width="112" style="{cell};width:112px;padding-right:14px;color:{SUB}">{e(a)}</td><td style="{cell};color:{color if a in hot else INK};word-break:break-word">{e(b)}</td></tr>' for a, b in rs)
+    tr = "".join(f'<tr><td width="112" style="{cell};width:112px;padding-right:14px;color:{SUB}">{e(a)}</td><td style="{cell};color:{color if a in hot else INK};word-break:break-word">{BR(e(b))}</td></tr>' for a, b in rs)
     body += f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:14px 0 0">{tr}</table>'
     body += f'<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0 0"><tr><td bgcolor="#c2410c" style="background:#c2410c;border-radius:8px"><a href="{e(url, quote=True)}" target="_blank" style="display:block;padding:10px 20px;font-family:{FONT};font-size:14px;line-height:20px;font-weight:400;color:#ffffff;text-decoration:none">{e(btn)}</a></td></tr></table>'
     host = re.sub(r"^https?://", "", base)

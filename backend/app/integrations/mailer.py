@@ -38,7 +38,7 @@ def _err_text(e: Exception) -> str:
 
 def _send_sync(user: str, pw: str, from_name: str, to: str, subject: str, html_body: str, text_body: str, images: dict = None) -> None:
     m = EmailMessage()
-    m["Subject"] = subject
+    m["Subject"] = " ".join(str(subject).split())  # tiêu đề có xuống dòng thì thư không gửi được
     m["From"] = formataddr((from_name or user, user))
     m["To"] = to
     m["Auto-Submitted"] = "auto-generated"  # thư máy: hộp thư khác không tự trả lời, Hộp thư của web cũng bỏ qua

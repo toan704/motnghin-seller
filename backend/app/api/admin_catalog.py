@@ -14,6 +14,7 @@ from app.core import database as db
 from app.core.errors import BizError
 from app.core.events import bus
 from app.core.text import strip_accents
+from app.integrations.suppliers import KINDS
 from app.services import guard, pricing, srcspec
 from app.services.catalog import ROUTES, TRIAL_SKU, can_see, catalog, guess_category, listed, merge_key, pretty_title, route, sellable, show_mode
 from app.services.supplier_sync import LIVE, sync_supplier
@@ -333,7 +334,9 @@ async def cat_items(r: Request, resp: Response):
             }
         )
     T = srcspec.tests()
-    sups = [{**s, "tags": srcspec.view(s["name"], s["tags"], T)} for s in db.q("SELECT id, name, kind, enabled, status, balance, last_sync, last_error, poll_sec, tags, (SELECT COUNT(*) FROM orders o WHERE o.status='processing' AND o.hold_until>0 AND o.hold_sup=suppliers.id) hold FROM suppliers ORDER BY priority, id")]
+    sups = [{**s, "tags": srcspec.view(s["name"], s["tags"], T)} for s in db.q("SELECT id, name, kind, enabled, status, balance, last_sync, last_error, poll_sec, tags, (SELECT COUNT(*) FROM orders o WHERE o.status='processing' AND o.hold_until>0 AND o.hold_sup=suppliers.id) hold, api_key='' nokey FROM suppliers ORDER BY priority, id")]
+    for s in sups:
+        s["nokey"] = int(bool(s["nokey"]) and getattr(KINDS.get(s["kind"]), "needs_key", False))
     return {"ok": True, "ver": _ver(), "items": out, "suppliers": sups}
 
 

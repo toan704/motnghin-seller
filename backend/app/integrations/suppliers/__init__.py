@@ -9,8 +9,9 @@ from .ducthang import DucThang
 from .twod import TwoD
 from .trial import Trial
 from .canboso import Canboso
+from .roboticvn import Roboticvn
 
-KINDS = {c.kind: c for c in (NasNabi, RoboHub, DucThang, TwoD, Canboso, Demo, Local, Trial)}
+KINDS = {c.kind: c for c in (NasNabi, RoboHub, DucThang, TwoD, Canboso, Roboticvn, Demo, Local, Trial)}
 
 
 def make(row: Dict[str, Any]) -> Supplier:

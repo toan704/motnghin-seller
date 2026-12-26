@@ -187,7 +187,7 @@ try:
         ck(a.evaluate("!!document.querySelector('.rdk.in .rdk-m.on')"), 'tải lại trang vẫn trong cuộc họp, mic như cũ')
         a.evaluate("teamSub('chat');roomOpen()")
         a.wait_for_timeout(1500)
-        ck(a.evaluate("[...document.querySelectorAll('.tc-c header span')].filter(e=>/họp/i.test(e.textContent)).length") == 1, 'tải lại không sinh thẻ họp thứ hai')
+        ck(a.evaluate("[...document.querySelectorAll('.tc-c .sp-ocb b')].filter(e=>/họp/i.test(e.textContent)).length") == 1, 'tải lại không sinh thẻ họp thứ hai')
         ck(a.evaluate("document.querySelectorAll('.rm-u.ok').length") >= 1, 'camera tự bật lại')
         g2 = user('admin', 'admin123')
         ck(g2.evaluate("document.querySelector('#tcA [data-k=call]').classList.contains('live')&&!!document.querySelector('.rl .wv')&&!document.querySelector('.rdk,#rmA')"), 'người chưa vào chỉ thấy icon họp báo LIVE')

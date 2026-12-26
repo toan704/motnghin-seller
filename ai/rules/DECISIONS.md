@@ -1129,7 +1129,7 @@ Trang khách trên PC: bốn nút nằm góc phải trên trang Cửa hàng, có
 
 ## D-295 (26/12) Một tên lớp CSS chỉ thuộc một màn; chat HĐQT gọn
 - Không đặt luật trần cho tên lớp đã có ở màn khác. Thêm lớp mới thì chạy `python3 ai/kit/clash_check.py`, phải ra 0.
-- Trong chat HĐQT, cuộc họp đã xong và việc đã xong chỉ là một dòng mảnh giữa khung; các cuộc họp liền nhau gộp một dòng. Bấm mới hiện popup: mỗi cuộc một dòng giờ, ai tham gia, bao lâu. Thẻ đang mở chỉ có ảnh xếp chồng, không ghi tên.
+- Trong chat HĐQT các cuộc họp liền nhau trong ngày gộp làm một; cách trình bày thay bằng D-301.
 - Trang một đợt gửi: thông tin là hàng ô nhãn trên, giá trị dưới, có đường kẻ tách khỏi tiêu đề.
 
 ## D-296 (26/12) Hộp thư cùng khuôn với Zalo và Hỗ trợ, thư hiện đủ, soạn thư khác nhắn tin
@@ -1152,3 +1152,14 @@ Trang khách trên PC: bốn nút nằm góc phải trên trang Cửa hàng, có
 - Công tắc Bán của từng sản phẩm giữ nguyên; bật lại nguồn là mọi thứ hiện lại như cũ và lấy hàng ngay.
 - Đơn đã đặt với nguồn vẫn được hỏi kết quả để không mất hàng đã trả tiền. Có đơn đang chờ nạp ví nguồn đó thì hỏi trước khi dừng.
 - Kiểm tra: `test_pause.py`.
+
+## D-300 (26/12) Hai nguồn mới: ROBOTICVN SHOP (CapCut) và Tổng kho Gmail (Canva)
+- Tổng kho Gmail là một bot trên Canboso, dùng lại bộ kết nối `canboso`. Roboticvn có bộ kết nối riêng `roboticvn.py`. Cả hai tạo sẵn ở `commercial.SHOPS`, chủ dự án tự dán khóa ở popup Nguồn hàng; khóa không nằm trong mã.
+- API Roboticvn không nhận mã chống trùng khi mua. Trước khi mua ghi lại các đơn đang có vào `sup_tries`; mất mạng giữa chừng thì tìm đơn mới đúng gói, đúng số lượng để nhận lại; chỉ mua lần nữa khi quá 90 giây mà bên đó không có đơn. Nguồn mới nào không có mã chống trùng cũng phải làm như vậy.
+- Nguồn chưa có khóa thì dòng ghi "Chưa có khóa API" kèm nút Dán khóa, không hiện công tắc.
+- Kiểm tra: `test_roboticvn.py`.
+
+## D-301 (26/12) Thẻ sự việc trong chat HĐQT theo khuôn thẻ đơn của khung hỗ trợ
+- Công việc, việc đã xong, cuộc họp, báo lỗi, góp chi, lịch đều dùng một hàm `box()`: ô biểu tượng, tên, loại có màu, từng dòng thông tin có icon nhỏ, nút ở chân thẻ dưới đường kẻ. Không dùng dòng chữ trôi giữa khung, không dùng dãy ảnh kèm tên.
+- Các cuộc họp liền nhau gộp một thẻ, bấm Xem từng cuộc mới mở popup.
+- Người dùng gõ nhiều dòng ở ghi chú góp chi, công việc, lịch, báo lỗi thì hiện đúng nhiều dòng ở thẻ, ở sổ Góp và chia, ở lịch; không dồn một dòng, không cắt ở 120 ký tự. Trên điện thoại phím Enter là xuống dòng, bấm nút mũi tên mới gửi. Tiêu đề thư báo chỉ lấy dòng đầu.

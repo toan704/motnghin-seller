@@ -4737,3 +4737,6 @@ Dùng nguồn ¤	Use supplier ¤	ใช้แหล่ง ¤
 Tạm dừng ¤?	Pause ¤?	หยุด ¤?
 ¤ đơn đang chờ nguồn này. Không có nguồn khác giao được thì khách được hoàn tiền.	¤ orders are waiting for this supplier. If no other supplier can deliver, customers are refunded.	¤ คำสั่งซื้อกำลังรอแหล่งนี้ หากไม่มีแหล่งอื่นส่งได้ ลูกค้าจะได้รับเงินคืน
 Không gọi nguồn, không báo hết ví, ẩn sản phẩm chỉ có nguồn này.	No calls, no low-balance alerts, products with only this supplier are hidden.	ไม่เรียก ไม่แจ้งเตือนยอดต่ำ ซ่อนสินค้าที่มีเฉพาะแหล่งนี้
+Chưa có khóa API	No API key yet	ยังไม่มีคีย์ API
+Dán khóa	Paste key	วางคีย์
+Xem từng cuộc	View each call	ดูแต่ละครั้ง
