@@ -31,6 +31,8 @@ def fetch(row: Dict[str, Any], since: int) -> Tuple[List[str], List[str]]:
             ids = m.search(None, q)[1][0].split()[-200:]
             for i in ids:
                 raw = m.fetch(i, "(BODY.PEEK[])")[1][0][1]
+                if out is bad and _blocked(raw, row.get("spam_ok") or 0):
+                    senders.spam(row["id"], "Thư bị trả lại vì nghi là thư rác")
                 out += _bounced(raw) if out is bad else re.findall(senders.STOP + r"\s+([\w-]{8,})", str(email.message_from_bytes(raw, policy=email.policy.default)["Subject"]))
     finally:
         try:
@@ -38,6 +40,16 @@ def fetch(row: Dict[str, Any], since: int) -> Tuple[List[str], List[str]]:
         except Exception:
             pass
     return bad, stop
+
+
+def _blocked(raw: bytes, after: int) -> bool:
+    """Thư bị trả lại với mã 5.7 và lời lẽ về thư rác, mới trong 3 ngày và sau lần cho dùng lại gần nhất."""
+    from app.services.marketing import mailbox
+
+    t = raw.decode("utf-8", "replace")
+    d = re.search(r"^Date:\s*(.+)$", t, re.M)
+    at = mailbox._when(d.group(1).strip()) if d else 0
+    return at > max(after, db.now() - 3 * 86400) and bool(re.search(r"^Status:\s*5\.7", t, re.M) and re.search(r"unsolicited|spam|suspicious|likely|reputation|blocked", t, re.I))
 
 
 def _bounced(raw: bytes) -> List[str]:

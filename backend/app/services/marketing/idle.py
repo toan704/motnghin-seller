@@ -1,4 +1,4 @@
-"""Nghe thư tới theo thời gian thực: mỗi Gmail đang dùng giữ một kết nối IMAP ở chế độ chờ (IDLE).
+"""Nghe thư theo thời gian thực: mỗi Gmail giữ hai kết nối IMAP ở chế độ chờ (IDLE), một ở hộp đến, một ở Đã gửi.
 
 Có thư mới Gmail tự báo, web đọc ngay thay vì đợi tới lượt quét mỗi phút. Mất mạng thì tự nối lại, càng hỏng nhiều lần càng thưa.
 Luồng chạy nền, tắt web là tắt theo. Vòng quét định kỳ vẫn chạy nên đường nghe hỏng cũng không mất thư.
@@ -7,15 +7,17 @@ Luồng chạy nền, tắt web là tắt theo. Vòng quét định kỳ vẫn c
 import contextlib
 import threading
 import time
-from typing import Any, Callable, Dict, List
+from typing import Any, Callable, Dict, List, Tuple
 
-RENEW, QUIET = 540, 720  # 9 phút hỏi lại một lần trên chính kết nối đó; quá 12 phút không thấy gì là coi như đứt
-_on: Dict[int, "Ear"] = {}
+RENEW, QUIET = 240, 300  # 4 phút hỏi lại một lần trên chính kết nối đó; quá 5 phút không thấy gì là coi như đứt
+BOXES = ("", "\\Sent")  # hộp đến và Đã gửi
+_on: Dict[Tuple[int, str], "Ear"] = {}
 
 
 class Ear(threading.Thread):
-    def __init__(self, row: Dict[str, Any], ring: Callable[[Dict[str, Any]], None]) -> None:
-        super().__init__(name=f"mail-{row['id']}", daemon=True)
+    def __init__(self, row: Dict[str, Any], ring: Callable[[Dict[str, Any]], None], box: str = "") -> None:
+        super().__init__(name=f"mail-{row['id']}{box}", daemon=True)
+        self.box = box
         self.row, self.ring, self.end, self.m = row, ring, threading.Event(), None
         self.since = 0.0  # lúc bắt đầu chờ, 0 là không ở lệnh chờ
         self.lock = threading.Lock()
@@ -36,24 +38,28 @@ class Ear(threading.Thread):
     def run(self) -> None:
         from app.services.marketing import mailbox
 
-        bad = 0
+        bad, cap = 0, 60
         while not self.end.is_set():
             at = time.time()
             try:
                 self.m = mailbox._imap(self.row)
-                self.m.select("INBOX", readonly=True)
+                name = mailbox._box(self.m, self.box) if self.box else "INBOX"
+                if not name:
+                    return
+                self.m.select(name, readonly=True)
                 self.ring(self.row)  # thư tới lúc chưa nghe
                 while not self.end.is_set():
                     if self.wait():
                         self.ring(self.row)
-            except Exception:
+            except Exception as e:
+                cap = 60 if mailbox._why(e) == mailbox.RETRY else 1800  # đứt mạng thì nối lại trong một phút, sai mật khẩu thì thưa để Google khỏi khóa
                 bad = 0 if time.time() - at > 120 else bad + 1
             finally:
                 if self.m:
                     with contextlib.suppress(Exception):
                         self.m.shutdown()
                 self.m = None
-            self.end.wait(min(1800, 15 * 2 ** min(bad, 7)))
+            self.end.wait(min(cap, 3 * 2 ** min(bad, 10)))
 
     def wait(self) -> bool:
         """Một lượt chờ. True khi Gmail báo có thư mới."""
@@ -84,7 +90,7 @@ class Ear(threading.Thread):
 
 def keep(rows: List[Dict[str, Any]], ring: Callable[[Dict[str, Any]], None]) -> int:
     """Mở đường nghe cho Gmail mới, đóng của Gmail đã tạm dừng, đã xóa hoặc vừa đổi mật khẩu."""
-    want = {r["id"]: r for r in rows}
+    want = {(r["id"], b): r for r in rows for b in BOXES}
     for i, e in list(_on.items()):
         r = want.get(i)
         if not r or not e.is_alive() or r["credentials_encrypted"] != e.row["credentials_encrypted"]:
@@ -96,6 +102,6 @@ def keep(rows: List[Dict[str, Any]], ring: Callable[[Dict[str, Any]], None]) -> 
                 e.done()
     for i, r in want.items():
         if i not in _on:
-            _on[i] = Ear(r, ring)
+            _on[i] = Ear(r, ring, i[1])
             _on[i].start()
     return len(_on)

@@ -593,6 +593,9 @@ def _on_fail(s: Dict[str, Any], lg: Dict[str, Any], cid: int, e: "senders.SendEr
     elif k == "quota":
         db.ex("UPDATE sender_accounts SET rest_until=?, last_error=? WHERE id=?", (db.now() + 86400, e.msg, sid))  # Google mở lại trong vòng 24 giờ
         _release_log(lid)
+    elif k == "spam":
+        _release_log(lid)
+        senders.spam(sid, e.msg)
     elif k == "recipient":
         suppress(ct, "bounced", e.msg)
         db.ex("UPDATE campaign_logs SET status='failed', error_message=? WHERE id=?", (e.msg, lid))

@@ -12,7 +12,7 @@ from app.api.deps import body, limit, need_admin, to_int
 from app.core import database as db
 from app.core import site
 from app.core.errors import BizError
-from app.services.marketing import dedup, design, importer, letter, lots, oauth, pool, queue, render, schema, senders
+from app.services.marketing import dedup, design, importer, letter, lots, mailbox, oauth, pool, queue, render, schema, senders
 
 router = APIRouter()
 P = "/api/admin/marketing"
@@ -325,12 +325,20 @@ async def mk_tpl_test(r: Request):
     m = render.render(tpl, render.values(None, "", {}, s["from_name"]), 0)
     files = letter.attachments(m["files"])
     try:
-        await asyncio.to_thread(senders.smtp_send, s, to, m["subject"], m["html"], m["text"], "", *([files] if files else []))
+        mid = await asyncio.to_thread(senders.smtp_send, s, to, m["subject"], m["html"], m["text"], "", *([files] if files else []))
     except senders.SendError as e:
         if e.kind == "auth":
             senders.mark_error(s["id"], e)
+        elif e.kind == "spam":
+            senders.spam(s["id"], e.msg)
         raise BizError(400, e.msg) from e
     db.ex("UPDATE sender_accounts SET sent_today=sent_today+1, quota_day=?, last_used_at=? WHERE id=?", (senders.today(), db.now(), s["id"]))
+    name = (db.one("SELECT name FROM email_templates WHERE id=?", (to_int(d.get("tid"), 0),)) or {}).get("name", "")
+    con = db.one("SELECT id, email, name FROM contacts WHERE email=?", (to,)) or {"id": 0, "email": to}
+    try:  # thư đã đi rồi: ghi vào Hộp thư lỗi thì lần đọc mục Đã gửi sẽ bù
+        await asyncio.to_thread(mailbox.log_sent, s, con, {"id": 0, "tpl_name": name, "name": "Gửi thử"}, m, mid, files, db.now())
+    except Exception as e:
+        db.audit("system", "mailbox.log_sent", to, str(e)[:160])
     db.audit(a["username"], "marketing.test", to)
     return {"ok": True}
 

@@ -5,15 +5,16 @@
   const on = () => window.S && S.tab === 'admin' && S.adm === 'team' && !!$id('rmC'), need = () => !dead && (on() || want.voice || !!cast), up = () => ws && ws.readyState === 1, tx = o => { if (up()) ws.send(JSON.stringify(o)); };
 
   const TAB = Math.random().toString(36).slice(2, 12); let W = null, chat = false, stay = false; const shown = () => !!W && on() && !!W.offsetParent;
-  const RT = RoomRTC({ tab: TAB, send: o => tx(o), fresh: () => paint(), tell: i => tell(D && D.seats ? D.seats[i] : 0), tracks: () => [mic && mic.getAudioTracks()[0], cam && cam.st.getVideoTracks()[0], cast && cast.st.getVideoTracks()[0]] });
+  const RT = RoomRTC({ tab: TAB, send: o => tx(o), fresh: () => paint(), tell: i => tell(D && D.seats ? D.seats[i] : 0), tracks: () => [mic && mic.getAudioTracks()[0], cam && cam.st.getVideoTracks()[0], cast && cast.st.getVideoTracks()[0], cast && cast.st.getAudioTracks()[0]] });
+  const VC = RoomVC({ ready: () => { seen = ''; if (up()) sight(); }, push: o => { if (up()) ws.send(o); }, wait: () => ws ? ws.bufferedAmount : 1e9, ack: i => tx({ t: 'ack', i }), lost: i => tx({ t: 'key', i }), draw: (s, i, f, w, h) => put(s, i, w, h, g => g.drawImage(f, 0, 0, w, h)) });
   function link() {
     if (ws || !need()) return; clearTimeout(tm);
     ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${U}?tab=${TAB}`); ws.binaryType = 'arraybuffer';
     ws.onopen = () => { rx = Date.now(); if (lost) { lost = 0; if (want.voice) toast('Đã nối lại'); } line(); tx({ t: 'voice', on: want.voice, mic: want.mic }); seen = ''; RT.again(); if (cast) { cast.old = null; cast.fly = 0; cast.want = false; tx({ t: 'cast', on: true }); } if (cam) { cam.fly = 0; cam.want = false; tx({ t: 'cam', on: true }); } sight(); };
     ws.onmessage = e => {
       rx = Date.now(); tries = 0;
-      if (typeof e.data === 'string') { const m = JSON.parse(e.data); if (m.t === 'state') { D = m; admSet(m.people); me = m.seat || me; if (want.voice) RT.sync(D); paint(); } else if (m.t === 'sig') { if (want.voice) RT.got(m.from, m.tab, m.d); } else { const c = m.cam ? cam : cast; if (c && m.t === 'want') c.want = m.on; else if (c && m.t === 'fack') c.fly = Math.max(0, c.fly - 1); } return; }
-      const v = new DataView(e.data), k = v.getUint8(0); if (k === 1) hear(v); else if (k === 3) cur(v); else if (k === 2) { const s = scr(v.getUint16(1, true)); s.q = s.q.then(() => tiles(s, v, e.data)); }
+      if (typeof e.data === 'string') { const m = JSON.parse(e.data); if (m.t === 'state') { D = m; admSet(m.people); me = m.seat || me; if (want.voice) RT.sync(D); paint(); } else if (m.t === 'sig') { if (want.voice) RT.got(m.from, m.tab, m.d); } else { const c = m.cam ? cam : cast; if (c && m.t === 'want') { c.want = m.on; c.vid = m.on && m.vc && VC.enc ? c.vid || VC.make(!m.cam) : c.vid && c.vid.stop(); c.old = null; if (c.vid) c.vid.key(); } else if (c && m.t === 'key') { if (c.vid) { m.slow ? c.vid.slow() : c.vid.key(); } } else if (c && m.t === 'fack') c.fly = Math.max(0, c.fly - 1); } return; }
+      const v = new DataView(e.data), k = v.getUint8(0); if (k === 1) hear(v); else if (k === 3) cur(v); else if (k === 7) VC.show(scr(v.getUint16(1, true)), v.getUint16(1, true), v, e.data); else if (k === 2) { const s = scr(v.getUint16(1, true)); s.q = s.q.then(() => tiles(s, v, e.data)); }
     };
     ws.onclose = e => { ws = null; seen = ''; line(); if (e.code === 4001 || e.code === 4003) { dead = true; quit(); if (e.code === 4003) toast('Địa chỉ web chưa khớp, không mở được phòng họp', 1); const m = $id('tmMain'); if (m && $id('rmC')) m.innerHTML = ''; return; } if (!need()) return; if (want.voice && !lost) lost = Date.now(); const w8 = Math.min(5000, 300 * 2 ** tries++) + Math.random() * 300; due = Date.now() + w8; tm = setTimeout(link, w8); if (tries === 3 && !D) sync(); };
   }
@@ -35,11 +36,12 @@
 
   const src = () => D && D.src ? D.src : [], live = () => src().length > 0, list = () => src().filter(s => one === null || s.id === one), name = s => s.id ? `Màn hình của ${s.name}` : 'Màn hình máy chủ';
   const scr = i => { let s = SC.get(i); if (!s) { const c = document.createElement('canvas'); c.width = c.height = 0; s = { cv: c, w: 0, h: 0, q: Promise.resolve() }; SC.set(i, s); } return s; }, view = i => document.querySelector(`#rmS [data-s="${i}"]`), crew = () => D ? D.people.filter(p => p.voice || p.me) : [], cams = () => crew().filter(p => p.cam && !p.me).map(p => p.cam);
-  function sight() { const o = shown() && want.voice && !document.hidden, ids = o ? [...list().map(s => s.id), ...cams()].filter(i => i !== me && !RT.vid(i)) : [], k = ids.join(); RT.see(o); if (k !== seen) { seen = k; tx({ t: 'view', ids }); } if (!ids.includes(0)) grip(false); }
+  function sight() { const o = shown() && want.voice && !document.hidden, ids = o ? [...list().map(s => s.id), ...cams()].filter(i => i !== me && !RT.vid(i)) : [], k = ids.join(); RT.see(o); if (k !== seen) { seen = k; for (const [i, s] of SC) if (!ids.includes(i)) VC.shut(s); tx({ t: 'view', ids, vc: VC.dec }); } if (!ids.includes(0)) grip(false); }
+  const put = (s, id, w, h, f) => { if (s.w !== w || s.h !== h) { s.cv.width = s.w = w; s.cv.height = s.h = h; const b = view(id); if (b) b.style.setProperty('--ar', w / h); } f(s.cv.getContext('2d', { alpha: false })); const b = view(id); if (b) b.parentNode.classList.add('ok'); };
   async function tiles(s, v, buf) {
     const id = v.getUint16(1, true), w = v.getUint16(7, true), h = v.getUint16(9, true), n = v.getUint16(11, true); let p = 13; const L = [];
     for (let i = 0; i < n; i++) { const x = v.getUint16(p, true), y = v.getUint16(p + 2, true), z = v.getUint32(p + 4, true); L.push([x, y, new Blob([new Uint8Array(buf, p + 8, z)], { type: 'image/jpeg' })]); p += 8 + z; }
-    try { const B = await Promise.all(L.map(t => createImageBitmap(t[2]))); if (s.w !== w || s.h !== h) { s.cv.width = s.w = w; s.cv.height = s.h = h; const b = view(id); if (b) b.style.setProperty('--ar', w / h); } const g = s.cv.getContext('2d', { alpha: false }); B.forEach((b, i) => { g.drawImage(b, L[i][0], L[i][1]); b.close(); }); const b = view(id); if (b) b.parentNode.classList.add('ok'); } catch (e) { }
+    try { const B = await Promise.all(L.map(t => createImageBitmap(t[2]))); put(s, id, w, h, g => B.forEach((b, i) => { g.drawImage(b, L[i][0], L[i][1]); b.close(); })); } catch (e) { }
     tx({ t: 'ack', i: id });
   }
   const cur = v => { const c = $id('rmX'); if (c) { c.style.left = v.getUint16(1, true) / 655.35 + '%'; c.style.top = v.getUint16(3, true) / 655.35 + '%'; c.hidden = false; } };
@@ -67,28 +69,29 @@
     try { st = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 960 }, height: { ideal: 540 }, frameRate: { ideal: 30, max: 30 }, facingMode: 'user' } }); } catch (e) { ask = false; toast(e.name === 'NotFoundError' ? 'Không tìm thấy camera' : e.name === 'NotReadableError' ? 'Camera đang được ứng dụng khác dùng' : 'Trình duyệt đang chặn camera, bấm biểu tượng ổ khóa cạnh địa chỉ web để cho phép', 1); return; }
     ask = false; if (!want.voice) { st.getTracks().forEach(t => t.stop()); return; }
     const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.srcObject = st; v.className = 'me'; try { await v.play(); } catch (e) { }
-    cam = { st, v, want: false, fly: 0, busy: false, cv: document.createElement('canvas'), w: new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),80)']))) }; const c = cam; c.w.onmessage = () => face(c); st.getVideoTracks()[0].onended = () => camOff(); RT.feed(); tx({ t: 'cam', on: true }); keep(); paint();
+    cam = { st, v, want: false, fly: 0, busy: false, cv: document.createElement('canvas'), w: new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),33)']))) }; const c = cam; c.w.onmessage = () => face(c); st.getVideoTracks()[0].onended = () => camOff(); RT.feed(); tx({ t: 'cam', on: true }); keep(); paint();
   }
   async function face(c) {
     if (cam === c && c.v.paused) c.v.play().catch(() => { });
-    if (cam !== c || !c.want || c.fly > 2 || c.busy || !up() || ws.bufferedAmount > 65536 || !c.v.videoWidth) return; c.busy = true;
+    if (cam === c && c.want && c.vid && up()) { c.vid.put(c.v, c.v.videoWidth, c.v.videoHeight); return; }
+    if (cam !== c || !c.want || Date.now() - (c.at || 0) < 75 || c.fly > 2 || c.busy || !up() || ws.bufferedAmount > 65536 || !c.v.videoWidth) return; c.busy = true; c.at = Date.now();
     const k = Math.min(1, 480 / Math.max(c.v.videoWidth, c.v.videoHeight)), w = Math.max(16, Math.round(c.v.videoWidth * k)), h = Math.max(16, Math.round(c.v.videoHeight * k)); if (c.cv.width !== w || c.cv.height !== h) { c.cv.width = w; c.cv.height = h; }
     c.cv.getContext('2d', { alpha: false }).drawImage(c.v, 0, 0, w, h);
     c.cv.toBlob(async q => { try { const b = new Uint8Array(await q.arrayBuffer()), o = new Uint8Array(15 + b.length), d = new DataView(o.buffer); d.setUint8(0, 5); d.setUint16(1, w, true); d.setUint16(3, h, true); d.setUint16(5, 1, true); d.setUint32(11, b.length, true); o.set(b, 15); if (cam === c && up()) { c.fly++; ws.send(o); } } catch (e) { } c.busy = false; }, 'image/jpeg', .6);
   }
-  function camOff(mute) { const c = cam; if (!c) return; cam = null; RT.feed(); c.w.terminate(); c.st.getTracks().forEach(t => t.stop()); c.v.srcObject = null; if (!mute) { tx({ t: 'cam', on: false }); keep(); paint(); } }
+  function camOff(mute) { const c = cam; if (!c) return; cam = null; c.vid && c.vid.stop(); RT.feed(); c.w.terminate(); c.st.getTracks().forEach(t => t.stop()); c.v.srcObject = null; if (!mute) { tx({ t: 'cam', on: false }); keep(); paint(); } }
   window.roomCam = () => cam ? camOff() : camOn();
 
-  const TICK = 'setInterval(()=>postMessage(0),90)', can = () => !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
+  const TICK = 'setInterval(()=>postMessage(0),33)', can = () => !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
   async function docast() {
-    if (cast) return; let st; try { st = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: 30, max: 30 } }, audio: false }); } catch (e) { if (e.name !== 'NotAllowedError') toast('Trình duyệt không chia sẻ được màn hình', 1); return; }
+    if (cast) return; let st; try { st = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: 'monitor', frameRate: { ideal: 30, max: 30 } }, audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 2, ...(navigator.mediaDevices.getSupportedConstraints().restrictOwnAudio ? { restrictOwnAudio: true } : {}) }, systemAudio: 'include', windowAudio: 'system', surfaceSwitching: 'include', selfBrowserSurface: 'exclude' }); } catch (e) { if (e.name !== 'NotAllowedError') toast('Trình duyệt không chia sẻ được màn hình', 1); return; }
     const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.srcObject = st; try { await v.play(); } catch (e) { }
-    cast = { st, v, want: false, fly: 0, old: null, cv: document.createElement('canvas'), w: new Worker(URL.createObjectURL(new Blob([TICK]))), busy: false }; const c = cast, tr = st.getVideoTracks()[0]; try { tr.contentHint = 'detail'; } catch (e) { }
+    cast = { st, v, want: false, fly: 0, old: null, cv: document.createElement('canvas'), w: new Worker(URL.createObjectURL(new Blob([TICK]))), busy: false }; const c = cast, tr = st.getVideoTracks()[0]; const snd = st.getAudioTracks()[0]; try { tr.contentHint = snd ? 'motion' : 'detail'; if (snd) snd.contentHint = 'music'; } catch (e) { }
     if (window.MediaStreamTrackProcessor) { const rd = new MediaStreamTrackProcessor({ track: tr }).readable.getReader(); (async () => { for (; ;) { const { done, value } = await rd.read(); if (done || cast !== c) { value && value.close(); break; } c.f && c.f.close(); c.f = value; } })().catch(() => { }); }
-    tr.onended = () => uncast(); c.w.onmessage = () => shoot(c); if (!want.voice) await listen(true); if (cast !== c) return; link(); RT.feed(); tx({ t: 'cast', on: true }); keep(); paint();
+    tr.onended = () => uncast(); c.w.onmessage = () => shoot(c); if (!want.voice) await listen(true); if (cast !== c) return; if (snd) { loud(snd); toast('Đang chia sẻ kèm âm thanh'); } link(); RT.feed(); tx({ t: 'cast', on: true }); keep(); paint();
   }
   async function shoot(c) {
-    if (cast !== c || !c.want || c.fly > 1 || c.busy || !up()) return; const im = c.f || c.v, W = c.f ? c.f.displayWidth : c.v.videoWidth, H = c.f ? c.f.displayHeight : c.v.videoHeight; if (!W) return; c.busy = true;
+    if (cast !== c || !c.want || c.busy || !up() || !c.vid && (c.fly > 1 || Date.now() - (c.at || 0) < 90)) return; const im = c.f || c.v, W = c.f ? c.f.displayWidth : c.v.videoWidth, H = c.f ? c.f.displayHeight : c.v.videoHeight; if (!W) return; if (c.vid) { c.vid.put(im, W, H); return; } c.busy = true; c.at = Date.now();
     try {
       const k = Math.min(1, 1440 / W, 1440 / H), w = Math.round(W * k), h = Math.round(H * k), T = 160; if (c.cv.width !== w || c.cv.height !== h) { c.cv.width = w; c.cv.height = h; c.old = null; }
       const g = c.cv.getContext('2d', { willReadFrequently: true, alpha: false }); g.drawImage(im, 0, 0, w, h); const now = new Uint32Array(g.getImageData(0, 0, w, h).data.buffer), old = c.old, L = [];
@@ -100,7 +103,7 @@
       }
     } catch (e) { } c.busy = false;
   }
-  function uncast(mute) { const c = cast; if (!c) return; cast = null; RT.feed(); c.w.terminate(); c.st.getTracks().forEach(t => t.stop()); c.v.srcObject = null; c.f && c.f.close(); if (!mute) { tx({ t: 'cast', on: false }); keep(); paint(); drop(); } }
+  function uncast(mute) { const c = cast; if (!c) return; cast = null; c.vid && c.vid.stop(); loud(null); RT.feed(); c.w.terminate(); c.st.getTracks().forEach(t => t.stop()); c.v.srcObject = null; c.f && c.f.close(); if (!mute) { tx({ t: 'cast', on: false }); keep(); paint(); drop(); } }
 
   const inp = o => tx({ t: 'in', ...o }), at = e => { const r = scr(0).cv.getBoundingClientRect(), f = v => Math.max(0, Math.min(1, v)); return { x: +f((e.clientX - r.left) / r.width).toFixed(5), y: +f((e.clientY - r.top) / r.height).toFixed(5) }; };
   function grip(o) { if (ctl === o) return; ctl = o; if (!o) inp({ k: 'up' }); const s = $id('rmS'); if (s) { s.classList.toggle('ctl', o); bar(); } if (o) { const b = view(0); b && b.focus({ preventScroll: true }); } }
@@ -122,7 +125,7 @@
   let ac = null, mic = null, node = null, next = {};
   const ULAW = new Float32Array(256).map((_, i) => { const u = ~i & 255, s = (((u & 15) << 3) + 132 << (u >> 4 & 7)) - 132; return (u & 128 ? -s : s) / 32768; });
   function hear(v) {
-    const id = v.getUint16(1, true); if (!ac || !want.voice || RT.near(id)) return; const n = v.byteLength - 3, b = ac.createBuffer(1, n, 16000), c = b.getChannelData(0); for (let i = 0; i < n; i++) c[i] = ULAW[v.getUint8(i + 3)];
+    const id = v.getUint16(1, true); if (!ac || !want.voice || RT.near(id > 30000 ? id - 30000 : id)) return; const n = v.byteLength - 3, b = ac.createBuffer(1, n, 16000), c = b.getChannelData(0); for (let i = 0; i < n; i++) c[i] = ULAW[v.getUint8(i + 3)];
     const t = ac.currentTime; let w = next[id] || 0; if (w < t + 0.02) w = t + 0.06; else if (w > t + 0.35) return; const s = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start(w); next[id] = w + n / 16000; tell(D && D.seats ? D.seats[id] : 0);
   }
   const crowd = () => D ? D.people.filter(p => p.voice) : [], say2 = u => { if (who === u) return; who = u; line(); };
@@ -138,6 +141,11 @@
     tx({ t: 'voice', on: want.voice, mic: want.mic }); keep(); paint(); rail(); if (!o) drop();
   }
   const hush = () => { if (node) { node.port.onmessage = null; node.disconnect(); node = null; } if (mic) { mic.getTracks().forEach(t => t.stop()); mic = null; RT.feed(); } };
+  let sys = null; const mod = () => ac.audioWorklet.addModule('/static/js/core/miclet.js?v=1');
+  async function loud(t) {
+    if (sys) { sys.port.onmessage = null; sys.disconnect(); sys = null; } if (!t || !ac) return;
+    try { await mod(); if (!cast || t.readyState !== 'live') return; const n = sys = new AudioWorkletNode(ac, 'mic', { numberOfOutputs: 0 }); ac.createMediaStreamSource(new MediaStream([t])).connect(n); n.port.onmessage = e => { if (up() && cast && ws.bufferedAmount < 65536) { e.data[0] = 6; ws.send(e.data); } }; } catch (e) { sys = null; }
+  }
   async function speak(o) {
     if (!o) { hush(); want.mic = false; tx({ t: 'voice', on: want.voice, mic: false }); keep(); paint(); rail(); return; }
     if (!window.isSecureContext || !navigator.mediaDevices) { toast('Mở web bằng địa chỉ https mới dùng được mic', 1); return; }
@@ -145,7 +153,7 @@
     try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } }); } catch (e) { toast(e.name === 'NotFoundError' ? 'Không tìm thấy mic' : 'Trình duyệt đang chặn mic, bấm biểu tượng ổ khóa cạnh địa chỉ web để cho phép', 1); ask = false; return; }
     ask = false; if (r0 !== run) { hush(); return; }
     if (!want.voice) await listen(true);
-    try { await ac.audioWorklet.addModule('/static/js/core/miclet.js?v=1'); if (!mic) return; const src = ac.createMediaStreamSource(mic); node = new AudioWorkletNode(ac, 'mic', { numberOfOutputs: 0 }); src.connect(node); } catch (e) { hush(); toast('Chưa bật được mic, bấm lại lần nữa', 1); return; }
+    try { await mod(); if (!mic) return; const src = ac.createMediaStreamSource(mic); node = new AudioWorkletNode(ac, 'mic', { numberOfOutputs: 0 }); src.connect(node); } catch (e) { hush(); toast('Chưa bật được mic, bấm lại lần nữa', 1); return; }
     node.port.onmessage = e => { if (up() && want.mic && ws.bufferedAmount < 32768) { ws.send(e.data); if (window.ME) tell(ME.id); } };
     mic.getAudioTracks()[0].onended = () => speak(false); want.mic = true; RT.feed(); tx({ t: 'voice', on: true, mic: true }); keep(); paint(); rail();
   }

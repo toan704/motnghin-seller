@@ -69,8 +69,9 @@ try:
     with sync_playwright() as p:
         br = p.chromium.launch(args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required", "--auto-select-desktop-capture-source=Entire screen", "--auto-accept-this-tab-capture"])
 
-        def user(n, pw, w=1440, h=860):
+        def user(n, pw, w=1440, h=860, link=True):
             c = br.new_context(viewport={"width": w, "height": h}, permissions=["microphone", "camera"], has_touch=w < 1000)
+            c.add_init_script("window.__p=[];if(window.RTCPeerConnection)window.RTCPeerConnection=class extends RTCPeerConnection{constructor(...a){super(...a);__p.push(this)}}" if link else "delete window.RTCPeerConnection")
             c.request.post(B + "/api/auth/login", data={"username": n, "password": pw})
             g = c.new_page()
             g.on("pageerror", lambda e: ck(False, f"{n} {w} lỗi mã", str(e)[:160]))
@@ -201,12 +202,13 @@ try:
         f.wait_for_timeout(500)
         ck(f.evaluate("!document.querySelector('.rm-c')&&!document.querySelector('.rm-s.ctl')"), "rút quyền là mất ngay")
         # người phụ chia sẻ màn hình của mình: giả một luồng hình vì trình duyệt thử không có màn hình thật
-        f.evaluate("""()=>{const c=document.createElement('canvas');c.width=1280;c.height=720;const g=c.getContext('2d');let n=0;setInterval(()=>{g.fillStyle='#57a773';g.fillRect(0,0,1280,720);g.fillStyle='#fff';g.font='80px Arial';g.fillText('Man hinh phu '+(n++),200,300)},300);navigator.mediaDevices.getDisplayMedia=async()=>c.captureStream(8);window._g=c}""")
+        f.evaluate("""()=>{const c=document.createElement('canvas');c.width=1280;c.height=720;const g=c.getContext('2d');let n=0;setInterval(()=>{g.fillStyle='#57a773';g.fillRect(0,0,1280,720);g.fillStyle='#fff';g.font='80px Arial';g.fillText('Man hinh phu '+(n++),200,300)},300);navigator.mediaDevices.getDisplayMedia=async()=>{const s=c.captureStream(8),x=new AudioContext(),o=x.createOscillator(),d=x.createMediaStreamDestination();o.connect(d);o.start();s.addTrack(d.stream.getAudioTracks()[0]);return s};window._g=c}""")
         f.evaluate("roomCast({})")
         a.wait_for_timeout(2500)
         ck(a.evaluate("document.querySelectorAll('.rm-q.ok').length") == 2, "xem hai màn hình cùng lúc", a.evaluate("document.getElementById('rmG').innerHTML.length"))
         px = "(()=>{const c=document.createElement('canvas'),v=[...document.querySelectorAll('#rmG [data-s]')].find(e=>e.dataset.s!=='0').querySelector('canvas,video');c.width=v.videoWidth||v.width;c.height=v.videoHeight||v.height;c.getContext('2d').drawImage(v,0,0);return [...c.getContext('2d').getImageData(20,20,1,1).data].slice(0,3)})()"
         ck(abs(a.evaluate(px)[1] - 167) < 12, "đúng hình của người phụ", a.evaluate(px))
+        ck(a.evaluate("(async()=>{for(const p of __p)for(const s of (await p.getStats()).values())if(s.type==='inbound-rtp'&&s.kind==='audio'&&s.mid==='3'&&s.audioLevel>.05)return true;return false})()"), "nghe được âm thanh hệ thống của người trình chiếu")
         snap(a, "4-hai-man-hinh")
         a.click(".rm-z >> nth=1")
         a.wait_for_timeout(700)
@@ -222,6 +224,17 @@ try:
         a.evaluate("roomVoice(false)")
         f.evaluate("roomVoice(false)")
         a.wait_for_timeout(600)
+        z = [user("admin", "admin123", link=False), user("phu1", "matkhau-phu-1", link=False)]  # mạng chặn nối thẳng
+        for g in z:
+            g.evaluate("roomOpen()")
+            g.wait_for_timeout(1200)
+        z[0].evaluate("roomCam()")
+        z[1].wait_for_timeout(2500)
+        n = z[1].evaluate("(()=>{const c=document.querySelector('.rm-u canvas'),g=c&&c.getContext('2d');if(!g)return 0;let n=0;const f=g.drawImage.bind(g);g.drawImage=(...a)=>{n++;f(...a)};return new Promise(r=>setTimeout(()=>r(n),3000))})()")
+        ck(n >= 36, "mạng chặn nối thẳng vẫn mượt qua máy chủ, từ 12 hình mỗi giây", n)
+        print("qua máy chủ", round(n / 3, 1), "hình mỗi giây")
+        for g in z:
+            g.context.close()
         for w, h in ((1440, 860), (820, 1100), (390, 800), (320, 640)):
             g = user("admin", "admin123", w, h)
             for k in ("chat", "cal", "money"):

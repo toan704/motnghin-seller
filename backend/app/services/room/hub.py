@@ -31,6 +31,7 @@ _st: Dict[str, Any] = {"on": False, "allow": set(), "err": "", "asking": False, 
 _meet: Dict[str, Any] = {"id": 0, "at": 0, "uid": 0, "who": [], "task": None}  # cuộc họp đang diễn ra, id là thẻ trong khung trao đổi
 _peek: Dict[int, Dict[int, float]] = {}  # ai đang xem trước nguồn nào, tính đến lúc nào
 PEEK = 6.0
+LAG = 12  # người xem chậm quá chừng này khung (0,4 giây) thì bỏ khung, chờ khung gốc mới, không để trễ dồn lại
 GRACE = 40  # tải lại trang hay rớt mạng: chờ chừng này giây rồi mới coi là họp xong
 _no = [0]
 _tasks: Set[Any] = set()
@@ -46,7 +47,9 @@ class Seat:
         self.tab = ""
         self.view: Dict[int, List[int]] = {}  # nguồn đang xem: [hình đã gửi tới, số gói đã gửi, số gói đã nhận]
         self.near: Set[int] = set()  # ghế đã nối thẳng với người này, khỏi chuyển tiếng qua máy chủ (D-290)
-        self.asked: Set[int] = set()  # nguồn của mình đang có người xem, đã báo cho trình duyệt
+        self.vc = False  # trình duyệt giải mã được video nén
+        self.hold: Set[int] = set()  # nguồn đang chờ khung hình gốc: mới xem hoặc mạng không theo kịp
+        self.asked: Dict[int, bool] = {}  # nguồn của mình đang có người xem, đã báo cho trình duyệt: gửi video nén hay ảnh
         self.st: Optional[str] = None
         self.cur: Optional[bytes] = None
         self.fr: Deque[bytes] = deque()
@@ -340,11 +343,46 @@ def _wanted() -> None:
     """Báo người chia sẻ có ai đang xem không, không ai xem thì trình duyệt của họ thôi gửi."""
     for i in FEEDS:
         s = PEOPLE.get(i % CAM)
-        on = any(i in o.view for o in PEOPLE.values()) or bool(_looking(i))
-        if s and on != (i in s.asked):
-            (s.asked.add if on else s.asked.discard)(i)
-            s.put("fr", json.dumps({"t": "want", "on": on, "cam": i > CAM}))
+        see = [o for o in PEOPLE.values() if i in o.view]
+        on, vc = bool(see) or bool(_looking(i)), bool(see) and all(o.vc for o in see) and not _looking(i)
+        if s and (on != (i in s.asked) or (on and s.asked[i] != vc)):
+            if on:
+                s.asked[i] = vc
+            else:
+                s.asked.pop(i, None)
+            s.put("fr", json.dumps({"t": "want", "on": on, "vc": vc, "cam": i > CAM}))
 
+
+def _key(i: int, slow: bool = False) -> None:
+    """Xin người gửi một khung hình gốc, hoặc báo giảm tốc độ vì có người xem không theo kịp."""
+    s = PEOPLE.get(i % CAM)
+    if s and i in s.asked:
+        s.put("fr", json.dumps({"t": "key", "slow": slow, "cam": i > CAM}))
+
+
+def video(s: Seat, b: bytes) -> None:
+    """Một khung video nén: chuyển thẳng cho người đang xem, không giữ lại. Gói: loại 7, 1 là camera, 1 là khung gốc, cỡ hình, dữ liệu."""
+    i, key = s.id + (CAM if b[1:2] == b"\x01" else 0), b[2:3] == b"\x01"
+    f = FEEDS.get(i)
+    if s.gone or not f or not 8 < len(b) < 2_000_000:
+        return
+    f.tile = {}
+    out = struct.pack("<BHB", 7, i, key) + b[3:]
+    for o in PEOPLE.values():
+        v = o.view.get(i)
+        if not v or not o.vc:
+            continue
+        lag = v[1] - v[2]
+        if i in o.hold:
+            if not key or lag >= LAG // 2:
+                continue
+            o.hold.discard(i)
+        elif lag >= LAG:
+            o.hold.add(i)
+            _key(i, True)
+            continue
+        v[1] += 1
+        o.put("fr", out)
 
 def _looking(i: Optional[int] = None) -> Set[int]:
     t = time.monotonic()
@@ -383,7 +421,7 @@ async def peek(u: Dict[str, Any], i: int) -> bytes:
 
 
 def _drop(s: Seat, i: int) -> bool:
-    s.asked.discard(i)
+    s.asked.pop(i, None)
     return bool(FEEDS.pop(i, None))
 
 
@@ -452,6 +490,13 @@ def got(s: Seat, d: Dict[str, Any]) -> bool:
         if v:
             v[2] = min(v[1], v[2] + 1)
             _pump(s, i)
+            if i in s.hold and v[1] - v[2] == LAG // 3:
+                _key(i)
+    elif t == "key":
+        i = d.get("i")
+        if isinstance(i, int) and i in s.view:
+            s.hold.add(i)
+            _key(i)
     elif t == "in":
         if _st["on"] and 0 in s.view and _may({"id": s.uid, "username": s.user}):
             _act(s, d)
@@ -467,12 +512,16 @@ def got(s: Seat, d: Dict[str, Any]) -> bool:
         return True
     elif t == "view":
         ids = [i for i in (d.get("ids") or [])[:24] if isinstance(i, int) and (i < CAM or s.voice)]  # camera chỉ người đang họp mới xem được
+        s.vc = bool(d.get("vc"))
+        s.hold = set(ids)
         s.view = {i: [0, 0, 0] for i in ids}  # xem lại từ đầu thì gửi đủ hình, tránh sót ô
         if 0 not in s.view:
             _release(s)
         for i in ids:
             _pump(s, i)
         _wanted()
+        for i in ids:
+            _key(i)
     elif t == "cast":
         if d.get("on") and s.voice and s.id not in FEEDS:
             _drop(s, s.id)
@@ -494,9 +543,10 @@ def got(s: Seat, d: Dict[str, Any]) -> bool:
 
 def speak(s: Seat, b: bytes) -> None:
     """Chuyển tiếng nói cho mọi người khác đang nghe."""
-    if s.gone or not (s.voice and s.mic) or len(b) != VOICE + 1 or b[0] != 1:
+    sys = b[0] == 6  # tiếng hệ thống của màn hình đang chia sẻ, đi như một giọng riêng
+    if s.gone or not s.voice or len(b) != VOICE + 1 or not (s.id in FEEDS if sys else b[0] == 1 and s.mic):
         return
-    out = struct.pack("<BH", 1, s.id) + b[1:]
+    out = struct.pack("<BH", 1, s.id + (CAM if sys else 0)) + b[1:]
     for o in PEOPLE.values():
         if o.voice and o.uid != s.uid and s.id not in o.near:
             o.put("vo", out)
@@ -531,7 +581,7 @@ async def join(ws: Any, u: Dict[str, Any], sid: Optional[str], tab: str = "") ->
             if m["type"] == "websocket.disconnect":
                 break
             if m.get("bytes"):
-                (frame if m["bytes"][0] in (4, 5) else speak)(s, m["bytes"])
+                (video if m["bytes"][0] == 7 else frame if m["bytes"][0] in (4, 5) else speak)(s, m["bytes"])
             elif m.get("text"):
                 with contextlib.suppress(ValueError, TypeError, OSError):
                     d = json.loads(m["text"][:40000])  # lời mời nối thẳng dài khoảng 12.000 chữ

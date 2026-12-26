@@ -236,6 +236,12 @@ ADDED = [
     ("marketing_settings", "daily_max", "INTEGER NOT NULL DEFAULT 100"),
     ("marketing_settings", "max_gmails", "INTEGER NOT NULL DEFAULT 0"),
     ("marketing_settings", "box_sent", "INTEGER NOT NULL DEFAULT 0"),
+    ("sender_accounts", "spam_at", "INTEGER NOT NULL DEFAULT 0"),  # lúc thấy thư của Gmail này rơi vào Spam, 0 là không
+    ("sender_accounts", "spam_why", "TEXT NOT NULL DEFAULT ''"),
+    ("sender_accounts", "spam_ok", "INTEGER NOT NULL DEFAULT 0"),  # lúc cho dùng lại: thư cũ hơn mốc này không tính nữa
+    ("sender_accounts", "good_at", "INTEGER NOT NULL DEFAULT 0"),  # lần gần nhất thấy thư vào đúng hộp chính
+    ("box_sync", "spam_uid", "INTEGER NOT NULL DEFAULT 0"),
+    ("box_sync", "spam_v", "TEXT NOT NULL DEFAULT ''"),
 ]
 
 # Mẫu có sẵn, sửa trong tab Mẫu thư: (tên, tiêu đề thư, các ô của phiếu báo giá)

@@ -99,6 +99,9 @@ def view(r: Dict[str, Any]) -> Dict[str, Any]:
         "bench": bool(r.get("bench")),
         "rest_until": r["rest_until"] if r["rest_until"] > db.now() else 0,
         "last_error": r["last_error"],
+        "spam_at": r["spam_at"],
+        "spam_why": r["spam_why"],
+        "good_at": r["good_at"],
         "last_used_at": r["last_used_at"],
     }
 
@@ -284,7 +287,27 @@ def set_status(sid: int, status: str) -> Dict[str, Any]:
     if get(sid)["status"] == "stored":
         raise BizError(400, "Gmail này chưa nối nên chưa gửi được")
     db.ex("UPDATE sender_accounts SET status=?, fail_streak=0, last_error=CASE WHEN ?='active' THEN '' ELSE last_error END WHERE id=?", (status, status, sid))
+    if status == "active":  # quản trị đã xem và cho dùng lại: chỉ tính thư từ lúc này
+        db.ex("UPDATE sender_accounts SET spam_at=0, spam_why='', spam_ok=? WHERE id=? AND spam_at>0", (db.now(), sid))
     return view(get(sid))
+
+
+def spam(sid: int, why: str) -> None:
+    """Thư của Gmail này đang vào Spam: ngừng dùng ngay, đợt nào đang gửi bằng nó cũng tạm dừng để người xem lại nội dung, không đẩy sang Gmail khác."""
+    r = get(sid)
+    if r["spam_at"]:
+        return
+    from app.services.marketing import mailbox, queue
+
+    em = email(r)
+    db.ex("UPDATE sender_accounts SET spam_at=?, spam_why=?, status=CASE WHEN status='active' THEN 'paused' ELSE status END WHERE id=?", (db.now(), why[:200], sid))
+    runs = db.q("SELECT id, name FROM campaigns WHERE status='running' AND (id=? OR id IN (SELECT campaign_id FROM campaign_logs WHERE sender_account_id=? AND sent_at>?))", (r["run_id"], sid, db.now() - 86400))
+    for c in runs:
+        queue.pause(c["id"], "system")
+        db.ex("UPDATE campaigns SET note=? WHERE id=?", (f"{em} đang vào Spam. Xem lại nội dung thư rồi hãy gửi tiếp", c["id"]))
+    db.ex("UPDATE sender_accounts SET run_id=0 WHERE id=?", (sid,))
+    db.audit("system", "marketing.spam", em, why[:160])
+    mailbox.live("spam", email=em, runs=len(runs))
 
 
 def remove(sid: int) -> None:
@@ -304,6 +327,8 @@ def classify(e: Exception) -> SendError:
         return SendError("auth", "Sai mật khẩu ứng dụng")
     if any(k in low for k in ("daily user sending", "sending limit", "5.4.5", "quota exceeded", "rate limit", "too many messages")):
         return SendError("quota", "Hết hạn mức gửi trong ngày")
+    if re.search(r"5\.7\.\d+.*(unsolicited|spam|suspicious|likely)|(unsolicited|spam|suspicious).*5\.7\.|message (was )?blocked", low, re.S):
+        return SendError("spam", "Google chặn vì nghi là thư rác")
     code = getattr(e, "smtp_code", None)
     if isinstance(e, smtplib.SMTPRecipientsRefused):
         vals = [v[0] for v in e.recipients.values()] or [0]

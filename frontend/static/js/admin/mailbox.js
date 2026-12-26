@@ -17,9 +17,9 @@
 
   let io = null; const box = () => $id('mbL').parentElement;
   function shell(h) {
-    h.innerHTML = `<div class="mb" id="mbA"><nav class="mb-n" aria-label="Mục thư"><div id="mbN"></div><p id="mbU" class="muted"></p></nav><section class="mb-m"><div id="mbW"></div><div class="mb-b" id="mbB"></div><div class="mb-l"><div id="mbL"></div><i class="mk-e" id="mbE"></i></div><div class="mb-t" id="mbT" hidden></div><div class="mb-r" id="mbR" hidden></div></section></div>`;
+h.innerHTML = `<div class="mb" id="mbA"><nav class="mb-n" aria-label="Mục thư"><div id="mbN"></div><p id="mbU" class="muted"></p></nav><section class="mb-k" aria-label="Danh sách thư"><div class="mb-q">${ic('search', 16)}<input class="inp no-ico" id="mbQ" type="text" placeholder="Tìm tên, email, nội dung" aria-label="Tìm trong thư" autocomplete="off" value="${esc(V.q)}"><button type="button" class="sp-ib" id="mbQx" data-k="noq" aria-label="Xóa tìm kiếm" hidden>${ic('x', 15)}</button></div><div class="mb-b" id="mbB"></div><div id="mbW"></div><div class="mb-l"><div id="mbL"></div><i class="mk-e" id="mbE"></i></div></section><section class="mb-m" aria-label="Nội dung thư"><div class="mb-b" id="mbH" hidden></div><div class="mb-t" id="mbT" hidden></div><div class="mb-r" id="mbR" hidden></div><div class="mb-z" id="mbZ">${ic('mail', 30)}<span>Chọn một thư để đọc</span></div></section></div>`;
     io && io.disconnect(); io = new IntersectionObserver(x => { if (x[0].isIntersecting) more(); }, { rootMargin: '500px' }); io.observe($id('mbE'));
-    const m = h.querySelector('.mb-m'); m.addEventListener('dragover', e => { if (V.sel && e.dataTransfer.types.includes('Files')) e.preventDefault(); }); m.addEventListener('drop', e => { if (V.sel && e.dataTransfer.files.length) { e.preventDefault(); edit(true); if (rt && !e.target.closest('.rt')) rt.attach(e.dataTransfer.files); } });
+    const m = h.querySelector('.mb-m'), l = $id('mbL'); let pt = 0; l.addEventListener('pointerover', e => { const r = e.target.closest('.mb-i'); clearTimeout(pt); if (r && e.pointerType === 'mouse') pt = setTimeout(() => ahead(+r.dataset.t), 90); }); m.addEventListener('dragover', e => { if (V.sel && e.dataTransfer.types.includes('Files')) e.preventDefault(); }); m.addEventListener('drop', e => { if (V.sel && e.dataTransfer.files.length) { e.preventDefault(); edit(true); if (rt && !e.target.closest('.rt')) rt.attach(e.dataTransfer.files); } });
   }
   const accs = () => (V.s ? V.s.accounts : []), mail = i => (accs().find(a => a.id === i) || {}).email || '';
   const FL = () => [['run', 'Đợt gửi', 'send', 'Mọi đợt gửi', V.s.runs.map(x => [x.id, x.name, num(x.n)])], ['lot', 'Lô email', 'tag', 'Mọi lô', V.s.lots.map(x => [x.id, x.name, num(x.n)])], ['acc', 'Gmail nhận', 'mail', 'Mọi Gmail', accs().map(a => [a.id, a.email])]];
@@ -28,7 +28,7 @@
   function side() {
     if (!V.s) return;
     kit.put($id('mbN'), FD.map(([k, t, i]) => `<button type="button" class="${k === V.f && !V.q ? 'on' : ''}" data-f="${k}" ${k === V.f && !V.q ? 'aria-current="true"' : ''}>${ic(i, 17)}<span>${t}</span>${cnt(k) ? `<b class="tnum">${num(cnt(k))}</b>` : ''}</button>`).join(''));
-    kit.put($id('mbU'), V.s.at ? `Cập nhật lúc ${when(V.s.at)}` : '');
+    kit.put($id('mbU'), V.s.at && Date.now() / 1000 - V.s.at > 300 ? `Đọc thư lúc ${when(V.s.at)}` : '');
     const bad = accs().filter(a => a.error && a.can);
     kit.put($id('mbW'), bad.length ? `<div class="zl-warn">${ic('circle-alert', 15)}<span>${bad.length === 1 ? `<span data-noi18n>${esc(bad[0].email)}</span>: <span>${esc(bad[0].error)}</span>` : `<span>${num(bad.length)} Gmail chưa đọc được thư</span>`}</span><button type="button" class="cp-link" data-k="gm">Xem Gmail</button></div>` : '');
     tell(V.s.counts.unread);
@@ -36,29 +36,28 @@
   const tell = n => { if (n !== V.n) { V.n = n; if (window.renderRail) renderRail(); } MK.mails(n); };
   window.mailNav = () => V.n || 0;
 
-  const row = r => {
-    const w = V.f === 'sent' && !V.q, u = r.unread > 0, ck = V.all || V.ck.has(r.id);
-    return `<div class="mb-i ${u ? 'un' : ''} ${ck ? 'on' : ''}" data-t="${r.id}"><label class="cp-hit" data-tap-ok><input type="checkbox" class="cb" data-c="${r.id}" aria-label="Chọn thư" ${ck ? 'checked' : ''}></label><button type="button" class="mb-o"><span class="mb-av">${gav(r.pic || '', 30, r.peer)}</span><span class="mb-w">${w ? '<span class="muted">Đến </span>' : ''}<span data-noi18n>${esc(r.name || r.peer)}</span>${r.n > 1 ? `<i class="tnum">${r.n}</i>` : ''}</span><span class="mb-x"><span class="mb-j" data-noi18n>${esc(r.subject)}</span><span class="mb-p">${r.last_self && !w && !dr[r.id] ? '<span>Bạn:</span> ' : ''}${dr[r.id] ? '<em>Bản nháp</em> ' : ''}<span data-noi18n>${esc(dr[r.id] ? nude(dr[r.id]) : r.last_text)}</span></span></span>${r.files ? ic('paperclip', 15) : ''}<time class="tnum">${when(r.last_at)}</time></button><span class="mb-a">${acts(r)}</span></div>`;
-  };
+  const day = t => { const d = Math.round((new Date(now()).setHours(0, 0, 0, 0) - new Date(D(t)).setHours(0, 0, 0, 0)) / 864e5); return d < 1 ? 'Hôm nay' : d < 2 ? 'Hôm qua' : d < 7 ? '7 ngày qua' : 'Cũ hơn'; };
+  const row = r => { const df = dr[r.id], me = r.last_self; return `<div class="mb-i ${r.unread > 0 ? 'un' : ''}" data-t="${r.id}"><label class="cp-hit" data-tap-ok><input type="checkbox" class="cb" data-c="${r.id}" aria-label="Chọn thư"></label><button type="button" class="mb-o"><span class="mb-av">${gav(r.pic || '', 34, r.peer)}</span><span class="mb-w"><span data-noi18n>${esc(r.name || r.peer)}</span>${r.n > 1 ? `<i class="tnum">${r.n}</i>` : ''}</span><time class="tnum">${when(r.last_at)}</time><span class="mb-x">${df ? `<em>Bản nháp</em><span data-noi18n>${esc(nude(df))}</span>` : me ? `${ic('send', 13)}<span data-noi18n>${esc(r.subject)}</span>` : `<span data-noi18n>${esc(r.last_text || r.subject)}</span>`}</span>${r.files ? ic('paperclip', 14) : ''}</button><span class="mb-a">${acts(r)}</span></div>`; };
   const acts = r => (r && r.unread ? ib('read', 'mail-open', 'Đánh dấu đã đọc') : ib('unread', 'mail', 'Đánh dấu chưa đọc')) + ib('delete', 'trash-2', 'Xóa', 'bad');
   function bar() {
     const b = $id('mbB'), c = V.all ? V.total : V.ck.size, r = V.d && V.d.thread;
-    if (V.sel) { const i = V.rows.findIndex(x => x.id === V.sel), p = i < 0 ? V.pos - 1 : i - 1, n = i < 0 ? V.pos : i + 1; kit.put(b, `${ib('back', 'arrow-left', 'Quay lại')}<i></i>${acts({ ...(r || {}), unread: 0 })}<span class="cp-fill"></span>${i < 0 ? '' : `<span class="muted tnum">${num(i + 1)} trên ${num(V.total)}</span>`}<button type="button" class="sp-ib" data-go="${p}" aria-label="Thư mới hơn" ${V.rows[p] ? '' : 'disabled'}>${ic('chevron-left', 17)}</button><button type="button" class="sp-ib" data-go="${n}" aria-label="Thư cũ hơn" ${V.rows[n] ? '' : 'disabled'}>${ic('chevron-right', 17)}</button>`); if (n > V.rows.length - 5) more(); return; }
-    const un = V.all || V.rows.some(x => V.ck.has(x.id) && x.unread), every = !V.all && V.total > V.rows.length && c && c === V.rows.length;
-    kit.put(b, `<label class="cp-hit" data-tap-ok><input type="checkbox" class="cb" id="mbCk" aria-label="Chọn tất cả"></label>${c ? `<span class="tnum mb-c">Đã chọn ${num(c)}</span>${every ? `<button type="button" class="cp-link" data-k="every">Chọn cả ${num(V.total)}</button>` : ''}<i></i>${acts({ unread: un })}` : `<span class="mb-fc">${CP.combo(cmb('f'), V.f)}</span>${FL().map(x => x[4].length > (x[0] === 'acc' ? 1 : 0) ? `<span class="mb-fl">${CP.combo(cmb(x[0]), V[x[0]])}</span>` : '').join('')}${V.run || V.lot || V.acc ? '<button type="button" class="cp-link" data-k="clr">Bỏ lọc</button>' : ''}<span class="cp-fill"></span><span class="muted tnum mb-c">${num(V.total)} thư</span>`}`); $id('mbCk').checked = c > 0 && c >= V.rows.length;
+    const H = $id('mbH'); if (H) H.hidden = !V.sel; if (V.sel) { const i = V.rows.findIndex(x => x.id === V.sel), p = i < 0 ? V.pos - 1 : i - 1, n = i < 0 ? V.pos : i + 1; kit.put(H, `${ib('back', 'arrow-left', 'Quay lại')}<i></i>${acts({ ...(r || {}), unread: 0 })}<span class="cp-fill"></span>${i < 0 ? '' : `<span class="muted tnum">${num(i + 1)} trên ${num(V.total)}</span>`}<button type="button" class="sp-ib" data-go="${p}" aria-label="Thư mới hơn" ${V.rows[p] ? '' : 'disabled'}>${ic('chevron-left', 17)}</button><button type="button" class="sp-ib" data-go="${n}" aria-label="Thư cũ hơn" ${V.rows[n] ? '' : 'disabled'}>${ic('chevron-right', 17)}</button>`); if (n > V.rows.length - 5) more(); }
+    if (!V.s) return; const un = V.all || V.rows.some(x => V.ck.has(x.id) && x.unread), every = !V.all && V.total > V.rows.length && c && c === V.rows.length, qx = $id('mbQx'); if (qx) qx.hidden = !V.q; $id('mbA').classList.toggle('pick', !!c);
+    kit.put(b, `<label class="cp-hit" data-tap-ok><input type="checkbox" class="cb" id="mbCk" aria-label="Chọn tất cả"></label>${c ? `<span class="tnum mb-c">Đã chọn ${num(c)}</span>${every ? `<button type="button" class="cp-link" data-k="every">Chọn cả ${num(V.total)}</button>` : ''}<i></i>${acts({ unread: un })}` : `<span class="mb-fc">${CP.combo(cmb('f'), V.f)}</span><span class="muted tnum mb-c">${num(V.total)} thư</span><span class="cp-fill"></span>${FL().map(x => x[4].length > (x[0] === 'acc' ? 1 : 0) ? `<span class="mb-fl">${CP.combo(cmb(x[0]), V[x[0]])}</span>` : '').join('')}${V.run || V.lot || V.acc ? '<button type="button" class="cp-link" data-k="clr">Bỏ lọc</button>' : ''}`}`); $id('mbCk').checked = c > 0 && c >= V.rows.length;
   }
   function list() {
     const b = $id('mbL'); if (!b || !V.s) return; side(); bar();
     if (!V.rows.length) { const g = accs().length; b.innerHTML = flt() ? CP.empty('Không tìm thấy thư nào', '') : V.f === 'inbox' && !g ? CP.empty('Chưa có Gmail nào', 'Thêm Gmail để gửi thư, thư khách phản hồi sẽ hiện ở đây.', `<button type="button" class="btn btn-ghost" data-k="gm">${ic('mail', 16)}<span>Thêm Gmail</span></button>`) : CP.empty(...NONE[V.f]); b._e = 1; return; }
-    if (b._e) { b.innerHTML = ''; b._e = 0; } patch(b, V.rows.map(r => [r.id, row(r)]));
+    if (b._e) { b.innerHTML = ''; b._e = 0; } let g = ''; patch(b, V.rows.flatMap(r => { const d = day(r.last_at), x = [r.id, row(r)]; if (d === g) return [x]; g = d; return [['d' + d, `<p class="mb-d">${d}</p>`], x]; })); marks();
   }
+  const marks = () => { const b = $id('mbL'); if (b) b.querySelectorAll('.mb-i').forEach(n => { const i = +n.dataset.t, ck = V.all || V.ck.has(i), c = n.querySelector('.cb'); n.classList.toggle('on', ck); n.classList.toggle('cur', i === V.sel); if (c.checked !== ck) c.checked = ck; }); };
   function patch(box, L) {
     const old = new Map([...box.children].filter(n => n._k).map(n => [n._k, n])); let at = box.firstElementChild; while (at && !at._k) { const x = at; at = at.nextElementSibling; x.remove(); }
     for (const [k, h] of L) { let n = old.get(k); old.delete(k); if (!n || n._h !== h) { const t = document.createElement('template'); t.innerHTML = h; const x = t.content.firstElementChild; x._k = k; x._h = h; if (n) { if (n === at) at = x; n.replaceWith(x); } n = x; } if (n === at) at = at.nextElementSibling; else box.insertBefore(n, at); }
     old.forEach(n => n.remove());
   }
   let g = 0, wait = false; const qs = x => new URLSearchParams({ f: V.f, acc: V.acc, run: V.run, lot: V.lot, q: V.q, ...x });
-  async function load(top) { const k = ++g; try { const [d, s] = await Promise.all([A('GET', '/threads?' + qs({ size: top ? 50 : Math.min(400, Math.max(50, V.rows.length)) })), A('GET', '/state')]); if (k !== g) return; V.rows = d.rows; V.total = d.total; V.s = s; const h = new Set(d.rows.map(r => r.id)); V.ck.forEach(i => h.has(i) || V.ck.delete(i)); if (V.acc && !mail(V.acc)) V.acc = 0; if (on()) { list(); if (top && !V.sel) box().scrollTop = 0; } else tell(s.counts.unread); } catch (e) { if (k === g) err(e); } }
+  async function load(top) { const k = ++g; try { const [d, s] = await Promise.all([A('GET', '/threads?' + qs({ size: top ? 50 : Math.min(400, Math.max(50, V.rows.length)) })), A('GET', '/state')]); if (k !== g) return; V.rows = d.rows; V.total = d.total; V.s = s; if (!flt()) FC[V.f] = { rows: d.rows.slice(0, 50), total: d.total }; const h = new Set(d.rows.map(r => r.id)); V.ck.forEach(i => h.has(i) || V.ck.delete(i)); if (V.acc && !mail(V.acc)) V.acc = 0; if (on()) { list(); if (top && !V.sel) box().scrollTop = 0; } else tell(s.counts.unread); } catch (e) { if (k === g) err(e); } }
   async function more() { if (wait || !V.rows.length || V.rows.length >= V.total) return; wait = true; const k = g; try { const d = await A('GET', '/threads?' + qs({ before: V.rows[V.rows.length - 1].id, size: 50 })), h = new Set(V.rows.map(r => r.id)); if (k === g) { V.rows = V.rows.concat(d.rows.filter(r => !h.has(r.id))); if (!d.rows.length) V.total = V.rows.length; if (on()) list(); } } catch (e) { err(e); } wait = false; }
   let lt = 0; const soon = (ms = 150) => { clearTimeout(lt); lt = setTimeout(() => { if (on()) load(); else A('GET', '/state').then(s => { V.s = s; tell(s.counts.unread); }).catch(() => { }); }, ms); };
 
@@ -87,18 +86,22 @@
     if (end) { const l = b.querySelector('.mb-g:last-child'); if (l && d.msgs.length > 1) b.scrollTop = l.offsetTop - 12; }
   }
   const url = (id, push) => { try { history[push ? 'pushState' : 'replaceState'](null, '', K + (id ? '/' + id : '')); } catch (e) { } };
+  const MEM = new Map(), mem = d => { MEM.delete(d.thread.id); MEM.set(d.thread.id, d); if (MEM.size > 60) MEM.delete(MEM.keys().next().value); }, ahead = async id => { if (MEM.has(id) || V.sel === id) return; try { mem(await A('GET', `/threads/${id}?read=0`)); } catch (e) { } };
   async function openT(id, how) {
-    if (V.sel && V.sel !== id) keep(); if (!V.sel) { V.top = box().scrollTop; if (!how) V.back = true; } if (how !== 'url') url(id, !V.sel && !how); V.sel = id; V.d = null; V.open = new Set(); V.quo = new Set(); V.ed = !!dr[id]; V.files = []; rt = null; const b = $id('mbT'); $id('mbA').classList.add('in'); b.hidden = false; $id('mbR').hidden = false; $id('mbR')._kh = ''; b.innerHTML = CP.skel(3); $id('mbR').innerHTML = ''; bar();
+    if (V.sel === id) return;
+    if (V.sel && V.sel !== id) keep(); if (!V.sel) { V.top = box().scrollTop; if (!how) V.back = true; } if (how !== 'url') url(id, !V.sel && !how); V.sel = id; V.d = null; V.open = new Set(); V.quo = new Set(); V.ed = !!dr[id]; V.files = []; rt = null; const b = $id('mbT'); $id('mbA').classList.add('in'); b.hidden = false; $id('mbR').hidden = false; $id('mbR')._kh = ''; $id('mbZ').hidden = true; b.innerHTML = $id('mbR').innerHTML = ''; b.scrollTop = 0; const old = MEM.get(id), sk = old ? 0 : setTimeout(() => { if (V.sel === id && !V.d) b.innerHTML = CP.skel(3); }, 180); marks(); bar();
     const at = V.rows.findIndex(x => x.id === id), r = V.rows[at], un = r ? r.unread : 0; if (at >= 0) V.pos = at; if (r && un) { r.unread = 0; if (V.s) { V.s.counts.unread = Math.max(0, V.s.counts.unread - 1); side(); } }
-    try { const d = await A('GET', '/threads/' + id); if (V.sel !== id) return; V.d = d; d.msgs.forEach((m, i) => { if (i === d.msgs.length - 1 || m.status !== 'sent' || (!m.self && d.msgs.slice(i).filter(x => !x.self).length <= un)) V.open.add(m.id); }); b.innerHTML = ''; thread(true); } catch (e) { if (V.sel === id) { url(0); close(); err(e); } }
+    const fill = d => { V.d = d; d.msgs.forEach((m, i) => { if (i === d.msgs.length - 1 || m.status !== 'sent' || (!m.self && d.msgs.slice(i).filter(x => !x.self).length <= un)) V.open.add(m.id); }); };
+    if (old) { fill(old); thread(true); }
+    try { const d = await A('GET', '/threads/' + id); clearTimeout(sk); mem(d); if (V.sel !== id) return; const n = old ? old.msgs.length : 0; fill(d); if (!old) b.innerHTML = ''; thread(d.msgs.length !== n); } catch (e) { clearTimeout(sk); if (V.sel === id) { url(0); close(); err(e); } }
   }
-  async function again() { const id = V.sel; if (!id) return; try { const d = await A('GET', `/threads/${id}${document.hidden ? '?read=0' : ''}`); if (V.sel !== id || !V.d) return; const had = new Set(V.d.msgs.map(m => m.id)), add = d.msgs.filter(m => !had.has(m.id)), b = $id('mbT'), low = b.scrollTop + b.clientHeight > b.scrollHeight - 120; V.d = d; add.forEach(m => V.open.add(m.id)); thread(add.length && low); } catch (e) { } }
+  async function again() { const id = V.sel; if (!id) return; try { const d = await A('GET', `/threads/${id}${document.hidden ? '?read=0' : ''}`); if (V.sel !== id || !V.d) return; const had = new Set(V.d.msgs.map(m => m.id)), add = d.msgs.filter(m => !had.has(m.id)), b = $id('mbT'), low = b.scrollTop + b.clientHeight > b.scrollHeight - 120; V.d = d; mem(d); add.forEach(m => V.open.add(m.id)); thread(add.length && low); } catch (e) { } }
   const keep = () => { if ($id('mbX') && rt && V.sel) draft(V.sel, full0() ? rt.html() : ''); };
   const leave = () => { if (V.back) { V.back = false; history.back(); } else { url(0); close(); } };
-  function close() { keep(); V.sel = 0; V.d = null; V.files = []; V.back = false; if (!$id('mbL')) return; $id('mbA').classList.remove('in'); $id('mbT').hidden = $id('mbR').hidden = true; $id('mbT').innerHTML = ''; list(); box().scrollTop = V.top; }
+  function close() { keep(); V.sel = 0; V.d = null; V.files = []; V.back = false; if (!$id('mbL')) return; $id('mbA').classList.remove('in'); $id('mbT').hidden = $id('mbR').hidden = true; $id('mbZ').hidden = false; $id('mbT').innerHTML = ''; list(); if (!matchMedia('(min-width: 1151px)').matches) box().scrollTop = V.top; }
 
   function foot() {
-    const b = $id('mbR'), d = V.d; if (!d) return; const ok = d.acc.ok;
+    const b = $id('mbR'), d = V.d; if (!d || V.ed && $id('mbX')) return; const ok = d.acc.ok;
     if (!ok) { kit.put(b, '<p class="muted">Gmail nhận thư này đã gỡ hoặc chưa có mật khẩu ứng dụng nên không phản hồi được.</p>'); return; }
     if (!V.ed) { kit.put(b, `<div class="mb-r0"><button type="button" class="btn btn-primary" data-k="reply">${ic('reply', 16)}<span>Phản hồi</span></button><button type="button" class="btn btn-ghost" data-k="fwd">${ic('forward', 16)}<span>Chuyển tiếp</span></button></div>`); return; }
     if ($id('mbX')) return;
@@ -123,11 +126,13 @@
     catch (e) { if (V.sel === id && V.d) { V.d.msgs = V.d.msgs.filter(m => m !== tmp); thread(); r0.off(false); } CP.fail(e); }
     V.busy = 0; if (V.sel === id && $id('mbX')) ready();
   }
+  const NEW = { get: () => { try { return JSON.parse(localStorage.getItem('mb_new') || 'null'); } catch (e) { return null; } }, put: x => { try { x ? localStorage.setItem('mb_new', JSON.stringify(x)) : localStorage.removeItem('mb_new'); } catch (e) { } } };
   function compose(fw) {
-    const L = accs().filter(a => a.can); if (!L.length) { CP.toast('Chưa có Gmail nào để gửi', true); return; } let from = fw ? V.d.thread.acc_id : V.acc || L[0].id; if (!L.some(a => a.id === from)) from = L[0].id; let w = null;
+    const nd = fw ? null : NEW.get();
+    const L = accs().filter(a => a.can); if (!L.length) { CP.toast('Chưa có Gmail nào để gửi', true); return; } let from = fw ? V.d.thread.acc_id : V.acc || L[0].id; if (nd && nd.from) from = nd.from; if (!L.some(a => a.id === from)) from = L[0].id; let w = null;
     const cb = () => CP.combo({ id: 'from', t: 'Gửi từ', i: 'mail', plain: 1, items: L.map(a => [a.id, a.email]) }, from), had = fw ? fw.files.filter(f => !f.inline) : [];
     const m = MK.modal(fw ? 'Chuyển tiếp thư' : 'Soạn thư', `<div class="ed-f"><label>Gửi từ</label><span id="mcG">${cb()}</span></div><div class="ed-f"><label for="mcT">Đến</label><input class="ed-in" id="mcT" type="email" inputmode="email" autocomplete="off" spellcheck="false" placeholder="ten@gmail.com"></div><div class="ed-f"><label for="mcS">Tiêu đề</label><input class="ed-in" id="mcS" maxlength="300" autocomplete="off" value="${fw ? esc('Fwd: ' + V.d.thread.subject) : ''}"></div><div id="mcX"></div>${fw ? `<p class="mk-h">Thư của <span data-noi18n>${esc(fw.name || fw.addr)}</span>${had.length ? ` và ${num(had.length)} tệp` : ''} được gửi kèm bên dưới.</p>` : ''}`, MK.foot('mcOk', 'send', 'Gửi'), 'mb-md mb-co'), q = m.q, b = q('#mcOk');
-    const sync = () => { b.disabled = !w || w.busy() || !(q('#mcT').value.trim() && q('#mcS').value.trim() && (fw || w.text() || w.files.length || /<img/.test(w.html()))); }; w = RT(q('#mcX'), { html: '', skip: ['code', 'wipe'], ph: 'Nội dung', change: sync, upload: up }); sync(); m.box.addEventListener('input', sync); m.dirty = () => !!(w.text() || w.files.length);
+    let nt2 = 0; const note = () => { if (fw) return; clearTimeout(nt2); nt2 = setTimeout(() => { const x = { from, to: q('#mcT').value.trim(), subject: q('#mcS').value, html: w.text() || /<img/.test(w.html()) ? w.html() : '' }; NEW.put(x.to || x.subject || x.html ? x : null); }, 250); }, sync = () => { b.disabled = !w || w.busy() || !(q('#mcT').value.trim() && q('#mcS').value.trim() && (fw || w.text() || w.files.length || /<img/.test(w.html()))); }; if (nd) { q('#mcT').value = nd.to || ''; q('#mcS').value = nd.subject || ''; } w = RT(q('#mcX'), { html: nd && nd.html || '', skip: ['code', 'wipe'], ph: 'Nội dung', change: () => { sync(); note(); }, upload: up }); sync(); m.box.addEventListener('input', () => { sync(); note(); }); m.onClose = () => { clearTimeout(nt2); if (!fw) NEW.put(null); }; m.dirty = () => !!(w.text() || w.files.length);
     m.box.addEventListener('click', e => { const c = e.target.closest('[data-cb]'); if (c) CP.comboPop(c, { items: L.map(a => [a.id, a.email]) }, from, v => { from = +v; q('#mcG').innerHTML = cb(); }); });
     b.onclick = () => MK.busy(b, async () => { const r = await CP.act(() => A('POST', '/compose', { acc: from, to: q('#mcT').value, subject: q('#mcS').value, html: w.html(), fwd: fw ? fw.id : 0, files: w.files.map(f => ({ name: f.name, data: f.data })) })); if (!r) return; m.close(true); r.msg.status === 'sent' ? CP.toast('Đã gửi') : CP.toast(r.msg.error, true); if (r.msg.status !== 'sent' && on()) openT(r.thread); load(); });
   }
@@ -146,7 +151,7 @@
     if (f) return folder(f.dataset.f); if (go) return openT(V.rows[+go.dataset.go].id, 'step'); if (q('[data-run]')) return MK.openRun(+q('[data-run]').dataset.run); if (q('[data-lot]')) return MK.go('kho', { lot: q('[data-lot]').dataset.lot });
     if (k) {
       const a = k.dataset.k, m = gm && V.d && V.d.msgs.find(x => String(x.id) === gm.dataset.g), ids = it ? [+it.dataset.t] : V.sel ? [V.sel] : [...V.ck];
-      if (a === 'new') return compose(); if (a === 'gm') return MK.go('gmail'); if (a === 'every') { V.all = true; return list(); } if (a === 'clr') { V.run = V.lot = V.acc = 0; return again0(); } if (a === 'quick') return quick(k); if (a === 'sync') return sync(k); if (a === 'back') return leave();
+      if (a === 'new') return compose(); if (a === 'gm') return MK.go('gmail'); if (a === 'every') { V.all = true; return list(); } if (a === 'noq') { $id('mbQ').value = ''; V.q = ''; $id('mbQ').focus(); return again0(); } if (a === 'clr') { V.run = V.lot = V.acc = 0; return again0(); } if (a === 'quick') return quick(k); if (a === 'sync') return sync(k); if (a === 'back') return leave();
       if (a === 'reply') return edit(); if (a === 'fwd') return compose(m || [...V.d.msgs].reverse().find(x => x.status === 'sent')); if (a === 'send') return send();
       if (a === 'drop') { const run = () => { const x = V.sel; rt = null; V.ed = false; V.files = []; draft(x, ''); $id('mbR').innerHTML = ''; $id('mbR')._kh = ''; foot(); }; return full0() || rt && rt.files.length ? CP.askDrop(run) : run(); }
       if (a === 'quote') { V.quo.has(m.id) ? V.quo.delete(m.id) : V.quo.add(m.id); return thread(); }
@@ -157,27 +162,30 @@
     if (q('.mb-o')) openT(+it.dataset.t);
   }
   const again0 = () => { V.ck.clear(); V.all = false; if (V.sel) { url(0); close(); } load(1); };
-  const folder = f => { V.f = f; V.q = ''; $id('mbQ').value = ''; V.ck.clear(); V.all = false; if (V.sel) { url(0); close(); } V.rows = []; const l = $id('mbL'); l.innerHTML = CP.skel(6); l._e = 1; side(); load(1); };
+  const folder = f => { V.f = f; V.q = ''; $id('mbQ').value = ''; V.ck.clear(); V.all = false; if (V.sel) { url(0); close(); } const c = FC[f]; if (c && !flt()) { V.rows = c.rows; V.total = c.total; list(); box().scrollTop = 0; } else side(); load(1); }; const FC = {};
   let spin = 0; const calm = () => { clearTimeout(spin); const b = document.querySelector('#mkTools [data-k=sync]'); if (b) { b.disabled = false; b.classList.remove('spin'); } };
   async function sync(b) { if (b.disabled) return; b.disabled = true; b.classList.add('spin'); clearTimeout(spin); spin = setTimeout(calm, 60000); try { const r = await A('POST', '/sync'); if (!r.n) { calm(); load(); } } catch (e) { calm(); err(e); } }
 
   let nw = [], nt = 0; const pop = () => { const L = nw; nw = []; if (L.length === 1) CP.toast(`Thư mới, ${L[0].name}: ${L[0].text}`); else if (L.length) CP.toast(`${num(L.length)} thư mới`); };
   window.mailLive = m => {
+    if (m.what === 'spam') { CP.toast(`${m.email} đang vào Spam, đã ngừng gửi`, true); if (MK.senders) MK.senders(); MK.load && MK.load(); return; }
     if (m.what === 'state' && MK.senders) MK.senders(); if (m.what === 'synced') { calm(); if (on()) load(); return; }
     soon(m.what === 'new' ? 150 : 300); if (V.sel && on() && (!m.thread || m.thread === V.sel) && !V.busy) again();
     if (m.what === 'new' && !(on() && m.thread === V.sel && document.hasFocus())) { if (!nw.length) { try { window.sfx && sfx('msg'); } catch (e) { } } nw.push(m); clearTimeout(nt); nt = setTimeout(pop, nw.length > 1 ? 1200 : 500); }
   };
+  setInterval(() => { if (on() && !document.hidden) soon(0); }, 25000);
   addEventListener('focus', () => { if (on()) { soon(10); if (V.sel && !V.busy) again(); } }); addEventListener('beforeunload', keep);
 
   const inUrl = () => +(/^#admin\/marketing\/thu\/(\d+)/.exec(location.hash) || [])[1] || 0;
   const find = CP.debounce(v => { if (v === V.q) return; V.q = v; again0(); }, 220);
   MK.V.thu = {
-    tools: () => `<input class="inp-mini" id="mbQ" type="text" placeholder="Tìm tên, email, nội dung" aria-label="Tìm trong thư" autocomplete="off" value="${esc(V.q)}">${ib('sync', 'refresh-cw', 'Làm mới')}${MK.btn('new', 'pen-line', 'Soạn thư', 'btn-primary').replace('>', ' aria-label="Soạn thư">')}`,
+    tools: () => `${ib('sync', 'refresh-cw', 'Làm mới')}${MK.btn('new', 'pen-line', 'Soạn thư', 'btn-primary').replace('>', ' aria-label="Soạn thư">')}`,
     dirty: () => { keep(); return !!(rt && rt.files.length); },
     async show(x) {
       const at = x && x.th || inUrl() || MK.th0; MK.th0 = 0; shell($id('mkMain')); V.sel = 0; V.d = null; V.files = []; V.back = false; V.ck.clear(); V.all = false; if (x && (x.run || x.lot)) { V.f = 'inbox'; V.q = ''; V.run = x.run || 0; V.lot = x.lot || 0; V.acc = 0; V.rows = []; $id('mbQ').value = ''; }
-      if (V.s) list(); else $id('mbL').innerHTML = CP.skel(8); if (at) { openT(at, 'open'); V.back = !!(x && x.th); } await load(!V.sel);
+      if (V.s) list(); else $id('mbL').innerHTML = CP.skel(8); if (at) { openT(at, 'open'); V.back = !!(x && x.th); } await load(!V.sel); if (NEW.get() && !document.querySelector('.mb-co')) compose();
     },
+    soft: () => soon(0),
     nav() { const i = inUrl(); if (i && i !== V.sel) openT(i, 'url'); else if (!i && V.sel) close(); },
     input: e => { if (e.target.id === 'mbQ') find(e.target.value.trim()); }, click,
     change(e) { const c = e.target.closest('[data-c]'); if (c) { const id = +c.dataset.c; if (V.all) { V.all = false; V.ck = new Set(V.rows.map(r => r.id)); } c.checked ? V.ck.add(id) : V.ck.delete(id); list(); } else if (e.target.id === 'mbCk') { V.all = false; V.ck = new Set(e.target.checked ? V.rows.map(r => r.id) : []); list(); } },

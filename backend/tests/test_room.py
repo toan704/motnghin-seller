@@ -330,3 +330,36 @@ def test_direct_link_only_inside_call(room):
         x.send_bytes(pk)
         x.send_json({"t": "sig", "to": to, "d": {"het": 1}})
         assert '"het"' in until(y, lambda v: isinstance(v, bytes) or '"t": "sig"' in v), "đã nối thẳng thì không nhận tiếng qua máy chủ nữa"
+
+
+def test_video_through_server_never_piles_up(room):
+    """Đường dự phòng (D-291): video nén chuyển nguyên vẹn, người xem chậm thì bỏ khung và xin khung gốc; tiếng hệ thống chỉ khi đang chia sẻ."""
+    a, b, _, _, _ = room
+    vid = lambda key: b"\x07\x00" + (b"\x01" if key else b"\x00") + struct.pack("<HH", 640, 360) + b"khung" * 9  # noqa: E731
+    snd = b"\x06" + bytes([9]) * hub.VOICE
+    with a.websocket_connect(R, headers=H) as x, b.websocket_connect(R, headers=H) as y:
+        for w in (x, y):
+            w.send_json({"t": "voice", "on": True})
+        x.send_bytes(snd)  # chưa chia sẻ thì bỏ
+        x.send_json({"t": "cast", "on": True})
+        s = json.loads(until(y, lambda v: isinstance(v, bytes) or '"src": [{' in v))
+        i = s["src"][0]["id"]
+        y.send_json({"t": "view", "ids": [i], "vc": True})
+        assert '"vc": true' in until(x, lambda v: isinstance(v, str) and '"want"' in v)
+        x.send_bytes(vid(False))
+        x.send_bytes(vid(True))
+        g = until(y, lambda v: isinstance(v, bytes))
+        assert g[0] == 7 and struct.unpack_from("<H", g, 1)[0] == i and g[3] == 1 and g.endswith(b"khung" * 9), "khung đầu phải là khung gốc"
+        for _ in range(hub.LAG + 5):
+            x.send_bytes(vid(False))
+        until(x, lambda v: isinstance(v, str) and '"slow": true' in v)
+        x.send_bytes(snd)
+        m = until(y, lambda v: isinstance(v, bytes) and v[0] == 1)  # tiếng luôn được đi trước hình
+        assert struct.unpack_from("<H", m, 1)[0] == i + hub.CAM
+        for _ in range(hub.LAG):
+            y.send_json({"t": "ack", "i": i})
+        until(x, lambda v: isinstance(v, str) and '"key"' in v and '"slow": false' in v)
+        x.send_bytes(vid(True))
+        until(y, lambda v: isinstance(v, bytes) and v[0] == 7 and v[3] == 1)
+        y.send_json({"t": "view", "ids": [i], "vc": False})
+        assert '"vc": false' in until(x, lambda v: isinstance(v, str) and '"want"' in v), "máy không giải mã được thì về ảnh"

@@ -21,14 +21,14 @@ class Imap:
 
     def select(self, name, readonly=False):
         assert readonly
-        self.cur = "sent" if "Sent" in name else "inbox"
+        self.cur = "sent" if "Sent" in name else "spam" if "Spam" in name else "inbox"
         return "OK", [b"1"]
 
     def response(self, _):
         return "UIDVALIDITY", [b"7"]
 
     def list(self):
-        return "OK", [b'(\\HasNoChildren) "/" "INBOX"', b'(\\HasNoChildren \\Sent) "/" "[Gmail]/Sent Mail"']
+        return "OK", [b'(\\HasNoChildren) "/" "INBOX"', b'(\\HasNoChildren \\Sent) "/" "[Gmail]/Sent Mail"', b'(\\HasNoChildren \\Junk) "/" "[Gmail]/Spam"']
 
     def uid(self, cmd, *a):
         L = self.b[self.cur]
@@ -38,7 +38,8 @@ class Imap:
         ids = [int(x) for x in a[0].split(",")]
         if "HEADER" not in a[1]:
             self.b["read"] += 1
-        return "OK", [x for i in ids for x in ((f"1 (UID {i} BODY[] {{1}}".encode(), L[i]), b")")]
+        seen = lambda i: "FLAGS (\\Seen) " if i in self.b["seen"] else ""  # noqa: E731
+        return "OK", [x for i in ids for x in ((f"1 (UID {i} {seen(i)}BODY[] {{1}}".encode(), L[i]), b")")]
 
     def logout(self):
         pass
@@ -50,7 +51,7 @@ def mb(mk, monkeypatch):  # noqa: F811
     for t in ("box_threads", "box_msgs", "box_sync"):
         db.ex(f"DELETE FROM {t}")
     c, sent, fail = mk
-    out, box = [], {"inbox": {}, "sent": {}, "read": 0}
+    out, box = [], {"inbox": {}, "sent": {}, "spam": {}, "seen": set(), "read": 0}
 
     def fake(row, to, *_):
         sent.append(to)
@@ -89,14 +90,15 @@ def test_msgid_kept(mb):
 def test_only_customers(mb):
     c, box, _, _ = mb
     box["inbox"] = {
-        1: eml("Ngân hàng <no@bank.vn>", "Số dư", "riêng tư", "<b1>"),
+        1: eml("Ngân hàng <no-reply@bank.vn>", "Số dư", "riêng tư", "<b1>"),
+        6: eml("Bản tin <tin@bao.vn>", "Tin tuần", "x", "<b2>", extra="List-Unsubscribe: <https://bao.vn/u>\r\n"),
         2: eml("An <a0@x.vn>", "Re: Báo giá", "Cho mình hỏi giá\n\nOn Thu, Dec 24, 2026 at 9:00 AM S <s1@gmail.com> wrote:\n> cũ", "<r1>", "<mk-a0@x.vn>"),
         3: eml("Mail Delivery <mailer-daemon@googlemail.com>", "Failure", "x", "<d1>", "<mk-a1@x.vn>"),
         4: eml("a2@x.vn", senders.STOP + " abc", "", "<h1>"),
         5: eml("Chị khác <other@y.vn>", "Re: Báo giá", "Mình trả lời từ địa chỉ khác", "<r2>", "<mk-a1@x.vn>"),
     }
     assert len(sync()) == 2
-    assert box["read"] == 2, "thư riêng không được tải nội dung"
+    assert box["read"] == 2, "thư máy gửi không được tải nội dung"
     d = c.get(M + "/threads?f=inbox").json()
     assert {r["peer"] for r in d["rows"]} == {"a0@x.vn", "other@y.vn"}
     t = next(r for r in d["rows"] if r["peer"] == "a0@x.vn")
@@ -127,6 +129,66 @@ def test_reply_threads_and_phone(mb):
     ms = c.get(f"{M}/threads/{t}").json()["msgs"]
     assert sorted(m["text"] for m in ms) == sorted([mk0, "Giá sao?", "Dạ 50k <b>nhé</b>", "Từ điện thoại", "Ok lấy 1"])
     assert db.one("SELECT COUNT(*) n FROM box_threads WHERE got>0")["n"] == 1
+    assert "ban@z.vn" in {r["peer"] for r in c.get(M + "/threads?f=sent").json()["rows"]}, "thư soạn thẳng trong Gmail cũng phải hiện ở Đã gửi"
+
+
+def test_new_person_seen_on_phone_and_broken_mail(mb):
+    """Người mới viết tới là hiện ngay; đã đọc trên điện thoại thì không báo chưa đọc; một thư hỏng không chặn thư sau."""
+    _, box, _, _ = mb
+    box["inbox"] = {1: eml("Minh <minh@w.vn>", "Hỏi hàng", "Còn Canva không?", "<n1>"), 2: eml("Hà <ha@w.vn>", "Chào", "Đã đọc", "<n2>"), 3: eml("Lỗi <loi@w.vn>", "Hỏng", "x", "<n3>"), 4: eml("Sau <sau@w.vn>", "Sau", "y", "<n4>")}
+    box["seen"] = {2}
+    was = mailbox._put
+    mailbox._put = lambda a, h, *k: 1 / 0 if h["addr"] == "loi@w.vn" else was(a, h, *k)
+    try:
+        got = sync()
+    finally:
+        mailbox._put = was
+    peers = {r["peer"]: r["unread"] for r in db.q("SELECT peer, unread FROM box_threads WHERE got>0")}
+    assert peers == {"minh@w.vn": 1, "ha@w.vn": 0, "sau@w.vn": 1} and sum(x > 0 for x in got) == 2
+
+
+def test_try_mail_shows_in_box(mb):
+    c, _, _, _ = mb
+    t = c.get("/api/admin/marketing/templates").json()["items"][0]["id"]
+    assert c.post("/api/admin/marketing/templates/test", json={"tid": t, "to": "sep@w.vn"}).json()["ok"]
+    r = c.get(M + "/threads?f=sent").json()["rows"][0]
+    assert r["peer"] == "sep@w.vn" and r["last_self"] == 1
+
+
+def test_spam_stops_that_gmail(mb):
+    """Thư của s2 nằm trong Spam của s1: s2 ngừng gửi, đợt đang gửi bằng nó tạm dừng; dùng lại thì thư cũ không tính nữa."""
+    c, box, _, _ = mb
+    _gmail("s2")
+    s2 = db.one("SELECT id FROM sender_accounts WHERE label='s2'")["id"]
+    cid = db.one("SELECT id FROM campaigns ORDER BY id DESC LIMIT 1")["id"]
+    db.ex("UPDATE campaigns SET status='running' WHERE id=?", (cid,))
+    db.ex("UPDATE sender_accounts SET run_id=? WHERE id=?", (cid, s2))
+    now = __import__("email.utils", fromlist=["x"]).formatdate()
+    mail = lambda i: eml("Shop <s2@gmail.com>", "Báo giá", "x", f"<sp{i}>").replace(b"Date: Fri, 24 Dec 2027 10:00:00 +0700", f"Date: {now}".encode())  # noqa: E731
+    box["inbox"][1] = mail(1)
+    sync()
+    v = next(x for x in senders.listing() if x["id"] == s2)
+    assert v["good_at"] and not v["spam_at"] and v["status"] == "active"
+    box["spam"] = {1: mail(2), 2: eml("a0@x.vn", "Re: Báo giá", "Mình lấy 1", "<sr>", "<mk-a0@x.vn>"), 3: eml("Lạ <la@w.vn>", "Trúng thưởng", "x", "<sl>")}
+    sync()
+    v = next(x for x in senders.listing() if x["id"] == s2)
+    assert v["spam_at"] and "Spam" in v["spam_why"] and v["status"] == "paused" and not v["run"]
+    k = db.one("SELECT status, note FROM campaigns WHERE id=?", (cid,))
+    assert k["status"] == "paused" and "s2@gmail.com" in k["note"]
+    got = {r["peer"] for r in db.q("SELECT peer FROM box_threads WHERE got>0")}
+    assert got == {"a0@x.vn"}, "khách bị lọc nhầm thì vớt ra, thư rác thật thì bỏ"
+    senders.set_status(s2, "active")
+    db.ex("UPDATE box_sync SET spam_uid=0")
+    sync()
+    v = next(x for x in senders.listing() if x["id"] == s2)
+    assert not v["spam_at"] and v["status"] == "active"
+
+
+def test_google_block_is_spam():
+    import smtplib
+
+    e = smtplib.SMTPDataError(550, b"5.7.1 Our system has detected that this message is likely unsolicited mail")
+    assert senders.classify(e).kind == "spam" and senders.classify(smtplib.SMTPDataError(550, b"5.1.1 user unknown")).kind == "recipient"
 
 
 def test_failed_send_kept(mb):

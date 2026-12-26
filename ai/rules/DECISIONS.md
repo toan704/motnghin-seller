@@ -1101,3 +1101,17 @@ Trang khách trên PC: bốn nút nằm góc phải trên trang Cửa hàng, có
 - Tiếng, camera, màn hình đi thẳng giữa các trình duyệt (WebRTC, `roomrtc.js`), máy chủ chỉ chuyển lời mời. Mạng chặn nối thẳng thì tự về đường qua máy chủ. Màn hình máy chủ luôn đi qua máy chủ.
 - Thu nhỏ hoặc ẩn trang thì người kia thôi gửi hình.
 - Kiểm: `room_check.py`, `test_direct_link_only_inside_call`.
+
+## D-291 Trình chiếu kèm âm thanh hệ thống, đường dự phòng là video nén (26/12 17:44)
+- Bấm Chia sẻ màn hình thì hộp chọn của trình duyệt mở sẵn mục toàn màn hình và có ô bật âm thanh hệ thống. Có âm thanh thì báo một dòng "Đang chia sẻ kèm âm thanh". Tiếng của chính trang họp được lọc ra để không vọng.
+- Nối thẳng: màn hình tới Full HD 30 hình/giây, âm thanh stereo 160 kbps, tiếng và hình khớp nhau; càng đông người thì mỗi đường càng nhẹ (`RATE`).
+- Mạng chặn nối thẳng: video VP8 qua máy chủ (`roomvc.js`, gói loại 7), tiếng hệ thống gói loại 6. Người xem chậm thì bỏ khung và xin khung gốc, không dồn trễ; mạng yếu thì hình nhỏ và thưa hơn. Máy không giải mã được VP8 thì về ảnh JPEG như cũ.
+- Kiểm: `room_check.py`, `test_video_through_server_never_piles_up`.
+
+## D-292 Hộp thư đủ mọi thư, hai dòng một thư, Gmail vào Spam thì tự ngừng (26/12 17:53)
+- Mọi thư đã gửi đều hiện ở Hộp thư: thư đợt gửi, Gửi thử, soạn trong web, soạn thẳng trong Gmail hay điện thoại. Thư do người viết tới là lấy, kể cả người chưa có trong kho; thư máy gửi (noreply, bản tin, mã đăng nhập) thì không tải nội dung. Thay phần "chỉ lấy thư của khách" của D-237.
+- Mỗi Gmail hai đường nghe, hộp đến và Đã gửi. Một thư hỏng định dạng không được chặn các thư sau. Đã đọc trên điện thoại thì ở đây cũng là đã đọc.
+- PC ba cột: mục thư, danh sách, nội dung. Mỗi thư hai dòng: khách nói sau cùng thì hiện lời khách, mình gửi sau cùng thì hiện icon gửi và tiêu đề. Chia theo ngày. Ô tìm nằm đầu danh sách. Chỉ danh sách cuộn; Đợt gửi và Gmail cũng chỉ cuộn bảng.
+- Đang gõ thì dữ liệu mới không được vẽ đè: ô phản hồi, ô trong bảng Gmail, hộp soạn thư. Thư đang soạn được nhớ, tải lại trang thì mở lại. `devreload.js` chờ rảnh tay mới tải lại trang.
+- Spam: thấy thư của một Gmail trong kho nằm ở mục Spam của Gmail khác trong kho, hoặc Google trả lại, từ chối vì nghi thư rác, thì Gmail đó ngừng gửi và đợt đang dùng nó tạm dừng, không đẩy phần còn lại sang Gmail khác. Cột Thư vào trong tab Gmail: Hộp chính, Spam, Chưa rõ. Không xem được hộp Spam của khách.
+- Kiểm: `mailbox_check.py`, `test_spam_stops_that_gmail`, `test_new_person_seen_on_phone_and_broken_mail`, `test_try_mail_shows_in_box`.

@@ -253,3 +253,8 @@ Triệu chứng: `.sp-os` cao 220px làm hàng thứ 4 bị cắt, phía dưới
 ## Phòng họp ngắt luồng (26/12)
 - Video camera bị gỡ khỏi trang khi đổi tab con thì tự dừng, người khác thấy hình đứng: `face()` phải bật lại. Hủy hẹn nối lại khi vẫn còn cần thì kẹt "Đang nối lại": `drop()` chỉ chạy khi không cần. Chuỗi HTML chứa giờ hoặc `?t=` làm thanh bên dựng lại liên tục: điền giờ bằng `roomFill`. Kiểm: `room_check.py` (rớt mạng, tải lại, đổi trang).
 
+## Mất chữ đang gõ và thư gửi không hiện (26/12)
+- Ô phản hồi bị thay bằng câu "chưa có mật khẩu ứng dụng" khi Gmail mất kết nối thoáng qua: `foot()` không thay khi đang có ô soạn. Bảng Gmail vẽ lại mỗi 30 giây vì mã 2FA: `draw()` chờ gõ xong. Trang tự tải lại lúc chép mã mới: `devreload.js` xét cả ô soạn định dạng, hộp đang mở, đang họp.
+- Gửi thử không ghi vào Hộp thư; thư soạn thẳng trong Gmail tới người lạ bị bỏ; lỗi ở một thư làm hỏng cả lượt đọc. Kiểm: `mailbox_check.py`, `test_mailbox.py`.
+- Máy kiểm đăng nhập nhiều lần bị giới hạn 429 rồi báo lỗi giả: đăng nhập một lần, dùng `storage_state`.
+- Quay lại cửa sổ trình duyệt hoặc có đơn mới thì `admRun` gọi `admShow`, trang Marketing dựng lại từ đầu: đang đứng đúng trang thì chỉ gọi `soft()`. Trang quản trị mới nào cũng phải tự nhận ra lượt gọi lại này. Kiểm: `mailbox_check.py` (bắn sự kiện focus trong lúc gõ).

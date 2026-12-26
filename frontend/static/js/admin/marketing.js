@@ -186,7 +186,9 @@
   addEventListener('popstate', () => { if (!MK.on() || !/^#admin\/marketing/.test(location.hash)) return; const o = view + sub, v = from(); if (v + (v === 'send' ? sub : 0) !== o) { view = v; paint(); } else if (v === 'thu') MK.V.thu.nav(); });
   const prev = window.admShow;
   window.admShow = admShow = async function (s) {
-    mount(); const v = /^#admin\/marketing/.test(location.hash) ? from() : 'send'; await prev.apply(this, arguments);
+    mount(); const m0 = $id('mkMain'), h0 = location.hash, same = s === 'marketing' && m0.childElementCount > 0 && m0.dataset.v === view && (h0 === hash(view) || view === 'thu' && h0.startsWith(hash('thu') + '/'));
+    if (same) { await prev.apply(this, arguments); if (location.hash !== h0) try { history.replaceState(null, '', h0); } catch (e) { } load(); const q = MK.V[view].soft; if (q) q(); try { renderAdmTabs(); } catch (e) { } return; }
+    const v = /^#admin\/marketing/.test(h0) ? from() : 'send'; await prev.apply(this, arguments);
     if (s !== 'marketing') { clearTimeout(timer); return; }
     view = v; paint(); setTimeout(() => { if (MK.on()) try { history.replaceState(null, '', hash(view) + (view === 'thu' && MB.sel ? '/' + MB.sel : '')); } catch (e) { } }, 0); try { renderAdmTabs(); } catch (e) { }
   };
