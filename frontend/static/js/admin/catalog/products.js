@@ -7,8 +7,8 @@
   const save = () => { try { localStorage.setItem('cp_pf', JSON.stringify({ ...F, q: '' })); } catch (e) { } };
   let vl = null, view = [], sel = null, mounted = false;
   const isMob = () => innerWidth <= 767, rowH = () => isMob() ? 96 : innerWidth <= 1199 ? 60 : 50;
-  const ST_IS = { out: p => p.state === 'out', selling: p => p.state === 'selling', nosrc: p => p.state === 'nosrc', off: p => p.state === 'off', loss: p => p.loss, risk: p => p.risk, chg: p => p.src && p.src.d, own: p => p.own, seen: p => p.seen && !p.trial, hid: p => p.on && !p.seen && !p.trial, trial: p => p.trial };
-  const real = () => ST.p.some(p => !p.trial), pool = () => F.st !== 'trial' && real() ? ST.p.filter(p => !p.trial) : ST.p;
+  const ST_IS = { out: p => p.state === 'out', selling: p => p.state === 'selling', nosrc: p => p.state === 'nosrc', off: p => p.state === 'off', loss: p => p.loss, risk: p => p.risk, chg: p => p.src && p.src.d, own: p => p.own, seen: p => p.seen && !p.trial, hid: p => p.on && !p.seen && !p.trial, trial: p => p.trial, paused: p => p.paused && !p.trial };
+  const real = () => ST.p.some(p => !p.trial), pool = () => F.st === 'paused' ? ST.p.filter(p => p.paused && !p.trial) : ST.p.filter(p => !p.paused && (F.st === 'trial' || !p.trial || !real()));
   const nf = () => (F.st ? 1 : 0) + (F.cat ? 1 : 0) + (F.sup ? 1 : 0);
 
   function filtered() {
@@ -25,24 +25,24 @@
   function row(p) {
     const ws = CP.words(F.q), q = p.src, on = sel.has(p.id);
     return `<div class="cp-r ${on ? 'sel' : ''} ${p.on ? '' : 'dim'}" data-id="${p.id}"><div class="c-sel"><label class="cp-hit" data-tap-ok><input type="checkbox" class="cb" data-sel aria-label="Chọn ${esc(p.name)}" ${on ? 'checked' : ''}></label></div>
-<div class="c-main">${CP.logo(p)}<div class="ed-tx"><div class="l1"><button type="button" class="t" data-edit>${CP.hl(p.name, ws)}</button></div><span class="t2">${q ? kit.src(q.sid, 15) + esc(q.name) + (p.n > 1 ? ` +${p.n - 1}` : '') + (p.loss ? ' ' + CP.tag('Bán lỗ', 'bad') : p.lossn ? ' ' + CP.tag(p.lossn + ' nguồn lỗ', 'warn') : p.risk ? ' ' + CP.tag('Nguồn rủi ro', 'warn') : '') : `<span class="cp-low" data-tip="Khách chưa thấy sản phẩm này. Gắn một nguồn vào là tự hiện">Chưa có nguồn</span>`}${p.trial ? ' ' + CP.tag('Hàng thử', 'mut') : ''}</span></div></div>
+<div class="c-main">${CP.logo(p)}<div class="ed-tx"><div class="l1"><button type="button" class="t" data-edit>${CP.hl(p.name, ws)}</button></div><span class="t2">${q ? kit.src(q.sid, 15) + esc(q.name) + (p.n > 1 ? ` +${p.n - 1}` : '') + (p.loss ? ' ' + CP.tag('Bán lỗ', 'bad') : p.lossn ? ' ' + CP.tag(p.lossn + ' nguồn lỗ', 'warn') : p.risk ? ' ' + CP.tag('Nguồn rủi ro', 'warn') : '') : `<span class="cp-low" data-tip="Khách chưa thấy sản phẩm này. Gắn một nguồn vào là tự hiện">Chưa có nguồn</span>`}${p.paused ? ' ' + CP.tag('Tạm dừng', 'mut') : ''}${p.trial ? ' ' + CP.tag('Hàng thử', 'mut') : ''}</span></div></div>
 <div class="c-cost num" data-l="Giá nhập">${q ? `<button type="button" class="cp-hb" data-hist="${q.item}" aria-label="Lịch sử giá nhập ${esc(p.name)}" data-tip="Lịch sử giá nhập">${CP.vnd(q.cost)}${CP.dl(q.d)}</button>` : '<span class="cp-mut">—</span>'}</div>
-<div class="c-price num" data-l="Giá bán">${p.price ? CP.vnd(p.price) : '<span class="cp-mut">—</span>'}</div><div class="c-profit num" data-l="Lãi">${CP.profit(p.profit == null && p.loss && q ? p.price - q.cost : p.profit)}</div><div class="c-trust num" data-l="Uy tín">${CP.trust(p.trust)}</div><div class="c-stock num" data-l="Tồn">${CP.stock(p.stock, !p.n)}</div>
+<div class="c-price num" data-l="Giá bán">${p.price ? CP.vnd(p.price) : '<span class="cp-mut">—</span>'}</div><div class="c-profit num" data-l="Lãi">${CP.profit(p.profit == null && p.loss && q ? p.price - q.cost : p.profit)}</div><div class="c-trust num" data-l="Uy tín">${CP.trust(p.trust)}</div><div class="c-stock num" data-l="Tồn">${CP.stock(p.stock, !p.n || p.paused)}</div>
 <div class="c-on">${CP.sw(p.on, 'data-on', 'Đang bán ' + p.name)}</div><div class="c-act"><button type="button" class="cp-act" data-menu aria-label="Thao tác với ${esc(p.name)}" aria-haspopup="menu">${ic('ellipsis', 16)}</button></div></div>`;
   }
   const head = () => CP.head('cpPAll', [['name', 'Sản phẩm'], ['cost', 'Giá nhập', 'num'], ['price', 'Giá bán', 'num'], ['profit', 'Lãi mỗi đơn', 'num'], ['trust', 'Uy tín', 'num'], ['stock', 'Tồn', 'num'], ['', 'Bán', 'h-on'], ['', '']], F.sort);
   const clear = () => { F.st = F.cat = ''; F.sup = 0; };
   const combos = () => {
-    const cnt = new Map(), nm = new Map(), P0 = pool(), n = k => (k === 'trial' ? ST.p : P0).filter(ST_IS[k]).length; P0.forEach(p => { if (p.src) { cnt.set(p.src.sid, (cnt.get(p.src.sid) || 0) + 1); nm.set(p.src.sid, p.src.name); } });
+    const cnt = new Map(), nm = new Map(), P0 = ST.p.filter(p => !p.paused && (!p.trial || !real())), n = k => (k === 'trial' || k === 'paused' ? ST.p : P0).filter(ST_IS[k]).length; P0.forEach(p => { if (p.src) { cnt.set(p.src.sid, (cnt.get(p.src.sid) || 0) + 1); nm.set(p.src.sid, p.src.name); } });
     return [{ id: 'sup', ph: 'Nguồn', t: 'Lọc theo nguồn', i: 'truck', items: [[0, 'Mọi nguồn'], ...[...cnt].map(([id, c]) => [id, nm.get(id), c])] },
-      { id: 'st', ph: 'Trạng thái', t: 'Lọc theo trạng thái', i: 'funnel', items: [['', 'Mọi trạng thái'], ...[['seen', 'Khách đang thấy'], ['hid', 'Bật mà khách chưa thấy'], ['selling', 'Đang bán'], ['out', 'Hết hàng'], ['risk', 'Nguồn rủi ro'], ['loss', 'Bán lỗ'], ['chg', 'Giá nhập vừa đổi'], ['nosrc', 'Chưa có nguồn'], ['off', 'Đang tắt'], ['trial', 'Hàng thử']].map(([k, t]) => [k, t, n(k)]).filter(x => x[2] || x[0] === F.st)] },
+      { id: 'st', ph: 'Trạng thái', t: 'Lọc theo trạng thái', i: 'funnel', items: [['', 'Mọi trạng thái'], ...[['seen', 'Khách đang thấy'], ['hid', 'Bật mà khách chưa thấy'], ['selling', 'Đang bán'], ['out', 'Hết hàng'], ['risk', 'Nguồn rủi ro'], ['loss', 'Bán lỗ'], ['chg', 'Giá nhập vừa đổi'], ['nosrc', 'Chưa có nguồn'], ['paused', 'Nguồn tạm dừng'], ['off', 'Đang tắt'], ['trial', 'Hàng thử']].map(([k, t]) => [k, t, n(k)]).filter(x => x[2] || x[0] === F.st)] },
       { id: 'cat', ph: 'Danh mục', t: 'Lọc theo danh mục', i: 'layout-grid', items: [['', 'Mọi danh mục'], ...(ST.cats || []).map(c => [c, c, P0.filter(p => p.cat === c).length]).filter(x => x[2])] },
       { id: 'sort', t: 'Sắp xếp', i: 'arrow-up-down', sort: 1, items: SORTS.some(s => s[0] === F.sort) ? SORTS : [[F.sort, 'Theo cột'], ...SORTS] }];
   };
 
   function paint() {
     if (!mounted) return; view = filtered(); const n = nf();
-    const tot = pool().length, tr = F.st === 'trial' ? 0 : ST.p.length - tot; $('#cpPCount').textContent = view.length === tot ? CP.num(tot) : CP.num(view.length) + ' / ' + CP.num(tot);
+    const tot = pool().length, tr = F.st === 'trial' || !real() ? 0 : ST.p.filter(p => p.trial).length; $('#cpPCount').textContent = view.length === tot ? CP.num(tot) : CP.num(view.length) + ' / ' + CP.num(tot);
     CP.put($('#cpPTr'), tr ? `<button type="button" class="cp-link" data-trial data-tip="Hàng của bộ dữ liệu thử, khách thật không thấy. Xóa ở Cấu hình, Nhật ký, Dữ liệu thử">${CP.num(tr)} hàng thử đang ẩn</button>` : '');
     CP.put($('#cpPCb'), combos().map(c => CP.combo(c, F[c.id])).join('') + (n ? '<button type="button" class="cp-link" data-clear>Bỏ lọc</button>' : '')); CP.put($('#cpPHead'), head());
     const body = $('#cpPBody');

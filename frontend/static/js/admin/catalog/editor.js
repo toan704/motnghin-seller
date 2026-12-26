@@ -17,7 +17,7 @@
     const why = (s, pr) => !s._on ? 'off' : ['gone', 'supoff', 'err'].includes(s.why) ? s.why : S.cap && s.cost > +S.cap ? 'cap' : D.act === 'skip' && s.fl.find(f => f !== 'cap') || (s.stock <= 0 ? 'out' : pr && s.cost >= pr ? 'loss' : '');
     const act = (w, pr) => order(w).find(s => !why(s, pr)) || null;
     const price = E.price = () => { if (S.mode === 'fixed') return +S.fixed || null; const a = act() || order().find(s => s._on); return a ? CP.applyRule(a.cost, curRule(), RL) : null; };
-    const NO = { out: 'Hết hàng', off: 'Đang tạm dừng', gone: 'Nguồn ngừng bán', supoff: 'Nguồn đang tắt', err: 'Nguồn lỗi kết nối', cap: 'Vượt giá tối đa', loss: 'Bán sẽ lỗ', jump: 'Giá tăng vọt', fail: 'Giao lỗi nhiều', war: 'Bảo hành nhiều' };
+    const NO = { out: 'Hết hàng', off: 'Đang tạm dừng', gone: 'Nguồn ngừng bán', supoff: 'Nguồn đang tạm dừng', err: 'Nguồn lỗi kết nối', cap: 'Vượt giá tối đa', loss: 'Bán sẽ lỗ', jump: 'Giá tăng vọt', fail: 'Giao lỗi nhiều', war: 'Bảo hành nhiều' };
     const noWhy = pr => { if (!S.src.length) return 'Chưa có nguồn'; const w = [...new Set(S.src.map(s => why(s, pr)))]; return w.length === 1 && NO[w[0]] || 'Chưa mua được'; };
     const useId = pr => { const a = order().find(s => !why(s, pr)); return a ? a.item : 0; };
 

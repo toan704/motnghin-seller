@@ -4727,3 +4727,13 @@ Từng ngày: ¤ thư	Day by day: ¤ emails	แต่ละวัน: ¤ ฉบ�
 Bấm để đổi số thư mỗi ngày	Click to change the daily limit	คลิกเพื่อเปลี่ยนจำนวนต่อวัน
 Đã gửi ¤ trên ¤ thư hôm nay, bấm để đổi	Sent ¤ of ¤ today, click to change	ส่งแล้ว ¤ จาก ¤ วันนี้ คลิกเพื่อเปลี่ยน
 thư	emails	ฉบับ
+Nguồn tạm dừng	Supplier paused	แหล่งหยุดชั่วคราว
+Nguồn đang tạm dừng	Supplier is paused	แหล่งนี้หยุดชั่วคราว
+Nguồn này đang tạm dừng	This supplier is paused	แหล่งนี้หยุดชั่วคราว
+Tạm dừng: không gọi nguồn, không báo, ẩn hàng	Pause: no calls, no alerts, products hidden	หยุด: ไม่เรียก ไม่แจ้งเตือน ซ่อนสินค้า
+Dùng nguồn ¤	Use supplier ¤	ใช้แหล่ง ¤
+Đã dùng lại, đang lấy hàng	Resumed, fetching products	ใช้ต่อแล้ว กำลังดึงสินค้า
+Đã tạm dừng, ẩn ¤ sản phẩm	Paused, ¤ products hidden	หยุดแล้ว ซ่อน ¤ สินค้า
+Tạm dừng ¤?	Pause ¤?	หยุด ¤?
+¤ đơn đang chờ nguồn này. Không có nguồn khác giao được thì khách được hoàn tiền.	¤ orders are waiting for this supplier. If no other supplier can deliver, customers are refunded.	¤ คำสั่งซื้อกำลังรอแหล่งนี้ หากไม่มีแหล่งอื่นส่งได้ ลูกค้าจะได้รับเงินคืน
+Không gọi nguồn, không báo hết ví, ẩn sản phẩm chỉ có nguồn này.	No calls, no low-balance alerts, products with only this supplier are hidden.	ไม่เรียก ไม่แจ้งเตือนยอดต่ำ ซ่อนสินค้าที่มีเฉพาะแหล่งนี้

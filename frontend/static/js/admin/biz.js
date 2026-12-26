@@ -91,7 +91,7 @@
       <div class="bz-bar">${find('Tìm khách')}${chips('user', [['', 'Tất cả', U.length], ['big', kit.RK.big[1], G[0].q], ['mid', kit.RK.mid[1], G[1].q], ['small', kit.RK.small[1], G[2].q], ['cold', 'Hơn 30 ngày chưa quay lại', cn], ['flag', 'Bảo hành nhiều', U.filter(UF.flag).length], ['new', 'Chưa mua', G[3].q]])}</div><div id="bzT">${userRows()}</div>`;
   }
 
-  const ISS = { err: ['unlink', 'Mất kết nối', 'bad'], low: ['wallet', 'Sắp hết tiền', 'wa'], bad: ['circle-x', 'Hay lỗi giao', 'bad'], war: ['shield', 'Bảo hành nhiều', 'wa'], off: ['circle-pause', 'Đang tắt', 'mu'], idle: ['minus', 'Chưa dùng', 'mu'] };
+  const ISS = { err: ['unlink', 'Mất kết nối', 'bad'], low: ['wallet', 'Sắp hết tiền', 'wa'], bad: ['circle-x', 'Hay lỗi giao', 'bad'], war: ['shield', 'Bảo hành nhiều', 'wa'], off: ['circle-pause', 'Tạm dừng', 'mu'], idle: ['minus', 'Chưa dùng', 'mu'] };
   let sv = 'all', sk = '';
   const own = s => s.kind === 'local', used = s => s.orders || s.parts || s.wal.nap || s.balance > 0, days = v => v < 10 ? String(v).replace('.', ',') : Math.floor(v), tagI = k => `<span class="su-t ${ISS[k][2]}">${ic(ISS[k][0], 14)}${ISS[k][1]}</span>`;
   const issOf = () => { const m = new Map(); (R.sup_issues || []).forEach(x => { m.has(x.id) ? m.get(x.id).push(x) : m.set(x.id, [x]); }); return m; };
@@ -159,7 +159,7 @@
   const reload = () => load().catch(e => toast(e.message, 1));
   const act = (fn, msg) => async () => { try { await fn(); toast(msg || 'Đã cập nhật'); await load(); } catch (e) { toast(e.message, 1); } };
   window.bizFix = (id, price) => confirmBox({ title: 'Đổi giá bán', body: 'Đặt giá bán ' + fmt(price) + '.', ok: 'Áp giá', onOk: act(() => API.put('/api/admin/products/' + id, { retail_mode: 'fixed', retail_fixed: price })) });
-  window.bizSup = (id, on) => on ? act(() => API.put('/api/admin/suppliers/' + id, { enabled: 1 }))() : confirmBox({ title: 'Tạm dừng nguồn hàng', body: 'Ngừng lấy hàng từ nguồn hàng này. Đơn đang xử lý không bị ảnh hưởng.', ok: 'Tạm dừng', onOk: act(() => API.put('/api/admin/suppliers/' + id, { enabled: 0 })) });
+  window.bizSup = (id, on) => on ? act(() => API.put('/api/admin/suppliers/' + id, { enabled: 1 }))() : confirmBox({ title: 'Tạm dừng nguồn hàng', body: 'Không gọi nguồn, không báo hết ví, ẩn sản phẩm chỉ có nguồn này.', ok: 'Tạm dừng', onOk: act(() => API.put('/api/admin/suppliers/' + id, { enabled: 0 })) });
   function ensureRules() {
     if (document.getElementById('modalBizRule')) return;
     document.body.insertAdjacentHTML('beforeend', `<div class="modal-bg" id="modalBizRule" onclick="if(event.target===this)closeModal('modalBizRule')"><div class="modal" style="max-width:480px"><div class="modal-hdr"><span>Quy tắc cảnh báo</span>${kit.close("closeModal('modalBizRule')")}</div><div class="modal-body" id="bizRuleB" style="display:flex;flex-direction:column;gap:12px"></div><div class="modal-foot" style="display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--border)">${kit.actions("closeModal('modalBizRule')", "bizSave()")}</div></div></div>`);

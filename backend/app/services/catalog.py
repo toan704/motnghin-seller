@@ -125,6 +125,7 @@ def catalog(pid: Optional[int] = None) -> List[Dict[str, Any]]:
         r["stock"] = stock
         r["cost"] = cost
         r["gone"] = not any(s["present"] for s in srcs)
+        r["paused"] = bool(srcs) and not any(s["sup_enabled"] for s in srcs)  # mọi nguồn đều đang tạm dừng: ẩn với khách, ẩn khỏi danh sách (D-299)
         r["cost_delta"] = 0
         if (
             first
@@ -188,7 +189,7 @@ def can_see(p: Dict[str, Any], u: Optional[Dict[str, Any]]) -> bool:
 
 
 def sellable(r: Dict[str, Any]) -> bool:
-    if r["status"] != "active" or not r["enabled"] or r["gone"] or (r["retail_price"] is None):
+    if r["status"] != "active" or not r["enabled"] or r["gone"] or r["paused"] or (r["retail_price"] is None):
         return False
     pr = db.get_section("pricing")
     if r["cost"] is not None and r["retail_price"] <= r["cost"]:
@@ -197,8 +198,8 @@ def sellable(r: Dict[str, Any]) -> bool:
 
 
 def listed(r: Dict[str, Any]) -> bool:
-    """Bật là khách thấy, kể cả khi chưa có nguồn hay đang hết hàng (D-260). Mua được hay không thì hỏi `sellable`."""
-    return r["status"] == "active" and bool(r["enabled"])
+    """Bật là khách thấy, kể cả khi chưa có nguồn hay đang hết hàng (D-260); riêng hàng mà mọi nguồn đều tạm dừng thì ẩn (D-299). Mua được hay không thì hỏi `sellable`."""
+    return r["status"] == "active" and bool(r["enabled"]) and not r["paused"]
 
 
 def badges(raw: Any) -> List[Dict[str, str]]:

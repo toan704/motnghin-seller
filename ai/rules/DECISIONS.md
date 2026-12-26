@@ -1146,3 +1146,9 @@ Trang khách trên PC: bốn nút nằm góc phải trên trang Cửa hàng, có
 - Hai nhóm: Mỗi Gmail (tối đa mỗi ngày, mỗi giờ, Gmail mới tăng dần) và Lịch gửi (giờ gửi, số Gmail gửi cùng lúc). Số thư gõ thẳng, không chỉ chọn mức có sẵn.
 - Dòng Gmail mới tăng dần ghi rõ số từng ngày, vì số trong bảng (ví dụ 0 / 50) là số của hôm nay sau khi tăng dần, nhỏ hơn số đặt.
 - Mở từ Đợt gửi, thẻ Gmail, hoặc bấm vào số thư của một Gmail. Kiểm tra: `mailbox_check.py`.
+
+## D-299 (26/12) Tạm dừng nguồn hàng
+- Công tắc nằm ngay ở dòng nguồn trong popup Nguồn hàng. Tạm dừng thì: không gọi API lấy hàng, không báo hết ví, mất kết nối hay hết hàng; mặt hàng của nguồn không hiện ở trang Nguồn; sản phẩm mà mọi nguồn đều tạm dừng thì ẩn với khách và ẩn khỏi danh sách Sản phẩm, xem lại bằng bộ lọc Nguồn tạm dừng. Sản phẩm còn nguồn khác hoặc Kho riêng thì vẫn bán.
+- Công tắc Bán của từng sản phẩm giữ nguyên; bật lại nguồn là mọi thứ hiện lại như cũ và lấy hàng ngay.
+- Đơn đã đặt với nguồn vẫn được hỏi kết quả để không mất hàng đã trả tiền. Có đơn đang chờ nạp ví nguồn đó thì hỏi trước khi dừng.
+- Kiểm tra: `test_pause.py`.

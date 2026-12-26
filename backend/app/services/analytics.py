@@ -305,7 +305,7 @@ def biz_report(a: int = 0, b: Optional[int] = None, up: float = 5.0) -> Dict[str
     prods, tips = ([], [])
     for c in catalog():
         price, cost = (c["retail_price"], c["cost"])
-        if price is None or cost is None or c["status"] != "active":
+        if price is None or cost is None or c["status"] != "active" or c["paused"]:
             continue
         margin = (price - cost) / price if price else 0
         real = margin - be(b_avg)

@@ -15,6 +15,7 @@ from app.core.events import bus
 from app.integrations import suppliers
 from app.services import onlysrc, srcspec, supwallet
 from app.services.analytics import part_rows, wallet_days
+from app.services.catalog import catalog
 from app.services.supplier_sync import LIVE, sync_supplier
 
 router = APIRouter()
@@ -110,6 +111,7 @@ async def adm_supplier_create(r: Request):
 async def adm_supplier_put(sid: int, r: Request):
     a = need_admin(r)
     d = await body(r)
+    was = (db.one("SELECT enabled FROM suppliers WHERE id=?", (sid,)) or {}).get("enabled")
     if (db.one("SELECT kind FROM suppliers WHERE id=?", (sid,)) or {}).get("kind") == "local" and set(d) != {"logo"}:
         raise BizError(400, "Kho riêng luôn bật, không cấu hình")
     if "name" in d:
@@ -145,10 +147,17 @@ async def adm_supplier_put(sid: int, r: Request):
         a["username"],
         "supplier.update",
         str(sid),
-        ",".join(k for k in d if k != "api_key") + (",api_key" if d.get("api_key") else ""),
+        ",".join(("resume" if d[k] else "pause") if k == "enabled" else k for k in d if k != "api_key") + (",api_key" if d.get("api_key") else ""),
     )
+    n = 0
+    if "enabled" in d and int(d["enabled"]) != was:
+        db.ex("UPDATE sup_incidents SET ended_at=? WHERE supplier_id=? AND ended_at=0", (db.now(), sid))
+        if int(d["enabled"]):  # bật lại thì lấy hàng ngay, không chờ nhịp sau
+            db.ex("UPDATE suppliers SET fail_count=0 WHERE id=?", (sid,))
+            asyncio.create_task(sync_supplier(sid))
+        n = sum(1 for p in catalog() if p["enabled"] and any(s["supplier_id"] == sid for s in p["sources"]) and (p["paused"] if not int(d["enabled"]) else sum(1 for s in p["sources"] if s["sup_enabled"] and s["supplier_id"] != sid) == 0))
     bus.publish("catalog")
-    return {"ok": True}
+    return {"ok": True, "n": n}
 
 
 @router.get("/api/admin/suppliers/wallets")

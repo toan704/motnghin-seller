@@ -141,7 +141,7 @@ def watch() -> int:
         good = [s for s in p["avail_raw_items"] if s["stock"] > 0 and s["sup_status"] != "err" and (price is None or s["cost"] < price)]
         for s in p["sources"]:
             for f in s["guard"]["fl"]:
-                if not s["enabled"]:
+                if not s["enabled"] or not s["sup_enabled"]:
                     continue
                 k = (p["id"], s["item_id"], f)
                 block.add(k)
@@ -156,7 +156,7 @@ def watch() -> int:
         if not good:
             k = (p["id"], 0, "empty")
             empty.add(k)
-            if _seen["empty"] is not None and k not in _seen["empty"]:
+            if _seen["empty"] is not None and k not in _seen["empty"] and not p["paused"]:
                 msgs.append(("short", f"<b>Hết nguồn mua được</b>\n{p['name']} đang bán nhưng không nguồn nào còn hàng và có lãi.", f"ge{p['id']}"))
     _seen.update(block=block, empty=empty)
     for ev, text, key in msgs[:8]:

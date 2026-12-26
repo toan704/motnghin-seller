@@ -57,18 +57,27 @@ def live_on() -> bool:
     return time.time() < LIVE["until"]
 
 
+def _on(sid: int) -> bool:
+    r = db.one("SELECT enabled FROM suppliers WHERE id=?", (sid,))
+    return bool(r and r["enabled"])
+
+
 async def sync_supplier(sid: int) -> Dict[str, Any]:
     lock = sync_locks.setdefault(sid, asyncio.Lock())
     async with lock:
         row = db.one("SELECT * FROM suppliers WHERE id=?", (sid,))
         if not row:
             raise BizError(404, "Không tìm thấy nguồn hàng")
+        if not row["enabled"]:  # tạm dừng thì không gọi API của nguồn (D-299)
+            return {"ok": False, "paused": True, "error": "Nguồn này đang tạm dừng"}
         t0, at0 = time.perf_counter(), db.now()
         try:
             ad = suppliers.make(row)
             items = await ad.list_products()
             bal = await ad.balance()
         except suppliers.SupplierError as e:
+            if not _on(sid):
+                return {"ok": False, "paused": True, "error": "Nguồn này đang tạm dừng"}
             fc = int(row["fail_count"]) + 1
             db.ex(
                 "UPDATE suppliers SET status='err', last_error=?, fail_count=?, last_sync=?, latency_ms=? WHERE id=?",
@@ -80,6 +89,8 @@ async def sync_supplier(sid: int) -> Dict[str, Any]:
             if row.get("status") != "err":
                 bus.publish("admin", {"what": "supplier"}, admin_only=True)
             return {"ok": False, "error": e.message}
+        if not _on(sid):  # vừa bấm tạm dừng giữa lúc đang lấy hàng: bỏ kết quả, không báo gì
+            return {"ok": False, "paused": True, "error": "Nguồn này đang tạm dừng"}
         lat = int((time.perf_counter() - t0) * 1000)
         db.ex("UPDATE sup_incidents SET ended_at=? WHERE supplier_id=? AND ended_at=0", (db.now(), sid))
         seq = int(row.get("pull_seq") or 0) + 1

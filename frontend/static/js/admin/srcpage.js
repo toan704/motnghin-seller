@@ -14,7 +14,7 @@
     const L = (c, l, v, k) => `<${k ? `button type="button" class="ngp-k" data-k="${k}"` : 'div'}><i style="background:${c}"></i><span>${l}</span><b class="tnum">${v}</b></${k ? 'button' : 'div'}>`;
     const left = own ? (rev ? [[['', cost, 'var(--c-cost)'], ['', Math.max(0, pro), 'var(--c-net)']], pc(100 * pro / rev), 'lãi', L('var(--c-cost)', 'Tiền nhập', fmt(cost))] : null)
       : [[['', Math.max(0, h.balance), 'var(--t-amber)'], ['', w.dung, 'var(--t-violet)']], d.days != null ? num(d.days) + ' ngày' : '—', d.days != null ? 'đủ mua' : 'chưa mua', L('var(--t-amber)', 'Còn trong ví', fmt(h.balance), on && 'bal') + L('var(--t-violet)', 'Đã mua', fmt(w.dung)) + `<div class="sum"><span>Đã nạp ${w.n > 1 ? w.n + ' lần' : ''}</span><b class="tnum">${fmt(w.nap)}</b></div>`];
-    const zs = !h.enabled ? ['mu', 'Đang tắt'] : h.status === 'err' ? ['bad', 'Mất kết nối'] : null;
+    const zs = !h.enabled ? ['mu', 'Đang tạm dừng'] : h.status === 'err' ? ['bad', 'Mất kết nối'] : null;
     return {
       hdr: `<button type="button" class="sl-bt" onclick="srcPick(${h.id})" aria-label="Đổi logo nguồn" data-tip="Đổi logo">${kit.src(h.id, 26, h)}</button><span>${esc(h.name)}</span>${zs ? `<em class="ngp-st ${zs[0]}">${zs[1]}</em>` : ''}`,
       body: `<div class="dw-body pp-b ngp-b"><div class="pp-m"><div class="ngp ${left ? '' : 'one'}">${left ? `<section class="ngp-w ${red ? 'red' : ''}">${bzDonut(left[0], left[1], left[2]).split('<dl')[0]}<div class="ngp-l">${left[3]}</div></section>` : ''}

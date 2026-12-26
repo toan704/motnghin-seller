@@ -14,7 +14,7 @@
     if (!r.ok || d.ok === false) { const er = new Error(d.error || (d.detail && String(d.detail)) || 'Có lỗi xảy ra'); er.status = r.status; throw er; }
     d._tag = r.headers.get('ETag') || ''; return d;
   }
-  const sigP = p => [p.on, p.state, p.price, p.profit, p.stock, p.n, p.loss, p.src && p.src.name, p.src && p.src.cost, p.src && p.src.d, p.name].join('|');
+  const sigP = p => [p.on, p.paused, p.state, p.price, p.profit, p.stock, p.n, p.loss, p.src && p.src.name, p.src && p.src.cost, p.src && p.src.d, p.name].join('|');
   const sigI = i => [i.cost, i.d, i.stock, i.pid, i.sug && i.sug.id].join('|');
 
   function prepP(list) { for (const p of list) { p._n = CP.norm(p.name + ' ' + p.sku + ' ' + p.cat); p._sig = sigP(p); } }

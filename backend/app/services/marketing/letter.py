@@ -134,7 +134,7 @@ def prices() -> List[Dict[str, Any]]:
 
     out = []
     for p in catalog():
-        if p["enabled"] and p["status"] == "active" and not str(p["sku"]).startswith(TRIAL_SKU):
+        if p["enabled"] and p["status"] == "active" and not p["paused"] and not str(p["sku"]).startswith(TRIAL_SKU):
             v = public_product(p)["price"]
             out.append({"sku": p["sku"], "name": p["name"], "price": fmt(v) if v else ""})
     return out

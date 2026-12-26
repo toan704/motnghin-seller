@@ -23,6 +23,8 @@ def _stock_watch() -> None:
     cur = {p["id"]: p for p in catalog() if int(p.get("stock") or 0) <= 0}
     if _out_ready:
         for pid in set(cur) - _out:
+            if cur[pid]["paused"]:  # tự tay tạm dừng nguồn thì không báo hết hàng
+                continue
             notify("stock", f"<b>Hết hàng</b>\n{cur[pid].get('name', pid)}", cooldown=3600)
     _out, _out_ready = (set(cur), True)
 

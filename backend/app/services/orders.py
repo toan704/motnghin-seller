@@ -271,7 +271,7 @@ async def _fulfill(oid: int) -> None:
     dry: set = set()  # nguồn vừa báo hết tiền: lượt này không hỏi lại với số nhỏ hơn, nạp xong mới hỏi
     if not parts and not due:
         for s_ in sources().get(o["product_id"], []):
-            if s_["block"] and s_["enabled"]:
+            if s_["block"] and s_["enabled"] and s_["sup_enabled"]:
                 log_order(oid, f"Bỏ qua {s_['sup_name']}: {guard.WHY[s_['block']]}", "warn")
     while left > 0:
         srcs = [

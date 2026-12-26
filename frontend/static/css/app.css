@@ -7386,8 +7386,8 @@ input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible { outlin
 .cp-seg button { height: 28px; padding: 0; border: 0; background: none; font: inherit; font-size: 12px; transition: var(--cp-ink); color: var(--muted); cursor: pointer; white-space: nowrap; }
 .cp-seg button.on { color: var(--brand-hover); font-weight: var(--fw-m); }
 .cp-cnb { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 16px 20px; }
-.ed-tbl.cn { --ed-cols: minmax(0, 1fr) 112px 72px; }
-.cn-a { display: flex; justify-content: flex-end; }
+.ed-tbl.cn { --ed-cols: minmax(0, 1fr) 112px 124px; }
+.cn-a { display: flex; align-items: center; justify-content: flex-end; gap: 4px; } .cn-sw { margin-left: 4px; }
 .sfx { position: relative; } .sfx input { padding-right: 26px; } .sfx span { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 12px; pointer-events: none; }
 
 @media (hover: hover) {
@@ -7589,7 +7589,7 @@ textarea.ed-ta { height: 112px; font-size: 13px; }
   .ed-row > .num[data-l] { align-items: flex-start; justify-content: flex-start; min-height: 0; height: 36px; font-size: 13px; }
   .ed-row > [data-l]::before { content: var(--lt, attr(data-l)); font-size:12px; font-weight: var(--fw); color: var(--muted); line-height: 14px; }
   .ed-row > [data-l] .cp-dl { display: none; }
-  .ed-tbl.cn { --ed-cols: minmax(0, 1fr) auto 64px; } .cn .ed-row > :nth-child(1) { grid-area: auto; }
+  .ed-tbl.cn { --ed-cols: minmax(0, 1fr) auto; } .cn .ed-row { height: auto; min-height: 76px; padding-block: 10px; row-gap: 2px; } .cn .ed-row > .num[class] { grid-area: 2 / 1; justify-self: start; justify-content: flex-start; width: auto; padding-left: 42px; text-align: left; font-size: 13px; } .cn .ed-row > .cn-a[class] { grid-area: 1 / 2 / 3 / 3; } .cn .ed-row > :nth-child(1) { grid-area: auto; }
   .ed-tbl .ed-ic { display: none; }
   .ed-rh { flex-wrap: wrap; }
   .cp-m.ed .modal-hdr { padding: 0 8px 0 16px; }

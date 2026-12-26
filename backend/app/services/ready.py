@@ -24,7 +24,7 @@ def _accounts(add) -> None:
 
 
 def _goods(add) -> List[Dict[str, Any]]:
-    rows = [p for p in catalog() if p["enabled"] and p["status"] == "active" and not str(p["sku"]).startswith(TRIAL_SKU)]
+    rows = [p for p in catalog() if p["enabled"] and p["status"] == "active" and not p["paused"] and not str(p["sku"]).startswith(TRIAL_SKU)]
     live = [p for p in rows if sellable(p)]
     pid = lambda l: f"p:{l[0]['id']}"  # noqa: E731
     if not live:

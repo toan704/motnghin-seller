@@ -78,7 +78,7 @@ def _row(r: Dict[str, Any], p: Dict[str, Any], t: int) -> Dict[str, Any]:
     price = r["retail_price"]
     act = _active(r, p, price)
     st = _state(r, act)
-    first = act or (r["sources"][0] if r["sources"] else None)
+    first = act or next((s for s in r["sources"] if s["sup_enabled"]), r["sources"][0] if r["sources"] else None)
     loc = sum(max(0, s["stock"]) for s in r["sources"] if s["sup_kind"] == "local")
     return {
         "id": r["id"],
@@ -88,6 +88,7 @@ def _row(r: Dict[str, Any], p: Dict[str, Any], t: int) -> Dict[str, Any]:
         "img": r.get("image") or "",
         "icon": r.get("icon") or "",
         "on": int(r["enabled"]),
+        "paused": int(r["paused"]),
         "state": st,
         "price": price,
         "own": 1 if (r.get("retail_mode") or "rule") != "rule" else 0,
@@ -332,7 +333,7 @@ async def cat_items(r: Request, resp: Response):
             }
         )
     T = srcspec.tests()
-    sups = [{**s, "tags": srcspec.view(s["name"], s["tags"], T)} for s in db.q("SELECT id, name, kind, enabled, status, balance, last_sync, last_error, poll_sec, tags FROM suppliers ORDER BY priority, id")]
+    sups = [{**s, "tags": srcspec.view(s["name"], s["tags"], T)} for s in db.q("SELECT id, name, kind, enabled, status, balance, last_sync, last_error, poll_sec, tags, (SELECT COUNT(*) FROM orders o WHERE o.status='processing' AND o.hold_until>0 AND o.hold_sup=suppliers.id) hold FROM suppliers ORDER BY priority, id")]
     return {"ok": True, "ver": _ver(), "items": out, "suppliers": sups}
 
 
